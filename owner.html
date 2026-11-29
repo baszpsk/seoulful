@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.48","page":"owner","e3":"7294d0dd","edge":true,"build":"42e66feee747"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.49","page":"owner","e3":"7294d0dd","edge":true,"build":"354710df0876"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -7350,7 +7350,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     swapOffer: { shelf: 'shelf' }, swapTake: { shelf: 'shelf' }, swapCancel: { shelf: 'shelf' }, swapAnswer: { shelf: 'shelf' },
     blockStart: { game: 'blockGame' }, blockSend: { game: 'blockGame' }, blockOff: { game: 'blockGame' },
     meetSum: { home: 'home' }, leadTalk: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
-    orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
+    orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderParSet: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
   };
   // (k214 · เจ้าของร้าน 24 พ.ย. 2569 "อยากเข้าหน้าของน้องได้ กดเทสได้") ลองได้ครบทุกคำสั่งที่น้องกด: สิ่งที่ลองไว้จำใน S.peek.sim
   //   (หน่วยความจำ ทิ้งเมื่อออกหรือเริ่มใหม่) แล้ววางทับคำตอบของคำสั่งอ่านทุกครั้ง หน้าจึงเห็นผลต่อเนื่องเหมือนของจริง · ไม่มีอะไรออกจากเครื่อง
@@ -7667,6 +7667,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     },
     feedbackUpload: function (out, data) { out.id = 'TRY' + data.file + '-' + data.part; },
     orderParAnswer: function (out) { out.order = out.home.order; },
+    orderParSet: function (out, data) { tryHome(out, function (h) { ((h.order || {}).parItems || []).forEach(function (i) { if (i.id === data.id) i.par = +data.par; }); }); out.order = out.home.order; },
     orderStaffMeal: function (out) { out.order = out.home.order; },
     leaveCost: function (out) { out.text = 'โหมดลองไม่คิดยอดหัก'; },
     salesEntry: function (out) {
@@ -12638,8 +12639,10 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     if (!o || !o.keeper) return '';
     var asks = o.parAsks || [];
     var log = o.parLog || [];
-    if (!asks.length && !log.length) return '';
-    return html`<section class="card od-q" id="par-card"><div class="card-h"><span class="eyebrow">PAR ของในครัว · คุณดูแล</span>${asks.length ? html`<span class="pill warn">รอดู ${asks.length}</span>` : ''}</div>
+    // (k256 คนแก้ PAR ได้ทุกรายการ: การ์ดขึ้นเสมอ มีปุ่มแก้ PAR ทั้งครัวและหน้าร้าน)
+    if (!asks.length && !log.length && !o.parAll) return '';
+    return html`<section class="card od-q" id="par-card"><div class="card-h"><span class="eyebrow">${o.parAll ? 'PAR ทุกรายการ · คุณดูแล' : 'PAR ของในครัว · คุณดูแล'}</span>${asks.length ? html`<span class="pill warn">รอดู ${asks.length}</span>` : ''}</div>
+      ${o.parAll ? html`<button class="btn sm" data-act="par-edit" style="margin:0 0 6px">${icon('edit')} แก้ PAR</button>` : ''}
       ${asks.length ? html`<p class="small muted" style="margin:0 0 4px">กดปรับหรือคงไว้ แล้วแอปคิดจำนวนสั่งจาก PAR ใหม่ · เจ้าของร้านเห็นเหมือนกัน</p>` : ''}
       ${asks.map(function (a) { return parAskRow(a, 'par'); })}
       ${log.length ? html`<p class="small muted" style="margin:${asks.length ? '10px' : '0'} 0 0">ล่าสุด: ${log.map(function (x) { return (PAR_BY[x.what] || '') + x.detail; }).join(' · ')}</p>` : ''}</section>`;
@@ -12649,6 +12652,27 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
       if (S.home) S.home.order = r.order;
       softRender();
     }, function () {});
+  }
+  /** k256 แผ่นแก้ PAR ทุกรายการ ตามหมวด: แก้ตัวเลขแล้วบันทึกทันทีทีละรายการ */
+  function parEditOpen() {
+    var o = (S.home && S.home.order) || {};
+    var items = o.parItems || [];
+    var cats = [];
+    items.forEach(function (i) { if (cats.indexOf(i.cat) < 0) cats.push(i.cat); });
+    openSheet({ use: 'แก้ PAR', title: 'แก้ PAR', body: html`<p class="small muted mt0">แก้ตัวเลขแล้วแอปบันทึกทันที · ปัดขึ้นตามขั้นของรายการ · เจ้าของร้านเห็นว่าใครแก้</p>
+      ${cats.map(function (c) {
+        return html`<p class="small muted"><b>${c || 'อื่น ๆ'}</b></p><section class="card flush"><div class="list">${items.filter(function (i) { return i.cat === c; }).map(function (i) {
+          return html`<div class="item"><div class="grow"><div class="t">${i.name}</div><div class="s">${i.unit}</div></div><input class="input" style="width:84px" type="number" inputmode="decimal" min="0" step="${i.step || 1}" value="${i.par == null ? '' : i.par}" data-change="par-set" data-id="${i.id}" aria-label="PAR ${i.name}"></div>`;
+        })}</div></section>`;
+      })}`, foot: html`<button class="btn primary" data-act="sheet-close">เสร็จ</button>` });
+  }
+  function parSet(el) {
+    call('orderParSet', { id: el.dataset.id, par: el.value }, staffAuth()).then(function (r) {
+      if (S.home && r.order) S.home.order = r.order;
+      var it = ((r.order || {}).parItems || []).filter(function (x) { return x.id === el.dataset.id; })[0];
+      if (it && it.par != null) el.value = it.par;
+      toast('แก้ PAR แล้ว', 'ok');
+    }, function (e) { toast(e.message, 'bad'); });
   }
   /** One proposed PAR: why, and two buttons (act: 'par' on the keeper's home, 'odo-par' in the owner's sheet). */
   function parAskRow(a, act) {
@@ -15533,10 +15557,12 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
         ? html`<label class="field"><span>เวลาที่อนุญาตให้เข้างาน</span><input class="input" type="time" id="en-time" value="${o.time || ''}"></label><label class="check"><input type="checkbox" id="en-noot" ${o.noOt ? 'checked' : ''}><span>วันนี้ไม่ได้ OT ในกะ</span></label>
           <p class="muted small" style="margin:-4px 0 10px">มาตามเวลาที่อนุญาต ไม่นับสาย${S.view === 'owner' ? ' ไม่หัก Incentive ได้ค่าจ้างและ OT เต็ม' : ''} · มาช้ากว่านั้นนับสายจากเวลาที่อนุญาต</p>`
         : html`<label class="field"><span>จำนวน (${def.unit})</span><input class="input" type="number" inputmode="decimal" step="${kind === 'ot' ? '0.5' : def.unit === 'บาท' ? '0.01' : '1'}" id="en-qty" value="${o.qty || (kind === 'absent' ? 1 : kind === 'incentiveCut' ? (B.rules || {}).lateCut || '' : '')}"></label>
+          ${kind === 'acct' && def.cat === 'ot' ? html`<label class="field"><span>ชั่วโมง OT ที่ต่างจากแอป (ถ้ามี)</span><input class="input" type="number" inputmode="decimal" step="0.5" id="en-hours" value="${o.hours || ''}"></label>` : ''}
+          ${kind === 'acct' ? html`<p class="muted small" style="margin:-4px 0 10px">ใส่ส่วนต่างให้ตรงสลิปของสำนักงานบัญชี (ติดลบได้) · วันที่ต้องอยู่ในรอบนั้น · สลิปน้องเห็นเป็นบรรทัดปกติ</p>` : ''}
           ${kind === 'advance' ? html`<p class="muted small" id="en-room" style="margin:-4px 0 10px">กำลังดูยอดที่เบิกได้…</p>` : ''}
           ${kind === 'incentiveCut' ? html`<p class="muted small" style="margin:-4px 0 10px">หักจาก Incentive ไม่หักเงินเดือน · ถ้า Incentive ไม่พอ ส่วนที่เหลือยกไปหักรอบหน้าครั้งเดียว</p>` : ''}
           ${kind === 'ot' ? html`<div class="chips qty-chips" role="group" aria-label="เลือกชั่วโมง OT">${[0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4].map(function (h) { return html`<button type="button" class="chip" data-act="ot-qty" data-h="${h}" aria-pressed="${String(o.qty) === String(h)}">${h === 0.5 ? '30 นาที' : hrs(h) + ' ชม.'}</button>`; })}</div>` : ''}`}
-      <label class="field"><span>เหตุผล${kind === 'bonus' || kind === 'deduct' || kind === 'incentiveCut' || kind === 'permit' ? '' : ' (ถ้ามี)'}</span><input class="input" id="en-reason" maxlength="300" value="${o.reason || ''}"></label>
+      <label class="field"><span>เหตุผล${kind === 'bonus' || kind === 'deduct' || kind === 'incentiveCut' || kind === 'permit' ? '' : ' (ถ้ามี)'}</span><input class="input" id="en-reason" maxlength="300" value="${o.reason || (kind === 'acct' ? 'ตามบัญชี' : '')}"></label>
       ${kind === 'permit' ? html`<p class="muted small clock-tell" style="margin:-4px 0 0">${clockTellText(o.emp || ((B.employees || [])[0] || {}).id, 'permit')}</p>` : ''}`;
   }
   function openEntryForm(o) {
@@ -15599,6 +15625,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     var v = { type: $('#en-type').value, empId: $('#en-emp').value, date: $('#en-date').value, reason: $('#en-reason').value };
     if ($('#en-time')) { v.time = $('#en-time').value; v.noOt = $('#en-noot').checked; }
     if ($('#en-qty')) v.qty = $('#en-qty').value;
+    if ($('#en-hours')) v.hours = $('#en-hours').value;
     return v;
   }
   function openRainForm() {
@@ -16043,7 +16070,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
   function empCard(e) {
     var lates = e.counts.lateMinor + e.counts.lateMajor;
     return html`<button class="emp-card" data-act="emp-detail" data-id="${e.id}"><div class="top">${avatar(e)}<div class="grow"><b>${e.name}</b><div class="small muted">${e.dept}${e.probation ? ' · ทดลองงาน' : ''}</div></div>${e.pay ? html`<div class="net"><b>${money(e.pay.net)}</b><span>บาท</span></div>` : ''}</div>
-      <div class="facts"><span class="pill">${e.counts.workDays} วัน</span><span class="pill gold">OT ${hrs(e.ot.hours)} ชม.</span>${lates ? html`<span class="pill">สาย ${lates}</span>` : ''}${e.counts.leaveDays ? html`<span class="pill">ลา ${e.counts.leaveDays}</span>` : ''}${e.counts.absent ? html`<span class="pill">ขาด ${e.counts.absent}</span>` : ''}${e.warnings.length ? html`<span class="pill warn">${icon('alert')} ${e.warnings.length}</span>` : ''}</div></button>`;
+      <div class="facts"><span class="pill">${e.counts.workDays} วัน</span><span class="pill gold">OT ${hrs(e.ot.hours)} ชม.</span>${lates ? html`<span class="pill">สาย ${lates}</span>` : ''}${e.counts.leaveDays ? html`<span class="pill">ลา ${e.counts.leaveDays}</span>` : ''}${e.counts.absent ? html`<span class="pill">ขาด ${e.counts.absent}</span>` : ''}${e.warnings.length ? html`<span class="pill warn">${icon('alert')} ${e.warnings.length}</span>` : ''}${e.acct && e.acct.length ? html`<span class="pill gold">ปรับตามบัญชี</span>` : ''}</div></button>`;
   }
   function empDetail(id) {
     var e = S.pay.payroll.employees.filter(function (x) { return x.id === id; })[0];
@@ -16052,8 +16079,8 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     var rules = B.rules || {};
     openSheet({ use: 'เงินเดือนรายคน', title: e.name + ' · ' + S.pay.payroll.period.month, wide: true, body: html`<div class="stack">
       ${e.warnings.length ? html`<div class="warn-box">${e.warnings.map(function (w) { return html`<div>• ${w}</div>`; })}</div>` : ''}
-      ${e.pay ? html`<section class="card"><table class="lines">${e.earnings.map(function (l) { return html`<tr><td>${l.label}<span class="d">${l.detail}</span></td><td class="a">${money(l.amount, true)}</td></tr>`; })}
-        ${e.deductions.map(function (l) { return html`<tr class="neg"><td>${l.label}<span class="d">${l.detail}</span></td><td class="a">−${money(l.amount, true)}</td></tr>`; })}
+      ${e.pay ? html`<section class="card"><table class="lines">${e.earnings.map(function (l) { return html`<tr><td>${l.label}${acctTag(l)}<span class="d">${l.detail}</span></td><td class="a">${money(l.amount, true)}</td></tr>`; })}
+        ${e.deductions.map(function (l) { return html`<tr class="neg"><td>${l.label}${acctTag(l, true)}<span class="d">${l.detail}</span></td><td class="a">−${money(l.amount, true)}</td></tr>`; })}
         <tr class="total"><td>รับสุทธิ</td><td class="a">${money(e.pay.net, true)} บาท</td></tr></table></section>` : ''}
       ${!inc || (e.probation && !inc.diligenceFull) ? '' : html`<section class="card"><div class="eyebrow" style="margin-bottom:8px">Incentive</div><table class="lines">
         <tr><td>เบี้ยขยัน</td><td class="a">${money(inc.diligenceFull)}</td></tr>
@@ -16067,9 +16094,18 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
         var notes = [d.startReason, d.otNote, d.paidNote, d.rain ? 'ฝนตก' : '', d.source, d.dist != null && !away ? 'ห่าง ' + distText(d.dist) : '', d.note].concat(d.flags || []).filter(Boolean).join(' · ');
         return html`<tr><td>${thDate(d.date)}</td><td>${d.shiftType || d.shiftName}</td><td>${d.startUsed}</td><td>${String(d.in).slice(0, 5)}</td><td>${d.lateMin ? html`<span class="pill ${d.late === 'minor' ? 'warn' : 'bad'}">${d.lateMin}</span>` : ''}</td><td>${d.ot ? hrs(d.ot) : ''}</td><td class="small muted">${notes}</td><td>${d.photo ? html`<button class="icon-btn" data-act="photo" data-url="${d.photo}" aria-label="ดูรูป">${icon('image')}</button>` : ''}</td></tr>`;
       })}</tbody></table></div>
-      ${e.entries.length ? html`<h3 class="h3">รายการเพิ่มเติม</h3><section class="card flush"><div class="list">${e.entries.map(function (x) { return html`<div class="item"><div class="grow"><div class="t">${x.type}</div><div class="s">${thDate(x.date)}${x.reason ? ' · ' + x.reason : ''} · ${x.by}</div></div><div class="r amt small">${x.kind === 'permit' ? 'เข้า ' + x.time : (x.unit === 'บาท' ? money(x.qty) : hrs(x.qty)) + ' ' + x.unit}</div></div>`; })}</div></section>` : ''}
+      ${e.entries.length ? html`<h3 class="h3">รายการเพิ่มเติม</h3><section class="card flush"><div class="list">${e.entries.map(function (x) { return html`<div class="item"><div class="grow"><div class="t">${x.type}</div><div class="s">${thDate(x.date)}${x.reason ? ' · ' + x.reason : ''} · ${x.by}</div></div><div class="r amt small">${x.kind === 'permit' ? 'เข้า ' + x.time : x.kind === 'acct' ? acctNet(x.qty, /หักเงินเบิก$/.test(x.type)) + ' บาท' : (x.unit === 'บาท' ? money(x.qty) : hrs(x.qty)) + ' ' + x.unit}</div></div>`; })}</div></section>` : ''}
       ${e.leave.length ? html`<h3 class="h3">วันลา</h3><section class="card flush"><div class="list">${e.leave.map(function (x) { return html`<div class="item"><div class="grow"><div class="t">${x.type}</div><div class="s">${thDate(x.date)}</div></div><span class="pill ${x.paid ? 'ok' : 'warn'}">${x.paid ? 'ได้ค่าจ้าง' : 'ไม่ได้ค่าจ้าง'}</span>${x.cut ? html`<span class="pill">−${money(x.cut)}</span>` : ''}</div>`; })}</div></section>` : ''}
-    </div>`, foot: html`${e.slip ? html`<button class="btn" data-act="copy-slip" data-id="${e.id}">${icon('chat')} คัดลอกส่ง LINE</button>` : ''}<button class="btn primary" data-act="sheet-close">ปิด</button>` });
+    </div>`, foot: html`${e.pay && S.view === 'owner' && !S.pay.payroll.closed ? html`<button class="btn" data-act="open-entry" data-emp="${e.id}" data-type="ปรับตามบัญชี: ค่าจ้าง" data-date="${S.pay.payroll.period.end}">${icon('edit')} ปรับตามบัญชี</button>` : ''}${e.slip ? html`<button class="btn" data-act="copy-slip" data-id="${e.id}">${icon('chat')} คัดลอกส่ง LINE</button>` : ''}<button class="btn primary" data-act="sheet-close">ปิด</button>` });
+  }
+  /** k256 ป้ายบรรทัดที่ปรับตามบัญชี (หน้าเจ้าของร้านเท่านั้น · สลิปน้องไม่มี)
+   * k266 เครื่องหมายบอกผลต่อเงินสุทธิทุกหมวด: บรรทัดหัก (deduct) ยอดปรับบวก = หักเพิ่ม = − */
+  function acctNet(n, deduct) {
+    var v = deduct ? -n : n;
+    return (v > 0 ? '+' : '−') + money(Math.abs(v), true);
+  }
+  function acctTag(l, deduct) {
+    return l.acct ? html` <span class="pill gold small">ปรับตามบัญชี ${acctNet(l.acct, deduct)}</span>` : '';
   }
   /** Copied to paste elsewhere; where the phone will not let the page copy, shown to copy by hand (in the sheet up, or one of its own). */
   function copyText(text, said) {
@@ -26832,6 +26868,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
       setSheetBody(odReviewBody());
     },
     'par-ok': function (el) { parAnswer(el, true); },
+    'par-edit': function () { parEditOpen(); },
     'par-no': function (el) { parAnswer(el, false); },
     'odo-par-ok': function (el) { run(el, call('orderParAnswer', { id: el.dataset.id, ok: true }, ownerAuth()), 'ปรับ PAR แล้ว').then(odoSet, function () {}); },
     'odo-par-no': function (el) { run(el, call('orderParAnswer', { id: el.dataset.id, ok: false }, ownerAuth()), 'คง PAR เดิมไว้').then(odoSet, function () {}); },
@@ -27953,7 +27990,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     // approver
     'reload-team': function () { loadTeam(); },
     'row-menu': function (el) { rowMenu(el.dataset.id); },
-    'open-entry': function (el) { closeSheet(); setTimeout(function () { openEntryForm({ emp: el.dataset.emp, type: el.dataset.type }); }, 230); },
+    'open-entry': function (el) { closeSheet(); setTimeout(function () { openEntryForm({ emp: el.dataset.emp, type: el.dataset.type, date: el.dataset.date || '' }); }, 230); },
     'open-otday': function () { openOtDay(''); },
     'otd-pick': function (el) {
       if (!OTD) return;
@@ -28552,6 +28589,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
         loadOrderOwner();
       }, function () { setSheetBody(odOwnerBody()); });
     }
+    if (el.dataset.change === 'par-set') parSet(el);
     if (el.dataset.change === 'en-type') {
       var o = { type: el.value, emp: $('#en-emp').value, date: $('#en-date').value, reason: $('#en-reason').value };
       setSheetBody(entryForm(o));
