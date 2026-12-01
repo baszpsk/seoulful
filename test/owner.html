@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.50","page":"owner","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"ccc6d9bab30d"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.51","page":"owner","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"ec7b177a1dfc"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·เจ้าของ">
@@ -15539,9 +15539,11 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
   }
   // (คนออกแล้วที่ไม่อยู่ในรายชื่อวันนี้ เลือกได้เมื่อเปิดจากการ์ดคนออก · 2.13.13 ข้อ 16 ก)
   var entryMore = [];
+  // k271 คนออกแล้วที่ยังอยู่ในรอบที่ยังไม่อนุมัติ ต่อท้ายรายชื่อด้วย: หน้าทีม (S.team.gone จากหลังบ้าน) และหน้าเงินเดือนรอบที่เปิดอยู่ (รอบที่อนุมัติหรือจ่ายแล้วไม่เพิ่ม)
   function entryPeople() {
     var list = (B.employees || []).slice();
-    entryMore.forEach(function (x) { if (!list.some(function (e) { return e.id === x.id; })) list.push(x); });
+    var pay = S.view === 'owner' && S.pay && S.pay.payroll && !payLocked(S.pay) ? S.pay.payroll.employees || [] : [];
+    entryMore.concat((S.team && S.team.gone) || [], pay).forEach(function (x) { if (x && x.id && !list.some(function (e) { return e.id === x.id; })) list.push({ id: x.id, name: x.name }); });
     return list;
   }
   function entryForm(o) {
@@ -16098,7 +16100,7 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
       })}</tbody></table></div>
       ${e.entries.length ? html`<h3 class="h3">รายการเพิ่มเติม</h3><section class="card flush"><div class="list">${e.entries.map(function (x) { return html`<div class="item"><div class="grow"><div class="t">${x.type}</div><div class="s">${thDate(x.date)}${x.reason ? ' · ' + x.reason : ''} · ${x.by}</div></div><div class="r amt small">${x.kind === 'permit' ? 'เข้า ' + x.time : x.kind === 'acct' ? acctNet(x.qty, /หักเงินเบิก$/.test(x.type)) + ' บาท' : (x.unit === 'บาท' ? money(x.qty) : hrs(x.qty)) + ' ' + x.unit}</div></div>`; })}</div></section>` : ''}
       ${e.leave.length ? html`<h3 class="h3">วันลา</h3><section class="card flush"><div class="list">${e.leave.map(function (x) { return html`<div class="item"><div class="grow"><div class="t">${x.type}</div><div class="s">${thDate(x.date)}</div></div><span class="pill ${x.paid ? 'ok' : 'warn'}">${x.paid ? 'ได้ค่าจ้าง' : 'ไม่ได้ค่าจ้าง'}</span>${x.cut ? html`<span class="pill">−${money(x.cut)}</span>` : ''}</div>`; })}</div></section>` : ''}
-    </div>`, foot: html`${e.pay && S.view === 'owner' && !payLocked(S.pay) ? html`<button class="btn" data-act="open-entry" data-emp="${e.id}" data-type="ปรับตามบัญชี: ค่าจ้าง" data-date="${S.pay.payroll.period.end}">${icon('edit')} ปรับตามบัญชี</button>` : ''}${e.slip ? html`<button class="btn" data-act="copy-slip" data-id="${e.id}">${icon('chat')} คัดลอกส่ง LINE</button>` : ''}<button class="btn primary" data-act="sheet-close">ปิด</button>` });
+    </div>`, foot: html`${e.pay && S.view === 'owner' && !payLocked(S.pay) ? html`<button class="btn" data-act="open-entry" data-emp="${e.id}" data-type="ปรับตามบัญชี: ค่าจ้าง" data-date="${S.pay.payroll.period.end}" data-name="${e.name}">${icon('edit')} ปรับตามบัญชี</button>` : ''}${e.slip ? html`<button class="btn" data-act="copy-slip" data-id="${e.id}">${icon('chat')} คัดลอกส่ง LINE</button>` : ''}<button class="btn primary" data-act="sheet-close">ปิด</button>` });
   }
   /** k269 รอบที่อนุมัติหรือจ่ายแล้ว (หรือฉบับที่เก็บตอนอนุมัติ) ปรับตามบัญชีไม่ได้ · รอบที่เลยวันสิ้นสุดแต่ยังไม่อนุมัติยังปรับได้ (หลังบ้านกันด้วย assertUnlocked_ แบบเดียวกัน) */
   function payLocked(d) { return !!(d && ((d.period && d.period.status) || (d.payroll && d.payroll.archived))); }
@@ -27994,7 +27996,8 @@ html.i3-rm-t-wood [data-back] > .hs-bg.th-t-wood .rm-wall, html.i3-rm-t-white [d
     // approver
     'reload-team': function () { loadTeam(); },
     'row-menu': function (el) { rowMenu(el.dataset.id); },
-    'open-entry': function (el) { closeSheet(); setTimeout(function () { openEntryForm({ emp: el.dataset.emp, type: el.dataset.type, date: el.dataset.date || '' }); }, 230); },
+    // k271 ปุ่มที่บอกชื่อมาด้วย (แผ่นรายคนหน้าเงินเดือน) ฟอร์มตั้งเป็นคนนั้นเสมอ แม้ออกแล้ว
+    'open-entry': function (el) { var more = el.dataset.emp && el.dataset.name ? [{ id: el.dataset.emp, name: el.dataset.name }] : []; closeSheet(); setTimeout(function () { openEntryForm({ emp: el.dataset.emp, type: el.dataset.type, date: el.dataset.date || '', more: more }); }, 230); },
     'open-otday': function () { openOtDay(''); },
     'otd-pick': function (el) {
       if (!OTD) return;
