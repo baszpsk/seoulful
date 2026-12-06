@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.57","page":"owner","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"ef6009b6aae8"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.58","page":"owner","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"54dfe3ed71c2"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·เจ้าของ">
@@ -6180,7 +6180,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // shown one after another as it turns, in its own place, at its own size. A flat picture flipped over
   // to turn it showed it was flat (the pet chosen in the welcome gift, a figure's spin); until its
   // pictures from all round are there, it hops instead.
-  var C3SPIN = {}, C3SPUN = {};
+  var C3SPIN = {}, C3SPUN = {}, C3SPIN_LOW = '0.004';
   function c3SpinKey(svg) { return svg.getAttribute('data-c3o') + '|' + c3OSize(svg) + (svg.classList.contains('pet-svg') ? '|p' : ''); }
   /** Its pictures from all round asked for (`now`: before the others, someone waiting on them), one
    *  after another, each once the one before is made (#254: the welcome's ten pets, their eight pictures
@@ -6234,7 +6234,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     // (k223 เจ้าของร้าน 25 พ.ย. 2569 กดหมุนตัวแล้วตัวน้องหาย เหลือมงกุฎ ปีก และแสง: ชุดภาพหมุนนี้ต้องมี c3-o
     // ไม่งั้นโดนกฎ svg.c3o-on > :not(.c3-o) { display: none } ที่ซ่อนภาพวาดแบน ระหว่างหมุนจึงไม่มีตัวให้เห็น)
     g.setAttribute('class', 'c3-turns c3-o');
-    var left = got.urls.length, shown = -1, t0 = 0, painted = 0, hid = false, guard = 0;
+    // (k336 น้องแจ้งบนแอนดรอยด์ ใบ 17: หมุนแล้วภาพซ้อนและกะพริบ · ต้นเหตุ: ภาพหมุนที่ความทึบ 0 เบราว์เซอร์ไม่วาดและไม่ถอดรหัสไว้
+    // พอสลับมาโชว์ แอนดรอยด์ถอดรหัสทีหลังหนึ่งถึงหลายเฟรม จอว่างหรือค้างภาพเก่าซ้อนภาพใหม่ · ภาพตัวจริงซ่อนหลังเฟรมแรก จึงซ้อนกับภาพหมุนภาพแรก
+    // แก้: ภาพหมุนที่ไม่โชว์ทึบ C3SPIN_LOW (ตาไม่เห็น แต่เบราว์เซอร์ยังวาดและถอดรหัสไว้) วาดทุกภาพไว้ 2 เฟรมก่อนเริ่มหมุน
+    // แล้วภาพแรกโชว์กับภาพตัวจริงซ่อนในเฟรมเดียวกัน ไม่มีเฟรมที่เห็นสองภาพ)
+    var left = got.urls.length, shown = -1, t0 = 0, guard = 0;
     var end = function () {
       clearTimeout(guard);
       img.style.visibility = '';
@@ -6249,14 +6253,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       if (k >= got.urls.length * (turns || 1)) { end(); return; }
       k %= got.urls.length;
       if (k !== shown) {
-        if (shown >= 0) frames[shown].setAttribute('opacity', '0');
+        if (shown >= 0) frames[shown].setAttribute('opacity', C3SPIN_LOW);
+        else img.style.visibility = 'hidden';
         frames[k].setAttribute('opacity', '1');
         shown = k;
-        painted = 0;
-      } else if (!hid && ++painted >= 1) {
-        // (k223 ภาพตัวจริงซ่อนหลังภาพหมุนถูกวาดบนจอแล้วอย่างน้อยหนึ่งเฟรม: Safari ที่ยังไม่ถอดรหัสภาพหมุน ตัวจึงไม่ว่าง)
-        img.style.visibility = 'hidden';
-        hid = true;
       }
       requestAnimationFrame(step);
     };
@@ -6266,8 +6266,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       im.setAttribute('y', String(-pt * sy));
       im.setAttribute('width', String((got.w + 2 * px) * sx));
       im.setAttribute('height', String((got.h + pt + pf) * sy));
-      im.setAttribute('opacity', '0');
-      im.onload = function () { if (--left === 0) requestAnimationFrame(step); };
+      im.setAttribute('opacity', C3SPIN_LOW);
+      // (k223 Safari ที่ยังไม่ถอดรหัสภาพหมุน ตัวว่าง: ทุกภาพถูกวาดไว้ 2 เฟรมก่อน ภาพตัวจริงจึงซ่อนได้ในเฟรมแรกที่หมุน)
+      im.onload = function () { if (--left === 0) requestAnimationFrame(function () { requestAnimationFrame(step); }); };
       im.onerror = function () { left = -1; end(); };
       im.setAttribute('href', u);
       g.appendChild(im);
@@ -12111,12 +12112,25 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       tellPicRedraw();
     }, function () { toast('เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น', 'bad'); });
   });
-  function tellSend(btn) {
+  /** k336 ใบ 20 (เจ้าของร้าน 28 พ.ย. 2569 12:02 "ถ้าจะลาก็ให้บอกน้องออมแล้วลาให้บอกเองไม่ใช่เหมือนพิมพ์แบบไม่รู้เรื่อง"):
+   *  ข้อความในช่องบอกเรื่องที่พูดถึงป่วยหรือลา ก่อนส่งแอปถามสุภาพว่าจะขอลาไหม · ขอลาในแอปเปิดฟอร์มขอลาเดิม
+   *  ไม่ใช่เรื่องลาก็ส่งเป็นเรื่องร้านต่อได้ · ปิดแผ่นเฉย ๆ = ยังไม่ส่ง ข้อความยังอยู่ */
+  var TELL_LEAVE_RE = /ป่วย|ไม่สบาย|เป็นไข้|ไปหาหมอ|ขอลา|ลากิจ|ลาพักร้อน|ขอหยุด|หยุดงาน/;
+  function tellLeaveAsk(text) { return S.view !== 'owner' && TELL_LEAVE_RE.test(text); }
+  function tellLeaveSheet() {
+    openSheet({
+      title: 'เรื่องลาหรือไม่สบาย',
+      body: html`<p style="margin:0 0 6px;color:var(--ink-2)">ถ้าจะลา บอกผู้ดูแลวันลาโดยตรง หรือกดขอลาในแอปได้เลย คำขอจะถึงคนอนุมัติทันที</p>`,
+      foot: html`<button class="btn" data-act="tell-send-anyway">ส่งเป็นเรื่องร้าน</button><button class="btn primary" data-act="tell-leave-go">ขอลาในแอป</button>`,
+    });
+  }
+  function tellSend(btn, anyway) {
     var box = $('#tell-text');
     var k = tellKept();
     var text = String((box ? box.value : k.text) || '').trim();
     // ต้องมีข้อความเหมือนแผ่นบอกเรื่องหน้าแรก (รูปอย่างเดียวส่งไม่ได้)
     if (!text) { toast('พิมพ์สั้น ๆ สักนิดก่อนนะ', 'tip'); if (box) box.focus(); return; }
+    if (!anyway && tellKind(k) !== 'app' && tellLeaveAsk(text)) { tellLeaveSheet(); return; }
     var pic = tellPic;
     // k258 เรื่องแอป: ทางเดิมของความเห็นเรื่องแอป (sendFeedback ชนิดเจอปัญหา) รูปไปเป็นไฟล์แนบของความเห็น เจ้าของเปิดดูที่ความคิดเห็นจากพนักงาน
     if (tellKind(k) === 'app') {
@@ -26368,6 +26382,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${first && o.summary ? html`<div class="hint" style="margin-top:12px">${icon('spark')}<span><b>Claude สรุป${dlDay(o.summary.date)}:</b> ${o.summary.text.slice(0, 200)}${o.summary.text.length > 200 ? '…' : ''}</span></div>` : ''}
       ${first && o.fixing && o.fixing.count ? html`<p class="small" style="margin:10px 0 0"><b>กำลังแก้ ${o.fixing.count} เรื่อง</b>${o.fixing.still.length ? ' · ยังเกิดอยู่: ' + o.fixing.still.map(function (t) { return (t.menu || t.detail) + ' (เจออีก ' + t.again + ')'; }).join(' · ') : ' · ช่วงนี้ไม่มีใครเจออีก'}</p>` : ''}
       ${first && (o.recurring || []).length ? html`<p class="small" style="margin:10px 0 0"><b>เกิดซ้ำหลายวัน:</b> ${o.recurring.map(function (r) { return (DL_SHORT[r.topic] || r.topic) + ': ' + (r.menu || r.detail) + ' ' + r.days + ' วัน'; }).join(' · ')}</p>` : ''}
+      ${first && (o.mistakes || []).length ? html`<p class="small dl-mistakes" style="margin:10px 0 0"><b>เมนูต้องทำใหม่บ่อย 30 วัน:</b> ${o.mistakes.map(function (m) { return m.menu + ' ' + m.n + ' ครั้ง'; }).join(' · ')}</p>` : ''}
       ${first && (o.missing || []).length ? html`<p class="small muted" style="margin:8px 0 0">เมื่อวานยังไม่ส่งสรุป: ${o.missing.join(', ')} · แอปเตือนให้แล้ว</p>` : ''}
     </button>
     <div class="row dl-nav"><button class="btn sm" data-act="dl-day" data-day="${v.prev || ''}" ${v.prev ? '' : 'disabled'}>‹ วันก่อนหน้า</button><span class="small muted grow">${dlDay(v.day)}</span><button class="btn sm" data-act="dl-day" data-day="${v.next || ''}" ${v.next ? '' : 'disabled'}>วันถัดไป ›</button></div></div>`;
@@ -28761,6 +28776,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'tell-kind': function (el) { tellKindPick(el.dataset.kind); },
     'tell-pic-x': function () { tellPic = null; tellPicRedraw(); },
     'tell-send': function (el) { tellSend(el); },
+    // k336 ใบ 20 แผ่นถามเรื่องลา: ส่งเป็นเรื่องร้านต่อ หรือเปิดฟอร์มขอลาเดิม
+    'tell-send-anyway': function () { closeSheet(); tellSend($('.tell-card [data-act="tell-send"]'), true); },
+    'tell-leave-go': function () { closeSheet(); openLeaveForm(); },
     'tell-open': function () { openTellSheet(); },
     'tell-mic': function (el) { tellMic(el); },
     'dl-edit': function (el) { openDailyEdit(el.dataset.id); },
