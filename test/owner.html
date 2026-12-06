@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.60","page":"owner","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"45724192cbb1"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.61","page":"owner","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"1d4181f4de3c"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·เจ้าของ">
@@ -3000,7 +3000,8 @@ html.i3-rn-ball-0 .fr-run .rn-b { bottom: 22px; width: 26px; height: 26px; borde
   97% { rotate: -2deg; scale: 1 1; }
   100% { rotate: 0deg; scale: 1 1; }
 }
-#run .run-stage { position: relative; height: 250px; border-radius: 20px; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+/* k358 A23 กรอบเกมสูงคงที่ ไม่หดตามจอตอนแป้นพิมพ์ขึ้น (ภาพไม่บีบหรือยืด) */
+#run .run-stage { position: relative; flex: none; height: 250px; min-height: 250px; border-radius: 20px; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
 #run-cv { display: block; width: 100%; height: 100%; }
 /* (in the open ahead of the runners at the line, never over one's own name: #239) */
 #run .run-count { position: absolute; left: 81%; top: 42%; transform: translate(-50%, -50%); color: #fff; font-size: 64px; font-weight: 900; text-shadow: 0 4px 0 #db2777, 0 0 20px rgba(219, 39, 119, .45); pointer-events: none; }
@@ -12127,6 +12128,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
    *  ไม่ใช่เรื่องลาก็ส่งเป็นเรื่องร้านต่อได้ · ปิดแผ่นเฉย ๆ = ยังไม่ส่ง ข้อความยังอยู่ */
   var TELL_LEAVE_RE = /ป่วย|ไม่สบาย|เป็นไข้|ไปหาหมอ|ขอลา|ลากิจ|ลาพักร้อน|ขอหยุด|หยุดงาน/;
   function tellLeaveAsk(text) { return S.view !== 'owner' && TELL_LEAVE_RE.test(text); }
+  // k358 กดขอลาในแอปจากแผ่นถาม: คำเรื่องป่วยเลือกลาป่วยให้ · ข้อความที่พิมพ์ในช่องบอกเรื่องเติมลงเหตุผล
+  var TELL_SICK_RE = /ป่วย|ไม่สบาย|เป็นไข้|ไปหาหมอ/;
+  function tellLeaveText() { var box = $('#tell-text'); return String((box ? box.value : tellKept().text) || '').trim(); }
   function tellLeaveSheet() {
     openSheet({
       title: 'เรื่องลาหรือไม่สบาย',
@@ -15307,8 +15311,12 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var row = $('#lv-told-row'), b = row && !row.hidden && row.querySelector('[aria-pressed="true"]');
     return b ? b.dataset.v : '';
   }
-  function openLeaveForm() {
+  function openLeaveForm(o) {
     openSheet({ title: 'ขอลา', body: leaveForm(), foot: html`<button class="btn" data-act="sheet-close">ยกเลิก</button><button class="btn primary" data-act="submit-leave">ส่งคำขอ</button>` });
+    // k358 เปิดจากแผ่นถามของช่องบอกเรื่อง: เรื่องป่วยเลือกประเภทลาป่วยให้ (เมื่อมีในรายการ) และเติมข้อความที่น้องพิมพ์ลงช่องเหตุผล น้องแก้ได้ก่อนส่ง
+    var sel = $('#lv-type'), why = $('#lv-reason');
+    if (o && o.sick && sel && [].some.call(sel.options || [], function (x) { return x.value === sickType(); })) sel.value = sickType();
+    if (o && o.reason && why) why.value = String(o.reason).slice(0, 300);
     leaveFormSync();
   }
   function leaveValues(pickEmp) {
@@ -15822,8 +15830,35 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   /** k107 รายการเดือนนี้: แท็บทีมของผู้อนุมัติวางใต้การลาล่าสุด (teamView('board') ไม่มีส่วนนี้) · หน้าเจ้าของอยู่ท้ายทีมวันนี้เหมือนเดิม */
   function teamEntries() {
     var entries = (S.entries && S.entries.entries) || [];
-    return html`${entries.length && S.view !== 'owner' ? html`<details class="card flush tm-entries"><summary class="item" style="cursor:pointer"><span class="grow t">รายการเดือนนี้ (${entries.length})</span></summary><div class="list">${entries.slice(0, 40).map(function (x) { return entryRow(x); })}</div></details>` : html`<h3 class="h3">รายการเดือนนี้ (${entries.length})</h3>
-      <section class="card flush">${entries.length ? html`<div class="list">${entries.slice(0, 40).map(function (x) { return entryRow(x); })}</div>` : html`<div class="empty">ยังไม่มีรายการ</div>`}</section>`}`;
+    var list = entriesList(entries);
+    return html`${entries.length && S.view !== 'owner' ? html`<details class="card flush tm-entries"><summary class="item" style="cursor:pointer"><span class="grow t">รายการเดือนนี้ (${entries.length})</span></summary>${list}</details>` : html`<h3 class="h3">รายการเดือนนี้ (${entries.length})</h3>
+      <section class="card flush">${entries.length ? list : html`<div class="empty">ยังไม่มีรายการ</div>`}</section>`}`;
+  }
+  /** k358 A21 (น้องส่งรูป 26 พ.ย. 2569 รายการเดือนนี้ OT ปนกับแถวฝนตกและแถวอนุญาตเข้าช้า): แยกรายการ OT ไว้ก่อน พร้อมสรุปรายวัน
+   *  ใช้รายการ OT เพิ่มที่บันทึกไว้ (kind ot) ตรงตัว ไม่คิดเงินใหม่ ไม่เปลี่ยนยอด · ทุกรายการยังอยู่ครบ (OT + รายการอื่น = ทั้งหมด ลำดับเดิม) */
+  function entriesSplit(entries) {
+    var ot = [], rest = [], days = [], at = {};
+    entries.forEach(function (x) {
+      if (x.kind !== 'ot') { rest.push(x); return; }
+      ot.push(x);
+      var d = at[x.date];
+      if (!d) { d = at[x.date] = { date: x.date, qty: 0, people: [] }; days.push(d); }
+      d.qty = Math.round((d.qty + (Number(x.qty) || 0)) * 100) / 100;
+      var who = x.empId || x.name;
+      if (d.people.indexOf(who) < 0) d.people.push(who);
+    });
+    return { ot: ot, rest: rest, days: days };
+  }
+  /** ชั่วโมง OT เป็นคำอ่านง่าย: 2.5 = 2 ชม. 30 นาที · ติดลบ (ลด OT) ขึ้นต้นด้วย ลด */
+  function otLen(q) {
+    var m = Math.round(Math.abs(Number(q) || 0) * 60), h = Math.floor(m / 60), r = m % 60;
+    return (q < 0 ? 'ลด ' : '') + ([h ? h + ' ชม.' : '', r ? r + ' นาที' : ''].filter(Boolean).join(' ') || '0 นาที');
+  }
+  function entriesList(entries) {
+    var sp = entriesSplit(entries);
+    if (!sp.ot.length) return html`<div class="list">${entries.slice(0, 40).map(function (x) { return entryRow(x); })}</div>`;
+    return html`<div class="item ot-days"><div class="grow"><div class="t">OT เดือนนี้ ${sp.ot.length} รายการ</div><div class="s">${sp.days.map(function (d, i) { return html`${i ? html`<br>` : ''}${thDate(d.date)} · OT ${otLen(d.qty)} · ${d.people.length} คน`; })}</div></div></div>
+      <div class="list">${sp.ot.slice(0, 40).map(function (x) { return entryRow(x); })}</div>${sp.rest.length ? html`<div class="item"><div class="grow t">รายการอื่น (${sp.rest.length})</div></div><div class="list">${sp.rest.slice(0, 40).map(function (x) { return entryRow(x); })}</div>` : ''}`;
   }
   function entryRow(x, owner) {
     var amount = x.kind === 'sickHome' ? 'ไม่ได้ OT' : x.kind === 'permit' ? 'เข้า ' + x.time : x.kind === 'rain' ? rainTimeText(x.time) : (x.kind === 'ot' && x.qty > 0 ? '+' : '') + (x.unit === 'บาท' ? money(x.qty) : hrs(x.qty)) + ' ' + x.unit;
@@ -22530,6 +22565,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var w = cv.clientWidth || 340;
     var h = cv.clientHeight || 250;
     var k = window.devicePixelRatio || 1;
+    runWatch(cv);
     if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); }
     var ctx = cv.getContext('2d');
     ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -22546,6 +22582,17 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     cv.width = Math.round(w * k); cv.height = Math.round(h * k);
     G.ctx.setTransform(k, 0, 0, k, 0, 0);
     G.w = w; G.h = h; G.k = k;
+  }
+  // k358 A23 (น้องส่งรูป 22 พ.ย. 2569 เกมภาพยืดตอนแป้นพิมพ์ขึ้น): iPhone แป้นพิมพ์ขึ้นลงบอกแค่ visualViewport ไม่มี resize ของหน้าต่าง
+  // และกรอบเกมเปลี่ยนขนาดเองได้โดยหน้าต่างไม่เปลี่ยน (แผ่นเลื่อนขึ้น วาดตอนกรอบยังกว้าง 0) ภาพที่วาดค้างขนาดเดิมจึงถูกยืด
+  // ทั้งสองทางวาดใหม่ตามขนาดจริง (ระหว่างวิ่ง runDraw เช็กทุกภาพเองอยู่แล้ว) · ดูผืนภาพผืนเดียว เปลี่ยนผืนจึงดูใหม่ ไม่วนวาด
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (runner && $('#run-cv')) runRepaint(); });
+  var runSizeWatch = window.ResizeObserver ? new ResizeObserver(function () { if (runner && $('#run-cv')) runRepaint(); }) : null;
+  function runWatch(cv) {
+    if (!runSizeWatch || !cv || runWatch.cv === cv) return;
+    runWatch.cv = cv;
+    runSizeWatch.disconnect();
+    runSizeWatch.observe(cv);
   }
   // (หน้าก่อนวิ่ง นับถอยหลัง และจบรอบ ไม่มีวงวาด: ขนาดจอเปลี่ยนวาดใหม่หนึ่งภาพ · ระหว่างวิ่ง วงวาดปรับเองทุกภาพ)
   window.addEventListener('resize', function () { if (runner && $('#run-cv')) runRepaint(); });
@@ -26113,7 +26160,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     </button>`;
     var meet = !m ? '' : m.sent ? html`<button class="mt-open mt-one" data-act="meet-open">${icon('check')}<span>ประชุม ${thShort(m.on)} · <b>ส่งสรุปแล้ว${m.until ? ' · แก้ได้ถึง ' + dlDay(m.until) : ''}</b></span>${icon('right')}</button>` : html`<button class="mt-open" data-act="meet-open">
       <div class="card-h"><span class="eyebrow">คุณนำประชุมทีม · ${meetWhen(m)}</span></div>
-      <p style="margin:4px 0 0"><b>${m.canSend && m.flex && m.today ? 'วันนี้ ช่วง ' + m.at + '–' + m.end + ' · เรียกทีมเมื่อคนครบและร้านเงียบ · คุยเสร็จแตะส่งสรุป' : m.canSend ? 'จบประชุมแล้ว แตะส่งสรุปถึงเจ้าของร้าน' : meetWhen(m, 1) + ' · ทั้งทีม ' + m.people.length + ' คน'}</b></p>
+      <p style="margin:4px 0 0"><b>${m.canSend && m.flex && m.today ? 'ช่วง ' + m.at + '–' + m.end + ' · เรียกทีมเมื่อคนครบและร้านเงียบ · คุยเสร็จแตะส่งสรุป' : m.canSend ? 'จบประชุมแล้ว แตะส่งสรุปถึงเจ้าของร้าน' : meetWhen(m, 1) + ' · ทั้งทีม ' + m.people.length + ' คน'}</b></p>
       ${bits.length ? html`<p class="small" style="margin:6px 0 0">${mrBits(bits)}</p>` : ''}
       ${m.flex && m.hint ? html`<p class="small muted" style="margin:6px 0 0">${m.hint}</p>` : ''}
       <p class="small muted" style="margin:8px 0 0">แตะดูวาระ 4 ขั้น คำถามนำ และจับเวลา</p>
@@ -28889,7 +28936,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'tell-send': function (el) { tellSend(el); },
     // k336 ใบ 20 แผ่นถามเรื่องลา: ส่งเป็นเรื่องร้านต่อ หรือเปิดฟอร์มขอลาเดิม
     'tell-send-anyway': function () { closeSheet(); tellSend($('.tell-card [data-act="tell-send"]'), true); },
-    'tell-leave-go': function () { closeSheet(); openLeaveForm(); },
+    'tell-leave-go': function () { var said = tellLeaveText(); closeSheet(); openLeaveForm({ sick: TELL_SICK_RE.test(said), reason: said }); },
     'tell-open': function () { openTellSheet(); },
     'tell-mic': function (el) { tellMic(el); },
     'dl-edit': function (el) { openDailyEdit(el.dataset.id); },
