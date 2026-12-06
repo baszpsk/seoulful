@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.56","page":"","e3":"7294d0dd","edge":true,"build":"1580864cade0"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.57","page":"","e3":"7294d0dd","edge":true,"build":"23e1813ab2fe"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -25900,8 +25900,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (a.fixed.length) b.push('แก้แล้ว ' + a.fixed.length);
     return b;
   }
-  // k294 span: ช่วงเวลาประชุม ประชุมเสาร์อาทิตย์มีเวลา (at end) บอกช่วงเวลาแทนจำนวนนาที · ประชุมอังคารเก่าแสดงแบบเดิม
-  function meetWhen(m, span) { return span ? (m.at ? m.at + '–' + m.end + ' ก่อนเปิดร้าน' : 'ก่อนเปิดร้าน ' + m.min + ' นาที') : m.today ? 'วันนี้' : dlDay(m.on); }
+  // span: ช่วงเวลาประชุม ประชุมตั้งแต่วันตัดมีเวลา (at end) บอกช่วงเวลา เช่น 21:05–21:30 · ประชุมอังคารเก่าแสดงแบบเดิม
+  function meetWhen(m, span) { return span ? (m.at ? m.at + '–' + m.end : 'ก่อนเปิดร้าน ' + m.min + ' นาที') : m.today ? 'วันนี้' : dlDay(m.on); }
   /** หน้าแรกของเจ้าของร้าน ต่อจากรายงานเมื่อวาน: ครั้งถัดไปกับคนนำ สรุปล่าสุดที่หัวหน้าส่ง หรือยังไม่เริ่ม (ไม่แจ้งใคร) */
   function meetCard(m, t) {
     MEET_LAST = m;
