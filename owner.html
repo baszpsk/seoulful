@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.61","page":"owner","e3":"7294d0dd","edge":true,"build":"849be9fabf93"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.62","page":"owner","e3":"7294d0dd","edge":true,"build":"6a4a4fe613c9"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -1395,10 +1395,20 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .od-head .info-btn { min-width: 32px; min-height: 32px; }
 .od-tag-btn { min-height: 32px; padding: 5px 11px; }
 .od-plain { min-height: 44px; min-width: 44px; padding: 6px 2px; justify-content: center; }
-.od-su.stepper button { height: 40px; }
-.od-su.stepper input { height: 40px; padding: 0 0 14px; }
+/* k367 ปุ่ม + − ขนาดนิ้วกด 44 จุด (เดิม 34x40) */
+.od-su.stepper button { width: 44px; height: 44px; }
+.od-su.stepper input { height: 44px; padding: 0 0 14px; }
 /* k107 กล่องหน่วยกว้างเท่าช่องตัวเลข ไม่คร่อมปุ่ม + − (เดิมกว้างเต็ม 120 px ทับกรอบปุ่ม · หน่วยยาวสุด แกลลอน 42 px ในช่อง 48 px) */
-.od-iu { left: 36px; right: 36px; bottom: 5px; font-size: 12px; }
+.od-iu { left: 46px; right: 46px; bottom: 5px; font-size: 12px; }
+/* k367 การ์ดอาหารพนักงาน: ชื่อเมนูบรรทัดของตัวเองไม่ถูกปุ่มแก้เมนูบีบ · ปุ่มที่เลือกแล้วเห็นชัด */
+.sm-head { min-height: 44px; }
+.sm-menu { font-size: 17px; font-weight: 700; line-height: 1.4; margin-top: 2px; }
+.sm-vote[aria-pressed="true"] { background: var(--gold-soft); box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold-ink); font-weight: 700; }
+/* k367 ช่องขอรูปหรือรายละเอียดเพิ่ม: ช่องเต็มแถว ปุ่มขึ้นบรรทัดล่าง */
+.row.ib-ask-form { flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ib-ask-form .input { flex: 1 1 100%; }
+.ib-ask-form .btn { margin-left: auto; }
+.fb-more .btn.block { margin-top: 12px; }
 .mt-part > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; list-style: none; cursor: pointer; }
 .mt-part > summary::-webkit-details-marker { display: none; }
 .mt-part > summary svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .2s; }
@@ -7406,7 +7416,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // หน้าตัวอย่างลองเล่น (มีตัวสลับบทบาท ไม่มี SITE.page): ค่าเริ่มต้นเป็นโหมดทำงาน ให้ลองกดได้ครบ · ?work=0 ดูหน้าดูอย่างเดียว
   var LOOK_CALLS = ['owner', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport',
     'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'leaves'];
-  var LOOK_ACTS = ['lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'ib-open', 'ib-row', 'ib-chip', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs'];
+  var LOOK_ACTS = ['lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs'];
   // (k227 · เจ้าของร้าน 25 พ.ย. 2569 18:12 "ทำไมยังมีให้ฉันกดอยู่อีกดูตัวอื่นด้วยหาวิธีไม่ให้ผิดพลาดแบบนี้อีก") LOOK_ACTS เป็นรายการอนุญาตเดียวของโหมดดู: เปิดดู ปิดแผ่น เลื่อน เปลี่ยนวัน
   //   ดูภาพ เล่นเสียงวิดีโอ กระดิ่ง หน้าแบบที่น้องเห็น · นอกรายการ (รวมปุ่มใหม่ในอนาคต) ซ่อนเองทุกครั้งที่วาด (lookText lookGuard) แตะไม่ติด และ call() ไม่ส่ง
   //   push-on อยู่ได้เพราะเปิดแจ้งเตือนของมือถือเครื่องนี้ ระบบมือถือให้เจ้าของเครื่องแตะเองเท่านั้น · ปิดเรื่อง สั่งใหม่ รอต่อ ยกเลิก กดในโหมดทำงาน
@@ -7490,6 +7500,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     meetSum: { home: 'home' }, leadTalk: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
     orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderParSet: { home: 'home' }, creatorHoursSave: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
     teamNote: { home: 'home' }, teamLostBack: { home: 'home' }, menuInfo: {},
+    fbAskAnswer: { home: 'home' }, staffMeal: { home: 'home' },
   };
   // (k214 · เจ้าของร้าน 24 พ.ย. 2569 "อยากเข้าหน้าของน้องได้ กดเทสได้") ลองได้ครบทุกคำสั่งที่น้องกด: สิ่งที่ลองไว้จำใน S.peek.sim
   //   (หน่วยความจำ ทิ้งเมื่อออกหรือเริ่มใหม่) แล้ววางทับคำตอบของคำสั่งอ่านทุกครั้ง หน้าจึงเห็นผลต่อเนื่องเหมือนของจริง · ไม่มีอะไรออกจากเครื่อง
@@ -7822,6 +7833,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     // k342 งานทีม: ลองจดเรื่องหรือกดคืนของลูกค้า ตอบการ์ดงานทีมเดิมจากหน้าแรกที่อ่านใหม่ ไม่มีอะไรบันทึก
     teamNote: function (out) { out.team = (out.home && out.home.teamWork) || (S.home && S.home.teamWork) || null; },
     teamLostBack: function (out) { out.team = (out.home && out.home.teamWork) || (S.home && S.home.teamWork) || null; },
+    // k360 ลองตอบคำถามเพิ่มหรือกดอาหารพนักงาน: ตอบการ์ดเดิมจากหน้าแรกที่อ่านใหม่ ไม่บันทึกจริง
+    fbAskAnswer: function (out) { out.feedback = (out.home && out.home.feedback) || (S.home && S.home.feedback) || null; },
+    staffMeal: function (out) { out.team = (out.home && out.home.teamWork) || (S.home && S.home.teamWork) || null; },
     // k342 ส่วนผสมเมนูอ่านจากหลังบ้านด้วยรหัสน้อง โหมดลองส่งออกจากเครื่องไม่ได้: แผ่นบอกตรง ๆ ว่ารายการเปิดดูได้ในแอปจริง
     //   ธง tried กันไม่ให้แผ่นจำรายการว่างนี้ไว้ใช้หลังออกจากโหมดลอง (openMenuInfo อ่านใหม่)
     menuInfo: function (out) { out.tried = true; out.menus = []; out.promo = [{ q: 'โหมดลอง', a: 'ส่วนผสมเมนูและคำตอบลูกค้าเปิดดูได้ในแอปจริง' }]; },
@@ -10943,7 +10957,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       body = kioskConfirm();
     } else if (!k.result) {
       var ke = empById(k.emp) || {};
-      var ks = shiftOf(k.status, k.shift);
+      var ks = todayShiftOf(k.status, k.shift);
       body = html`<div class="k-result-wait" aria-busy="true"><div class="mark">${icon('clock')}</div><h2>กำลังบันทึกเวลาเข้างาน</h2><p class="first">${ownName(ke)}${ks ? ' · ' + ks.type + ' · เริ่ม ' + ks.start + ' น.' : ''}</p></div>`;
     } else {
       var r = k.result;
@@ -10961,8 +10975,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <div class="k-foot"><span>ลงเวลาเข้างานอย่างเดียว · ดูข้อมูลและขอลาในมือถือของคุณ</span><button data-act="k-exit">ตั้งค่าเครื่อง</button></div>
     </div>`;
   };
-  /** The shift `code` among today's (`st` a status from the server). */
-  function shiftOf(st, code) {
+  /** กะ `code` ในกะของวันนี้ (`st` สถานะจากหลังบ้าน) · k360 เปลี่ยนชื่อจาก shiftOf ที่ซ้ำกับกะในหน้าตั้งค่า (ตัวหลังเคยทับตัวนี้ แผ่นกำลังบันทึกจึงไม่แสดงกะ) */
+  function todayShiftOf(st, code) {
     return ((st && st.shifts) || []).filter(function (s) { return s.code === code; })[0] || null;
   }
   function kioskConfirm() {
@@ -11810,6 +11824,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${leadCard(h.daily)}
       ${leadTodoOn(h.daily) ? '' : checkDue(h.check)}
       ${noiseDue(h.noise)}
+      ${fbAskCards(h.feedback && h.feedback.asks)}
+      ${staffMealCard(h.teamWork && h.teamWork.meal)}
       ${teamCard(h.teamWork)}
       ${approver && h.approver && h.approver.pendingLeaves ? html`<button class="card row" style="width:100%;text-align:left" data-act="tab" data-tab="team">${icon('approve')}<span class="grow"><b>มีคำขอลารออนุมัติ ${h.approver.pendingLeaves} รายการ</b></span>${icon('right')}</button>` : ''}
       ${approver || ((S.peek && S.peek.try) && me.role === 'approver') ? html`<button class="card row sales-entry-row" style="width:100%;text-align:left" data-act="sales-entry">${icon('star')}<span class="grow"><b>ใส่ยอดขาย</b></span>${icon('right')}</button>` : ''}
@@ -12917,7 +12933,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function odStepper(f, it, v) {
     // (k195o) ดูแทนน้อง: จำนวนเป็นข้อความอ่านอย่างเดียว (ปุ่มบวกลบและช่องพิมพ์ปิดอยู่ เดิมเหลือกรอบเปล่า)
     if (S.peek && !S.peek.try) return html`<span class="od-ro ${f}">${odNum(v) || '–'} ${it.unit}</span>`;
-    return html`<span class="stepper ${f} od-su"><button type="button" data-act="od-step" data-id="${it.id}" data-f="${f}" data-d="-1" aria-label="ลด">−</button><input inputmode="${odPiece(it) ? 'numeric' : 'decimal'}" enterkeyhint="done" autocomplete="off" data-od="${f}" data-id="${it.id}" value="${odNum(v)}" placeholder="–" aria-label="${f === 'have' ? 'เหลือ' : 'สั่ง'} ${it.name} เป็น ${it.unit}"><button type="button" data-act="od-step" data-id="${it.id}" data-f="${f}" data-d="1" aria-label="เพิ่ม">+</button><i class="od-iu" aria-hidden="true">${it.unit}</i></span>`;
+    return html`<span class="stepper ${f} od-su"><button type="button" data-act="od-step" data-id="${it.id}" data-f="${f}" data-d="-1" aria-label="ลด">−</button><input inputmode="${odPiece(it) ? 'numeric' : 'decimal'}" enterkeyhint="done" autocomplete="off" data-od="${f}" data-id="${it.id}" value="${odNum(v)}" placeholder="–" aria-label="${f === 'have' ? 'เหลือ' : 'สั่ง'} ${it.name} เป็น ${it.unit}${it.pack ? ' (' + it.pack + ')' : ''}"><button type="button" data-act="od-step" data-id="${it.id}" data-f="${f}" data-d="1" aria-label="เพิ่ม">+</button><i class="od-iu" aria-hidden="true">${it.unit}</i></span>`;
   }
   function odSub(it) {
     var d = odEntry(it);
@@ -12935,8 +12951,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // ---- 2.13.27 k-tap (เจ้าของสั่ง 30 ต.ค. 2569 "ป้องกันความผิดพลาดทุกรูปแบบ" "คลีนตาสุด"): แตะพลาดแก้ง่าย กันตัวเลขผิด
   /** ของที่นับเป็นชิ้น (ลูก ขวด แพ็ค ...) รับแต่เลขเต็ม · น้ำหนัก ปริมาตร และของที่ก้าวไม่เต็ม รับทศนิยม */
   function odPiece(it) { return !!it && !/^(กก\.|ลิตร|ก\.|กรัม|มล\.|ขีด)$/.test(String(it.unit || '')) && Math.round(+it.step || 1) === (+it.step || 1); }
-  /** ใต้ชื่อในหน้านับ: PAR · ที่เก็บ (ที่ใช้ตอนนับเท่านั้น) · 2.13.28 k-count2 ไม่บอกขนาดแพ็ค (เจ้าของ 30 ต.ค. 2569 "อยากให้พนักงานสั่งตามจริง") */
-  function odUnder(it) { return [it.par != null ? 'PAR ' + odNum(it.par) + ' ' + it.unit : '', it.keep || ''].filter(Boolean).join(' · '); }
+  /** ใต้ชื่อในหน้านับ: PAR · ที่เก็บ (ที่ใช้ตอนนับเท่านั้น) · 2.13.28 k-count2 ไม่บอกขนาดแพ็คที่ใหญ่กว่าหน่วยนับ (เจ้าของ 30 ต.ค. 2569 "อยากให้พนักงานสั่งตามจริง")
+   *  · 2.14.62 k363 หน่วยนับที่มีขนาดบรรจุ (it.pack orderInnerText_) บอกคู่หน่วยก่อน เช่น "ลัง · 12 ขวด" ให้น้องรู้ว่ากรอกหน่วยไหน */
+  function odUnder(it) { return [it.pack ? it.unit + ' · ' + it.pack : '', it.par != null ? 'PAR ' + odNum(it.par) + ' ' + it.unit : '', it.keep || ''].filter(Boolean).join(' · '); }
   /** ตัวเลขที่มากกว่าที่ร้านเคยมีมาก (เช่น 150 แทน 1.5): มากสุดของ PAR × 3 · PAR + ล็อตใหญ่สุด (สั่งครั้งละไม่เกิน สั่งแล้ว กำลังมา รอส่ง) × 2 · นับครั้งก่อน × 3 · ก้าว × 4 · ไม่มี PAR และไม่เคยนับ ไม่มีเกณฑ์ */
   function odHigh(it) {
     var par = +it.par || 0, last = it.last ? +it.last.have || 0 : 0;
@@ -13162,7 +13179,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (it.staff) {
       var sq = odQty(it);
       return html`<div class="od-item ${sq > 0 ? 'on' : ''}" id="od-${it.id}" ${off}>
-        <div class="od-top">${odPic(it.img, it.name)}<div class="grow"><b>${it.name}</b><span class="s">ไม่ต้องนับ · สั่งเมื่อต้องการ (${it.unit})</span></div>
+        <div class="od-top">${odPic(it.img, it.name)}<div class="grow"><b>${it.name}</b><span class="s">ไม่ต้องนับ · สั่งเมื่อต้องการ (${it.unit}${it.pack ? ' · ' + it.pack : ''})</span></div>
           <div class="od-have"><span class="lbl">สั่ง</span>${odStepper('qty', it, d.qty)}</div></div>
         <div id="od-mw-${it.id}">${sq > 0 ? odMealBox(it.id, it.name, it.unit, d.menu, sq) : ''}</div>
         ${tags.length ? html`<div class="od-tags">${tags}</div>` : ''}
@@ -15734,7 +15751,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
    * becomes it), with the shift picked; the server's answer fills it in.
    */
   function showSaving() {
-    var sh = shiftOf(S.home && S.home.status, S.shift);
+    var sh = todayShiftOf(S.home && S.home.status, S.shift);
     openSheet({ title: 'ลงเวลาเข้างาน', saving: true, body: html`<div class="result-wait" aria-busy="true"><div class="mark">${icon('clock')}</div><h2>กำลังบันทึกเวลาเข้างาน</h2>${sh ? html`<p class="first">${sh.type} · เริ่ม ${sh.start} น.</p>` : ''}</div>` });
   }
   /** The saving sheet, when still up, goes (a message says what happened). */
@@ -24708,6 +24725,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (go === 'meet-lead') { meetData.up = false; tab('home'); openMeet(); return; }
     if (go === 'ideas') { tab('ideas'); return; }
     if (go === 'fb-mine') { openMyFeedback(); return; }
+    if (go === 'fb-ask') { fbAskOpen(''); return; }
     if (/^ot-day(:|$)/.test(go)) { if (sheetState) closeSheet(); if (isApprover()) openOtDay(go.slice(7)); else tab('home'); return; }
     if (go === 'daily-ask') { if (sheetState) closeSheet(); openDailyForm(); return; }
     if (go === 'lead-rep') { if (sheetState) closeSheet(); openDailyForm(); return; }
@@ -24988,7 +25006,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // คนส่งคนเดียวเห็นการ์ดนี้: เลือกแหล่งเสียง › คัดลอกข้อความที่แอปเตรียม › แนบภาพแชต › แอปถามซ้ำ เบาแล้วหรือยังดัง
   var nz = null; // ขั้นที่กำลังทำ: {source}
   // k342 งานทีม (Follow.gs teamHome_): หัวหน้าคุยทีม วันคนน้อย เหตุลูกค้า ของลูกค้าลืมไว้ เรื่องการสื่อสารแบบไม่ระบุชื่อ ค้นส่วนผสมเมนู
-  var TM = { type: 'unpaid', q: '' };
+  var TM = { type: 'unpaid', q: '', shortAll: false };
+  // k360 วันคนน้อยแสดง 5 วันที่ใกล้สุดก่อน ที่เหลือกางดูด้วยปุ่มเล็ก (เดิมแสดงได้ถึง 15 แถว ต้องเลื่อนยาว)
+  var TM_SHORT_SHOW = 5;
   var MENU_INFO = null;
   function teamCard(t) {
     if (!t) return '';
@@ -25004,9 +25024,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     return html`${t.lead ? html`<div class="eyebrow">เรื่องที่น้องแจ้ง ให้หัวหน้าคุยกับทีม</div>${(t.talks || []).length ? t.talks.map(function (x) {
         return html`<div class="ck-row"><div class="ck-t">${x.title}${x.count ? ' · ' + x.count + ' ครั้ง' : ''}</div><div class="small muted">${x.talkedOn ? 'คุยแล้ว ' + thShort(x.talkedOn) : 'ยังไม่ได้คุย'}</div><button class="btn" data-act="tm-talk" data-ref="${x.id}">${icon('check')} คุยทีมแล้ว</button></div>`;
       }) : html`<p class="small muted">ตอนนี้ไม่มีเรื่องค้าง</p>`}` : ''}
-      ${(t.short || []).length ? html`<div class="eyebrow" style="margin-top:14px">วันที่คนน้อยกว่าที่ร้านตั้งไว้</div>${t.short.map(function (x) {
+      ${(t.short || []).length ? html`<div class="eyebrow" style="margin-top:14px">วันที่คนน้อยกว่าที่ร้านตั้งไว้</div>${(TM.shortAll ? t.short : t.short.slice(0, TM_SHORT_SHOW)).map(function (x) {
         return html`<div class="ck-o-row tm-short">${thShort(x.date)} · มา ${x.n} คน (ตั้งไว้ ${x.min} คน)${x.off.length ? ' · หยุด ' + x.off.join(', ') : ''}</div>`;
-      })}` : ''}
+      })}${!TM.shortAll && t.short.length > TM_SHORT_SHOW ? html`<button class="btn small" style="margin-top:6px" data-act="tm-short-more">ดูอีก ${t.short.length - TM_SHORT_SHOW} วัน</button>` : ''}` : ''}
       <div class="eyebrow" style="margin-top:14px">บันทึกเหตุลูกค้า</div>
       <div class="chips">${(t.types || []).map(function (x) { return html`<button class="chip" data-act="tm-type" data-k="${x.k}" aria-pressed="${x.k === type.k}">${x.label}</button>`; })}</div>
       <div class="card tm-how" style="margin-top:8px">${type.how.map(function (l, i) { return html`<div class="small">${i + 1}. ${l}</div>`; })}</div>
@@ -25075,9 +25095,83 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (MENU_INFO && !MENU_INFO.tried) { show(); return; }
     run(btn, call('menuInfo', {}, staffAuth())).then(function (d) { MENU_INFO = d; show(); }, function () {});
   }
+  // ---- k360 ถามน้องเพิ่มในเรื่องที่แจ้ง (Feedback.gs fbAskHome_) · อาหารพนักงานวันนี้ (Follow.gs mealHome_) ----
+  // น้องคนที่แจ้งเห็นการ์ดบนหน้าแรก: ห้องขอรูปหรือรายละเอียดเพิ่ม ตอบด้วยข้อความหรือแนบรูป (ทางแนบเดิม noiseUpload › feedbackUpload)
+  // · แอปถามเองเมื่อครบ 7 วัน ปุ่ม ยังเป็นอยู่ / หายแล้ว · อาหารพนักงาน: หัวหน้าครัวกรอกเมนู ทุกคนกด อร่อย หรือ จืด เปลี่ยนใจได้
+  var SM_EDIT = false;
+  function fbAskTitle(a) {
+    return a.kind === 'still' ? 'เรื่องที่แจ้งไว้วันที่ ' + thShort(a.on) + ' ตอนนี้ยังเป็นอยู่ไหม' : 'เรื่องที่คุณแจ้งวันที่ ' + thShort(a.on) + ' ขอรูปหรือรายละเอียดเพิ่มหน่อย: ' + a.q;
+  }
+  function fbAskCards(list) {
+    if (!list || !list.length) return '';
+    return list.map(function (a) {
+      if (a.kind === 'still') return html`<div class="card fa-card" data-fa="${a.id}"><b>${fbAskTitle(a)}</b>${a.text ? html`<div class="small muted">${a.text}</div>` : ''}<div class="row" style="margin-top:8px"><button class="btn grow" data-act="fa-still" data-id="${a.id}" data-v="yes">ยังเป็นอยู่</button><button class="btn grow" data-act="fa-still" data-id="${a.id}" data-v="gone">หายแล้ว</button></div></div>`;
+      return html`<button class="card row fa-card" style="width:100%;text-align:left" data-act="fa-open" data-id="${a.id}">${icon('chat')}<span class="grow"><b>${fbAskTitle(a)}</b>${a.text ? html`<span class="small muted" style="display:block">${a.text}</span>` : ''}</span>${icon('right')}</button>`;
+    });
+  }
+  function fbAskOpen(id) {
+    var list = (S.home && S.home.feedback && S.home.feedback.asks) || [];
+    var a = list.filter(function (x) { return x.id === id; })[0] || list.filter(function (x) { return x.kind === 'more'; })[0];
+    if (!a || a.kind !== 'more') { if (sheetState) closeSheet(); tab('home'); return; }
+    openSheet({ title: 'ตอบเพิ่มเรื่องที่แจ้ง', body: html`<p class="small mt0"><b>${fbAskTitle(a)}</b></p>${a.text ? html`<p class="small muted">เรื่องเดิม: ${a.text}</p>` : ''}
+      <textarea class="input" id="fa-text" maxlength="2000" rows="3" placeholder="เล่าเพิ่มสั้น ๆ"></textarea>
+      <label class="field" style="margin-top:12px"><span>รูปหรือคลิปสั้น (ถ้ามี)</span><input class="input" type="file" id="fa-files" accept="image/*,video/*" multiple></label>`,
+      foot: html`<button class="btn" data-act="sheet-close">ไว้ทีหลัง</button><button class="btn primary" data-act="fa-send" data-id="${a.id}">ส่ง</button>` });
+  }
+  /** ไฟล์ที่เลือก: ไม่เกินจำนวนและขนาดของไฟล์แนบเดิม · null = ใหญ่เกิน */
+  function fbAskPicked() {
+    var inp = $('#fa-files');
+    var list = inp && inp.files ? Array.prototype.slice.call(inp.files, 0, FB_MAX_FILES) : [];
+    if (list.some(function (f) { return f.size > FB_VIDEO_MAX; })) { toast('ไฟล์ใหญ่เกินไป ลองคลิปที่สั้นลงนะ', 'tip'); return null; }
+    return list;
+  }
+  function fbAskSend(btn, data, list) {
+    var go = (list && list.length ? noiseUpload(list) : Promise.resolve({ draft: '', files: [] })).then(function (up) {
+      data.draft = up.draft;
+      data.files = up.files;
+      return call('fbAskAnswer', data, staffAuth());
+    });
+    run(btn, go).then(function (d) {
+      if (S.home && d.feedback) S.home.feedback = d.feedback;
+      if (sheetState) closeSheet();
+      render();
+      toast(d.notice, 'ok');
+    }, function () {});
+  }
+  function staffMealCard(m) {
+    if (!m) return '';
+    if (m.cook && (!m.menu || SM_EDIT)) {
+      return html`<div class="card sm-card"><b>อาหารพนักงานวันนี้</b><div class="small muted">กรอกเมนูให้ทีมเห็น</div>
+        <div class="row" style="margin-top:8px"><input class="input grow" id="sm-menu" maxlength="120" placeholder="เช่น ข้าวผัดกิมจิ" value="${m.menu || ''}"><button class="btn primary" data-act="sm-set">บันทึก</button></div></div>`;
+    }
+    if (!m.menu) return '';
+    return html`<div class="card sm-card"><div class="row sm-head"><b class="grow">อาหารพนักงานวันนี้:</b>${m.cook ? html`<button class="btn ghost sm" data-act="sm-edit">แก้เมนู</button>` : ''}</div>
+      <div class="sm-menu">${m.menu}</div>
+      <div class="row" style="margin-top:8px"><button class="btn grow sm-vote" data-act="sm-vote" data-v="good" aria-pressed="${m.mine === 'good'}">${m.mine === 'good' ? '✓ ' : ''}อร่อย</button><button class="btn grow sm-vote" data-act="sm-vote" data-v="bland" aria-pressed="${m.mine === 'bland'}">${m.mine === 'bland' ? '✓ ' : ''}จืด</button></div>
+      ${m.mine ? html`<div class="small muted" style="margin-top:4px">เลือกแล้ว เปลี่ยนใจได้</div>` : ''}</div>`;
+  }
+  function staffMealSend(btn, data) {
+    run(btn, call('staffMeal', data, staffAuth())).then(function (d) {
+      if (S.home && d.team) S.home.teamWork = d.team;
+      SM_EDIT = false;
+      render();
+      toast(d.notice, 'ok');
+    }, function () {});
+  }
+  /** หน้าเจ้าของ: คำถามเพิ่มและคำตอบของน้องในเรื่องนั้น ดูอย่างเดียว · ช่องขอเพิ่มมีเฉพาะโหมดทำงานของห้อง (workOn) */
+  function fbAsksBlock(f) {
+    var asks = f.asks || [];
+    var shown = asks.length ? html`<div class="fb-asks" style="margin-top:16px"><div class="eyebrow">ถามคนแจ้งเพิ่ม</div>${asks.map(function (a) {
+      var ans = a.answerAt ? [a.stillText, a.answer, a.files ? 'แนบเพิ่ม ' + a.files + ' รูป (อยู่ในรูปข้างบน)' : ''].filter(Boolean).join(' · ') : 'รอคนแจ้งตอบ';
+      return html`<div class="small" style="margin-top:6px"><b>${a.kind === 'still' ? 'แอปถามว่ายังเป็นอยู่ไหม' : 'ขอเพิ่ม: ' + a.q}</b><div class="${a.answerAt ? '' : 'muted'}">${ans}</div></div>`;
+    })}</div>` : '';
+    var ask = workOn() ? html`<div class="fb-more" style="margin-top:12px"><label class="field"><span>ขอรูปหรือรายละเอียดเพิ่มจากคนแจ้ง</span><input class="input" id="fb-more-q" maxlength="300" placeholder="เช่น ขอรูปตอนที่เป็นอีกครั้ง"></label><button class="btn block" data-act="fb-more" data-id="${f.id}">ขอรูปหรือรายละเอียดเพิ่ม</button></div>` : '';
+    return html`${shown}${ask}`;
+  }
   function teamOwnerCard(t) {
     if (!t) return '';
     return html`<section class="card tm-owner" data-look="team"><span class="eyebrow">งานทีม 30 วัน</span>
+      ${(t.meals || []).length ? html`<details class="lk-more sm-owner"><summary>อาหารพนักงาน ${thShort(t.meals[0].date) + ' ' + t.meals[0].menu + ' · อร่อย ' + t.meals[0].good + ' · จืด ' + t.meals[0].bland}</summary>${t.meals.map(function (x) { return html`<div class="small">${thShort(x.date)} · ${x.menu} · อร่อย ${x.good} คน · จืด ${x.bland} คน</div>`; })}</details>` : ''}
       ${t.talks.length ? html`<p class="small"><b>หัวหน้าคุยทีมแล้ว ${t.talked} จาก ${t.talks.length} เรื่อง</b></p><details class="lk-more"><summary>ดูแต่ละเรื่อง</summary>${t.talks.map(function (x) { return html`<div class="small">${x.title} · ${x.talkedOn ? 'คุยแล้ว ' + thShort(x.talkedOn) + (x.talkedBy ? ' (' + x.talkedBy + ')' : '') : 'ยังไม่ได้คุย'}</div>`; })}</details>` : ''}
       ${t.incidents.length ? html`<p class="small"><b>เหตุลูกค้า:</b> ${t.incidents.map(function (x) { return x.label + ' ' + x.n + ' ครั้ง'; }).join(' · ')}</p>` : ''}
       ${t.comms.length ? html`<details class="lk-more"><summary>เรื่องการสื่อสารแบบไม่ระบุชื่อ ${t.comms.length} เรื่อง</summary>${t.comms.map(function (x) { return html`<div class="small">${x.code} · ${thShort(x.date)} · ${x.text}</div>`; })}</details>` : ''}
@@ -25353,7 +25447,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         <p class="small"><b>แอคชั่น</b> ${x.act || 'ยังไม่มี'}</p>
         <p class="small muted">ใครทำ ${x.who || '-'} · วันที่ ${x.actAt || '-'}${x.sheet ? ' · ใบงาน ' + x.sheet : ''}</p>
         <h3 class="h3">ข้อความน้อง ${x.msgs.length + x.miss.length} ข้อ</h3>
-        <ul class="ib-msgs">${x.msgs.map(function (m) { return html`<li><small class="muted">${ibDay(m.at)}${m.who ? ' · ' + m.who : ''}</small><span>${m.text}</span></li>`; })}${x.miss.map(function (m) { return html`<li class="ib-miss"><small class="muted">${m.date ? thShort(m.date) : ''} · ยังหาแถวในแอปไม่เจอ (คำย่อของห้อง)</small><span>${m.text}</span></li>`; })}</ul>
+        <ul class="ib-msgs">${x.msgs.map(function (m) { return ibMsg(m, false); })}${x.miss.map(function (m) { return html`<li class="ib-miss"><small class="muted">${m.date ? thShort(m.date) : ''} · ยังหาแถวในแอปไม่เจอ (คำย่อของห้อง)</small><span>${m.text}</span></li>`; })}</ul>
         ${x.closed ? html`<p class="small muted">ปิดแล้ว ${ibDay(x.closed.at)} โดย ${x.closed.by}</p>` : !workOn() ? '' : html`<button class="btn ${IB.arm === x.id ? 'danger' : ''}" data-act="ib-close" data-id="${x.id}">${IB.arm === x.id ? 'แตะอีกครั้งเพื่อปิดเรื่องนี้' : 'ปิดเรื่องนี้'}</button>`}
       </div>` : ''}
     </article>`;
@@ -25364,8 +25458,47 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var open = !!IB.open.__fresh;
     return html`<article class="card flush ib-item ib-fresh" data-ib="fresh" data-tone="red">
       <button class="item ib-row" data-act="ib-row" data-id="__fresh" aria-expanded="${open ? 'true' : 'false'}"><span class="ib-dot ib-red"></span><span class="grow lk-g"><span class="lk-t"><b>เรื่องใหม่ ยังไม่จัดกลุ่ม</b></span><small class="muted">น้องแจ้ง ${f.n} ข้อ · Claude กำลังจัดเข้าเรื่อง</small></span>${icon('right')}</button>
-      ${open ? html`<div class="ib-more"><ul class="ib-msgs">${f.msgs.map(function (m) { return html`<li><small class="muted">${ibDay(m.at)}${m.who ? ' · ' + m.who : ''}${workOn() ? ' · ' + m.rid : ''}</small><span>${m.text}</span></li>`; })}</ul></div>` : ''}
+      ${open ? html`<div class="ib-more"><ul class="ib-msgs">${f.msgs.map(function (m) { return ibMsg(m, true); })}</ul></div>` : ''}
     </article>`;
+  }
+  /**
+   * k365 ข้อความน้องหนึ่งข้อในแผ่นปัญหาน้อง (เจ้าของร้าน 30 พ.ย. 2569 18:29 "ทุกเรื่องต้องมีแอคชั่นนะ" · 22 พ.ย. 2569 11:03 หน้าเจ้าของไม่มีให้กด):
+   * คำถามเพิ่มและคำตอบของน้อง ดูอย่างเดียวทั้งสองโหมด (รูปที่แนบตอบบันทึกหน้างานแตะดูได้) · ช่องและปุ่ม ขอรูปหรือรายละเอียดเพิ่ม มีเฉพาะโหมดทำงาน
+   */
+  function ibMsg(m, fresh) {
+    var asks = m.asks || [];
+    return html`<li><small class="muted">${ibDay(m.at)}${m.who ? ' · ' + m.who : ''}${fresh && workOn() ? ' · ' + m.rid : ''}</small><span>${m.text}</span>
+      ${asks.map(function (a) {
+        var pics = a.pics || [];
+        var ans = a.answerAt ? [a.stillText, a.answer, a.files && !pics.length ? 'แนบเพิ่ม ' + a.files + ' รูป (อยู่ในความคิดเห็นเรื่องนี้)' : ''].filter(Boolean).join(' · ') : 'รอคนแจ้งตอบ';
+        return html`<div class="small ib-ask"><b>${a.kind === 'still' ? 'แอปถามว่ายังเป็นอยู่ไหม' : 'ขอเพิ่ม: ' + a.q}</b> <span class="${a.answerAt ? '' : 'muted'}">${ans}</span>${pics.map(function (x, i) { return html` <button class="btn ghost sm" data-act="ib-pic" data-id="${a.id}" data-i="${i}">ดูรูปที่แนบ ${i + 1}</button>`; })}</div>`;
+      })}
+      ${workOn() && m.rid ? html`<div class="row ib-ask-form"><input class="input grow" data-ibq="${m.rid}" maxlength="300" placeholder="เช่น ขอรูปตอนที่เป็นอีกครั้ง"><button class="btn sm" data-act="ib-ask" data-rid="${m.rid}">ขอรูปหรือรายละเอียดเพิ่ม</button></div>` : ''}</li>`;
+  }
+  /** k365 ห้องขอรูปหรือรายละเอียดเพิ่มจากคนแจ้งของข้อความนั้น (โหมดทำงานเท่านั้น) แล้วอ่านแผ่นใหม่ */
+  function ibAsk(btn) {
+    if (!IB || !IB.d || !workOn()) return;
+    var rid = btn.dataset.rid;
+    var box = $('[data-ibq="' + rid + '"]');
+    var q = String((box || {}).value || '').trim();
+    if (q.length < 3) { toast('พิมพ์คำถามสั้น ๆ ก่อน', 'tip'); return; }
+    run(btn, call('fbAskMore', { rid: rid, q: q, work: true }, ownerAuth())).then(function (d) { toast(d.notice, 'ok'); ibLoad(); }, function () {});
+  }
+  /** k365 รูปที่น้องแนบตอบคำถามของบันทึกหน้างาน: ดึงชิ้นทางเดิม (feedbackFile รหัสคำถาม) แล้วแสดงแทนปุ่ม */
+  function ibPic(btn) {
+    if (!IB || !IB.d || btn.disabled) return;
+    var all = ((IB.d.fresh && IB.d.fresh.msgs) || []).slice();
+    (IB.d.list || []).forEach(function (x) { all = all.concat(x.msgs || []); });
+    var a = null;
+    all.forEach(function (m) { (m.asks || []).forEach(function (k) { if (k.id === btn.dataset.id) a = k; }); });
+    var i = +btn.dataset.i;
+    var p = a && a.pics ? a.pics[i] : null;
+    if (!p) return;
+    btn.disabled = true;
+    partsFetch(p.parts, function (k) { return call('feedbackFile', { id: a.id, file: i, part: k }, ownerAuth()); }).then(function (r) {
+      var url = URL.createObjectURL(new Blob(r.chunks, { type: p.type }));
+      btn.outerHTML = String(p.t === 'video' ? html`<video src="${url}" controls playsinline style="max-width:100%"></video>` : html`<img src="${url}" alt="รูปที่น้องแนบ" style="max-width:100%;border-radius:8px">`);
+    }, function (e) { btn.disabled = false; toast(e.message, 'bad'); });
   }
   function ibBody() {
     var d = IB.d;
@@ -27484,7 +27617,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         : html`<div class="hint" style="margin-top:16px">${icon('info')}<span>อนุมัติแล้ว · กด "คัดลอกคำขอ" แล้ววางในแชต Claude (หรือเชื่อมกิตฮับในตั้งค่า เพื่อส่งเองอัตโนมัติ)</span></div>`;
     } else actions = view;
     if (f.status !== 'fresh' && f.note) actions = html`${actions}<p class="small muted" style="margin:16px 0 0">ตอบ ${f.name} ไว้ว่า: ${f.note}</p>`;
-    actions = html`${actions}${rpOwner('feedback', [f.id], f, f.text || fbFilesText(f.files), !f.answer)}`;
+    actions = html`${actions}${rpOwner('feedback', [f.id], f, f.text || fbFilesText(f.files), !f.answer)}${fbAsksBlock(f)}`;
     var foot = f.status === 'fresh'
       ? html`<button class="btn" data-act="fb-decline" data-id="${f.id}">ยังไม่ทำ</button><button class="btn" data-act="fb-shop" data-id="${f.id}">${icon('home')} ร้านทำเอง</button><button class="btn primary" data-act="fb-approve" data-id="${f.id}">${icon('check')} ให้ Claude ทำ</button>`
       : f.status === 'approved' && f.by === 'shop'
@@ -28996,6 +29129,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'ib-row': function (el) { if (!IB || !IB.d) return; IB.open[el.dataset.id] = !IB.open[el.dataset.id]; IB.arm = ''; setSheetBody(ibBody()); },
     'ib-close': function (el) { if (IB && IB.d) ibClose(el); },
     'ib-import': function (el) { if (IB && IB.d) ibImport(el); },
+    'ib-ask': function (el) { ibAsk(el); },
+    'ib-pic': function (el) { ibPic(el); },
     'pb-row': function (el) { pbToggle(el.dataset.key); },
     'pb-fresh': function (el) { pbFreshGo(el.dataset.key); },
     'pb-chip': function (el) { pbChip(el.dataset.k); },
@@ -29023,7 +29158,29 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'tell-more': function (el) { tellMore(el); },
     // k208 เสียงดังจากร้านข้าง ๆ (Noise.gs)
     'nz-open': function () { openNoise(); },
-    'tm-open': function () { openTeam(); },
+    'fa-open': function (el) { fbAskOpen(el.dataset.id); },
+    'fa-send': function (el) {
+      var list = fbAskPicked();
+      if (list === null) return;
+      fbAskSend(el, { id: el.dataset.id, text: String(($('#fa-text') || {}).value || '').trim() }, list);
+    },
+    'fa-still': function (el) { fbAskSend(el, { id: el.dataset.id, still: el.dataset.v }, []); },
+    'sm-set': function (el) { staffMealSend(el, { menu: String(($('#sm-menu') || {}).value || '').trim() }); },
+    'sm-vote': function (el) { staffMealSend(el, { vote: el.dataset.v }); },
+    'sm-edit': function () { SM_EDIT = true; render(); },
+    'fb-more': function (el) {
+      var id = el.dataset.id;
+      var q = String(($('#fb-more-q') || {}).value || '').trim();
+      if (q.length < 3) { toast('พิมพ์คำถามสั้น ๆ ก่อน', 'tip'); return; }
+      run(el, call('fbAskMore', { id: id, q: q }, ownerAuth())).then(function (d) {
+        var f = fbFind(id);
+        if (f) f.asks = d.asks;
+        openFeedbackItem(id);
+        toast(d.notice, 'ok');
+      }, function () {});
+    },
+    'tm-open': function () { TM.shortAll = false; openTeam(); },
+    'tm-short-more': function () { TM.shortAll = true; openTeam(); },
     'tm-type': function (el) { TM.type = el.dataset.k; openTeam(); },
     'tm-talk': function (el) { teamSend(el, { kind: 'talk', ref: el.dataset.ref }); },
     'tm-send': function (el) { var k = el.dataset.kind; var box = $('#tm-' + k); var pl = $('#tm-place'); teamSend(el, { kind: k, type: TM.type, text: box ? box.value : '', place: k === 'lost' && pl ? pl.value : '' }); },
