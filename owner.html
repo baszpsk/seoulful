@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.64","page":"owner","e3":"7294d0dd","edge":true,"build":"3e4b824d6145"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.65","page":"owner","e3":"7294d0dd","edge":true,"build":"06a1e9ef5ee1"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -4473,7 +4473,13 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function dowOf(ymd) { return new Date(ymd + 'T12:00:00+07:00').getUTCDay(); }
   function addDays(ymd, n) { var d = new Date(ymd + 'T12:00:00+07:00'); d.setUTCDate(d.getUTCDate() + n); return ymdOf(d); }
   /** k214 คำที่ขึ้นต้นด้วย ผู้ (ผู้อนุมัติ ผู้จัดการ) ไม่ถูกตัดขึ้นบรรทัดใหม่กลางคำ: ตัวเชื่อมคำที่มองไม่เห็น (U+2060) หลัง ผู้ */
-  function thGlue(t) { return String(t == null ? '' : t).replace(/ผู้(?=[ก-ฮเ-ไ])/g, 'ผู้\u2060'); }
+  // k396 ตัวเลขติดหน่วยหรือเดือนที่ตามมา (10 ธ.ค. · 18 เหรียญ) และเดือนไทยติดปี (ธ.ค. 2569): ช่องว่างไม่ตัดบรรทัด (U+00A0)
+  var TH_GLUE_YEAR = null;
+  function thGlueNum(s) {
+    if (!TH_GLUE_YEAR) TH_GLUE_YEAR = new RegExp('(' + TH_MONTHS.concat(TH_MONTHS_LONG).map(function (m) { return m.replace(/\./g, '\\.'); }).join('|') + ') (?=\\d{4})', 'g');
+    return s.replace(/(\d) (?=[ก-ฮเ-ไ])/g, '$1 ').replace(TH_GLUE_YEAR, '$1 ');
+  }
+  function thGlue(t) { return thGlueNum(String(t == null ? '' : t)).replace(/ผู้(?=[ก-ฮเ-ไ])/g, 'ผู้\u2060'); }
   function thShort(ymd) { return ymd ? +ymd.slice(8, 10) + ' ' + TH_MONTHS[+ymd.slice(5, 7) - 1] : ''; }
   function thDate(ymd) { return ymd ? TH_DAYS[dowOf(ymd)] + ' ' + thShort(ymd) + ' ' + (+ymd.slice(0, 4) + 543) : ''; }
   function thDateLong(ymd) { return 'วัน' + TH_DAYS_LONG[dowOf(ymd)] + 'ที่ ' + +ymd.slice(8, 10) + ' ' + TH_MONTHS_LONG[+ymd.slice(5, 7) - 1] + ' ' + (+ymd.slice(0, 4) + 543); }
@@ -19475,7 +19481,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var taken = {};
     Object.keys(plaza.pos).forEach(function (id) { var p = plaza.pos[id]; taken[p.x + ',' + p.y] = true; });
     if (!plaza.pos[d.me]) plaza.pos[d.me] = { x: 50, y: 93, face: 1 };
-    var free = PZ_SPOTS.filter(function (p) { return !taken[p.x + ',' + p.y]; });
+    var free = PZ_SPOTS.filter(function (p) { return !taken[p.x + ',' + p.y] && pzFindClear(p.x, p.y, 860, 430); });
     d.people.filter(function (x) { return !plaza.pos[x.id]; })
       .sort(function (a, b) { return (b.awake ? 1 : 0) - (a.awake ? 1 : 0); })
       .forEach(function (x, i) {
@@ -19497,10 +19503,45 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function pzRoom(id, x, y) {
     var scene = $('#plaza .pz-scene');
     var W = (scene && scene.offsetWidth) || 860, H = (scene && scene.offsetHeight) || 430;
+    if (!pzFindClear(x, y, W, H)) return false;
     return Object.keys(plaza.pos).every(function (o) {
       var q = plaza.pos[o];
-      return o === id || (Math.abs(q.x - x) * W) / 100 >= 60 || (Math.abs(q.y - y) * H) / 100 >= 90;
+      var sx = (Math.abs(q.x - x) * W) / 100, sy = (Math.abs(q.y - y) * H) / 100;
+      if (o === id || sy >= 90) return true;
+      // k404: คนหน้า (y มากกว่า) ชื่ออยู่ระดับหัวถึงอกของคนหลัง ห่างข้างต้องเกินครึ่งป้ายชื่อคนหน้า + ครึ่งตัว 32px · เดิม 60px
+      // ป้ายพลอยกว้าง 76 ห่าง 62px หลัง 52px ชื่อทับหัวใบเตย (เดโมล้ม 5, 7 ธ.ค. 2569 · วัดบน d846fc95 ก่อน k401 ก็เกิด · วัดวางคู่: ทับถึง 64px)
+      // แถวเดียวกัน (หน้าหลังไม่ถึง 30px) ป้ายสองป้ายต้องไม่ชนกัน (ป้าย 76 กับ 61 ห่าง 66px ป้ายชนกัน)
+      var need = Math.max(60, pzTagW(q.y > y ? o : id) / 2 + 32);
+      if (sy < 30) need = Math.max(need, (pzTagW(o) + pzTagW(id)) / 2 + 6);
+      return sx >= need;
     });
+  }
+  /** k404: ความกว้างป้ายชื่อที่หน้าจอ (ยังไม่วาด: กว้างสุด 110 ตาม .pz-tag max-width) */
+  function pzTagW(id) {
+    var t = document.querySelector('#pz-' + id + ' .pz-tag');
+    return (t && t.offsetWidth) || 110;
+  }
+  /** k404: จุดยืนเริ่มต้นวางก่อนวาดป้ายชื่อ (ไม่รู้ความกว้าง) · วาดแล้วใครยืนจนชื่อทับหัวกันให้เดินไปที่ว่างใกล้ ๆ */
+  function pzSpread() {
+    var d = plaza.data;
+    d.people.forEach(function (x) {
+      var p = plaza.pos[x.id];
+      if (x.id === d.me || !p || pzRoom(x.id, p.x, p.y)) return;
+      for (var n = 0; n < 40; n++) {
+        var tx = Math.max(4, Math.min(96, p.x + (Math.random() - 0.5) * 40)), ty = Math.max(68, Math.min(95, p.y + (Math.random() - 0.5) * 24));
+        if (pzRoom(x.id, tx, ty)) { pzWalk(x.id, tx, ty); return; }
+      }
+    });
+  }
+  /** k401: ของที่ซ่อนในลาน (กล่องของขวัญ 38px ชั้นบนสุด z-index 1100) ไม่ทับตัวเพื่อน · เดิมเพื่อนเดินไปยืนหลังกล่อง
+   *  กลางตัวโดนกล่องบัง แตะเพื่อนแล้วได้กล่องแทน (เดโมกดตัวละครไม่ได้ 2 จาก 15 รอบ) · ตัวกว้าง 64 สูง 118 เท้าอยู่ที่ y
+   *  กล่องกว้าง 38 ก้นกล่องอยู่ที่ y ของกล่อง: ห่างข้าง 52px ขึ้นไป หรือกล่องอยู่หน้าเท้าทั้งกล่อง หรือเหนือหัวทั้งกล่อง */
+  function pzFindClear(x, y, W, H) {
+    var d = plaza && plaza.data;
+    if (!d || !d.find || d.find.today) return true;
+    var f = pzFindAt(d);
+    var dx = (Math.abs(f.x - x) * W) / 100, fy = (f.y * H) / 100, py = (y * H) / 100;
+    return dx >= 52 || fy - 38 >= py || fy <= py - 118;
   }
   /** Day, dusk or night at the shop (by the app's clock). */
   function pzSky() { var h = +isoTime(now().toISOString()).slice(0, 2); return h >= 6 && h < 17 ? 'day' : h >= 17 && h < 19 ? 'dusk' : 'night'; }
@@ -19609,6 +19650,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     plazaStop();
     pzCenter();
     pzDrag();
+    pzSpread();
     if (MOTION) plaza.timers.push(setInterval(function () {
       if (!$('#plaza') || document.hidden) return;
       var d = plaza.data;
@@ -27633,7 +27675,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         return html`<h3 class="h3">${g[0]} (${g[1].length})</h3><section class="card flush"><div class="list">${g[1].map(function (f) {
           var st = fbOwnerStatus(f);
           var asked = f.status === 'fresh' && f.askIssue ? html`<span class="pill ${f.claude ? 'ok' : ''}" style="margin-top:6px">${f.claude ? 'Claude ตอบแล้ว' : 'ถาม Claude อยู่'}</span>` : '';
-          return html`<button class="item fb-item" data-act="fb-open" data-id="${f.id}">${fbThumb(f)}<div class="grow"><div class="t"><span class="tell-src app">เรื่องแอป</span> ${f.name} <span class="muted small">· <span class="nobr">${FB_KINDS[f.kind]}</span> · ${whenAt(f.at)}</span></div><div class="s fb-text">${f.text || fbFilesText(f.files)}</div>
+          return html`<button class="item fb-item" data-act="fb-open" data-id="${f.id}">${fbThumb(f)}<div class="grow"><div class="t"><span class="tell-src app">เรื่องแอป</span> ${f.name}&nbsp;<span class="muted small">· <span class="nobr">${FB_KINDS[f.kind]}</span> · ${whenAt(f.at)}</span></div><div class="s fb-text">${f.text || fbFilesText(f.files)}</div>
             ${f.status !== 'fresh' ? html`<span class="pill ${st[1]}" style="margin-top:6px">${st[0]}${f.issue ? ' #' + f.issue : ''}</span>` : asked}</div>${f.status === 'fresh' ? (f.seen ? html`<span class="pill">อ่านแล้ว</span>` : html`<span class="pill warn">ใหม่</span>`) : ''}${icon('right')}</button>`;
         })}</div></section>`;
       })}`;
