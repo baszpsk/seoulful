@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.62","page":"","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"d96a4cb9ee64"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.63","page":"","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"a3576eac3219"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·พนักงาน">
@@ -780,11 +780,12 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .result-wait .mark { background: var(--gold-soft); color: var(--gold); animation: breathe 1.4s ease-in-out infinite; }
 .result, .k-result { animation: sign-in .18s ease both; }
 .result .mark, .k-result .mark { animation: pop .6s var(--spring) both; }
-.result .mark svg path, .k-result .mark svg path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .45s var(--ease-out) .16s forwards; }
+.result .mark svg path, .k-result .mark svg path { stroke-dasharray: 30; animation: draw .45s var(--ease-out) .16s backwards; }
 .result .mark::after, .k-result .mark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid currentColor; opacity: 0; animation: ring 1s var(--ease-out) .22s; pointer-events: none; }
 @keyframes breathe { 50% { transform: scale(1.07); opacity: .7; } }
 @keyframes pop { from { transform: scale(.5); opacity: 0; } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+/* k374 เครื่องหมายถูกขึ้นแม้ภาพเคลื่อนไหวถูกปิด (ค่าปกติคือเส้นเต็ม ตัวเคลื่อนไหวเริ่มจากเส้นว่างเอง) */
 @keyframes ring { from { opacity: .45; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
 
 /* ---------- feedback ---------- */
@@ -1198,6 +1199,9 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .mt-say { margin: 8px 0 0; }
 .mt-part.on { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
 .mt-list { margin: 0; padding-left: 18px; line-height: 1.6; font-size: 14px; }
+/* k377 หัวข้อคำชมในแผ่นประชุม: ไอคอนอยู่ซ้าย บรรทัดสองย่อหน้าตรงกับบรรทัดแรก ไม่ตกไปชิดใต้ไอคอน */
+.mt-cheers-h { display: flex; gap: 6px; align-items: flex-start; margin: 10px 0 0; }
+.mt-cheers-h > svg { width: 16px; height: 16px; flex: none; margin-top: 4px; }
 .mt-open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .mt-talk { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .mt-talk .chips { margin-top: 8px; }
@@ -1264,7 +1268,7 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .ib-msgs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ib-msgs li { display: grid; gap: 2px; }
 .ib-miss span { color: var(--muted); }
-.pb-chip { border: 0; border-radius: 99px; padding: 6px 12px; min-height: 36px; font: inherit; font-size: 13px; background: var(--inset); color: var(--ink-2); cursor: pointer; }
+.pb-chip { border: 0; border-radius: 99px; padding: 6px 12px; min-height: 44px; font: inherit; font-size: 13px; background: var(--inset); color: var(--ink-2); cursor: pointer; }
 .pb-chip b { font-weight: 600; margin-left: 2px; }
 .pb-chip.on { background: var(--ink); color: var(--bg); }
 .pb-it + .pb-it { border-top: 1px solid var(--line); }
@@ -3867,6 +3871,9 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .btn.sm.tap { height: 44px; }
 .fb-mine-btn { min-height: 44px; }
 .fb-starter, .seg [data-act="fb-kind"] { min-height: 44px; }
+/* k374 แถบเรื่อง 4 ปุ่ม (มีคำชมเพิ่ม): จอ 390 ป้ายถูกตัดกลางคำ จึงเรียง 2 แถว 2 ปุ่ม ป้ายไม่ขึ้นบรรทัดใหม่ */
+.seg.fb-kinds { display: grid; grid-template-columns: 1fr 1fr; }
+.seg.fb-kinds button { white-space: nowrap; }
 /* k218 ชื่อปุ่มและป้ายเรื่องในประโยคไม่ตัดกลางวลีที่จอแคบ (360) */
 .nobr { white-space: nowrap; }
 .lv-chip, .dm { min-height: 44px; }
@@ -11990,6 +11997,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     openSheet({ title: 'วันนี้เจออะไรมา', body: html`<div class="tl-one">
         <textarea class="input tl-text" id="dl-detail-other" data-dl="other" data-f="detail" maxlength="500" rows="5" aria-label="เล่าเรื่องที่เจอ" placeholder="เช่น ซอสหวานเหลือหลายจาน · ลูกค้าถามหาเมนูเด็ก · ของใกล้หมด">${v.detail}</textarea>
         <div id="tl-plan"></div>
+        <div class="fb-starters tl-quick" role="group" aria-label="กดเร็ว"><button class="fb-starter" data-act="dl-broken">ของพังหรือของใช้ไม่เหมาะ</button><button class="fb-starter" data-act="fb-new" data-kind="praise">ชมเพื่อน ชมทีม หรือชมแอป</button></div>
         <div class="tl-tools">${dlPhotoBox()}${hear ? html`<button type="button" class="tl-mic" data-act="tell-mic" aria-pressed="false">${icon('mic')}<span>พูด</span></button>` : ''}</div>
         <p class="small muted tl-note">ไม่ต้องเลือกหัวข้อ ร้านแยกเรื่องให้เอง · เรื่องงานได้ +${dlNotePts()} แต้มทุกเรื่อง${hear ? '' : ' · พิมพ์ไม่ถนัด แตะไมค์บนแป้นพิมพ์แล้วพูดได้'}</p>
       </div>`,
@@ -23195,10 +23203,25 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     // 2.13.31 การ์ดถาม: ช่องเดิมของบันทึกหน้างาน คำถามของการ์ดอยู่บนช่อง ส่งพร้อมรหัสการ์ด (dailySend ask)
     if (ask) dl.ask = ask.k;
     var back = dlRestore(key);
-    openSheet({ title: ask ? ask.title : any ? 'บอกได้ทุกเรื่อง' : t[1], body: html`<div class="fb-prompt"><h3>${ask ? ask.text : any ? 'เจออะไรในร้าน อยากบอกอะไร เล่าได้เลย' : t[2]}</h3><p>เขียนสั้น ๆ ก็พอ${DL_NO_NAMES[key] ? ' · เล่าว่าเกิดอะไร ไม่ต้องบอกว่าใครทำ ร้านอยากแก้ที่ต้นเหตุ' : ''} · พิมพ์ไม่ถนัด แตะไมค์บนแป้นพิมพ์แล้วพูดได้</p></div>${dlFields(key, true)}<p class="small muted" style="margin:10px 2px 0">${icon('clock')} ไม่ต้องรีบ ทำงานก่อน บันทึกหลังเลิกงานได้แต้มเท่ากัน · เรื่องเดียวกันเพื่อนบันทึกด้วยได้ ได้แต้มทุกคน</p>${dlPhotoBox()}`,
+    openSheet({ title: ask ? ask.title : any ? 'บอกได้ทุกเรื่อง' : t[1], body: html`<div class="fb-prompt"><h3>${ask ? ask.text : any ? 'เจออะไรในร้าน อยากบอกอะไร เล่าได้เลย' : t[2]}</h3><p>เขียนสั้น ๆ ก็พอ${DL_NO_NAMES[key] ? ' · เล่าว่าเกิดอะไร ไม่ต้องบอกว่าใครทำ ร้านอยากแก้ที่ต้นเหตุ' : ''} · พิมพ์ไม่ถนัด แตะไมค์บนแป้นพิมพ์แล้วพูดได้</p></div>${any ? html`<button class="fb-tolog dl-broken" data-act="dl-broken">${icon('tool')}<span><b>ของพังหรือของใช้ไม่เหมาะ</b><br>กดแล้วเล่าว่าของอะไร เป็นอย่างไร แนบรูปได้</span>${icon('right')}</button>` : ''}${dlFields(key, true)}<p class="small muted" style="margin:10px 2px 0">${icon('clock')} ไม่ต้องรีบ ทำงานก่อน บันทึกหลังเลิกงานได้แต้มเท่ากัน · เรื่องเดียวกันเพื่อนบันทึกด้วยได้ ได้แต้มทุกคน</p>${dlPhotoBox()}`,
       foot: html`${backTo === 'meet' ? html`<button class="btn" data-act="meet-open">กลับไปประชุม</button>` : html`<button class="btn" data-act="sheet-close">ยกเลิก</button>`}<button class="btn primary" data-act="dl-send">${icon('send')} บันทึก</button>` });
     wireDailyForm();
     if (back) toast('ที่พิมพ์ค้างไว้ยังอยู่ ส่งต่อได้เลย', 'tip');
+  }
+  // k369 (A26) ของพังหรือของใช้ไม่เหมาะ: แผ่นหัวข้อของในร้านเสีย เติมหัวเรื่องให้ (DAILY_BROKEN_ ใน Daily.gs) แนบรูปได้ตามเดิม
+  var DL_BROKEN = 'ของพังหรือของใช้ไม่เหมาะ';
+  function openDailyBroken() {
+    // ที่พิมพ์ไว้ในแผ่นวันนี้เจออะไรมา (k211) ย้ายมาเป็นรายละเอียด ไม่หาย
+    var had = $('#dl-detail-other');
+    var typed = had ? String(had.value || '').trim() : '';
+    openDailyQuick('fix');
+    if (!dl || !dl.items.fix) return;
+    dl.items.fix.menu = DL_BROKEN;
+    var box = $('#dl-menu-fix');
+    if (box) box.value = DL_BROKEN;
+    var d = $('#dl-detail-fix');
+    if (typed && !String(dl.items.fix.detail || '').trim()) { dl.items.fix.detail = typed; if (d) d.value = typed; }
+    if (d) { d.placeholder = 'ของอะไร เป็นอย่างไร เช่น ไม้กวาดด้ามหลวม กวาดแล้วหลุด'; d.focus(); }
   }
   /** The day, topic by topic: the ones tapped happened; the rest did not. */
   function openDailyForm(date) {
@@ -25455,6 +25478,15 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     </article>`;
   }
   /** เรื่องใหม่ ยังไม่จัดกลุ่ม: ข้อความน้องที่ยังไม่อยู่ในเรื่องไหน ขึ้นบนสุดเสมอเมื่อมี (ห้องจัดเข้าเรื่องด้วยช่องนำเข้า ใส่ rid) */
+  /** k369 (A26) ของพังหรือของใช้ไม่เหมาะที่ยังไม่จัดกลุ่ม รวมเป็นการ์ดเดียว (ดูอย่างเดียว แตะกางแบบเดียวกับเรื่องใหม่) */
+  function ibBroken(f) {
+    if (!f || !f.n) return '';
+    var open = !!IB.open.__broken;
+    return html`<article class="card flush ib-item ib-broken" data-ib="broken" data-tone="red">
+      <button class="item ib-row" data-act="ib-row" data-id="__broken" aria-expanded="${open ? 'true' : 'false'}"><span class="ib-dot ib-red"></span><span class="grow lk-g"><span class="lk-t"><b>ของพังหรือของใช้ไม่เหมาะ</b></span><small class="muted">น้องแจ้ง ${f.n} ข้อ · รวมไว้ที่เดียว</small></span>${icon('right')}</button>
+      ${open ? html`<div class="ib-more"><ul class="ib-msgs">${f.msgs.map(function (m) { return ibMsg(m, true); })}</ul></div>` : ''}
+    </article>`;
+  }
   function ibFresh(f) {
     if (!f || !f.n) return '';
     var open = !!IB.open.__fresh;
@@ -25489,7 +25521,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   /** k365 รูปที่น้องแนบตอบคำถามของบันทึกหน้างาน: ดึงชิ้นทางเดิม (feedbackFile รหัสคำถาม) แล้วแสดงแทนปุ่ม */
   function ibPic(btn) {
     if (!IB || !IB.d || btn.disabled) return;
-    var all = ((IB.d.fresh && IB.d.fresh.msgs) || []).slice();
+    var all = ((IB.d.fresh && IB.d.fresh.msgs) || []).concat((IB.d.broken && IB.d.broken.msgs) || []);
     (IB.d.list || []).forEach(function (x) { all = all.concat(x.msgs || []); });
     var a = null;
     all.forEach(function (m) { (m.asks || []).forEach(function (k) { if (k.id === btn.dataset.id) a = k; }); });
@@ -25505,10 +25537,13 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function ibBody() {
     var d = IB.d;
     var c = d.counts || {};
+    // k377 ใบที่ยังไม่จัดกลุ่ม (ของพังรวมใบเดียว · เรื่องใหม่ยังไม่จัดกลุ่ม) นับในตัวเลข ยังไม่แก้ ยังไม่ปิด ทั้งหมด (Problems.gs issueBoard_) จึงขึ้นเฉพาะตัวกรองสามตัวนี้ ตัวเลขตรงกับใบที่เห็น
+    var loose = IB.filter === 'live' || IB.filter === 'open' || IB.filter === 'all';
+    var seen = loose && !!((d.broken && d.broken.n) || (d.fresh && d.fresh.n));
     return html`<div class="stack" id="ib-body">
       <div class="pb-chips ib-chips">${IB_ORDER.map(function (k) { return html`<button class="pb-chip ${IB.filter === k ? 'on' : ''}" data-act="ib-chip" data-k="${k}" aria-pressed="${IB.filter === k ? 'true' : 'false'}">${d.filters[k]} <b>${c[k] || 0}</b></button>`; })}</div>
-      ${ibFresh(d.fresh)}
-      ${d.list.length ? d.list.map(ibItem) : html`<p class="empty">ไม่มีเรื่องในกลุ่มนี้</p>`}
+      ${loose ? html`${ibBroken(d.broken)}${ibFresh(d.fresh)}` : ''}
+      ${d.list.length ? d.list.map(ibItem) : seen ? '' : html`<p class="empty">ไม่มีเรื่องในกลุ่มนี้</p>`}
       ${workOn() ? html`<details class="pb-imp" data-ib-imp="1"><summary>นำเข้ากลุ่มเรื่อง (ห้องใส่ JSON จาก dev/issue-groups.js)</summary><label class="field"><span>JSON ของกลุ่มเรื่อง</span><textarea id="ib-json" rows="6"></textarea></label><button class="btn primary" data-act="ib-import">นำเข้า</button></details>` : ''}
     </div>`;
   }
@@ -26203,6 +26238,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (a.top.length) b.push('ทีมเจอบ่อย ' + (a.top.length + (a.more || 0)));
     if ((a.news || []).length) b.push('ใหม่วันนี้ ' + a.news.length);
     if (a.good.length) b.push('ลูกค้าชม ' + a.good.length);
+    if ((a.cheers || []).length) b.push('คำชมในทีม ' + a.cheers.length);
     if (a.fixed.length) b.push('แก้แล้ว ' + a.fixed.length);
     return b;
   }
@@ -26329,6 +26365,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function meetLeft() { return MT.run ? MT.left - (Date.now() - MT.at) / 1000 : MT.left; }
   function meetAsk(i) { return html`<ul class="mt-ask">${MEET_STEPS[i][3].map(function (q) { return html`<li>${q}</li>`; })}</ul>`; }
   /** คำชมหนึ่งบรรทัด และข้อความที่น้องพิมพ์ให้คนนำอ่านออกเสียง (said มีเฉพาะคนนำและเจ้าของร้าน หน้าน้องไม่มีข้อความของเพื่อน) */
+  /** k369 (A19) คำชมสัปดาห์นี้ (แผ่นหัวหน้าและเจ้าของร้าน): ความคิดเห็นแบบคำชมในช่วงหัวข้อประชุม ให้หัวหน้าอ่านให้ทีมฟังแล้วขอบคุณ ไม่มีชื่อคนชม */
+  function meetCheers(a) {
+    var xs = a.cheers || [];
+    return xs.length ? html`<div class="mt-cheers"><p class="small mt-cheers-h">${icon('heart')}<span><b>คำชมสัปดาห์นี้ ${xs.length} ข้อความ</b> · อ่านให้ทีมฟังแล้วขอบคุณ ไม่บอกชื่อคนชม</span></p><ul class="mt-list">${xs.map(function (x) { return html`<li>“${x.said}”</li>`; })}</ul></div>` : '';
+  }
   function meetGood(x) {
     return html`${meetLine(x)}${x.said && x.said !== (x.menu || x.detail) ? html`<br><span class="mt-said">“${x.said}”</span>` : ''}`;
   }
@@ -26369,7 +26410,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     };
     var none = function (t) { return html`<p class="small muted mt0">${t}</p>`; };
     return [
-      list(a.good, meetGood) || none('สัปดาห์นี้ยังไม่มีบันทึกลูกค้าชม ถามฝั่งหน้าร้านว่าลูกค้าชมเมนูไหนบ้าง'),
+      html`${list(a.good, meetGood) || none('สัปดาห์นี้ยังไม่มีบันทึกลูกค้าชม ถามฝั่งหน้าร้านว่าลูกค้าชมเมนูไหนบ้าง')}${meetCheers(a)}`,
       html`${follow ? html`<p class="small mt0"><b>ตามผล ${follow} เรื่อง</b> (ดูสรุป ${thShort(m.sum.on)})</p>` : ''}${list(fixing, function (x) { return html`${meetLine(x)}${meetWait(x, mode === 'owner')}${x.plan ? html`<br><span class="muted">ร้าน: ${x.plan}</span>` : ''}<br><span class="muted">${x.by ? 'ดูแลโดย ' + x.by : 'ยังไม่มีคนดูแล'}${x.due ? ' · ตั้งใจเสร็จ ' + dlDay(x.due) : ''}${x.again ? ' · เจออีก ' + x.again + ' ครั้ง' : ''}${x.from === 'meet' ? ' · ตกลงในประชุมครั้งก่อน' : ''}</span>`; }) || (follow ? '' : none('ตอนนี้ไม่มีเรื่องที่ตกลงไว้หรือที่ร้านกำลังแก้'))}`,
       html`${a.top.length ? html`${list(a.top, function (x) { return html`${meetLine(x)}${meetWait(x, mode === 'owner')}`; })}${a.more ? none('และอีก ' + a.more + ' เรื่อง') : ''}` : (a.news || []).length ? '' : none('สัปดาห์นี้ยังไม่มีเรื่องที่ต้องแก้ ชวนทุกคนเล่าสิ่งที่เจอ')}${meetNews(a)}${mode === 'lead' ? html`${meetSteer()}${msRound(m)}` : ''}`,
       html`${list(a.fixed, function (x) { return 'แก้แล้ว: ' + meetLine(x) + (x.plan ? ' · ' + x.plan : ''); })}${mode === 'lead' ? msBuild(m) : none(mode === 'owner' ? 'หัวหน้าแตะเลือกคนดูแลและวันเสร็จ แล้วส่งสรุปถึงการ์ดประชุมทีมของคุณ' : 'เรื่องที่ตกลงกันขึ้นในหัวข้อเรื่องที่ร้านกำลังแก้ของประชุมครั้งถัดไป พร้อมคนดูแล')}`,
@@ -27110,7 +27151,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function fbThumb(f) {
     return f.thumb
       ? html`<span class="fb-thumb"><img src="${f.thumb}" alt="">${f.files.length && f.files[0].t === 'video' ? html`<i>${icon('play')}</i>` : ''}</span>`
-      : html`<span class="fb-thumb">${icon(f.kind === 'bug' ? 'tool' : f.kind === 'ask' ? 'chat' : 'bulb')}</span>`;
+      : html`<span class="fb-thumb">${icon(f.kind === 'bug' ? 'tool' : f.kind === 'ask' ? 'chat' : f.kind === 'praise' ? 'heart' : 'bulb')}</span>`;
   }
 
   // ---- staff ----------------------------------------------------------------
@@ -27142,12 +27183,14 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     return html`<section class="card fb-invite fb-slim">
       <div class="fb-invite-h"><span class="fb-ico">${icon('spark')}</span><div class="grow"><span class="eyebrow">ส่งความคิดเห็น</span><b>เรื่องแอปและไอเดีย</b></div></div>
       <div class="fb-go three slim"><button class="fb-big idea" data-act="fb-new" data-kind="idea">${icon('bulb')}<b>มีไอเดีย</b></button><button class="fb-big" data-act="fb-new" data-kind="bug">${icon('tool')}<b>แอปมีปัญหา</b></button><button class="fb-big ask" data-act="fb-new" data-kind="ask">${icon('chat')}<b>ถามเรื่องแอป</b></button></div>
-      <div class="fb-foot"><span>${icon('team')}เจ้าของร้านเห็นคนเดียว ตอบทุกเรื่อง · ${team.sent ? 'ทีมเราเสนอ ' + team.sent + ' เรื่อง' + (team.done ? ' · ใช้ได้แล้ว ' + team.done : '') : 'ยังไม่มีใครเสนอ เป็นคนแรกเลย'}</span></div>
+      <button class="fb-tolog fb-praise-go" data-act="fb-new" data-kind="praise">${icon('heart')}<span><b>ชมเพื่อน ชมทีม หรือชมแอป</b><br>หัวหน้าอ่านให้ทีมฟังในประชุม ไม่บอกชื่อคนชม</span>${icon('right')}</button>
+      <div class="fb-foot"><span>${icon('team')}ไอเดีย ปัญหา คำถาม เจ้าของร้านเห็นคนเดียว ตอบทุกเรื่อง · ${team.sent ? 'ทีมเราเสนอ ' + team.sent + ' เรื่อง' + (team.done ? ' · ใช้ได้แล้ว ' + team.done : '') : 'ยังไม่มีใครเสนอ เป็นคนแรกเลย'}</span></div>
     </section>`;
   }
   var FB_CHEER = {
     idea: { approved: 'เจ้าของร้านอนุมัติไอเดียของคุณแล้ว', built: 'ไอเดียของคุณทำเสร็จแล้ว รออัปเดตแอป', done: 'ไอเดียของคุณใช้ได้แล้ว' },
     bug: { approved: 'เจ้าของร้านรับเรื่องที่คุณแจ้งแล้ว', built: 'เรื่องที่คุณแจ้ง ทำเสร็จแล้ว รออัปเดตแอป', done: 'เรื่องที่คุณแจ้ง เรียบร้อยแล้ว' },
+    praise: { approved: 'ร้านอ่านคำชมของคุณแล้ว', built: 'ร้านอ่านคำชมของคุณแล้ว', done: 'ร้านอ่านคำชมของคุณแล้ว' },
     ask: { approved: 'เจ้าของร้านรับเรื่องที่คุณถามแล้ว', built: 'เรื่องที่คุณถาม ทำเสร็จแล้ว รออัปเดตแอป', done: 'เรื่องที่คุณถาม เรียบร้อยแล้ว' },
   };
   /** Good news about something the person sent, until they look at their list. */
@@ -27163,6 +27206,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     // ความคิดเห็นเหลือเรื่องแอปและไอเดีย เรื่องในร้านบันทึกหน้างาน (เจ้าของ ok 27 ต.ค. 2569) · ชนิดเดิม idea bug ask คงไว้ ข้อมูลเดิมไม่เปลี่ยน
     bug: [['หน้าค้าง', 'แอปค้างตอน'], ['กดแล้วไม่ไป', 'กดแล้วไม่ไปตรง'], ['ตัวเลขไม่ตรง', 'ตัวเลขไม่ตรง: '], ['สแกนไม่ได้', 'สแกน QR ไม่ได้ตอน'], ['แอปช้า', 'แอปช้าตอน'], ['แจ้งเตือนไม่มา', 'แจ้งเตือนไม่มาตอน']],
     ask: [['ไม่แน่ใจว่า…', 'ไม่แน่ใจว่า'], ['แบบนี้ปกติไหม', 'แอปขึ้นว่า… แบบนี้ปกติไหม'], ['แอปทำได้ไหม', 'แอปทำแบบนี้ได้ไหม: '], ['กดตรงไหน', 'อยากทำ… ต้องกดตรงไหน']],
+    praise: [['ชมเพื่อน', 'ขอบคุณเพื่อนที่'], ['ชมทีม', 'วันนี้ทีมเราช่วยกัน'], ['ชมแอป', 'ชอบแอปตรงที่']],
   };
   var FB_TITLE = 'ช่วยกันทำร้านและแอปให้ดีขึ้น';
   // A draft kept on the phone (words only) until it is sent: no hurry, no loss.
@@ -27176,32 +27220,36 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     wireFeedbackForm();
   }
   /** The points for an idea as the rules have them now (Levels.gs LEVEL_POINTS). */
-  function fbPointsText() {
+  function fbPointsText(praise) {
     var r = (S.home && S.home.level && S.home.level.rules) || { sent: 1, approved: 2, done: 3 };
+    // k377 คำชมไม่ใช่เรื่องที่ร้านรับไปทำหรือนำไปใช้ ได้แต้มตอนส่งอย่างเดียว (แต้มรับไปทำ/ใช้จริงเป็นของไอเดีย ปัญหา คำถาม)
+    if (praise) return 'ส่งแล้วได้ ' + r.sent + ' แต้ม';
     return 'ส่งแล้วได้ ' + r.sent + ' แต้ม · เจ้าของร้านรับไปทำ +' + r.approved + ' · ได้ใช้จริง +' + r.done;
   }
   function feedbackFormBody() {
     var bug = fb.kind === 'bug';
     var ask = fb.kind === 'ask';
+    var praise = fb.kind === 'praise'; // k369 (A19) ชมเพื่อน ชมทีม หรือชมแอป
     var f = fbHome(S.home && S.home.feedback);
     var me = S.home && S.home.me;
-    return html`<div class="seg" role="radiogroup" aria-label="เรื่อง">
+    return html`<div class="seg fb-kinds" role="radiogroup" aria-label="เรื่อง">
         <button aria-pressed="${fb.kind === 'idea'}" data-act="fb-kind" data-kind="idea">${icon('bulb')}มีไอเดีย</button>
         <button aria-pressed="${bug}" data-act="fb-kind" data-kind="bug">${icon('tool')}แอปมีปัญหา</button>
-        <button aria-pressed="${ask}" data-act="fb-kind" data-kind="ask">${icon('chat')}ถามเรื่องแอป</button></div>
-      <div class="fb-prompt"><h3>${ask ? 'สงสัยเรื่องแอป? ถามได้เลย' : bug ? 'แอปมีปัญหาตรงไหน เล่าให้ฟังหน่อย' : 'มีอะไรที่ทำให้ร้านหรือแอปดีขึ้นได้อีก?'}</h3><p>${ask ? 'เล่าสิ่งที่เห็นหรือสงสัย เจ้าของร้านดูให้เองว่าควรทำอะไร' : bug ? 'แคปหน้าจอหรืออัดวิดีโอแนบได้ ไม่ต้องพิมพ์เยอะ' : 'เรื่องเล็กแค่ไหนก็ส่งได้ เรื่องเล็กมักช่วยร้านได้มากที่สุด เขียนสั้น ๆ ก็พอ'}</p></div>
+        <button aria-pressed="${ask}" data-act="fb-kind" data-kind="ask">${icon('chat')}ถามเรื่องแอป</button>
+        <button aria-pressed="${praise}" data-act="fb-kind" data-kind="praise">${icon('heart')}คำชม</button></div>
+      <div class="fb-prompt"><h3>${praise ? 'ชมใครหรือชมอะไร เล่าให้ฟังหน่อย' : ask ? 'สงสัยเรื่องแอป? ถามได้เลย' : bug ? 'แอปมีปัญหาตรงไหน เล่าให้ฟังหน่อย' : 'มีอะไรที่ทำให้ร้านหรือแอปดีขึ้นได้อีก?'}</h3><p>${ask ? 'เล่าสิ่งที่เห็นหรือสงสัย เจ้าของร้านดูให้เองว่าควรทำอะไร' : bug ? 'แคปหน้าจอหรืออัดวิดีโอแนบได้ ไม่ต้องพิมพ์เยอะ' : praise ? 'เรื่องเล็กแค่ไหนก็ชมได้ เขียนสั้น ๆ ก็พอ' : 'เรื่องเล็กแค่ไหนก็ส่งได้ เรื่องเล็กมักช่วยร้านได้มากที่สุด เขียนสั้น ๆ ก็พอ'}</p></div>
       <button class="fb-tolog" data-act="dl-goto">${icon('note')}<span><b>เรื่องในร้าน บันทึกหน้างานแทน</b><br>ของหมด อุปกรณ์เสีย ลูกค้าบ่น ความสะอาด</span>${icon('right')}</button>
       <div class="fb-starters">${FB_STARTERS[fb.kind].map(function (x, i) { return html`<button class="fb-starter" data-act="fb-start" data-i="${i}">${x[0]}</button>`; })}</div>
-      <textarea class="input" id="fb-text" maxlength="2000" aria-label="${ask ? 'สิ่งที่สงสัย' : bug ? 'ปัญหาที่เจอ' : 'ไอเดียของคุณ'}" placeholder="${ask ? 'เช่น ขอลาครึ่งวันกดตรงไหน' : bug ? 'เช่น กดแท็บสลิปแล้วหน้าค้าง' : 'เช่น ย้ายแก้วน้ำไว้ใกล้ประตูครัว เสิร์ฟได้เร็วขึ้น'}">${fb.text}</textarea>
+      <textarea class="input" id="fb-text" maxlength="2000" aria-label="${praise ? 'คำชมของคุณ' : ask ? 'สิ่งที่สงสัย' : bug ? 'ปัญหาที่เจอ' : 'ไอเดียของคุณ'}" placeholder="${praise ? 'เช่น ขอบคุณเพื่อนที่ช่วยเก็บโต๊ะตอนลูกค้าเยอะ' : ask ? 'เช่น ขอลาครึ่งวันกดตรงไหน' : bug ? 'เช่น กดแท็บสลิปแล้วหน้าค้าง' : 'เช่น ย้ายแก้วน้ำไว้ใกล้ประตูครัว เสิร์ฟได้เร็วขึ้น'}">${fb.text}</textarea>
       <div class="fb-files">${fb.files.map(function (x, i) {
         return html`<div class="fb-file">${x.t === 'video' ? html`<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video><span class="fb-badge">${icon('play')}</span>` : html`<img src="${x.url}" alt="">`}<button class="fb-x" data-act="fb-remove" data-i="${i}" aria-label="เอาไฟล์นี้ออก">${icon('x')}</button></div>`;
       })}${fb.files.length < FB_MAX_FILES ? html`<label class="fb-add">${icon('image')}<span>แคปหน้าจอ<br>รูป / วิดีโอ</span><input type="file" id="fb-input" accept="image/*,video/*" multiple></label>` : ''}</div>
       <div class="fb-tips">
-        <div class="fb-tip gift">${icon('spark')}<span>${fbPointsText()} · ยิ่งได้แต้ม ชื่อของคุณยิ่งสวย</span></div>
+        <div class="fb-tip gift">${icon('spark')}<span>${fbPointsText(praise)} · ยิ่งได้แต้ม ชื่อของคุณยิ่งสวย</span></div>
         <div class="fb-tip">${icon('mic')}<span>พิมพ์ไม่ถนัด แตะรูปไมค์บนแป้นพิมพ์แล้วพูดได้เลย</span></div>
         ${bug ? html`<div class="fb-tip">${icon('play')}<span>อัดวิดีโอหน้าจอ: เปิด "บันทึกหน้าจอ" จากแถบที่ปัดลงจากด้านบนของจอ ทำให้เห็นปัญหา แล้วแนบวิดีโอ</span></div>
         <div class="fb-tip">${icon('phone')}<span>แอปแนบรุ่นแอป รุ่นมือถือ และข้อความผิดพลาดล่าสุดให้เอง ช่วยให้แก้ได้เร็วขึ้น</span></div>` : ''}
-        <div class="fb-tip safe">${icon('lock')}<span>เพื่อนไม่เห็นชื่อและเรื่องที่คุณส่ง มีแค่เจ้าของร้านที่เห็น · ไม่มีเรื่องไหนผิด ส่งแล้วได้แต้มแม้ยังไม่ได้ทำ</span></div>
+        ${praise ? html`<div class="fb-tip safe">${icon('heart')}<span>หัวหน้าอ่านคำชมให้ทีมฟังในประชุม ไม่บอกชื่อคนชม · ชื่อเพื่อนที่คุณชมพิมพ์ได้เลย</span></div>` : html`<div class="fb-tip safe">${icon('lock')}<span>เพื่อนไม่เห็นชื่อและเรื่องที่คุณส่ง มีแค่เจ้าของร้านที่เห็น · ไม่มีเรื่องไหนผิด ส่งแล้วได้แต้มแม้ยังไม่ได้ทำ</span></div>`}
         <div class="fb-tip">${icon('user')}<span>ส่งในชื่อ ${me ? ownName(me) : 'ของคุณ'} เจ้าของร้านจะได้ตอบกลับ และคุณเห็นทุกความคืบหน้าที่ "ของฉัน" · พิมพ์ค้างไว้ได้ แอปจำไว้ให้</span></div>
       </div>`;
   }
@@ -27443,11 +27491,12 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       var had = S.home && S.home.level ? S.home.level.points : null;
       if (d.levels) { S.levels = d.levels; if (S.home) S.home.levels = d.levels; }
       if (S.home) { S.home.feedback = d.home || Object.assign(fbHome(S.home.feedback), { count: d.mine.length }); if (d.level) S.home.level = d.level; remember('home', S.home, homeTag(S.staff.empId, S.home)); if (S.view === 'staff') softRender(); }
-      var n = d.mine.length;
+      // k371 ตัวนับ เสนอแล้ว ไม่นับคำชม · หน้าขอบคุณคำชมไม่ขึ้นบรรทัด เสนอแล้ว
+      var n = mine.kind === 'praise' ? 0 : d.mine.filter(function (x) { return x.kind !== 'praise'; }).length;
       var got = d.level && had != null ? d.level.points - had : 0;
       openSheet({ title: FB_TITLE, body: html`<div class="result ok fb-thanks"><div class="mark">${icon('check')}<span class="burst">${[0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return html`<i style="--a:${a}deg"></i>`; })}</span></div>
-          <h2>${mine.kind === 'ask' ? 'ขอบคุณที่ถามนะ!' : 'ขอบคุณที่บอกนะ!'}</h2><p class="first">ร้านรับเรื่องแล้ว · เจ้าของร้านตอบทุกเรื่อง</p>
-          <ol class="fb-steps"><li class="on">ร้านรับเรื่องแล้ว</li><li>กำลังทำ</li><li>เสร็จแล้ว</li></ol>
+          ${mine.kind === 'praise' ? html`<h2>ขอบคุณที่ชมนะ!</h2><p class="first fb-praise-thanks">คำชมของคุณถึงร้านแล้ว · หัวหน้าจะอ่านให้ทีมฟังในประชุม ไม่บอกชื่อคนชม</p>` : html`<h2>${mine.kind === 'ask' ? 'ขอบคุณที่ถามนะ!' : 'ขอบคุณที่บอกนะ!'}</h2><p class="first">ร้านรับเรื่องแล้ว · เจ้าของร้านตอบทุกเรื่อง</p>
+          <ol class="fb-steps"><li class="on">ร้านรับเรื่องแล้ว</li><li>กำลังทำ</li><li>เสร็จแล้ว</li></ol>`}
           <p class="small muted">มีความคืบหน้าเมื่อไร หน้าแรกจะบอก · ดูได้ตลอดที่ <span class="nobr">"ที่ฉันเสนอ"</span></p>
           ${after ? html`<p class="small muted fb-after">ไฟล์แนบกำลังส่งตามไป · ถ้าเน็ตหลุด แอปส่งต่อให้เองเมื่อเปิดแอปครั้งถัดไป</p>` : ''}
           ${n > 1 || got > 0 ? html`<p class="fb-count">${icon('spark')} ${[n > 1 ? 'คุณช่วยเสนอแล้ว ' + n + ' เรื่อง' : '', got > 0 ? '+' + got + ' แต้ม' : ''].filter(String).join(' · ')}</p>` : ''}${coinsToBox(d.level) ? html`<p class="fb-count">${icon('gift')} ${coinsToBox(d.level)}</p>` : ''}</div>`,
@@ -27491,10 +27540,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var list = S.fbMine;
     if (!list) return html`<div class="stack" aria-busy="true"><div class="skel" style="height:96px"></div><div class="skel" style="height:96px"></div></div>`;
     if (!list.length) return html`<div class="empty">ยังไม่เคยส่ง ลองเสนอไอเดียแรกดูสิ</div>`;
-    var done = list.filter(function (f) { return f.status === 'done'; }).length;
-    return html`<p class="fb-sum">คุณช่วยเสนอแล้ว ${list.length} เรื่อง${done ? ' · ใช้ได้แล้ว ' + done + ' เรื่อง' : ''}</p><div class="list">${list.map(function (f) {
+    var asked = list.filter(function (f) { return f.kind !== 'praise'; }); // k371 ไม่นับคำชม
+    var done = asked.filter(function (f) { return f.status === 'done'; }).length;
+    return html`${asked.length ? html`<p class="fb-sum">คุณช่วยเสนอแล้ว ${asked.length} เรื่อง${done ? ' · ใช้ได้แล้ว ' + done + ' เรื่อง' : ''}</p>` : ''}<div class="list">${list.map(function (f) {
       var tone = f.status === 'done' ? 'done' : f.status === 'declined' ? 'wait' : '';
-      return html`<div class="item fb-item">${fbThumb(f)}<div class="grow"><div class="t fb-text">${f.text || fbFilesText(f.files)}</div><div class="s"><span class="nobr">${f.kind === 'bug' ? 'เจอปัญหา' : f.kind === 'ask' ? 'ไม่แน่ใจ ขอถาม' : 'ไอเดีย'}</span> · ${whenAt(f.at)}</div>
+      return html`<div class="item fb-item">${fbThumb(f)}<div class="grow"><div class="t fb-text">${f.text || fbFilesText(f.files)}</div><div class="s"><span class="nobr">${f.kind === 'bug' ? 'เจอปัญหา' : f.kind === 'ask' ? 'ไม่แน่ใจ ขอถาม' : f.kind === 'praise' ? 'คำชม' : 'ไอเดีย'}</span> · ${whenAt(f.at)}</div>
         ${fbTrack(f)}<div class="fb-state ${tone}">${f.status === 'done' ? icon('check') : ''}${fbStateText(f)}${f.pts > 0 ? html`<span class="pill">+${f.pts} แต้ม</span>` : ''}</div>${f.note ? html`<div class="s fb-note">เจ้าของร้าน: ${f.note}</div>` : ''}${f.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${f.reply}</div>` : ''}</div></div>`;
     })}</div>`;
   }
@@ -29064,6 +29114,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       }, function (e) { spin(el, false); toast(e.message, 'bad'); });
     },
     'dl-all': function (el) { openDailyQuick('other', null, el && el.dataset.back); },
+    'dl-broken': function () { openDailyBroken(); },
     'tell-kind': function (el) { tellKindPick(el.dataset.kind); },
     'tell-pic-x': function () { tellPic = null; tellPicRedraw(); },
     'tell-send': function (el) { tellSend(el); },
