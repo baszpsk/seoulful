@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.65","page":"","e3":"7294d0dd","edge":true,"test":true,"store":"test.","build":"1d1c24eade60"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.66","page":"","e3":"3ed78a5d","edge":true,"test":true,"store":"test.","build":"fd7e40663341"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·พนักงาน">
@@ -2576,6 +2576,16 @@ html.i3-pz-shop-day .pz-art.day .pz3-shop.pz-d, html.i3-pz-shop-lit .pz-art.lit 
 .thx-k { flex: none; width: 32px; text-align: center; font-size: 20px; }
 /* k275 คำสำเร็จรูปของขอบคุณเพื่อน: แตะแล้วใส่คำให้เลย ข้อความยาวขึ้นบรรทัดใหม่ได้ */
 .thx-words .chip { white-space: normal; text-align: left; line-height: 1.35; }
+/* k431 เรื่องที่เพื่อนช่วยแตะง่ายสองคอลัมน์ · ป้ายไม่บังคับ · ป๊อปอัพขอบคุณเพื่อนแบบใหม่ 3 ขั้นพร้อมไอคอน */
+.thx-kinds .chip { flex: 1 1 calc(50% - 4px); min-height: 48px; }
+.thx-opt { margin-left: 6px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.thx-new-lead { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.thx-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.thx-steps li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); background: var(--btn); box-shadow: inset 0 0 0 1px var(--btn-line); }
+.thx-steps li > span:last-child { display: grid; gap: 2px; min-width: 0; }
+.thx-steps small { font-size: 12.5px; color: var(--muted); }
+.thx-step-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #ffe4ec, #fecdd3); color: #be123c; font-size: 22px; }
+.thx-step-ico svg { width: 24px; height: 24px; }
 .pz-calm { display: flex; align-items: center; gap: 6px; margin: 10px 2px 0; }
 .run-row .medal { width: 24px; flex: none; display: grid; place-items: center; font-size: 18px; }
 .run-row .medal img.u3 { width: 30px; height: 30px; margin: -3px; }
@@ -2782,6 +2792,9 @@ body.sb-on #toasts .toast { pointer-events: none; }
 /* (2.13.63) เกมเปิดเต็มจอ (จอกว้างไม่เกิน 480 px กรอบเกมทับทั้งจอ): แอนิเมชันของหน้าข้างหลังพักไว้ เครื่องไม่ต้องคิดภาพที่ไม่มีใครเห็นทุกเฟรม ปิดเกมแล้วขยับต่อจากเดิม
    และไม่วาดหน้าข้างหลังเลย (ซ่อนไว้ใต้เกม) เฟรมของเอฟเฟกต์เบาลง · (วัด CPU÷4 หน้าเกมนิ่งในเดโม 28.7 → 59 fps · ข้างหลังขยับอยู่ 46 จาก 58 ตัว เช่น สัตว์เลี้ยง ตัวละครเพื่อน การ์ดวิ่ง เมฆ) */
 @media (max-width: 480px) { body.sb-on #app, body.sb-on #sheet-root { visibility: hidden; } body.sb-on #app *, body.sb-on #app *::before, body.sb-on #app *::after, body.sb-on #sheet-root *, body.sb-on #sheet-root *::before, body.sb-on #sheet-root *::after { animation-play-state: paused !important; } }
+/* k414 (#227 น้องบอกแอปค้าง): ลานเปิดอยู่ หน้าข้างหลังแผ่นลาน (สัตว์เลี้ยง ตัวละครเพื่อน การ์ดวิ่ง เมฆ) พักแอนิเมชันไว้ ปิดลานแล้วขยับต่อจากเดิม
+   (วัด CPU÷4 เดโม 390x844 ลานเปิดอยู่เฉย: งานยาวต่อ 6 วิ มัธยฐาน 6864 → 3140 ms ทั้ง 4 คู่ลดลง · หน่วยความจำไม่โต 29 MB ตลอด 3 นาที ต้นเหตุคือวาดภาพทุกเฟรม ไม่ใช่รั่ว) */
+body.pz-behind #app *, body.pz-behind #app *::before, body.pz-behind #app *::after { animation-play-state: paused !important; }
 /* 2.14.30 (k184 · น้องขอผ่านแอป เจ้าของร้านตกลง 20 พ.ย. 2569) มือถือแนวนอนตอนจอเกมครัวเปิด: กรอบเกมเต็มความกว้างจอ หัวแถบ แถบล่าง และแผ่นข้างหลังซ่อนไว้ชั่วคราว
    หมุนกลับแนวตั้งเงื่อนไขนี้หลุดเอง กลับเป็นกรอบเดิม · ใช้ CSS อย่างเดียว (iPhone ขอเต็มจอและล็อกการหมุนไม่ได้) · เงื่อนไขเดียวกับ SB_LAND และตัวจัดกระดาน (fit) ในโค้ดเกม */
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 481px) { #sb-host { max-width: none; } body.sb-on #app, body.sb-on #sheet-root { visibility: hidden; } body.sb-on #app *, body.sb-on #app *::before, body.sb-on #app *::after, body.sb-on #sheet-root *, body.sb-on #sheet-root *::before, body.sb-on #sheet-root *::after { animation-play-state: paused !important; } }
@@ -5140,8 +5153,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
    *  goes with it (data-c3) for its 3D picture. */
   // ของที่ใส่แต่ยังไม่มีภาพสามมิติ (ของใหม่ที่ยังไม่ได้ทำภาพ): ตัวที่ใส่ชิ้นนั้นเป็นภาพวาด ตัวสามมิติที่วาดตรงจากตัววาด
   // (ลาน วิ่งฝ่าด่าน) ไม่ได้ชิ้นนั้นไป ช่องนั้นเป็นของตั้งต้น · มีภาพสามมิติแล้วลบออก (test/build.test.js ตรวจว่ารายการนี้
-  // ตรงกับของที่ยังไม่มีจริง) · 2.13.40 ของใหม่ พ.ย. 2569 มีภาพครบแล้ว ตอนนี้ว่าง
-  var C3_NONE = ['h-earmuff', 'a-hotteok', 'k-furboots'];
+  // ตรงกับของที่ยังไม่มีจริง) · 2.13.40 ของใหม่ พ.ย. 2569 มีภาพครบแล้ว · ของใหม่ ธ.ค. 2569 มีภาพครบแล้ว (Blender ฉบับพกพาบนเครื่องนี้
+  // dev/3d/win.sh) ตอนนี้ว่าง
+  var C3_NONE = [];
   /** ของที่ส่งให้ตัววาดสามมิติ: ตัวเดิมเมื่อไม่มีชิ้นใน C3_NONE ไม่งั้นสำเนาที่ไม่มีชิ้นนั้น (ลึกชั้นเดียวในวัตถุธรรมดา) */
   function c3Known(x) {
     if (!x || typeof x !== 'object' || Object.getPrototypeOf(x) !== Object.prototype) return x;
@@ -8765,6 +8779,13 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     nextFrame(function () { nextFrame(arm); });
   }
   var sheetState = null;
+  // k413 แผ่นที่ขึ้นเอง (ระดับ ต้อนรับ) ไม่เด้งขึ้นตอนนิ้วกำลังกด: น้องปิดแผ่นแจ้งเตือนแล้วแตะแท็บเพื่อนต่อทันที แผ่นต้อนรับเด้งขึ้นระหว่างนั้น
+  //   (ปล่อยหลังแผ่นปิด 1 วิ + 0.8 วิ) นิ้วที่ตั้งใจกดลานหรือกดเพื่อนไปโดนแผ่นแทน (ผู้ตรวจเจอ 2 ใน 16 ครั้ง 7 ธ.ค. 2569)
+  //   ตอนนี้รอจนไม่มีการแตะ 1.5 วิก่อน แล้วยังไม่ทับแผ่นที่เปิดอยู่เหมือนเดิม (เปิดลานแล้ว แผ่นต้อนรับรอที่การ์ดในแท็บฉัน)
+  var handAt = 0;
+  var HAND_CALM = 1500;
+  document.addEventListener('pointerdown', function () { handAt = Date.now(); }, true);
+  function handBusy() { return Date.now() - handAt < HAND_CALM; }
   // (k162f) ปุ่มย้อนกลับของเครื่อง (และปัดย้อนกลับ) ปิดแผ่นที่เปิดอยู่แทนการออกจากแอป: แผ่นขึ้นจดหนึ่งก้าวในประวัติ
   // ปิดแผ่นด้วยปุ่มหรือแตะพื้นหลัง ก้าวนั้นถอยคืนเอง · แผ่นเปลี่ยนเนื้อหาหรือปิดแล้วเปิดแผ่นใหม่ทันที ใช้ก้าวเดิม
   var sheetHist = { on: false, skip: 0, t: 0 };
@@ -8792,6 +8813,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   });
   function openSheet(o) {
     odBlurField(); // 2.13.27 k-tap: แป้นพิมพ์ปิดก่อน ชั้นคลุมได้ความสูงจอเต็ม
+    document.body.classList.remove('pz-behind'); // k414 แผ่นใหม่แทนลาน: หน้าข้างหลังขยับต่อ (ลานใส่คืนเองใน openPlaza)
     sheetState = o;
     usePage();
     var root = $('#sheet-root');
@@ -8986,6 +9008,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   }
   function closeSheet() {
     var root = $('#sheet-root');
+    document.body.classList.remove('pz-behind'); // k414
     var o = sheetState;
     sheetState = null;
     usePage();
@@ -12428,37 +12451,45 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var done = t.today || [];
     var friends = teamList().filter(function (e) { return e.id !== me; });
     var fresh = thx.fresh || [];
+    // k431 (เจ้าของร้าน 8 ธ.ค. 2569 01:03 "ทำให้มันน่าใช้ที่สุด"): แตะเพื่อน แตะเรื่องที่เพื่อนช่วย แล้วส่ง ไม่ต้องพิมพ์
+    //   คำสำเร็จรูปกับช่องพิมพ์เป็นทางเลือก ขึ้นหลังเลือกเรื่อง · ปุ่มส่งบอกว่ายังขาดอะไร (ไม่ปิดเงียบ)
+    var words = thx.kind ? thxWordList() : [];
     return html`${fresh.length ? html`<h3 class="h3 mt0">เพื่อนขอบคุณคุณ</h3><section class="card flush"><div class="list">${fresh.map(thxRow)}</div></section>` : ''}
-      <p class="small muted ${fresh.length ? '' : 'mt0'}">ขอบคุณได้เรื่อย ๆ ไม่จำกัดครั้ง แตะคำที่อยากบอกได้เลย หรือพิมพ์เอง · เพื่อนและเจ้าของร้านเห็นว่าขอบคุณเรื่องอะไร · ไม่มีใครเห็นว่าใครได้กี่ครั้ง</p>
+      <p class="small muted ${fresh.length ? '' : 'mt0'}">แตะเพื่อน แตะเรื่องที่เพื่อนช่วย แล้วกดส่ง ไม่ต้องพิมพ์ · ขอบคุณได้เรื่อย ๆ · เพื่อนและเจ้าของร้านเห็นว่าขอบคุณเรื่องอะไร ไม่มีใครเห็นว่าใครได้กี่ครั้ง</p>
       <h3 class="h3">ขอบคุณใคร</h3>
       <div class="thx-people">${friends.map(function (e) {
         var was = done.indexOf(e.id) >= 0;
-        return html`<button class="thx-p" data-act="thx-to" data-id="${e.id}" aria-pressed="${thx.to === e.id}">${avatar(e, '', lvOf(e))}<span>${e.name}</span>${was ? html`<small>วันนี้ขอบคุณแล้ว เล่าเรื่องใหม่ได้</small>` : ''}</button>`;
+        return html`<button class="thx-p" data-act="thx-to" data-id="${e.id}" aria-pressed="${thx.to === e.id}">${avatar(e, '', lvOf(e))}<span>${e.name}</span>${was ? html`<small>วันนี้ขอบคุณแล้ว</small>` : ''}</button>`;
       })}</div>
       <h3 class="h3">เพื่อนช่วยอะไร</h3>
-      <div class="chips">${Object.keys(kinds).map(function (k) { return html`<button class="chip" data-act="thx-kind" data-kind="${k}" aria-pressed="${thx.kind === k}"><b>${kinds[k][1]} ${kinds[k][0]}</b></button>`; })}</div>
-      ${thxWordList().length ? html`<h3 class="h3">แตะคำที่อยากบอก</h3><div class="chips thx-words">${thxWordList().map(function (w) { return html`<button class="chip" data-act="thx-word" data-kind="${w.k}" data-i="${w.i}" aria-pressed="${thx.text === w.t}">${w.t}</button>`; })}</div>` : ''}
-      <label class="field" style="margin-top:12px"><span>หรือพิมพ์เอง แก้คำได้ (10 ตัวอักษรขึ้นไป)</span><input class="input" id="thx-text" maxlength="120" autocomplete="off" placeholder="เช่น ขอบคุณที่ช่วยยกของตอนลูกค้าเต็มร้าน" value="${thx.text}"></label>`;
+      <div class="chips thx-kinds">${Object.keys(kinds).map(function (k) { return html`<button class="chip" data-act="thx-kind" data-kind="${k}" aria-pressed="${thx.kind === k}"><b>${kinds[k][1]} ${kinds[k][0]}</b></button>`; })}</div>
+      ${words.length ? html`<h3 class="h3">เติมคำ <span class="thx-opt">ไม่ใส่ก็ส่งได้</span></h3><div class="chips thx-words">${words.map(function (w) { return html`<button class="chip" data-act="thx-word" data-kind="${w.k}" data-i="${w.i}" aria-pressed="${thx.text === w.t}">${w.t}</button>`; })}</div>` : ''}
+      <label class="field" style="margin-top:12px"><span>พิมพ์เพิ่มเอง (ไม่ใส่ก็ได้)</span><input class="input" id="thx-text" maxlength="120" autocomplete="off" placeholder="เช่น ขอบคุณที่ช่วยยกของตอนลูกค้าเต็มร้าน" value="${thx.text}"></label>`;
   }
   function thanksFoot() {
     var who = thx && thx.to ? empById(thx.to) : null;
-    return html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="thx-send" ${thxReady() ? '' : 'disabled'}>${icon('heart')} ${who ? 'ขอบคุณ' + who.name : 'ขอบคุณ'}</button>`;
+    var k = thx && thx.kind ? (thxOf().kinds || {})[thx.kind] : null;
+    // k431 ยังส่งไม่ได้ ปุ่มบอกขั้นที่ขาด: แตะเพื่อนก่อน › แตะว่าเพื่อนช่วยอะไร › ขอบคุณ<ชื่อ> <ไอคอนเรื่อง>
+    var label = !who ? 'แตะเพื่อนก่อน' : !k ? 'แตะว่าเพื่อนช่วยอะไร' : 'ขอบคุณ' + who.name + ' ' + k[1];
+    return html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="thx-send" ${thxReady() ? '' : 'disabled'}>${icon('heart')} ${label}</button>`;
   }
-  /** k275 คำสำเร็จรูป: เลือกเรื่องแล้วเห็นทุกคำของเรื่องนั้น · ยังไม่เลือกเห็นคำแรกของทุกเรื่อง แตะแล้วเลือกเรื่องให้เอง */
+  /** k275 คำสำเร็จรูปของเรื่องที่เลือก (k431 ขึ้นหลังเลือกเรื่อง เป็นทางเลือก) */
   function thxWordList() {
     var words = thxOf().words || {};
     var out = [];
     Object.keys(words).forEach(function (k) {
-      if (thx && thx.kind && thx.kind !== k) return;
-      (words[k] || []).forEach(function (t, i) { if (thx && thx.kind ? true : i === 0) out.push({ k: k, i: i, t: t }); });
+      if (!thx || thx.kind !== k) return;
+      (words[k] || []).forEach(function (t, i) { out.push({ k: k, i: i, t: t }); });
     });
     return out;
   }
-  /** k219 ส่งได้เมื่อเลือกเพื่อน เลือกเรื่อง และเล่าว่าเพื่อนทำอะไรครบ 10 ตัวอักษร */
-  function thxReady() { return !!(thx && thx.to && thx.kind && String(thx.text || '').trim().length >= 10); }
+  /** คำนี้เป็นคำสำเร็จรูปของเรื่องนี้ไหม (เปลี่ยนเรื่องแล้วคำของเรื่องเดิมหลุด) */
+  function thxIsWord(kind, text) { return !!text && (((thxOf().words || {})[kind]) || []).indexOf(text) >= 0; }
+  /** k431 ส่งได้เมื่อเลือกเพื่อนและเรื่อง ข้อความไม่บังคับ (เดิม k219 ต้องพิมพ์ 10 ตัวอักษร) */
+  function thxReady() { return !!(thx && thx.to && thx.kind); }
   function wireThanks() {
     var box = $('#thx-text');
-    if (box) box.oninput = function () { if (!thx) return; var was = thxReady(); thx.text = box.value; if (was !== thxReady()) setSheetFoot(thanksFoot()); };
+    if (box) box.oninput = function () { if (thx) thx.text = box.value; };
   }
   function thanksRedraw() {
     setSheetBody(thanksBody());
@@ -15521,12 +15552,23 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         return html`<button class="item" data-act="open-slip" data-key="${p.key}"><span class="av">${icon('slip')}</span><div class="grow"><div class="t">${p.month}</div><div class="s">${p.payDate ? 'จ่ายวันที่ ' + thShort(p.payDate) : ''}</div></div>${icon('right')}</button>`;
       })}</div>` : html`<div class="empty">ยังไม่มีสลิป</div>`}</section></div>`;
   }
-  // k273a (เจ้าของร้าน 1 ธ.ค. 2569 "โชว์แค่ตามในสลิปที่ห้องบัญชีทำ"): น้องเห็นแค่ชื่อรอบ ยอดรับสุทธิ วันที่จ่าย · รายการแยกอยู่หน้าเจ้าของเท่านั้น
-  //   (แอปยังไม่มีที่แนบไฟล์สลิปจากห้องบัญชี เจ้าของตัดสิน 28 พ.ย. ให้ปรับยอดในแอปให้ตรงแทน)
+  // k417 (เจ้าของร้าน 7 ธ.ค. 2569 "สลิปเงินเดือนก็แย่ลง" · 1 ธ.ค. "โชว์แค่ตามในสลิปที่ห้องบัญชีทำเท่านั้น"): สลิปเรียงแบบสลิปห้องบัญชี
+  //   หัว บริษัท ชื่อ-นามสกุล รอบเงินเดือน วันที่จ่าย วันทำงาน · รายได้ · รายการหัก · รับสุทธิ · บรรทัดมาจากหลังบ้าน (payslipView_) ตามหมวดแล้ว
+  //   Incentive บรรทัดเดียว ไม่มีรายการย่อย · เจ้าของที่ดูแทนน้องเห็นสลิปนี้ตัวเดียวกัน
   function slipDoc(p) {
+    var c = p.company || {};
+    var e = p.employee || {};
+    var rows = function (list) {
+      return list.map(function (l) { return html`<tr><td>${l.label}${l.detail ? html`<small>${l.detail}</small>` : ''}</td><td class="a">${money(l.amount, true)}</td></tr>`; });
+    };
+    var earnings = p.earnings || [];
+    var deductions = p.deductions || [];
     return html`<div class="slip-doc" id="slip-doc">
-      <div class="sd-head"><div class="sd-title" style="text-align:left"><b>สลิปเงินเดือน</b><span>${p.period.month}</span></div></div>
-      <dl class="sd-info"><dt>วันที่จ่าย</dt><dd>${p.payDate ? thDate(p.payDate) : '-'}</dd></dl>
+      <div class="sd-head"><div class="sd-co"><b>${c.nameTh}</b><span>${c.address}</span>${c.taxId ? html`<span>เลขประจำตัวผู้เสียภาษี ${c.taxId}${c.branch ? ' (' + c.branch + ')' : ''}</span>` : ''}</div>
+        <div class="sd-title"><b>ใบแจ้งเงินเดือน</b><span>${p.period.month}</span></div></div>
+      <dl class="sd-info"><dt>ชื่อ-นามสกุล</dt><dd><b>${e.fullName}</b></dd><dt>รอบเงินเดือน</dt><dd>${p.period.label || '-'}</dd><dt>วันที่จ่าย</dt><dd>${p.payDate ? thDate(p.payDate) : '-'}</dd><dt>วันทำงาน</dt><dd>${(p.counts && p.counts.workDays) || 0} วัน</dd></dl>
+      <table><thead><tr><th>รายได้</th><th class="a">บาท</th></tr></thead><tbody>${rows(earnings)}</tbody><tfoot><tr><td>รวมรายได้</td><td class="a">${money(p.gross, true)}</td></tr></tfoot></table>
+      <table><thead><tr><th>รายการหัก</th><th class="a">บาท</th></tr></thead><tbody>${deductions.length ? rows(deductions) : html`<tr><td class="muted">ไม่มี</td><td class="a">${money(0, true)}</td></tr>`}</tbody><tfoot><tr><td>รวมรายการหัก</td><td class="a">${money(p.deductTotal, true)}</td></tr></tfoot></table>
       <div class="sd-net"><span>รับสุทธิ</span><b>${money(p.net, true)} <small>บาท</small></b></div>
     </div>`;
   }
@@ -15593,18 +15635,61 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     o.body = slipPinBody();
     openSheet(o);
   }
+  // k417 บันทึกรูป (เจ้าของร้าน 7 ธ.ค. 2569 "กดดาวน์โหลดไม่ได้"): ลิงก์ data URL ที่มี download มักใช้ไม่ได้ในแอปที่เพิ่มลงหน้าจอหลักของ iPhone
+  //   และเบราว์เซอร์ในแอป LINE · ทำรูปเป็นไฟล์ PNG แล้วเปิดแผ่นแชร์ของเครื่องเมื่อเครื่องแชร์ไฟล์ได้ (iPhone เลือก บันทึกภาพ ลงรูปได้)
+  //   · เครื่องไม่ยอมเปิดแผ่นแชร์ (เช่น จังหวะกดหมดระหว่างทำรูป) ขึ้นแผ่นรูปพร้อมปุ่มบันทึกรูปให้กดอีกครั้ง · แชร์ไฟล์ไม่ได้ ขึ้นแผ่นรูปพร้อมลิงก์ blob
+  //   ที่มี download และรูปให้กดค้าง · โหลดตัวทำรูปหรือทำรูปไม่ได้ บอกน้องทุกครั้ง · น้องกดยกเลิกแผ่นแชร์ไม่ขึ้นว่าผิด
+  var shot = null; // รูปล่าสุดที่ทำ: { file, url }
+  function shotPng(canvas) {
+    return new Promise(function (ok, bad) {
+      if (!canvas.toBlob) {
+        var bin = atob(canvas.toDataURL('image/png').split(',')[1]);
+        var a = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        ok(new Blob([a], { type: 'image/png' }));
+        return;
+      }
+      canvas.toBlob(function (b) { if (b) ok(b); else bad(new Error('png')); }, 'image/png');
+    });
+  }
+  function shotCanShare(file) {
+    try { return !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { return false; }
+  }
+  /** แผ่นแชร์ของเครื่อง: true = บันทึกแล้วหรือน้องกดยกเลิก · false = เครื่องไม่ยอมเปิด */
+  function shotShare(file) {
+    var p;
+    try { p = navigator.share({ files: [file] }); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).then(function () { return true; }, function (e) { return !!e && e.name === 'AbortError'; });
+  }
+  function shotSheet(name, share) {
+    var say = share ? 'กดปุ่ม "บันทึกรูป" แล้วเลือก "บันทึกภาพ" หรือกดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ"' : HOOKS.noDownload || 'กดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ" หรือกดปุ่มด้านล่าง';
+    openSheet({ title: 'บันทึกรูป', wide: true, body: html`<p class="muted small mt0">${say}</p><img src="${shot.url}" alt="${name}" style="width:100%;border-radius:8px;border:1px solid var(--line)">`,
+      foot: share ? html`<button class="btn primary" data-act="share-image">${icon('download')} บันทึกรูป</button>` : HOOKS.noDownload ? '' : html`<a class="btn primary" href="${shot.url}" download="${name}.png">${icon('download')} ดาวน์โหลด</a>` });
+  }
+  function shareImage() {
+    if (!shot || !shot.file) return;
+    shotShare(shot.file).then(function (done) { if (!done) toast('มือถือนี้เปิดแผ่นบันทึกรูปไม่ได้ กดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ" แทน', 'bad'); });
+  }
   function saveImage(sel, name, btn) {
     var el = $(sel);
     if (!el) return;
     spin(btn, true);
+    var loaded = false;
     loadScript(LIBS.html2canvas).then(function () {
-      return window.html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
-    }).then(function (canvas) {
+      loaded = true;
+      return Promise.resolve(window.html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true })).then(shotPng);
+    }).then(function (blob) {
       spin(btn, false);
-      var url = canvas.toDataURL('image/png');
-      openSheet({ title: 'บันทึกรูป', wide: true, body: html`<p class="muted small mt0">${HOOKS.noDownload || 'กดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ" หรือกดปุ่มด้านล่าง'}</p><img src="${url}" alt="${name}" style="width:100%;border-radius:8px;border:1px solid var(--line)">`,
-        foot: HOOKS.noDownload ? '' : html`<a class="btn primary" href="${url}" download="${name}.png">${icon('download')} ดาวน์โหลด</a>` });
-    }, function (e) { spin(btn, false); toast(e.message || 'บันทึกรูปไม่สำเร็จ', 'bad'); });
+      if (shot) URL.revokeObjectURL(shot.url);
+      var file = null;
+      try { file = new File([blob], name + '.png', { type: 'image/png' }); } catch (e) { file = null; }
+      shot = { file: file, url: URL.createObjectURL(blob) };
+      if (!shotCanShare(file)) { shotSheet(name, false); return; }
+      return shotShare(file).then(function (done) { if (!done) shotSheet(name, true); });
+    }).catch(function () {
+      spin(btn, false);
+      toast(loaded ? 'ทำรูปไม่สำเร็จ ลองกดใหม่อีกครั้ง' : 'โหลดตัวทำรูปไม่ได้ เช็กเน็ตแล้วกดใหม่อีกครั้ง', 'bad');
+    });
   }
 
   // ---- phone clock-in -----------------------------------------------------
@@ -16764,6 +16849,18 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         </div>`;
       })}</div></section>`;
   }
+  /**
+   * k415 (เจ้าของร้าน 7 ธ.ค. 2569 21:48 ครัวขาด 2 คน "ใส่ชื่อแล้วก็สามารถใช้งานได้ทันทีเลย"): ช่องคนใหม่ที่ยังไม่มีคนใช้ไม่ขึ้นที่ไหน
+   * จึงบอกเป็นข้อความว่ารอคนใหม่กี่ตำแหน่ง และคนใหม่เริ่มใช้อย่างไร · ไม่มีปุ่ม (เจ้าของร้าน 22 พ.ย. 2569 11:03 "เอาแบบไม่ต้องมีให้ฉันกดเลย")
+   */
+  function slotNote(list) {
+    if (!list || !list.length) return '';
+    var names = [];
+    list.forEach(function (x) { names = names.concat(x.names || []); });
+    return html`<section class="card pad-lg slot-note"><span class="eyebrow">${icon('team')} รอคนใหม่</span>
+      ${list.map(function (x) { return html`<p style="margin:6px 0 0"><b>${x.dept}รอคนใหม่ ${x.n} ตำแหน่ง</b></p>`; })}
+      <p class="small muted" style="margin:6px 0 0">วันแรกให้น้องเปิดแอป เลือกชื่อ ${names.join(' หรือ ')} ใส่ PIN ของชื่อนั้น (แท็บพนักงาน) ตั้งชื่อตัวเอง แล้วสแกน QR บนจอในร้านลงเวลาได้ทันที · ก่อนมีคนใช้ ชื่อนี้ไม่ขึ้นในลาน อันดับ ทีม และเงินเดือน</p></section>`;
+  }
   /** The owner's screen before its data. */
   function ownerOutline() {
     var err = !S.login && (S.ownerErr || S.bootErr);
@@ -17143,6 +17240,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${meetCard(o.meet, o.talk)}
       ${pinLocksCard(o.pinLocks)}
       ${turnoverCard(o.turnover)}
+      ${slotNote(o.slots)}
       ${feedbackCard(o.feedback)}
       ${tempUp ? tempOwnerCard(o.temp) : ''}
       ${due ? html`<section class="card hero pad-lg"><span class="eyebrow">ต้องจ่าย · เงินเดือน${due.month}${due.payDue ? ' · วันที่ ' + thShort(due.payDue) : ''}</span><div class="big" style="margin-top:6px">${money(due.total)}<small>บาท</small></div>
@@ -18094,7 +18192,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         <li>${icon('spark')}<span>ทั้งเดือนไม่สายเลย<small>ทำงาน 15 วันขึ้นไปในรอบเงินเดือน ไม่สายและไม่ขาด</small></span><b>+${r.onTimeMonth}</b></li>` : ''}
         ${r.rainOnTime ? html`<li>${icon('rain')}<span>มาตรงเวลาวันฝนตก<small>วันที่ฝนตกแถวร้าน หรือพยากรณ์บอกว่าอาจมีฝน ช่วงก่อนเวลาเข้ากะ · ออกจากบ้านเร็วขึ้นสักหน่อย จะได้ไม่ต้องรีบ ขับช้า ๆ นะ · วันที่ได้อนุญาตเข้างานช้าไม่นับ</small></span><b>+${r.rainOnTime}</b></li>` : ''}
         <li>${icon('bulb')}<span>ส่งไอเดีย แจ้งปัญหา หรือถามเรื่องที่ไม่แน่ใจ<small>เรื่องร้านหรือแอปก็ได้ เรื่องเล็กแค่ไหนก็ได้แต้ม แม้ยังไม่ได้ทำ</small></span><b>+${r.sent}</b></li>
-        <li>${icon('approve')}<span>เจ้าของร้านรับไปทำ</span><b>+${r.approved}</b></li>
+        ${r.praise ? html`<li>${icon('heart')}<span>ชมเพื่อน ชมทีม หรือชมแอป<small>เล่าว่าชมเรื่องอะไร</small></span><b>+${r.praise}</b></li>` : ''}
+        <li>${icon('approve')}<span>ร้านรับไปทำ หรือตอบเรื่องที่ส่ง<small>ไอเดีย ปัญหา และคำถาม</small></span><b>+${r.approved}</b></li>
         <li>${icon('spark')}<span>ได้ใช้จริงแล้ว</span><b>+${r.done}</b></li>
         <li>${icon('gift')}<span>ขึ้นระดับใหม่<small>เปิดได้ที่ห้องของฉัน</small></span><b>กล่องฟรี</b></li>
         <li>${icon('team')}<span>ภารกิจทีมประจำสัปดาห์สำเร็จ<small>ทีมได้ดาวถึงเป้าในสัปดาห์ (วันที่ทุกคนที่มาบอกเรื่อง) ทุกคนที่มาทำงานสัปดาห์นั้นได้ · ทุกคนอยู่ทีมเดียวกัน</small></span><b>กล่องฟรี</b></li>
@@ -18116,6 +18215,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
    */
   function lvCheck(l) {
     if (!l || !S.staff || !l.period) return false;
+    // (k443) ระดับที่ถือไว้ตอนเปิดแอปยังรอ lockRelease (แผ่นเปิดอยู่หรือนิ้วยังแตะ) แต่ได้ระดับที่ใหม่กว่ามาแล้ว: ใช้ระดับใหม่แทน
+    //   ระดับเก่าที่ปล่อยทีหลังจะเขียนทับระดับที่ฉลองไปแล้วในเครื่อง แล้วระดับเดิมถูกฉลองซ้ำตอนคำตอบถัดไป
+    if (S.heldLevel && S.heldLevel !== l) S.heldLevel = l;
     var key = 'seoulful.lv.' + S.staff.empId;
     var saw = LS.get(key);
     var crowned = l.crown ? l.period.start : '';
@@ -18125,7 +18227,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var type = l.lv > saw.lv && l.lv > 0 ? 'level' : newCrown ? 'crown' : '';
     if (!type) return false;
     S.lvPending = { type: type, l: l, crownToo: type === 'level' && newCrown };
-    if (!sheetState) setTimeout(function () { var p = S.lvPending; if (p && !sheetState) { S.lvPending = null; showLevelUp(p); } }, 350);
+    if (!sheetState) setTimeout(function lvLater() { var p = S.lvPending; if (!p || sheetState) return; if (handBusy()) { setTimeout(lvLater, 400); return; } S.lvPending = null; showLevelUp(p); }, 350);
     return true;
   }
   function showLevelUp(p) {
@@ -18290,7 +18392,39 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var st = (S.home && S.home.status) || {};
     if (!st.checkedIn && !st.leaveToday && !st.closedToday) return;
     S.welcomeShown = S.staff.empId;
-    setTimeout(function () { if (!sheetState && S.view === 'staff' && S.home && S.home.level && S.home.level.starter) openWelcome(); }, 800);
+    setTimeout(function wcLater() { if (sheetState || S.view !== 'staff' || !S.home || !S.home.level || !S.home.level.starter) return; if (handBusy()) { setTimeout(wcLater, 400); return; } openWelcome(); }, 800);
+  }
+  /**
+   * k431 ป๊อปอัพของใหม่หลังอัปเดต (Api.gs welcomeHome_ news · ห้องตัดสินตามคำเจ้าของร้าน 8 ธ.ค. 2569 01:03
+   * "ขึ้นป๊อปอัพโชว์วิธีการใช้น้องจะได้กลับมาใช้"): ทุกคนคนละครั้ง จำที่หลังบ้านด้วย welcomeSeen ตอนแผ่นขึ้น
+   * · ยังไม่ได้ลงเวลาไม่เปิดเองเหมือนของขวัญต้อนรับ (ไม่บังการ์ดลงเวลา) · มีแผ่นอื่นเปิดอยู่ รอจนปิด · ปิดได้ ปุ่มลองเลยเปิดขอบคุณเพื่อน
+   */
+  function newsCheck() {
+    var w = S.home && S.home.welcome;
+    if (!w || w.news !== 'thx2' || !S.staff || S.newsShown === S.staff.empId) return;
+    var st = (S.home && S.home.status) || {};
+    if (!st.checkedIn && !st.leaveToday && !st.closedToday && !st.dayOffToday) return;
+    S.newsShown = S.staff.empId;
+    var tries = 0;
+    setTimeout(function newsLater() {
+      if (S.view !== 'staff' || !S.home || !S.home.welcome || S.home.welcome.news !== 'thx2') return;
+      // (ของขวัญต้อนรับ ระดับใหม่ หรือแผ่นที่น้องเปิดเอง: รอปิดก่อน ไม่ทับ · รอนานเกินไม่เปิด จำว่ายังไม่เห็น ครั้งหน้าขึ้นใหม่)
+      if (sheetState || handBusy()) { if (++tries < 90) setTimeout(newsLater, sheetState ? 1000 : 400); else S.newsShown = ''; return; }
+      openThanksNews();
+    }, 1200);
+  }
+  function openThanksNews() {
+    if (!S.staff || S.view !== 'staff') return;
+    call('welcomeSeen', { k: 'thx2' }, staffAuth()).then(function (d) { if (S.home && d && d.welcome) S.home.welcome = d.welcome; }, function () {});
+    openSheet({ title: 'ขอบคุณเพื่อนแบบใหม่', body: html`<div class="thx-new">
+        <p class="thx-new-lead">ขอบคุณเพื่อนได้ใน 3 แตะ ไม่ต้องพิมพ์</p>
+        <ol class="thx-steps">
+          <li><span class="thx-step-ico">${icon('team')}</span><span><b>แตะรูปเพื่อน</b><small>คนที่อยากขอบคุณ</small></span></li>
+          <li><span class="thx-step-ico">🙌</span><span><b>แตะเรื่องที่เพื่อนช่วย</b><small>ช่วยงาน ช่วยสอน ช่วยเก็บช่วยล้าง หรือขอบคุณนะ</small></span></li>
+          <li><span class="thx-step-ico">${icon('heart')}</span><span><b>กดส่ง</b><small>เพื่อนได้รับทันที อยากพิมพ์เพิ่มก็ได้</small></span></li>
+        </ol>
+        <p class="small muted center" style="margin:12px 0 0">อยู่ที่แท็บเพื่อน การ์ดขอบคุณเพื่อน</p></div>`,
+      foot: html`<button class="btn" data-act="sheet-close">ไว้ก่อน</button><button class="btn primary" data-act="thx-open">${icon('heart')} ลองเลย</button>` });
   }
   function openWelcome() {
     var st = S.home && S.home.level && S.home.level.starter;
@@ -19447,6 +19581,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var was = mineOnly(plaza);
     plaza = { data: was && was.data, pos: (was && was.pos) || {}, sel: '', timers: [], viewer: staffId() };
     openSheet({ title: 'ลานโซลฟูล์', sound: true, wide: true, body: plaza.data ? plazaBody() : html`<div id="plaza" aria-busy="true"><div class="skel" style="height:420px"></div><div class="skel" style="height:120px;margin-top:12px"></div></div>`, foot: plazaFoot(), onClose: plazaStop });
+    document.body.classList.add('pz-behind'); // k414 หน้าข้างหลังลานพักแอนิเมชัน (CSS body.pz-behind)
     plazaLoad(true);
     if (plaza.data) plazaStart();
   }
@@ -24086,11 +24221,12 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     questCheck(l);
     playsCheck(l);
     welcomeCheck(l);
+    newsCheck();
   }
   function lockRelease() {
     if (S.peek) return; // (k187) ดูหน้าจอน้อง: ไม่มีแผ่นที่ขึ้นเอง (ระดับ ภารกิจ ต้อนรับ) ซึ่งจดว่าน้องเห็นแล้ว
     if (S.heldLevel === undefined || S.view !== 'staff' || !S.home || pushGate()) return;
-    if (sheetState) { if (!S.heldWait) S.heldWait = setTimeout(function () { S.heldWait = 0; lockRelease(); }, 1000); return; }
+    if (sheetState || handBusy()) { if (!S.heldWait) S.heldWait = setTimeout(function () { S.heldWait = 0; lockRelease(); }, sheetState ? 1000 : 400); return; }
     sheetChecks();
   }
   /**
@@ -27308,10 +27444,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   }
   /** The points for an idea as the rules have them now (Levels.gs LEVEL_POINTS). */
   function fbPointsText(praise) {
-    var r = (S.home && S.home.level && S.home.level.rules) || { sent: 1, approved: 2, done: 3 };
+    var r = (S.home && S.home.level && S.home.level.rules) || { sent: 2, praise: 1, approved: 2, done: 3 };
     // k377 คำชมไม่ใช่เรื่องที่ร้านรับไปทำหรือนำไปใช้ ได้แต้มตอนส่งอย่างเดียว (แต้มรับไปทำ/ใช้จริงเป็นของไอเดีย ปัญหา คำถาม)
-    if (praise) return 'ส่งแล้วได้ ' + r.sent + ' แต้ม';
-    return 'ส่งแล้วได้ ' + r.sent + ' แต้ม · เจ้าของร้านรับไปทำ +' + r.approved + ' · ได้ใช้จริง +' + r.done;
+    if (praise) return 'ส่งแล้วได้ ' + (r.praise || r.sent) + ' แต้ม';
+    return 'ส่งแล้วได้ ' + r.sent + ' แต้ม · ร้านรับไปทำหรือตอบ +' + r.approved + ' · ได้ใช้จริง +' + r.done;
   }
   function feedbackFormBody() {
     var bug = fb.kind === 'bug';
@@ -28033,6 +28169,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     },
     'print': function () { window.print(); },
     'save-image': function (el) { saveImage(el.dataset.target, el.dataset.name, el); },
+    'share-image': function () { shareImage(); },
 
     // kiosk
     'k-pick': function (el) { var seal = sealAt(el); S.k.emp = el.dataset.id; S.k.pin = ''; S.k.err = ''; S.k.step = 'pin'; kioskTouch(); render(); flyFrom(seal, $('.pin-wrap .av')); },
@@ -29359,9 +29496,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     },
     'dl-again-send': function (el) { sendDailyAgain(el); },
     'thx-open': function (el) { openThanks(el.dataset.id); },
-    'thx-to': function (el) { if (!thx) return; thx.to = el.dataset.id; thanksRedraw(); },
-    'thx-kind': function (el) { if (!thx) return; thx.kind = el.dataset.kind; thanksRedraw(); },
-    'thx-word': function (el) { if (!thx) return; var w = (thxOf().words || {})[el.dataset.kind] || []; var t = w[+el.dataset.i]; if (!t) return; thx.kind = el.dataset.kind; thx.text = t; thanksRedraw(); },
+    // (k431 แตะเพื่อนแล้วยังไม่ได้แตะเรื่อง: เลื่อนให้เห็นปุ่มเรื่องที่เพื่อนช่วย ขั้นถัดไปอยู่ตรงหน้า)
+    'thx-to': function (el) { if (!thx) return; thx.to = el.dataset.id; thanksRedraw(); var k = !thx.kind && $('#sheet-root .thx-kinds'); if (k && k.scrollIntoView) k.scrollIntoView({ block: 'nearest' }); },
+    'thx-kind': function (el) { if (!thx) return; if (thx.kind !== el.dataset.kind && thxIsWord(thx.kind, thx.text)) thx.text = ''; thx.kind = el.dataset.kind; thanksRedraw(); },
+    // (k431 แตะคำที่เลือกอยู่อีกครั้ง = เอาคำออก ส่งแบบไม่มีคำได้)
+    'thx-word': function (el) { if (!thx) return; var w = (thxOf().words || {})[el.dataset.kind] || []; var t = w[+el.dataset.i]; if (!t) return; thx.kind = el.dataset.kind; thx.text = thx.text === t ? '' : t; thanksRedraw(); },
     'thx-send': function (el) { sendThanks(el); },
     'thx-mine': function () { openThanksMine(); },
     'calm-toggle': function (el) { askCalm(el); },
