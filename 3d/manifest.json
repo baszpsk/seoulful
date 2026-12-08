@@ -401,10 +401,21 @@
     "f": 59,
     "m": 59
    }
+  },
+  "k-furboots": {
+   "tint": [
+    "#a47148",
+    "#6b4420",
+    "#ffffff"
+   ],
+   "kb": {
+    "f": 51,
+    "m": 51
+   }
   }
  },
  "credits": {},
- "v": "f7a0086e",
+ "v": "7636650c",
  "props": [
   "a-balloon",
   "a-boba",
@@ -412,6 +423,7 @@
   "a-fan",
   "a-flower",
   "a-goguma",
+  "a-hotteok",
   "a-icecream",
   "a-krathong",
   "a-pinwheel",
@@ -433,6 +445,7 @@
   "h-cap",
   "h-cat",
   "h-chef",
+  "h-earmuff",
   "h-flowers",
   "h-halo",
   "h-horns",
@@ -504,6 +517,7 @@
   "p-panda": 47,
   "p-dragon": 52,
   "p-reindeer": 56,
+  "p-polar": 50,
   "d-plant": 43,
   "d-books": 17,
   "d-frame": 22,
@@ -520,6 +534,8 @@
   "d-xmastree": 39,
   "d-fireworks": 22,
   "d-lanna": 29,
-  "d-kimchi": 45
+  "d-kimchi": 45,
+  "d-cocoa": 103,
+  "d-snowman": 31
  }
 }
