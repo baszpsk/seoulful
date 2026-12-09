@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.67","page":"owner","e3":"0c0853a0","edge":true,"test":true,"store":"test.","build":"ea4b4f8b05f2"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.68","page":"owner","e3":"0c0853a0","edge":true,"test":true,"store":"test.","build":"a19a32744317"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·เจ้าของ">
@@ -1021,7 +1021,9 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .od-q .od-q-row { padding: 12px 0; border-top: 1px solid var(--line); }
 .od-q .card-h + .od-q-row, .od-q p + .od-q-row, .od-q .btn + .od-q-row { border-top: 0; }
 .od-keep { display: flex; flex-wrap: wrap; gap: 6px; }
-.od-sub-row { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.od-sub-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; padding: 6px 0; }
+/* k477 แถวของแทนในแถวรอบสั่งที่แคบ: ชื่อกว้างอย่างน้อย 160 จุด ไม่งั้นปุ่มลงบรรทัดล่าง (เดิมชื่อถูกบีบเหลือคำละบรรทัดบนจอ 390) */
+.od-sub-row > .grow { flex: 1 1 160px; min-width: 0; }
 .od-sub-row .t { font-weight: 500; font-size: 14px; }
 .od-sub-row .s { font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; line-height: 1.45; }
 .od-yn { display: flex; flex-direction: column; gap: 6px; flex: none; }
@@ -1030,6 +1032,16 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .od-yn.two .btn { flex: 1 1 0; white-space: normal; height: auto; min-height: 44px; padding-top: 6px; padding-bottom: 6px; line-height: 1.25; text-align: center; }
 .od-yn.three { flex-direction: row; flex-wrap: wrap; }
 .od-yn.three .btn { flex: 1 1 0; min-width: max-content; white-space: nowrap; }
+/* k477 ของใหม่ใช้ได้ไหม: การ์ดหน้าแรกของคนรับ และคำที่น้องบอกในหน้าเจ้าของร้าน */
+.nw-why { display: flex; flex-wrap: wrap; gap: 6px; }
+.nw-why .btn { flex: 1 1 calc(33% - 6px); min-height: 44px; white-space: nowrap; }
+.nw-other { display: flex; gap: 6px; margin-top: 8px; }
+.nw-other .input { flex: 1 1 auto; min-width: 0; }
+.nw-other .btn { flex: none; min-height: 44px; }
+.nw-row .nw-back { margin-top: 8px; min-height: 40px; }
+.od-vd { font-size: 13px; line-height: 1.4; margin-top: 2px; }
+.od-vd.ok { color: var(--ok); }
+.od-vd.bad { color: var(--bad); }
 .od-cat-item.off { opacity: .5; }
 #odo-items .od-cat-item { border-top: 0; }
 #odo-items .od-cat-item:not([hidden]) ~ .od-cat-item { border-top: 1px solid var(--line); }
@@ -7591,7 +7603,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     swapOffer: { shelf: 'shelf' }, swapTake: { shelf: 'shelf' }, swapCancel: { shelf: 'shelf' }, swapAnswer: { shelf: 'shelf' },
     blockStart: { game: 'blockGame' }, blockSend: { game: 'blockGame' }, blockOff: { game: 'blockGame' },
     meetSum: { home: 'home' }, leadTalk: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
-    orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderParSet: { home: 'home' }, creatorHoursSave: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
+    orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderTry: { home: 'home' }, orderParSet: { home: 'home' }, creatorHoursSave: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
     teamNote: { home: 'home' }, teamLostBack: { home: 'home' }, menuInfo: {},
     fbAskAnswer: { home: 'home' }, staffMeal: { home: 'home' },
   };
@@ -7910,6 +7922,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     },
     feedbackUpload: function (out, data) { out.id = 'TRY' + data.file + '-' + data.part; },
     orderParAnswer: function (out) { out.order = out.home.order; },
+    // k477 ตอบของใหม่ในโหมดลอง: การ์ดหายเหมือนจริง ไม่บันทึก
+    orderTry: function (out, data) {
+      tryHome(out, function (h) { if (h.order && h.order.tries) h.order.tries = h.order.tries.filter(function (t) { return !(t.id === data.id && t.n === data.n); }); });
+      out.order = out.home.order;
+    },
     orderParSet: function (out, data) { tryHome(out, function (h) { ((h.order || {}).parItems || []).forEach(function (i) { if (i.id === data.id) i.par = +data.par; }); }); out.order = out.home.order; },
     orderStaffMeal: function (out) { out.order = out.home.order; },
     leaveCost: function (out) { out.text = 'โหมดลองไม่คิดยอดหัก'; },
@@ -11936,6 +11953,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${approver && h.approver && h.approver.pendingLeaves ? html`<button class="card row" style="width:100%;text-align:left" data-act="tab" data-tab="team">${icon('approve')}<span class="grow"><b>มีคำขอลารออนุมัติ ${h.approver.pendingLeaves} รายการ</b></span>${icon('right')}</button>` : ''}
       ${pushFold()}
       ${orderCard(h.order)}
+      ${nwCard(h.order)}
       ${h.order && h.order.staffMeal ? mealCard(h.order.staffMeal, false) : ''}
       ${parDue(h.order) ? parCard(h.order) : ''}
       ${clockedFold()}
@@ -13025,6 +13043,49 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <p class="small" style="margin:4px 0 8px">PAR ${odNum(a.par)} → <b>${odNum(a.to)}</b> ${a.unit} · ${a.kind === 'down' ? 'ของเหลือเยอะ: ' : ''}${a.why}</p>
       <div class="od-yn two"><button class="btn sm" data-act="${act}-no" data-id="${a.id}">คง ${odNum(a.par)}</button><button class="btn sm" data-act="${act}-ok" data-id="${a.id}">${up ? 'เพิ่ม' : 'ลด'}เป็น ${odNum(a.to)}</button></div></div>`;
   }
+  // ---- k477 ของใหม่ที่คุณรับ (เจ้าของร้าน 7 ธ.ค. 2569 23:49 · 8 ธ.ค. 00:35): ลองใช้แล้วบอกว่าใช้ได้ไหม แตะเดียว · ใช้ไม่ได้
+  //   เลือกเหตุแตะเดียว (อื่น ๆ พิมพ์สั้นได้) · ค้างบนหน้าแรกจนตอบ ไม่มีปุ่มไว้ก่อน · หลังบ้าน Order.gs orderTryAsks_ apiOrderTry_ ----
+  var NW_WHY = [['quality', 'คุณภาพ'], ['size', 'ขนาด'], ['taste', 'รสหรือกลิ่น'], ['hard', 'ใช้ยาก'], ['other', 'อื่น ๆ']];
+  var nwNo = {}; // {"<รอบ>#<ลำดับ>": 'pick' เลือกเหตุ | 'other' พิมพ์เอง}
+  function nwCard(o) {
+    var list = (o && o.tries) || [];
+    if (!list.length) return '';
+    return html`<section class="card od-q nw-card" id="nw-card"><div class="card-h"><span class="eyebrow">ของใหม่ · ลองใช้แล้วบอกหน่อย</span></div>
+      <p class="small muted" style="margin:0">ของที่สั่งครั้งแรกหรือของแทน คำตอบช่วยเลือกของที่สั่งครั้งหน้า</p>
+      ${list.map(nwRow)}</section>`;
+  }
+  function nwRow(t) {
+    var k = t.id + '#' + t.n, st = nwNo[k];
+    var sub = (t.pname && t.pname !== t.name ? t.pname + ' · ' : '') + t.store;
+    if (!st) {
+      return html`<div class="od-q-row nw-row"><b>${t.name}</b><p class="small" style="margin:2px 0 8px">${sub}</p>
+        <div class="od-yn two"><button type="button" class="btn sm" data-act="nw-no" data-k="${k}">ใช้ไม่ได้</button><button type="button" class="btn sm" data-act="nw-ok" data-k="${k}">${icon('check')} ใช้ได้</button></div></div>`;
+    }
+    return html`<div class="od-q-row nw-row"><b>${t.name}</b><p class="small" style="margin:2px 0 8px">${sub} · ใช้ไม่ได้เพราะ</p>
+      <div class="nw-why">${NW_WHY.map(function (w) { return html`<button type="button" class="btn sm" data-act="nw-why" data-k="${k}" data-why="${w[0]}" aria-pressed="${st === 'other' && w[0] === 'other' ? 'true' : 'false'}">${w[1]}</button>`; })}</div>
+      ${st === 'other' ? html`<div class="nw-other"><input class="input" data-nw="note" data-k="${k}" maxlength="80" placeholder="บอกสั้น ๆ เช่น แตกง่าย" autocomplete="off" aria-label="ใช้ไม่ได้เพราะอะไร"><button type="button" class="btn sm primary" data-act="nw-send" data-k="${k}">ส่ง</button></div>` : ''}
+      <button type="button" class="btn ghost sm nw-back" data-act="nw-back" data-k="${k}">${icon('left')} กลับ</button></div>`;
+  }
+  function nwOf(k) {
+    return ((S.home && S.home.order && S.home.order.tries) || []).filter(function (t) { return t.id + '#' + t.n === k; })[0];
+  }
+  function nwSend(el, ok, why, note) {
+    var k = el.dataset.k, t = nwOf(k);
+    if (!t) return;
+    run(el, call('orderTry', { id: t.id, n: t.n, itemId: t.itemId, ok: ok, why: why || '', note: note || '' }, staffAuth()), ok ? 'ขอบคุณ เจ้าของร้านเห็นแล้ว' : 'ขอบคุณ เจ้าของร้านเห็นแล้วว่าใช้ไม่ได้').then(function (r) {
+      delete nwNo[k];
+      if (S.home && r && r.order !== undefined) S.home.order = r.order;
+      softRender();
+    }, function () {});
+  }
+  // k477 คำที่น้องบอกของใหม่ (หน้าเจ้าของร้าน ดูอย่างเดียว): น้องบอก: ใช้ได้ · 9 ธ.ค. หรือ น้องบอก: ใช้ไม่ได้: คุณภาพ · 9 ธ.ค.
+  //   full: ใส่ชื่อตัวที่ซื้อ (ข้างชื่อของ ของหนึ่งมีหลายตัว) · ข้อมูลจากหลังบ้าน (orderTryVerdicts_)
+  function odVerdictLine(v, full) {
+    if (!v) return '';
+    var t = 'น้องบอก: ' + (v.ok ? 'ใช้ได้' : 'ใช้ไม่ได้: ' + v.why) + (full && v.pname ? ' (' + v.pname + ')' : '') + (v.at ? ' · ' + thShort(v.at) : '');
+    return html`<div class="od-vd ${v.ok ? 'ok' : 'bad'}">${t}</div>`;
+  }
+  function odoVerdictOf(itemId) { return ((odo.v && odo.v.verdicts) || {})[itemId] || null; }
   // -- the staff's food: the owner or the kitchen's keeper says whether the list is right (once)
   var meal = null; // { items, keep: {id: true}, add, owner }
   function mealCard(ask, owner) {
@@ -13653,7 +13714,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function odoWaitItem(l, store) {
     var who = l.lines ? l.lines.map(function (x) { return x.by + ' ' + odNum(x.qty) + ' ' + l.unit; }).join(' · ') : (l.who || []).join(', ');
     return html`<div class="item od-wait"><div class="grow"><div class="t">${l.name}</div>
-      <div class="s">น้องขอ ${odNum(l.need)} ${l.unit}${who ? ' · ' + who : ''}</div>
+      <div class="s">น้องขอ ${odNum(l.need)} ${l.unit}${who ? ' · ' + who : ''}</div>${odVerdictLine(odoVerdictOf(l.itemId), true)}
       ${odoStaleDays(l.since, odoNow()) ? html`<span class="pill warn">${icon('clock')} รอสั่งมา ${odoStaleDays(l.since, odoNow())} วันแล้ว</span>` : ''}</div>
       <div class="r"><div class="amt">${money(l.cost)}</div><div class="s">${store}</div></div></div>`;
   }
@@ -13704,7 +13765,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
           var bits = [];
           if (it.best) bits.push('ถูกสุดล่าสุด ' + it.best.store + ' ' + money(it.best.price) + ' บาท' + (it.best.unit ? '/' + it.best.unit : ''));
           if (nOk) bits.push('ใช้แทนได้ ' + nOk + ' อย่าง');
-          return html`<div class="item">${odPic(it.best && it.best.img ? it.best.img : odoImgOf(it), it.name)}<div class="grow"><div class="t"><button type="button" class="od-name" data-act="odo-look-item" data-id="${it.id}">${it.name}</button></div>${bits.length ? html`<div class="s">${bits.join(' · ')}</div>` : ''}</div></div>`;
+          return html`<div class="item">${odPic(it.best && it.best.img ? it.best.img : odoImgOf(it), it.name)}<div class="grow"><div class="t"><button type="button" class="od-name" data-act="odo-look-item" data-id="${it.id}">${it.name}</button></div>${bits.length ? html`<div class="s">${bits.join(' · ')}</div>` : ''}${odVerdictLine(it.verdict, true)}</div></div>`;
         })}</div></section>`;
       })}
     </div>`;
@@ -13723,7 +13784,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (!it) return html`<div id="odo-look">${back}<p class="small muted">ไม่พบของนี้แล้ว</p></div>`;
     var ps = it.products.slice().sort(function (a, b) { return OD_PST_AT[a.status] - OD_PST_AT[b.status]; });
     return html`<div id="odo-look" class="stack">${back}
-      <h3 class="od-pick-h" style="margin:0">${it.name}</h3>
+      <h3 class="od-pick-h" style="margin:0">${it.name}</h3>${it.verdict ? odVerdictLine(it.verdict, true) : ''}
       ${it.best ? odoBest(it) : html`<p class="small muted" style="margin:0">ยังไม่มีข้อมูลตัวที่ถูกสุดที่สั่งล่าสุด</p>`}
       ${odoSubs(it) || html`<p class="small muted" style="margin:0">ยังไม่มีของที่บอกว่าใช้แทนได้</p>`}
       ${ps.length ? html`<section class="card flush"><div class="card-h" style="padding:14px 16px 0"><span class="eyebrow">สินค้าในเว็บ</span></div>${ps.map(function (p) { return odoLookRow(it, p); })}</section>` : ''}
@@ -13820,7 +13881,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       : was ? html`<span class="rc-say ${open ? 'bad' : ''}">${rcSay(was, x)}<small>${open ? 'รอร้านค้า' : RC_FIXES[was.fix]}</small></span>`
       : html`<span class="rc-say">${rcQty(x, x.q)}</span>`;
     return html`<div class="rc-row ${st ? 'on' : ''}" id="rc-${n}">
-      <button type="button" class="rc-top" data-act="rc-tap" data-n="${n}" aria-expanded="${st ? 'true' : 'false'}"><span class="rc-ck ${st || open ? 'bad' : ''}">${icon(st || open ? 'alert' : 'check')}</span><span class="grow"><b>${x.name}</b>${x.pname ? html`<small>${x.pname}</small>` : ''}</span>${say}</button>
+      <button type="button" class="rc-top" data-act="rc-tap" data-n="${n}" aria-expanded="${st ? 'true' : 'false'}"><span class="rc-ck ${st || open ? 'bad' : ''}">${icon(st || open ? 'alert' : 'check')}</span><span class="grow"><b>${x.name}</b>${x.pname || x.nw ? html`<small>${x.nw ? 'ของใหม่' + (x.pname ? ' · ' : '') : ''}${x.pname || ''}</small>` : ''}</span>${say}</button>
       ${st ? rcMore(x, n, st) : ''}</div>`;
   }
   /** How it was not right, how many of it are, and (wrong or spoilt) a word on it. */
@@ -14519,7 +14580,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if ((l.meals || []).some(function (m) { return m.over; })) notes.push(html`<span class="pill warn">${icon('alert')} เยอะกว่าที่เมนูใช้</span>`);
     return html`<div class="item od-line"><div class="grow">
         <div class="t"><button type="button" class="od-name" data-act="odo-item" data-id="${l.itemId}">${l.name}</button></div>
-        <div class="s">${l.pname}</div>
+        <div class="s">${l.pname}</div>${odVerdictLine(odoVerdictOf(l.itemId), true)}
         <div class="s">${odoQtyPrice(l.q, l.per, l.unit, l.unitPrice)} · ต้องการ ${odNum(l.need)} ${l.unit}${l.lines ? '' : ' · ' + l.who.join(', ')}</div>
         ${odoStaleDays(l.since, odoNow()) ? html`<span class="pill warn">${icon('clock')} รอสั่งมา ${odoStaleDays(l.since, odoNow())} วันแล้ว</span>` : ''}${odoLineChips(l)}
         ${(l.meals || []).length ? html`<div class="s">${l.meals.map(function (m) { return 'ทำ' + m.menu + ' ' + (m.people || '-') + ' คน' + (m.enough != null ? ' (พอ ' + odNum(m.enough) + ' ' + l.unit + ')' : '') + ' · ' + m.by; }).join(' · ')}</div>` : ''}
@@ -14788,7 +14849,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function odoCmpRow(r, unit) {
     var diff = odoCmpDiff(r, unit);
     return html`<div class="od-pick-row od-cmp ${r.kind === 'orig' ? 'orig' : ''}">${odPic(r.img, r.name, 'lg')}<div class="grow">
-      <div class="t"><span class="od-nm">${r.name}</span> <span class="pill ${r.kind === 'orig' ? '' : 'ok'}">${OD_CMP_KIND[r.kind] || ''}</span></div>
+      <div class="t"><span class="od-nm">${r.name}</span> <span class="pill ${r.kind === 'orig' ? '' : r.cheap ? 'gold' : 'ok'}">${r.cheap ? 'ใช้แทนได้ ถูกกว่า' : OD_CMP_KIND[r.kind] || ''}</span></div>
+      ${r.verdict ? odVerdictLine(r.verdict) : ''}
       ${r.brand ? html`<div class="s">ยี่ห้อ ${r.brand}</div>` : ''}
       ${r.best != null ? html`<div class="s"><b>ถูกสุด ${r.bestStore} ${unit}ละ ${money(r.best)} บาท${r.soldOut ? ' (ของหมด)' : ''}</b>${diff ? ' · ' + diff : ''}</div>` : html`<div class="s muted">ยังไม่มีราคาต่อ${unit}ที่เทียบได้</div>`}
       <div class="od-cmp-sts">${r.stores.map(function (s) { return odoCmpStore(r, s); })}</div>
@@ -14881,7 +14943,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       if (odLife(it)) ps.push(odLife(it));
       if (it.max) ps.push('สั่งครั้งละไม่เกิน ' + odNum(it.max) + ' ' + it.unit);
       var sp = odoShopee(it);
-      return html`<div class="item od-cat-item ${it.active ? '' : 'off'}" data-id="${it.id}" ${odoHit(it) ? '' : raw('hidden')}>${odPic(odoImgOf(it), it.name)}<div class="grow"><div class="t"><button type="button" class="od-name" data-act="odo-item" data-id="${it.id}">${it.name}</button></div><div class="s">${ps.join(' · ')}</div>${odoUsualBuy(it)}
+      return html`<div class="item od-cat-item ${it.active ? '' : 'off'}" data-id="${it.id}" ${odoHit(it) ? '' : raw('hidden')}>${odPic(odoImgOf(it), it.name)}<div class="grow"><div class="t"><button type="button" class="od-name" data-act="odo-item" data-id="${it.id}">${it.name}</button></div><div class="s">${ps.join(' · ')}</div>${odVerdictLine(it.verdict, true)}${odoUsualBuy(it)}
         ${sp ? html`<div class="s od-sp">Shopee: <a href="${sp.link}" target="_blank" rel="noopener">${sp.name}</a> · ${sp.per !== 1 ? 'แพ็คละ' : it.unit + 'ละ'} ${money(sp.price, true)} บาท จ่ายจริง${sp.per !== 1 ? ' (= ' + odNum(sp.per) + ' ' + it.unit + ')' : ''} · Claude เทียบ ${sp.checkedAt ? thShort(ymdOf(new Date(sp.checkedAt))) : '-'}${sp.expired ? html` · <span style="color:var(--warn)">เกิน ${odo.cat.shopeeDays || 35} วัน แอปไม่ใช้</span>` : ''}${it.keeps ? '' : ' · ไม่ใช่ของเก็บได้นาน แอปไม่ใช้'} <button class="od-plain" data-act="odo-shopee-off" data-id="${it.id}">เลิกใช้</button></div>` : ''}
         <div class="od-par">${it.staff ? '' : html`<span class="small muted">PAR</span><span class="stepper"><button type="button" data-act="odo-par" data-id="${it.id}" data-d="-1" aria-label="ลด PAR">−</button><b>${it.par != null ? odNum(it.par) : '–'}</b><button type="button" data-act="odo-par" data-id="${it.id}" data-d="1" aria-label="เพิ่ม PAR">+</button></span><span class="small muted">${it.unit}</span>`}
           ${count}
@@ -28608,6 +28670,21 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       setSheetBody(odReviewBody());
     },
     'par-ok': function (el) { parAnswer(el, true); },
+    'nw-ok': function (el) { nwSend(el, true); },
+    'nw-no': function (el) { nwNo[el.dataset.k] = 'pick'; softRender(); },
+    'nw-back': function (el) { delete nwNo[el.dataset.k]; softRender(); },
+    'nw-why': function (el) {
+      var k = el.dataset.k;
+      if (el.dataset.why !== 'other') { nwSend(el, false, el.dataset.why); return; }
+      nwNo[k] = 'other';
+      softRender();
+      var box = $('#nw-card [data-nw="note"]');
+      if (box) box.focus();
+    },
+    'nw-send': function (el) {
+      var box = $('#nw-card [data-nw="note"]');
+      nwSend(el, false, 'other', box ? box.value : '');
+    },
     'par-edit': function () { parEditOpen(); },
     'par-no': function (el) { parAnswer(el, false); },
     'odo-par-ok': function (el) { run(el, call('orderParAnswer', { id: el.dataset.id, ok: true }, ownerAuth()), 'ปรับ PAR แล้ว').then(odoSet, function () {}); },
@@ -28727,7 +28804,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       var a = S.odArr;
       if (!a) return;
       run(el, call('orderArrive', { id: a.id, n: a.n, itemId: a.itemId, got: a.q }, staffAuth())).then(function (r) {
-        S.od = r.list; S.odArr = null; closeSheet(); render(); toast('บันทึกแล้ว เจ้าของร้านเห็นแล้ว', 'ok');
+        S.od = r.list; S.odArr = null; closeSheet(); render(); toast('บันทึกแล้ว เจ้าของร้านเห็นแล้ว' + (a.x.nw ? ' · ของใหม่ ลองใช้แล้วบอกที่หน้าแรก' : ''), 'ok');
+        if (a.x.nw) loadHome(true, true);
       }, function () {});
     },
     // k209 เจ้าของร้านตัดสินของที่เลยกำหนดทีละอย่าง: สั่งใหม่ รอต่อ (ใส่วันที่ร้านค้าบอก) ยกเลิก
@@ -28823,7 +28901,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         S.od = r.list;
         closeSheet();
         render();
-        toast(issues.length ? 'บันทึกแล้ว เจ้าของร้านเห็นของที่มีปัญหาแล้ว' : 'บันทึกแล้ว ขอบคุณที่รับของ', 'ok');
+        // k477 ของใหม่ในรอบนี้: การ์ดถามขึ้นที่หน้าแรกของคนรับ
+        var nw = (r0.b.items || []).some(function (x) { return x.nw; });
+        toast((issues.length ? 'บันทึกแล้ว เจ้าของร้านเห็นของที่มีปัญหาแล้ว' : 'บันทึกแล้ว ขอบคุณที่รับของ') + (nw ? ' · ของใหม่ ลองใช้แล้วบอกที่หน้าแรก' : ''), 'ok');
+        if (nw) loadHome(true, true);
       }, function () {
         // (someone else received it meanwhile: the page as it is now, under the sheet)
         if (r0.owner) loadOrderOwner(); else loadOrderList();
