@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.70","page":"owner","e3":"0c0853a0","edge":true,"test":true,"store":"test.","build":"b07bde0ada56"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful-test.seeds-to-success9.workers.dev/exec","version":"2.14.71","page":"owner","e3":"0c0853a0","edge":true,"test":true,"store":"test.","build":"ffd43f752bbd"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="ทดลอง·เจ้าของ">
@@ -8847,6 +8847,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (kind !== 'more') {
       USE.seen = {};
       if (USE.go) { useEv('n', USE.go); USE.go = ''; }
+      // (k521) ครั้งก่อนแอปหายไปขณะอยู่บนจอ ไม่ได้พับ (ค้างจนปิดแอป หรือเบราว์เซอร์พัง) · รอยเกิน 12 ชม. ไม่นับ
+      var b = useBeatWas;
+      useBeatWas = null;
+      if (b && +b.t > Date.now() - 43200000) useEv('g', +b.up || 0, String(b.p || '').slice(0, 80), new Date(+b.t).getHours());
     }
   }
   function useEv(k) {
@@ -9027,6 +9031,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // ตัวจับเวลาหรือเฟรมมาช้าเกิน 1 วิ ขณะแอปอยู่บนจอ = หน้าค้าง จด j นานกี่ ms กับชื่อหน้า · ไม่เกิน 20 ครั้งต่อวันต่อเครื่อง (แบบข้อผิดพลาดของหน้า)
   // แอปอยู่เบื้องหลังหยุดจับ เริ่มนับใหม่เมื่อกลับมา · ห่างเกิน 20 วิ = เครื่องพักแอป ไม่นับ
   var USE_JANK_DAY = 'seoulful.usejank', USE_JANK_MAX = 20, USE_JANK_EVERY = 500, useJankT = 0, useJankAt = 0, useCapMem = {};
+  // k521 แอปค้างกะเย็น (#227): ค้างจนน้องพับแอปก่อนหาย ตัวจับเวลาไม่ได้ทำงานอีก จึงจดตอนแอปถูกพับ (ช่องท้าย 'ออก')
+  //   ค้างจนปิดแอปหรือเบราว์เซอร์พัง ไม่มีจังหวะพับเลย: ขณะอยู่บนจอเขียนรอยในเครื่องทุก 5 วิ พับแอปตามปกติลบรอย
+  //   เปิดครั้งหน้าเจอรอย = แอปหายไปขณะอยู่บนจอ จด g (นาทีที่เปิดมา หน้า ชั่วโมง) · j บอกนาทีที่หน้านี้เปิดมาแล้วด้วย
+  var USE_BEAT = 'seoulful.usebeat', USE_BEAT_EVERY = 5000, USE_BORN = Date.now(), useBeatAt = 0, useBeatWas = null;
+  try { useBeatWas = LS.get(USE_BEAT); } catch (e) { useBeatWas = null; }
   function useCapDay(key, max) {
     var day = new Date().toISOString().slice(0, 10);
     var c = useCapMem[key] && useCapMem[key].d === day ? useCapMem[key] : null;
@@ -9041,15 +9050,18 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     try { LS.set(key, c); } catch (e) { /* นับในหน่วยความจำต่อ */ }
     return true;
   }
-  function useJank(ms) {
-    if (!USE.cur || ms < 1000 || ms > 20000 || !useCapDay(USE_JANK_DAY, USE_JANK_MAX)) return;
-    useEv('j', Math.round(ms), String(USE.page || '').slice(0, 80));
+  function useJank(ms, left) {
+    if (!USE.cur || ms < 1000 || ms > (left ? 300000 : 20000) || !useCapDay(USE_JANK_DAY, USE_JANK_MAX)) return;
+    var e = ['j', Math.round(ms), String(USE.page || '').slice(0, 80), Math.round((Date.now() - USE_BORN) / 60000)];
+    if (left) e.push('ออก');
+    useEv.apply(null, e);
   }
   function useJankTick() {
     var at = performance.now();
     if (document.visibilityState === 'hidden') { useJankAt = 0; return; }
     var late = useJankAt ? at - useJankAt - USE_JANK_EVERY : 0;
     useJankAt = at;
+    if (!useBeatAt || at - useBeatAt >= USE_BEAT_EVERY) { useBeatAt = at || 1; LS.set(USE_BEAT, { t: Date.now(), p: String(USE.page || '').slice(0, 80), up: Math.round((Date.now() - USE_BORN) / 60000) }); }
     if (late >= 1000) { useJank(late); return; }
     requestAnimationFrame(function () {
       var t = performance.now();
@@ -9057,6 +9069,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     });
   }
   function useJankWatch() {
+    // (k521) พับแอปตอนตัวจับเวลายังไม่ได้ทำงาน = ค้างอยู่จนน้องออกจากแอป (แอปยังอยู่บนจอตลอด ไม่ใช่เครื่องพักแอป)
+    if (document.visibilityState === 'hidden' && useJankAt) { var late = performance.now() - useJankAt - USE_JANK_EVERY; if (late >= 1000) useJank(late, true); }
     clearInterval(useJankT);
     useJankAt = 0;
     if (document.visibilityState !== 'hidden' && window.requestAnimationFrame) useJankT = setInterval(useJankTick, USE_JANK_EVERY);
@@ -9180,6 +9194,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   }
   /** The app put away: the stretch goes, now. */
   function useEnd() {
+    // (k521) พับหรือปิดหน้าตามปกติ: ลบรอยว่าอยู่บนจอ
+    useBeatAt = 0;
+    LS.del(USE_BEAT);
     var u = USE.cur;
     if (!u) return;
     USE.cur = null;
@@ -16829,6 +16846,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       return geoFresh().then(function (g) {
         var data = { shift: S.shift, device: deviceId(), qr: q.qr || '', scannedInApp: !!q.inApp, qrPhoto: !!q.fromPhoto, qrReadAt: q.readAt || '', photo: me ? me.photo : q.photo || '', photoAge: me ? me.age : q.age };
         if (g) { data.lat = g.lat; data.lng = g.lng; data.acc = g.acc; }
+        // k525 ไม่มีตำแหน่ง: บอกหลังบ้านว่าเครื่องตอบว่าอะไร (ไม่อนุญาต หาไม่เจอ หมดเวลา) ให้ใบลงเวลาไม่ผ่านของเจ้าของร้านบอกเหตุจริง
+        else if (S.geoErr) data.geoWhy = S.geoErr;
         return clockWatched(clockSend(data), before, q.qr ? 'สแกน QR ใหม่อีกครั้ง' : '');
       });
     }).then(function (res) {
@@ -16870,6 +16889,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       return geoFresh().then(function (g) {
         var data = { shift: S.shift, device: deviceId(), qr: forReview ? '' : me.qr, qrInPhoto: !forReview, review: !!forReview, photo: me.photo, photoAge: me.age };
         if (g) { data.lat = g.lat; data.lng = g.lng; data.acc = g.acc; }
+        // k525 ไม่มีตำแหน่ง: บอกหลังบ้านว่าเครื่องตอบว่าอะไร (ไม่อนุญาต หาไม่เจอ หมดเวลา) ให้ใบลงเวลาไม่ผ่านของเจ้าของร้านบอกเหตุจริง
+        else if (S.geoErr) data.geoWhy = S.geoErr;
         return clockWatched(clockSend(data), before);
       });
     }).then(function (res) {
