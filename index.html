@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.71","page":"","e3":"0c0853a0","edge":true,"build":"b640d4fd9fca"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.72","page":"","e3":"0c0853a0","edge":true,"build":"95dfba5cc66e"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -25664,13 +25664,28 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       } catch (e) { done(); }
     });
   }
-  /** The number on the app's icon on the home screen, where the phone has one. */
+  /**
+   * k625 มือถือของเจ้าของร้าน (เข้าเป็นเจ้าของร้านอยู่ จำเจ้าของร้านไว้ หรือรับแจ้งเตือนของเจ้าของร้าน):
+   * ไอคอนแอปบนหน้าโฮมไม่มีเลข (เจ้าของร้านสั่ง 11 ธ.ค. 2569 เลข 91 เกะกะ) · เลขแดงที่กระดิ่งในแอปคงเดิม
+   */
+  function badgeOff() {
+    try { return !!S.owner || !!LS.get(KEY.owner) || (LS.get(KEY.push) || {}).to === 'OWNER'; } catch (e) { return false; }
+  }
+  /** The number on the app's icon on the home screen, where the phone has one (never on the owner's: k625). */
   function badgeSet(n) {
     try {
+      if (badgeOff()) n = 0;
       if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
       else if (!n && navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
     } catch (e) { /* no badge here */ }
   }
+  /** k625 เปิดแอปหรือกลับมาที่แอป: มือถือของเจ้าของร้านล้างเลขบนไอคอน (เลขที่รุ่นก่อนหรือตัวช่วยรุ่นก่อนตั้งไว้) */
+  function badgeOwnerClear() { if (badgeOff()) badgeSet(0); }
+  try {
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) badgeOwnerClear(); });
+    window.addEventListener('pageshow', badgeOwnerClear);
+    badgeOwnerClear();
+  } catch (e) { /* no badge here */ }
   /** Once, as the app opens: this phone's subscription, and the helper's word when a note comes. */
   function pushInit() {
     if (HOOKS.push || !pushCan()) { PUSH.checked = true; return; }
