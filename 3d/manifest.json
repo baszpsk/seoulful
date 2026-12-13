@@ -415,7 +415,7 @@
   }
  },
  "credits": {},
- "v": "7636650c",
+ "v": "9d30e17f",
  "props": [
   "a-balloon",
   "a-boba",
@@ -536,6 +536,25 @@
   "d-lanna": 29,
   "d-kimchi": 45,
   "d-cocoa": 103,
-  "d-snowman": 31
+  "d-snowman": 31,
+  "kimchi": 37,
+  "tteok": 34,
+  "mandu": 55,
+  "gimbap": 45,
+  "ramyeon": 43,
+  "banana": 55,
+  "bibim": 69,
+  "chicken": 56,
+  "odeng": 48,
+  "corndog": 56,
+  "hoppang": 51,
+  "samgyeop": 35,
+  "king": 48,
+  "notepad": 48,
+  "bell": 53,
+  "lamp": 46,
+  "mega": 60,
+  "magnify": 63,
+  "trophy": 52
  }
 }
