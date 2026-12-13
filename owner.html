@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.74","page":"owner","e3":"f376956d","edge":true,"build":"33f27375356f"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.75","page":"owner","e3":"f376956d","edge":true,"build":"73aa715ac025"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -1227,6 +1227,12 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .rp-own .rp-state { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .rp-own .rp-state b { color: var(--ok); }
 .rp-ways { display: grid; gap: 8px; margin-top: 12px; }
+/* k635 สถานะที่น้องเห็น ตั้งพร้อมคำตอบ (แผ่นตอบน้อง โหมดทำงาน) */
+.rp-pick { margin-top: 12px; }
+.rp-steps { display: flex; gap: 6px; margin-top: 6px; }
+.rp-steps .btn { flex: 1; min-width: 0; }
+.rp-steps .btn[aria-pressed="true"] { background: var(--surface); box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold-ink); font-weight: 700; }
+.rp-pick-h { margin: 6px 0 0; }
 /* k610 ที่ฉันบันทึก: ป้าย +N แต้ม กับปุ่มถังขยะห่างกัน 8 จุด (เดิมชิดกัน) */
 .dl-mine-item .r { display: flex; align-items: center; gap: 8px; }
 .dl-nopts { margin-top: 6px; padding: 6px 10px; border-radius: 10px; background: var(--inset); color: var(--muted); }
@@ -3751,6 +3757,10 @@ html.i3-box-s1-body.i3-box-s1-lid .bx-svg.s1 .bx-body, html.i3-box-s2-body.i3-bo
 .fb-track i.on { box-shadow: 0 0 0 3px var(--gold-soft); }
 .fb-track.done .on { background: var(--ok); }
 .fb-track.done i.on { box-shadow: 0 0 0 3px var(--ok-soft); }
+/* k635 ชื่อขั้นใต้จุด: น้องเห็นทุกขั้นที่เรื่องจะไปถึง ไม่ใช่แค่ขั้นตอนนี้ */
+.fb-track-l { display: flex; justify-content: space-between; max-width: 220px; margin: -1px 0 6px; font-size: 11px; line-height: 1.3; color: var(--muted); }
+.fb-track-l span { white-space: nowrap; }
+.fb-track-l .on { color: var(--gold-ink); font-weight: 600; }
 .fb-state { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--gold-ink); }
 .fb-state svg { width: 15px; height: 15px; }
 .fb-state.done { color: var(--ok); }
@@ -26206,12 +26216,20 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function dlTakenLine(x) {
     if (!x) return '';
     var pts = x.pts > 0 ? html`<span class="pill">+${x.pts} แต้ม</span>` : '';
-    if (x.status === 'fixed') return html`<div class="fb-state done">${icon('check')}แก้แล้ว${pts}</div>`;
-    if (x.status === 'fixing') return html`<div class="fb-state">${icon('tool')}กำลังแก้${pts}</div>`;
-    if (x.status === 'seen') return html`<div class="fb-state">ร้านรับเรื่องแล้ว${pts}</div>`;
+    // k635 ส่งปุ๊บขึ้น ร้านรับเรื่องแล้ว กำลังแก้ไข · ร้านตอบหรือแก้แล้ว = แก้แล้ว · ตั้งกำลังแก้ไว้คงขั้นนั้น · คำชมไม่มีขั้นแก้
+    if (x.topic === 'none') return '';
     if (x.status === 'void') return x.tell ? '' : html`<div class="fb-state wait">ยังไม่ได้แต้ม</div>`;
-    if (x.status !== 'fresh' || x.taken == null) return pts ? html`<div class="fb-state">${pts}</div>` : '';
-    return html`<div class="fb-state">${x.taken ? 'ร้านรับเรื่องแล้ว' : 'ส่งแล้ว'}${pts}</div>`;
+    if (x.topic === 'praise' || x.tell) return html`<div class="fb-state">ร้านรับเรื่องแล้ว ขอบคุณที่บอกนะ${pts}</div>`;
+    if (dlStep(x) === 3) return html`<div class="fb-state done">${icon('check')}แก้แล้ว${pts}</div>`;
+    return html`<div class="fb-state">${x.status === 'fixing' ? icon('tool') : ''}ร้านรับเรื่องแล้ว กำลังแก้ไข${pts}</div>`;
+  }
+  /** k635 (เจ้าของร้าน 12 ธ.ค. 2569 11:49 น้องส่งเรื่องแล้วไม่รู้ว่าร้านทำอะไรต่อ) เรื่องที่ฉันบันทึกถึงไหน 3 จุดแบบเรื่องที่ฉันส่ง:
+   *  ร้านรับเรื่องแล้ว › กำลังแก้ › แก้แล้ว · คำชมไม่มีขั้นแก้ · ยังไม่ได้แต้ม (tell) มีบรรทัดเหตุผลแล้ว · ข้อมูลก่อน k594 (ไม่มี taken) ไม่มีจุด */
+  var DL_STEPS = ['รับเรื่องแล้ว', 'กำลังแก้ไข', 'แก้แล้ว'];
+  function dlStep(x) { return x.status === 'fixed' || (x.status !== 'fixing' && x.reply) ? 3 : 2; }
+  function dlTrack(x) {
+    if (!x || x.topic === 'praise' || x.topic === 'none' || x.tell || x.status === 'void') return '';
+    return fbTrack({ status: dlStep(x) === 3 ? 'done' : 'approved' }, DL_STEPS);
   }
   /** A thing's name: its topic, and what it was about. */
   function dlThingName(t) { var what = t.menu || String(t.detail || '').slice(0, 40); return (DL_SHORT[t.topic] || t.topic) + (what ? ' · ' + what : ''); }
@@ -26249,7 +26267,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       // k185 เรื่องที่ยังไม่ได้แต้ม: บรรทัดนุ่ม ๆ บอกเหตุผล (x.tell มาเฉพาะเรื่องของตัวเอง) ปุ่มและป้ายสถานะเหมือนเรื่องปกติ ไม่มีสีแดง (แทน k181 ที่ไม่บอกเลย)
       // k610 หัวข้อ เรื่องอื่น ไม่บอกว่าเรื่องอะไร: ข้อความที่น้องเล่าเป็นหัวข้อแทน (บรรทัดล่างเหลือวันเวลา) · วันเวลาไม่แตกบรรทัด · เลขติดหน่วย (1 คน)
       var own = x.topic === 'other' && !x.menu && x.detail;
-      return html`<div class="item dl-mine-item">${icon(DL_ICON[x.topic] || 'chat')}<div class="grow"><div class="t">${x.again ? 'เจออีก · ' : ''}${own ? thGlue(x.detail) : dlTopic(x.topic)[1] + (x.menu ? ' · ' + x.menu : '')}</div><div class="s">${x.detail && !own ? thGlue(x.detail) + ' · ' : ''}<span class="nobr">${dlDay(x.date)}${x.at ? ' ' + isoTime(x.at) + ' น.' : ''}</span></div>${dlTakenLine(x)}${x.ownerNote ? html`<div class="s" style="color:var(--ok)">เจ้าของร้าน: ${x.ownerNote}</div>` : ''}${x.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${x.reply}</div>` : ''}${x.tell ? html`<div class="s dl-nopts">ยังไม่ได้แต้มเรื่องนี้ · ${x.tell}</div>` : ''}${x.edit ? html`<button class="btn sm" style="margin-top:6px" data-act="dl-edit" data-id="${x.id}">${icon('edit')} แก้</button>` : ''}</div><div class="r">${x.date === d.today && x.status === 'fresh' ? html`<button class="icon-btn" data-act="dl-del" data-id="${x.id}" aria-label="ลบเรื่องนี้">${icon('trash')}</button>` : ''}</div></div>`;
+      return html`<div class="item dl-mine-item">${icon(DL_ICON[x.topic] || 'chat')}<div class="grow"><div class="t">${x.again ? 'เจออีก · ' : ''}${own ? thGlue(x.detail) : dlTopic(x.topic)[1] + (x.menu ? ' · ' + x.menu : '')}</div><div class="s">${x.detail && !own ? thGlue(x.detail) + ' · ' : ''}<span class="nobr">${dlDay(x.date)}${x.at ? ' ' + isoTime(x.at) + ' น.' : ''}</span></div>${dlTrack(x)}${dlTakenLine(x)}${x.ownerNote ? html`<div class="s" style="color:var(--ok)">เจ้าของร้าน: ${x.ownerNote}</div>` : ''}${x.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${x.reply}</div>` : ''}${x.tell ? html`<div class="s dl-nopts">ยังไม่ได้แต้มเรื่องนี้ · ${x.tell}</div>` : ''}${x.edit ? html`<button class="btn sm" style="margin-top:6px" data-act="dl-edit" data-id="${x.id}">${icon('edit')} แก้</button>` : ''}</div><div class="r">${x.date === d.today && x.status === 'fresh' ? html`<button class="icon-btn" data-act="dl-del" data-id="${x.id}" aria-label="ลบเรื่องนี้">${icon('trash')}</button>` : ''}</div></div>`;
     })}</div></section>`, foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>` });
   }
   /**
@@ -26931,7 +26949,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
 
   // -- the bell: what this person was told (the last 30 days)
   var bellList = null; // {notes, unread, phones} as last fetched
-  var NOTE_ICON = { 'lead-rep': 'note', 'say-one': 'chat', 'say-all': 'bell', 'say-heads': 'bell', review: 'clock', 'leave-ask': 'leave', leave: 'leave', 'staff-short': 'team', 'daily-fixed': 'check', 'daily-fixing': 'tool', 'daily-new': 'note', 'daily-seen': 'check', 'issue-done': 'check', 'daily-nopts': 'note', 'daily-ask': 'note', daily: 'note', 'fb-new': 'chat', fb: 'chat', 'swap-ask': 'swap', swap: 'swap', praise: 'heart', order: 'truck', 'order-fix': 'truck', 'order-edit': 'edit', 'order-wait': 'cart', check: 'shield', temp: 'team', 'rain-soon': 'rain', 'clock-fix': 'edit', 'clock-mine': 'clock', 'pin-lock': 'lock', 'self-name': 'team', test: 'bell', battle: 'shield', 'ot-ask': 'clock', 'ot-add': 'clock', 'kiosk-link': 'tablet' };
+  var NOTE_ICON = { 'lead-rep': 'note', sent: 'check', 'say-one': 'chat', 'say-all': 'bell', 'say-heads': 'bell', review: 'clock', 'leave-ask': 'leave', leave: 'leave', 'staff-short': 'team', 'daily-fixed': 'check', 'daily-fixing': 'tool', 'daily-new': 'note', 'daily-seen': 'check', 'issue-done': 'check', 'daily-nopts': 'note', 'daily-ask': 'note', daily: 'note', 'fb-new': 'chat', fb: 'chat', 'swap-ask': 'swap', swap: 'swap', praise: 'heart', order: 'truck', 'order-fix': 'truck', 'order-edit': 'edit', 'order-wait': 'cart', check: 'shield', temp: 'team', 'rain-soon': 'rain', 'clock-fix': 'edit', 'clock-mine': 'clock', 'pin-lock': 'lock', 'self-name': 'team', test: 'bell', battle: 'shield', 'ot-ask': 'clock', 'ot-add': 'clock', 'kiosk-link': 'tablet' };
   function noteWhen(iso) {
     var ms = now().getTime() - Date.parse(iso);
     if (ms < 60000) return 'เมื่อสักครู่';
@@ -29938,11 +29956,19 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   /** บรรทัดบอกว่าตอบน้องแล้วหรือยัง (เห็นทั้งสองโหมด) และปุ่มเปิดแผ่นตอบ (โหมดทำงานเท่านั้น) · open = ยังมีแถวที่ไม่มีคำตอบ */
   function rpOwner(kind, ids, x, what, open) {
     if (!ids.length) return '';
-    return html`<div class="rp-own"><div class="s rp-state">${x.reply ? html`<b>ร้านตอบแล้ว</b> (ถึง${RP_TO[x.replyTo] || RP_TO.one}) · ${x.reply}` : open ? 'รอห้องร่างคำตอบให้น้อง' : ''}</div><button class="btn sm" data-act="rp-open" data-kind="${kind}" data-ids="${ids.join(',')}" data-what="${what}">${icon('chat')} ${x.reply ? 'ตอบใหม่' : 'ตอบน้อง'}</button></div>`;
+    return html`<div class="rp-own"><div class="s rp-state">${x.reply ? html`<b>ร้านตอบแล้ว</b> (ถึง${RP_TO[x.replyTo] || RP_TO.one}) · ${x.reply}` : open ? 'รอห้องร่างคำตอบให้น้อง' : ''}</div><button class="btn sm" data-act="rp-open" data-kind="${kind}" data-ids="${ids.join(',')}" data-what="${what}" data-state="${rpState(kind, x)}" data-fix="${(kind === 'daily' ? x.topic : x.kind) === 'praise' ? '' : '1'}">${icon('chat')} ${x.reply ? 'ตอบใหม่' : 'ตอบน้อง'}</button></div>`;
   }
-  function openReply(kind, ids, what) {
-    RP = { kind: kind, ids: ids };
+  // k635 สถานะที่น้องเห็นของเรื่องนี้ในภาษาของแผ่นตอบน้อง · ขึ้นอย่างเดียว (หลังบ้าน Feedback.gs REPLY_STATE_ ไม่ถอยขั้น)
+  var RP_STEPS = [['fixing', 'กำลังแก้ไข'], ['fixed', 'แก้แล้ว']];
+  function rpState(kind, x) {
+    if (kind === 'daily') return x.status === 'fixed' ? 'fixed' : x.status === 'fixing' ? 'fixing' : 'seen';
+    return x.status === 'done' ? 'fixed' : x.status === 'approved' || x.status === 'built' ? 'fixing' : 'seen';
+  }
+  function openReply(kind, ids, what, state, fix) {
+    RP = { kind: kind, ids: ids, state: 'fixed' };
+    var cur = RP_STEPS.map(function (x) { return x[0]; }).indexOf(state);
     openSheet({ title: 'ตอบน้อง', body: html`<div class="fb-prompt"><h3>${what || 'เรื่องที่น้องบอก'}</h3><p>ใส่คำตอบที่เจ้าของร้านตกลงในแชตแล้ว · ประกาศถึงทุกคนหรือหัวหน้าไม่ใส่ชื่อคนที่บอก</p></div>
+      ${fix ? html`<div class="rp-pick"><span class="small muted">น้องจะเห็นว่า</span><div class="rp-steps">${RP_STEPS.map(function (x, i) { return html`<button class="btn sm" data-act="rp-state" data-state="${x[0]}" aria-pressed="${x[0] === RP.state ? 'true' : 'false'}"${i < cur ? ' disabled' : ''}>${x[1]}</button>`; })}</div><p class="small muted rp-pick-h">ตอบแล้วน้องเห็นว่า แก้แล้ว พร้อมคำตอบนี้ · ยังแก้อยู่แตะ กำลังแก้ไข · เขียนว่าร้านทำอะไรให้</p></div>` : ''}
       <label class="field"><span>คำตอบถึงน้อง</span><textarea class="input" id="rp-text" maxlength="500" placeholder="เช่น ร้านสั่งของเพิ่มแล้ว ของเข้าวันพฤหัส ขอบคุณที่บอกนะ"></textarea></label>
       <div class="rp-ways"><button class="btn primary block" data-act="rp-send" data-to="one">ตอบคนที่บอก</button><button class="btn block" data-act="rp-send" data-to="all">แจ้งน้องทุกคน</button><button class="btn block" data-act="rp-send" data-to="heads">แจ้งหัวหน้าทุกคน</button></div>`,
       foot: html`<button class="btn" data-act="sheet-close">ปิด</button>` });
@@ -30450,8 +30476,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       var n = mine.kind === 'praise' ? 0 : d.mine.filter(function (x) { return x.kind !== 'praise'; }).length;
       var got = d.level && had != null ? d.level.points - had : 0;
       openSheet({ title: FB_TITLE, body: html`<div class="result ok fb-thanks"><div class="mark">${icon('check')}<span class="burst">${[0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return html`<i style="--a:${a}deg"></i>`; })}</span></div>
-          ${mine.kind === 'praise' ? html`<h2>ขอบคุณที่ชมนะ!</h2><p class="first fb-praise-thanks">คำชมของคุณถึงร้านแล้ว · ในประชุมทีมบอกแค่จำนวนคำชม ไม่บอกชื่อและข้อความ</p>` : html`<h2>${mine.kind === 'ask' ? 'ขอบคุณที่ถามนะ!' : 'ขอบคุณที่บอกนะ!'}</h2><p class="first">ส่งแล้ว · เจ้าของร้านเปิดอ่านแล้วจะขึ้นว่า ร้านรับเรื่องแล้ว · เจ้าของร้านตอบทุกเรื่อง</p>
-          <ol class="fb-steps"><li>ร้านรับเรื่องแล้ว</li><li>กำลังทำ</li><li>เสร็จแล้ว</li></ol>`}
+          ${mine.kind === 'praise' ? html`<h2>ขอบคุณที่ชมนะ!</h2><p class="first fb-praise-thanks">คำชมของคุณถึงร้านแล้ว · ในประชุมทีมบอกแค่จำนวนคำชม ไม่บอกชื่อและข้อความ</p>` : html`<h2>${mine.kind === 'ask' ? 'ขอบคุณที่ถามนะ!' : 'ขอบคุณที่บอกนะ!'}</h2><p class="first">ร้านรับเรื่องแล้ว กำลังแก้ไข · แก้เสร็จจะบอกว่าร้านทำอะไรให้</p>
+          <ol class="fb-steps"><li>รับเรื่องแล้ว</li><li>กำลังแก้ไข</li><li>แก้แล้ว</li></ol>`}
           <p class="small muted">มีความคืบหน้าเมื่อไร หน้าแรกจะบอก · ดูได้ตลอดที่ <span class="nobr">"ที่ฉันเสนอ"</span></p>
           ${after ? html`<p class="small muted fb-after">ไฟล์แนบกำลังส่งตามไป · ถ้าเน็ตหลุด แอปส่งต่อให้เองเมื่อเปิดแอปครั้งถัดไป</p>` : ''}
           ${n > 1 || got > 0 ? html`<p class="fb-count">${icon('spark')} ${[n > 1 ? 'คุณช่วยเสนอแล้ว ' + n + ' เรื่อง' : '', got > 0 ? '+' + got + ' แต้ม' : ''].filter(String).join(' · ')}</p>` : ''}${coinsToBox(d.level) ? html`<p class="fb-count">${icon('gift')} ${coinsToBox(d.level)}</p>` : ''}</div>`,
@@ -30475,23 +30501,27 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   }
   /** k225 (เจ้าของร้าน 25 พ.ย. 2569) เรื่องที่น้องส่งถึงไหน 3 จุด: ร้านรับเรื่องแล้ว › กำลังทำ › เสร็จแล้ว
    *  k594 (ห้อง 📱 ตัดสินแทนตามคำอนุญาตเจ้าของร้าน 2 ธ.ค. 2569): ก่อนเจ้าของร้านเปิดอ่าน (seen false จากหลังบ้าน feedbackReceived_) ขึ้น ส่งแล้ว ยังไม่มีจุด */
-  function fbStep(f) { return f.status === 'done' ? 3 : f.status === 'approved' || f.status === 'built' ? 2 : f.seen === false ? 0 : 1; }
+  // k635 (ห้อง 📱 ตัดสินตามคำเจ้าของร้าน 12 ธ.ค. 2569 15:27 「…ให้น้องรู้สึกแฮปปี้…」): ส่งปุ๊บขึ้น ร้านรับเรื่องแล้ว กำลังแก้ไข (ขั้น 2) ไม่ค้างที่ ส่งแล้ว
+  //   ร้านตอบหรือปิดเรื่อง = แก้แล้ว (ขั้น 3) · ร้านตั้งกำลังแก้ไว้ (approved built) คงขั้น 2 แม้มีคำตอบ
+  function fbStep(f) { return f.status === 'done' ? 3 : f.status === 'approved' || f.status === 'built' ? 2 : f.reply ? 3 : 2; }
   function fbStateText(f) {
     if (f.status === 'declined') return 'ยังไม่ทำตอนนี้ · ขอบคุณที่บอกนะ';
-    if (f.status === 'done') return f.kind === 'idea' ? 'ใช้ได้แล้ว ขอบคุณที่เสนอ' : 'เรียบร้อยแล้ว ขอบคุณที่บอก';
+    if (f.kind === 'praise') return 'ร้านได้รับคำชมแล้ว ขอบคุณนะ';
+    if (fbStep(f) === 3) return f.kind === 'idea' ? (f.status === 'done' ? 'ใช้ได้แล้ว ขอบคุณที่เสนอ' : 'ร้านตอบแล้ว ขอบคุณที่เสนอนะ') : 'แก้แล้ว ขอบคุณที่บอกนะ';
     if (f.status === 'built') return 'ทำเสร็จแล้ว · รอเจ้าของร้านอัปเดตแอป';
-    if (f.status === 'approved') return f.by === 'shop' ? 'ร้านรับไปทำแล้ว' : 'เจ้าของร้านอนุมัติ · กำลังทำ';
-    return f.seen === false ? 'ส่งแล้ว' : 'ร้านรับเรื่องแล้ว';
+    return 'ร้านรับเรื่องแล้ว กำลังแก้ไข';
   }
-  function fbTrack(f) {
-    if (f.status === 'declined') return '';
+  // k635 ชื่อขั้นใต้จุด (labels ของบันทึกหน้างาน: รับเรื่องแล้ว กำลังแก้ แก้แล้ว)
+  function fbTrack(f, labels) {
+    if (f.status === 'declined' || f.kind === 'praise') return '';
     var n = fbStep(f);
+    var l = labels || ['รับเรื่องแล้ว', 'กำลังแก้ไข', 'แก้แล้ว'];
     var out = [];
     for (var i = 1; i <= 3; i++) {
       if (i > 1) out.push(html`<b class="${i <= n ? 'on' : ''}"></b>`);
       out.push(html`<i class="${i <= n ? 'on' : ''}"></i>`);
     }
-    return html`<div class="fb-track ${n === 3 ? 'done' : ''}" aria-hidden="true">${out}</div>`;
+    return html`<div class="fb-track ${n === 3 ? 'done' : ''}" aria-hidden="true">${out}</div><div class="fb-track-l" aria-hidden="true">${l.map(function (t, i) { return html`<span class="${i < n ? 'on' : ''}">${t}</span>`; })}</div>`;
   }
   function myFeedbackBody() {
     var list = S.fbMine;
@@ -31768,23 +31798,29 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) { /* an older phone: the cursor stays */ }
     },
     // (k190r) เปิดแผ่นตอบน้อง และส่งคำตอบ 3 ทาง: ระหว่างรอขึ้น กำลังบันทึก… ผลขึ้นเมื่อหลังบ้านบันทึกสำเร็จจริง ล้มคืนปุ่มเดิม คำที่พิมพ์ยังอยู่
-    'rp-open': function (el) { openReply(el.dataset.kind, String(el.dataset.ids || '').split(',').filter(String), el.dataset.what || ''); },
+    'rp-open': function (el) { openReply(el.dataset.kind, String(el.dataset.ids || '').split(',').filter(String), el.dataset.what || '', el.dataset.state || 'seen', el.dataset.fix === '1'); },
+    'rp-state': function (el) {
+      if (!RP || el.disabled) return;
+      RP.state = el.dataset.state;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-act="rp-state"]'), function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
+    },
     'rp-send': function (el) {
       if (!RP || el.disabled) return;
       var text = String(($('#rp-text') || {}).value || '').trim();
       if (!text) { toast('พิมพ์คำตอบก่อนนะ', 'bad'); return; }
       var kind = RP.kind;
       var ids = RP.ids;
+      var state = RP.state || 'fixed';
       var label = el.innerHTML;
       var ways = document.querySelectorAll('[data-act="rp-send"]');
       Array.prototype.forEach.call(ways, function (b) { b.disabled = true; });
       el.textContent = 'กำลังบันทึก…';
-      call('replySave', { kind: kind, ids: ids, to: el.dataset.to, text: text }, ownerAuth()).then(function (d) {
+      call('replySave', { kind: kind, ids: ids, to: el.dataset.to, text: text, state: state }, ownerAuth()).then(function (d) {
         RP = null;
         toast(d.notice, 'ok');
         loadOwner(true, true);
         if (kind === 'feedback') {
-          if (fbList) fbList.items = fbList.items.map(function (x) { return x.id === ids[0] ? Object.assign({}, x, { reply: d.reply, replyTo: d.replyTo, answer: d.reply }) : x; });
+          if (fbList) fbList.items = fbList.items.map(function (x) { return x.id === ids[0] ? Object.assign({}, x, d.item || {}, { reply: d.reply, replyTo: d.replyTo, answer: d.reply }) : x; });
           openFeedbackItem(ids[0]);
         } else {
           dlList = null;
