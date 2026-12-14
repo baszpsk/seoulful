@@ -452,12 +452,20 @@ self.addEventListener('notificationclick', function (e) {
   );
 });
 
+function b64uBytes(s) {
+  if (typeof s !== 'string' || typeof atob !== 'function' || typeof Uint8Array !== 'function') return s;
+  var b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+  var out = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) out[i] = b.charCodeAt(i);
+  return out;
+}
+
 // The push service gave this phone a new address: the shop keeps it with this phone's key.
 self.addEventListener('pushsubscriptionchange', function (e) {
   e.waitUntil(
     keyOf().then(function (key) {
       if (!key || !key.server) return null;
-      var sub = e.newSubscription ? Promise.resolve(e.newSubscription) : self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key.server });
+      var sub = e.newSubscription ? Promise.resolve(e.newSubscription) : self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(key.server) });
       return sub.then(function (s) {
         return ask(key, 'pushRenew', { token: key.token, endpoint: s.endpoint });
       });
