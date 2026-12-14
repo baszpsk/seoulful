@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.84","page":"owner","e3":"095418c5","edge":true,"build":"418aa9260a17"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.85","page":"owner","e3":"095418c5","edge":true,"build":"b0b5b5f52644"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -2282,7 +2282,7 @@ html.i3-ui-coin .coin::before { content: none; }
 .shop-lbox .price { font-weight: 700; white-space: nowrap; }
 .shop-sell, .shop-sell-how { display: inline-block; margin-top: 4px; font-size: 13px; }
 .shop-sell-how { color: var(--muted); }
-.shop-item { display: grid; justify-items: center; gap: 6px; padding: 30px 4px 10px; border: 0; border-radius: var(--r-md); background: var(--inset); color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.25; text-align: center; transition: transform .45s var(--spring); }
+.shop-item { display: grid; justify-items: center; gap: 6px; padding: 30px 4px 10px; border: 0; border-radius: var(--r-md); background: var(--inset); color: var(--ink); font: inherit; font-size: 12.5px; line-height: 1.25; text-align: center; scroll-margin-top: 200px; transition: transform .45s var(--spring); }
 .shop-item:active { transform: scale(.95); transition-duration: .1s; }
 .shop-item b { font-size: 13px; font-weight: 600; }
 .shop-item span { color: var(--muted); }
@@ -4257,48 +4257,80 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .nobr { white-space: nowrap; }
 .lv-chip, .dm { min-height: 44px; }
 .topbar .icon-btn { width: 44px; height: 44px; }
-/* 2.14.83 (k653): ฟาร์มโซลฟูล์ + รวมเมนู 2048 + ประลองน้องสะสม */
-.fr-games-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fr-games-more > .card { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 12px 14px; text-align: left; }
-.fr-games-more > .fr-farm { grid-column: 1 / -1; background: linear-gradient(135deg, #f3fae8, #fef7e4); border: 1px solid rgba(101, 163, 13, .22); }
-.fr-games-more > .fr-2048 { background: linear-gradient(135deg, #fff8eb, #fdebd0); border: 1px solid rgba(217, 119, 6, .2); }
-.fr-games-more > .fr-duel { background: linear-gradient(135deg, #f3efff, #fce8f3); border: 1px solid rgba(124, 58, 237, .2); }
-:root[data-theme="dark"] .fr-games-more > .fr-farm { background: linear-gradient(135deg, rgba(101, 163, 13, .18), rgba(180, 130, 30, .14)); }
-:root[data-theme="dark"] .fr-games-more > .fr-2048 { background: linear-gradient(135deg, rgba(217, 119, 6, .18), rgba(180, 83, 9, .14)); }
-:root[data-theme="dark"] .fr-games-more > .fr-duel { background: linear-gradient(135deg, rgba(124, 58, 237, .18), rgba(219, 39, 119, .14)); }
-.fr-gm-ic { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .72); display: grid; place-items: center; font-size: 22px; flex: 0 0 auto; }
-:root[data-theme="dark"] .fr-gm-ic { background: rgba(255, 255, 255, .1); }
-.fr-gm-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
-.fr-gm-tx b { font-size: 14.5px; color: var(--ink); line-height: 1.2; }
-.fr-gm-tx span { font-size: 12px; color: var(--muted); line-height: 1.3; }
-.fm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 14px; background: var(--inset); margin-bottom: 10px; }
-.fm-stat { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; }
-.fm-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
-.fm-tabs button { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 12px; background: var(--inset); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
-.fm-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.fm-seeds { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-.fm-seed { flex: 0 0 auto; min-height: 44px; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
-.fm-seed[aria-pressed="true"] { border-color: #65a30d; background: rgba(101, 163, 13, .14); }
-.fm-seed[disabled] { opacity: .48; cursor: default; }
-.fm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.fm-plot { min-height: 86px; padding: 8px 6px; border-radius: 14px; border: 1.5px dashed rgba(120, 90, 50, .35); background: linear-gradient(180deg, #f5efe2, #eadec8); color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; position: relative; }
-:root[data-theme="dark"] .fm-plot { background: linear-gradient(180deg, #2d261d, #241e16); border-color: rgba(210, 172, 107, .28); }
-.fm-plot.ready { border-style: solid; border-color: #65a30d; background: linear-gradient(180deg, #ecfccb, #d9f99d); color: #1a2e05; }
-:root[data-theme="dark"] .fm-plot.ready { background: linear-gradient(180deg, rgba(101, 163, 13, .36), rgba(77, 124, 15, .28)); color: #ecfccb; }
-.fm-plot .fm-em { font-size: 26px; line-height: 1; }
-.fm-plot .fm-nm { font-size: 11.5px; font-weight: 700; text-align: center; }
-.fm-plot .fm-tm { font-size: 10.5px; color: var(--muted); }
-.fm-plot.ready .fm-tm { color: #3f6212; font-weight: 700; }
-:root[data-theme="dark"] .fm-plot.ready .fm-tm { color: #bef264; }
-.fm-prog { width: 82%; height: 5px; border-radius: 99px; background: rgba(0, 0, 0, .12); overflow: hidden; }
-.fm-prog i { display: block; height: 100%; background: #65a30d; border-radius: 99px; }
-.fm-bag { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.fm-bag span { padding: 4px 8px; border-radius: 99px; background: var(--inset); font-size: 12px; }
-.fm-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--inset); margin-bottom: 8px; }
-.fm-row b { font-size: 13.5px; display: block; }
-.fm-row small { font-size: 12px; color: var(--muted); display: block; }
-.fm-decos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.fm-decos span { padding: 4px 10px; border-radius: 99px; background: rgba(101, 163, 13, .14); font-size: 12px; font-weight: 600; }
+/* 2.14.83 (k653): ฟาร์มโซลฟูล์ + รวมเมนู 2048 + ประลองน้องสะสม · 2.14.85 (k654+k656) อัปเกรดฟาร์มเป็น 3 มิติเต็มรูปแบบ */
+.stack.fr > .fr-farm3d { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 0; overflow: hidden; text-align: left; }
+.stack.fr > .fr-farm3d > .fr-fm-art { grid-column: 1 / -1; position: relative; width: 100%; height: 152px; overflow: hidden; background: linear-gradient(180deg, #b8e1ff, #e7f6d5); }
+.stack.fr > .fr-farm3d > .fr-fm-art > img { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; display: block; transition: transform .35s ease; }
+.stack.fr > .fr-farm3d:active > .fr-fm-art > img { transform: scale(1.03); }
+.fr-fm-tags { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none; }
+.fr-fm-pill { padding: 4px 10px; border-radius: 99px; background: rgba(24, 34, 18, .72); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .1px; }
+.fr-fm-pill.glow { background: linear-gradient(135deg, #f59e0b, #eab308); color: #2b1800; box-shadow: 0 2px 8px rgba(245, 158, 11, .45); }
+.stack.fr > .fr-farm3d > .fr-plaza-tx { padding: 12px 4px 14px 16px; }
+.stack.fr > .fr-farm3d > svg { align-self: center; margin-right: 14px; }
+.fm3-hud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.fm3-stat { padding: 7px 6px; border-radius: 13px; background: var(--inset); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fm3-stat small { font-size: 10.5px; color: var(--muted); line-height: 1.1; }
+.fm3-stat b { font-size: 13.5px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 3px; }
+.fm3-ico { width: 18px; height: 18px; object-fit: contain; vertical-align: -3px; display: inline-block; }
+.fm3-ico-md { width: 32px; height: 32px; object-fit: contain; display: block; flex: 0 0 auto; }
+.fm3-ico-lg { width: 44px; height: 44px; object-fit: contain; display: block; flex: 0 0 auto; }
+.fm3-rep { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, #fef9c3, #ecfccb); border: 1px solid rgba(132, 204, 22, .35); margin-bottom: 10px; }
+:root[data-theme="dark"] .fm3-rep { background: linear-gradient(135deg, rgba(161, 98, 7, .26), rgba(77, 124, 15, .24)); border-color: rgba(163, 230, 53, .3); }
+.fm3-rep-tx { flex: 1 1 auto; min-width: 0; }
+.fm3-rep-tx b { display: block; font-size: 13px; color: var(--ink); line-height: 1.25; }
+.fm3-rep-tx span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+.fm3-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #cde8b4; box-shadow: 0 8px 22px rgba(34, 60, 20, .16); margin-bottom: 10px; user-select: none; }
+.fm3-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.fm3-av { position: absolute; left: 37%; top: 35%; width: 42px; height: 64px; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; animation: fm3Bob 2.6s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .22)); }
+.fm3-av svg.char-svg { width: 100%; height: 100%; display: block; }
+.fm3-av-pet { position: absolute; right: -16px; bottom: 0; width: 24px; height: 24px; }
+.fm3-dec { position: absolute; pointer-events: none; z-index: 3; filter: drop-shadow(0 4px 5px rgba(20, 40, 12, .22)); transition: transform .3s ease; }
+.fm3-dec-fence { left: 10%; top: 44%; width: 19%; }
+.fm3-dec-pond { left: 7%; bottom: 13%; width: 22%; }
+.fm3-dec-sakura { right: 5%; bottom: 20%; width: 21%; animation: fm3Sway 4.2s ease-in-out infinite; }
+.fm3-dec-cart { right: 10%; top: 24%; width: 18%; }
+.fm3-visit-bar { position: absolute; left: 10px; top: 10px; right: 10px; z-index: 7; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.fm3-visit-tag { padding: 4px 10px; border-radius: 99px; background: rgba(20, 32, 16, .76); color: #fff; font-size: 11.5px; font-weight: 700; }
+.fm3-plots { position: absolute; left: 21%; right: 21%; top: 41%; bottom: 16%; z-index: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 5px; }
+.fm3-plot { position: relative; border: 1.5px solid rgba(255, 255, 255, .48); border-radius: 12px; background: rgba(68, 108, 36, .34); color: #fff; padding: 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; transition: transform .14s ease, border-color .2s ease; }
+.fm3-plot:active { transform: scale(.93); }
+.fm3-plot.empty { border-style: dashed; border-color: rgba(255, 255, 255, .62); background: rgba(54, 92, 28, .24); }
+.fm3-plot.ready { border-color: #fde047; background: rgba(250, 204, 21, .28); box-shadow: 0 0 0 2px rgba(250, 204, 21, .35) inset, 0 3px 10px rgba(202, 138, 4, .32); }
+.fm3-plot img { width: 76%; height: 76%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .25)); }
+.fm3-plot.ready img { animation: fm3Pop 1.4s ease-in-out infinite; }
+.fm3-plot-lb { position: absolute; left: 3px; right: 3px; bottom: 2px; border-radius: 99px; background: rgba(18, 28, 14, .74); color: #fff; font-size: 9.5px; font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; }
+.fm3-plot.ready .fm3-plot-lb { background: #facc15; color: #2b1800; }
+.fm3-plot-add { width: 22px; height: 22px; border-radius: 99px; background: rgba(255, 255, 255, .84); color: #365314; display: grid; place-items: center; }
+.fm3-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.fm3-tabs button { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 12px; background: var(--inset); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.fm3-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.fm3-seeds { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+.fm3-seed { flex: 0 0 auto; min-width: 78px; padding: 7px 8px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+.fm3-seed[aria-pressed="true"] { border-color: #65a30d; background: rgba(101, 163, 13, .14); box-shadow: 0 2px 8px rgba(101, 163, 13, .18); }
+.fm3-seed[disabled] { opacity: .46; cursor: default; }
+.fm3-seed b { font-size: 11.5px; white-space: nowrap; }
+.fm3-seed small { font-size: 10.5px; color: var(--muted); }
+.fm3-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.fm3-bag { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fm3-bag-i { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 6px; border-radius: 99px; background: var(--inset); font-size: 12px; font-weight: 600; }
+.fm3-ovens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.fm3-oven { min-height: 92px; padding: 8px 6px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--inset); color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; text-align: center; }
+.fm3-oven.ready { border-color: #65a30d; background: rgba(132, 204, 22, .16); }
+.fm3-oven b { font-size: 11.5px; line-height: 1.2; }
+.fm3-oven small { font-size: 10.5px; color: var(--muted); }
+.fm3-row { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--inset); margin-bottom: 8px; }
+.fm3-row .btn { white-space: nowrap; flex: 0 0 auto; }
+.fm3-row-tx { flex: 1 1 auto; min-width: 0; }
+.fm3-row-tx b { font-size: 13.5px; display: block; line-height: 1.25; }
+.fm3-row-tx small { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+.fm3-streak { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 8px 0 12px; }
+.fm3-day { padding: 6px 2px; border-radius: 10px; background: var(--inset); text-align: center; font-size: 10.5px; border: 1px solid transparent; }
+.fm3-day.done { background: rgba(101, 163, 13, .16); border-color: rgba(101, 163, 13, .4); }
+.fm3-day.now { background: linear-gradient(135deg, #fef08a, #fde047); color: #2b1800; font-weight: 800; border-color: #eab308; }
+.fm3-day b { display: block; font-size: 11px; }
+@keyframes fm3Bob { 0%, 100% { transform: translate(-50%, -50%) translateY(0); } 50% { transform: translate(-50%, -50%) translateY(-4px); } }
+@keyframes fm3Pop { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.08) translateY(-3px); } }
+@keyframes fm3Sway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
 .g2-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .g2-box { padding: 6px 12px; border-radius: 12px; background: var(--inset); text-align: center; min-width: 78px; }
 .g2-box small { display: block; font-size: 11px; color: var(--muted); }
@@ -13645,7 +13677,6 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     return html`<div class="stack ideas-page">
       <div class="ideas-top">${tellCard(d)}
       ${ideasChamp(l, d)}</div>
-      ${dailyDue(d)}
       ${dailyCard(d)}
       ${fbCheer(h.feedback)}
     </div>`;
@@ -13715,27 +13746,16 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var d = mineOnly(shelf) && shelf.data;
     if (!d) {
       loadFriends();
-      return html`<div class="stack"><div class="skel" style="height:44px"></div><div class="fr-grid">${[0, 1].map(function () { return html`<div class="skel fr-room" style="height:200px"></div>`; })}</div><div class="skel" style="height:100px"></div></div>`;
+      return html`<div class="stack"><div class="skel" style="height:44px"></div><div class="skel" style="height:160px"></div><div class="skel" style="height:100px"></div></div>`;
     }
     var l = S.home.level || {};
-    var total = allFigs(d).length;
     var n = playsNew(l.plays);
-    // (k114) เจ้าของ 11 พ.ย. 2569 "ปุ่มให้กดเยอะเกินไป": การ์ดของฉันออก ห้องของฉันเปิดจากแถว ห้อง ที่หน้าแรกที่เดียว
-    //   เพื่อนทุกคนยังเห็นตั้งแต่เปิด (2.13.26 เจ้าของร้านตอบ 30 ต.ค. 2569 "4 ok") · ขอบคุณเพื่อน ลาน ครัว วิ่ง ตามมา · ดูของใหม่ของเพื่อนท้ายหน้า
     var mine = d.people.filter(function (p) { return p.id === d.me; })[0];
-    // k207 (เจ้าของร้าน 24 พ.ย. 2569): การ์ดของตัวเองกลับมาอยู่ในตาราง ในกลุ่มตำแหน่งงานของตัวเอง · แบ่งหัวข้อ หน้าร้าน และ ครัว
-    //   ลำดับเหมือนกันทุกจอทุกคน (friendGroups) · แทนข้อ k114 ที่เอาการ์ดของฉันออก
-    var groups = friendGroups(d.people);
     // k44 การ์ดเกมอยู่หน้านี้: ฟิกเกอร์ตัวแรกของฉันทำภาพตอนนี้ แสงรอบตัวจึงพร้อมก่อนเข้ากระดาน (blockPrep)
     if (mine) blockPrep(mine.figs, 1);
-    // (k116e) เจ้าของ 11 พ.ย. 2569 21:01 "หน้าที่มีเกมควรเปิดมาไม่เห็นดีกว่าไหม": เพื่อนกับขอบคุณอยู่บนสุด เกมท้ายหน้า
-    // (2.14.2 ข้อ ฉ) เจ้าของ 13 พ.ย. 2569 "ร้านโซฟูควรเด่นสุดหรือเปล่าแล้วพวกเกมก็อยู่ล่างๆดีกว่าไหม" และช่องว่างใต้ขอบคุณเพื่อนในภาพของเจ้าของ:
-    //   fr-top สูงตามของจริง (ไม่ดันลงเท่าจอ) · ลานโซลฟูล์การ์ดใหญ่บนสุดของเล่นด้วยกัน › ภารกิจทีม › เป้ายอดขาย › ครัว วิ่ง การ์ดเล็กสองช่องท้ายหน้า
-    // (k214 · 25 พ.ย. 2569) ห้องเพื่อนแบบ k216 เตี้ยลง การ์ดลานเลื่อนขึ้นมาในจอแรก: ลำดับส่วนคงเดิม (ด่าน demo-check ลาน › ภารกิจทีม › เกม)
-    //   frFold แบ่งที่เหลือของจอแรกเป็นระยะห่างเท่ากันทุกช่องของส่วนบน เกมจึงเริ่มใต้จอแรกทุกขนาดจอ ไม่มีช่องโหว่ก้อนเดียวใต้ขอบคุณเพื่อน
     upNewsSoon(); // k416
-    // 2.14.80 k648 (เจ้าของร้าน 14 ธ.ค. 2569 09:24 ภาพ IMG_3934/3935 "สองหน้านี้ยังซ้ำซ้อนกันอยู่เลยไหม จัดแอปยังไงให้น้องใช้งานง่ายที่สุด"):
-    // หน้าแรกโชว์แผงห้องเพื่อนครบ 7 คนแล้ว · แท็บเพื่อนจึงขึ้นขอบคุณเพื่อน ลานโซลฟูล์ ภารกิจทีม และเกมบนสุดให้เล่นทันที แล้วค่อยวางห้องและของสะสมเพื่อนด้านล่างไม่ซ้ำจอแรก
+    // 2.14.85 k654 (เจ้าของร้าน 15 ธ.ค. 2569 ภาพ IMG_4023-4026):
+    // ตัดส่วนสรุปของสะสมเพื่อนและปุ่มดูของใหม่ที่ซ้ำกับแผงทีมหน้าแรกออกทั้งหมด · ซ่อน 3 เกม 2 มิติชั่วคราวเพื่อปั้นทีละเกมเป็น 3 มิติแท้ระดับโลก
     return html`<div class="stack fr">
       <div class="fr-top"><div class="page-h"><div class="hello" style="font-size:26px;margin:0">เล่นกับเพื่อน</div><span class="small muted">ขอบคุณเพื่อน เดินลาน ทำภารกิจทีม และเล่นเกมด้วยกัน</span></div>
       ${thanksCard()}</div>
@@ -13745,10 +13765,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${questRow(l.quest)}${S.home.level ? salesRow(S.home.sales) : ''}
       <div class="fr-games">${blockCard(l)}${runCard(l)}</div>
       ${blockNews(l)}
-      <div class="fr-games-more">${farmCard(l)}${g2048Card(l)}${duelCard(l)}</div>
-      <h3 class="me-h">สรุปของสะสมเพื่อน (แตะขอแลกน้อง)</h3>
-      <div class="fr-grid">${groups.map(function (g) { return friendRoom(g, d, total); })}</div>
-      <button class="btn sm fr-more" data-act="fr-reload">${icon('refresh')} ดูของใหม่ของเพื่อน</button>
+      ${farmCard(l)}
+      <p class="small muted fr-home-tip" style="text-align:center;margin:4px 0 0">เข้าห้องเพื่อนและขอแลกน้องสะสม แตะตัวเพื่อนได้ที่หน้าแรก</p>
     </div>`;
   }
 
@@ -16298,7 +16316,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   }
   /** 2.13.7 ของแทนที่เคยตอบใช้แทนได้ แอปถามทุกครั้ง ไม่เปลี่ยนเอง: กดใช้รอบนี้ รอบหน้าถามใหม่ */
   function odoSubAsk(itemId, a) {
-    return html`<div class="od-sub-row"><div class="grow"><div class="t">ของแทน ${a.store}: ${a.pname}</div><div class="s">${odPack(a.q, a.per, a.unit || '')} · ${money(a.cost)} บาท · ${a.unit ? a.unit + 'ละ' : 'ต่อหน่วย'} ${money(a.perUnit, true)} · ถามคุณทุกครั้ง</div></div>
+    return html`<div class="od-sub-row">${a.img ? odPic(a.img, a.pname) : ''}<div class="grow"><div class="t">ของแทน ${a.store}: ${a.pname}</div><div class="s">${odPack(a.q, a.per, a.unit || '')} · ${money(a.cost)} บาท · ${a.unit ? a.unit + 'ละ' : 'ต่อหน่วย'} ${money(a.perUnit, true)} · ถามคุณทุกครั้ง</div></div>
       <div class="od-yn"><button class="btn sm" data-act="odo-subuse" data-id="${itemId}" data-pid="${a.productId}">ใช้ของแทนรอบนี้</button></div></div>`;
   }
   function odoCannot(list) {
@@ -25826,7 +25844,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <span class="fr-plaza-tx"><b>วิ่งฝ่าด่าน</b><span>${r.best ? 'ดีที่สุดของฉันวันนี้ ' + runSecs(r.best) + ' วิ' : 'ด่านใหม่ทุกวัน · ลองวิ่งดูเลย'}</span></span>${icon('right')}</button>`;
   }
 
-  // ---- 2.14.83 (k653): ฟาร์มโซลฟูล์ + รวมเมนู 2048 + ประลองน้องสะสม ----------------
+  // ---- 2.14.83 (k653): ฟาร์มโซลฟูล์ + รวมเมนู 2048 + ประลองน้องสะสม · 2.14.85 (k654+k656) ฟาร์ม 3 มิติเต็มรูปแบบ ----
   function gameClosedWin() {
     var w = S.home && S.home.level && S.home.level.gameClosed;
     return Array.isArray(w) && w.length === 2 ? w : null;
@@ -25842,42 +25860,72 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     return true;
   }
   function farmWho() { return (S.staff && S.staff.empId) || 'guest'; }
+  function fmImg(id) {
+    var base = (typeof c3Base === 'function' && c3Base()) || '3d/';
+    return base + 'i/' + id + '.webp?v=' + encodeURIComponent(CODE_VERSION);
+  }
   var FM_CROPS = [
-    { id: 'cabbage', name: 'ผักกาดขาว', em: '🥬', sec: 120, lv: 1, xp: 6 },
-    { id: 'chili', name: 'พริกแดงเกาหลี', em: '🌶️', sec: 240, lv: 1, xp: 10 },
-    { id: 'rice', name: 'ข้าวหอม', em: '🌾', sec: 360, lv: 1, xp: 14 },
-    { id: 'radish', name: 'หัวไชเท้า', em: '🥕', sec: 480, lv: 2, xp: 18 },
-    { id: 'sesame', name: 'งาขาว', em: '🌰', sec: 600, lv: 3, xp: 24 },
-    { id: 'berry', name: 'สตรอว์เบอร์รี', em: '🍓', sec: 900, lv: 4, xp: 34 },
+    { id: 'cabbage', name: 'ผักกาดขาว', img: 'fm-c-cabbage', sec: 90, lv: 1, xp: 6 },
+    { id: 'chili', name: 'พริกแดงเกาหลี', img: 'fm-c-chili', sec: 180, lv: 1, xp: 10 },
+    { id: 'rice', name: 'ข้าวหอม', img: 'fm-c-rice', sec: 300, lv: 1, xp: 14 },
+    { id: 'radish', name: 'หัวไชเท้า', img: 'fm-c-radish', sec: 420, lv: 2, xp: 18 },
+    { id: 'sesame', name: 'งาขาว', img: 'fm-c-sesame', sec: 540, lv: 3, xp: 24 },
+    { id: 'berry', name: 'สตรอว์เบอร์รี', img: 'fm-c-berry', sec: 720, lv: 4, xp: 34 },
   ];
   var FM_RECIPES = [
-    { id: 'kimchi', name: 'กิมจิสด', em: '🥣', sec: 60, lv: 1, need: { cabbage: 1, chili: 1 }, xp: 16, gold: 22 },
-    { id: 'tteok', name: 'ต๊อกบกกี', em: '🍢', sec: 120, lv: 1, need: { rice: 1, chili: 1 }, xp: 22, gold: 30 },
-    { id: 'bibim', name: 'ข้าวยำบิบิมบับ', em: '🍚', sec: 180, lv: 2, need: { rice: 1, cabbage: 1, radish: 1 }, xp: 32, gold: 46 },
-    { id: 'ramen', name: 'รามยอนหม้อไฟ', em: '🍜', sec: 240, lv: 3, need: { chili: 1, radish: 1, sesame: 1 }, xp: 42, gold: 64 },
-    { id: 'hwachae', name: 'น้ำฮวาแชสตรอว์เบอร์รี', em: '🍧', sec: 300, lv: 4, need: { berry: 2, sesame: 1 }, xp: 58, gold: 88 },
+    { id: 'kimchi', name: 'กิมจิสด', img: 'fm-r-kimchi', sec: 60, lv: 1, need: { cabbage: 1, chili: 1 }, xp: 18, gold: 26 },
+    { id: 'tteok', name: 'ต๊อกบกกี', img: 'fm-r-tteok', sec: 120, lv: 1, need: { rice: 1, chili: 1 }, xp: 24, gold: 34 },
+    { id: 'bibim', name: 'ข้าวยำบิบิมบับ', img: 'fm-r-bibim', sec: 180, lv: 2, need: { rice: 1, cabbage: 1, radish: 1 }, xp: 36, gold: 52 },
+    { id: 'ramen', name: 'รามยอนหม้อไฟ', img: 'fm-r-ramen', sec: 240, lv: 3, need: { chili: 1, radish: 1, sesame: 1 }, xp: 48, gold: 72 },
+    { id: 'hwachae', name: 'น้ำฮวาแชสตรอว์เบอร์รี', img: 'fm-r-hwachae', sec: 300, lv: 4, need: { berry: 2, sesame: 1 }, xp: 64, gold: 96 },
   ];
   var FM_DECOS = [
-    { id: 'fence', name: 'รั้วไม้เกาหลี', em: '🪵', gold: 60 },
-    { id: 'pond', name: 'บ่อปลาคาร์ป', em: '🎏', gold: 110 },
-    { id: 'sakura', name: 'ต้นซากุระ', em: '🌸', gold: 160 },
-    { id: 'cart', name: 'รถเข็นสตรีทฟู้ด', em: '🛒', gold: 220 },
+    { id: 'fence', name: 'ซุ้มประตูฮันอก', img: 'fm-d-fence', gold: 60, clover: 2 },
+    { id: 'pond', name: 'บ่อปลาคาร์ฟ', img: 'fm-d-pond', gold: 110, clover: 3 },
+    { id: 'sakura', name: 'ต้นซากุระบาน', img: 'fm-d-sakura', gold: 150, clover: 4 },
+    { id: 'cart', name: 'รถเข็นโพจังมาชา', img: 'fm-d-cart', gold: 210, clover: 5 },
+  ];
+  var FM_STREAK_PRIZES = [
+    { label: '+25 ทอง', gold: 25, fert: 0, clover: 0 },
+    { label: '+1 ปุ๋ยทอง', gold: 0, fert: 1, clover: 0 },
+    { label: '+45 ทอง', gold: 45, fert: 0, clover: 0 },
+    { label: '+2 ปุ๋ยทอง', gold: 0, fert: 2, clover: 0 },
+    { label: '+70 ทอง', gold: 70, fert: 0, clover: 0 },
+    { label: '+2 โคลเวอร์', gold: 0, fert: 0, clover: 2 },
+    { label: 'ใหญ่ +120 ทอง', gold: 120, fert: 3, clover: 1 },
+  ];
+  var FM_WHEEL = [
+    { label: '+30 ทองฟาร์ม', gold: 30 },
+    { label: '+55 ทองฟาร์ม', gold: 55 },
+    { label: '+2 ปุ๋ยทองเร่งโต', fert: 2 },
+    { label: '+1 ใบโคลเวอร์', clover: 1 },
+    { label: 'ตะกร้าผักรวม ×3', crops: 3 },
+    { label: 'รางวัลใหญ่ +100 ทองฟาร์ม', gold: 100, fert: 1 },
   ];
   var FM_EXPAND = [80, 150, 240];
-  var FM_MEM = {}, FM_UI = { open: false, tab: 'plots', seed: 'cabbage' };
+  var FM_MEM = {}, FM_UI = { open: false, tab: 'plots', seed: 'cabbage', fertMode: false, visit: '' };
   function fmBy(list, id) { return list.filter(function (x) { return x.id === id; })[0] || null; }
   function fmLevelOf(xp) { return Math.min(20, 1 + Math.floor(Math.sqrt(Math.max(0, +xp || 0) / 35))); }
+  function fmRepToday() {
+    var d = S.home && S.home.daily;
+    var today = workDate();
+    var mine = (d && d.mine) || [];
+    var n = mine.filter(function (x) { return x && x.date === today; }).length;
+    var fb = S.home && S.home.feedback && S.home.feedback.mine;
+    if (Array.isArray(fb)) n += fb.filter(function (x) { return x && String(x.at || '').slice(0, 10) === today; }).length;
+    return n;
+  }
   function fmMakeOrder(lv, seed) {
     var pool = FM_RECIPES.filter(function (r) { return r.lv <= lv; });
     if (!pool.length) pool = [FM_RECIPES[0]];
     var r = pool[(seed || 0) % pool.length];
     var qty = (seed || 0) % 3 === 2 ? 2 : 1;
     var who = ['โต๊ะหน้าร้าน', 'ลูกค้าประจำ', 'ออเดอร์กลับบ้าน', 'โต๊ะกลุ่มเพื่อน', 'โต๊ะริมกระจก'][(seed || 0) % 5];
-    return { id: 'o' + seed, who: who, item: r.id, qty: qty, xp: r.xp * qty + 8, gold: r.gold * qty + 10 };
+    return { id: 'o' + seed, who: who, item: r.id, qty: qty, xp: r.xp * qty + 8, gold: r.gold * qty + 12 };
   }
   function fmFresh() {
     return {
-      xp: 0, gold: 40, seed: 'cabbage', seq: 4,
+      xp: 0, gold: 45, fert: 2, clover: 0, seed: 'cabbage', seq: 4,
       plots: [null, null, null, null, null, null],
       ovens: [null, null, null],
       bag: { cabbage: 2, chili: 2, rice: 1 },
@@ -25885,11 +25933,13 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       decos: [],
       orders: [fmMakeOrder(1, 1), fmMakeOrder(1, 2), fmMakeOrder(1, 3)],
       water: { day: workDate(), ids: [] },
+      rep: { day: workDate(), claimed: 0 },
+      wheel: { day: workDate(), used: 0 },
+      streak: { n: 0, last: '' },
     };
   }
   function fmLoad() {
-    var who = farmWho();
-    var k = 'seoulful.farm.' + who;
+    var who = farmWho(), k = 'seoulful.farm.' + who;
     var st = (tryOn() || lookOn()) ? FM_MEM[who] : LS.get(k);
     if (!st || !Array.isArray(st.plots)) st = fmFresh();
     if (!st.bag) st.bag = {};
@@ -25897,7 +25947,13 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (!Array.isArray(st.ovens) || st.ovens.length < 3) st.ovens = [null, null, null];
     if (!Array.isArray(st.decos)) st.decos = [];
     if (!Array.isArray(st.orders) || st.orders.length < 3) st.orders = [fmMakeOrder(fmLevelOf(st.xp), 1), fmMakeOrder(fmLevelOf(st.xp), 2), fmMakeOrder(fmLevelOf(st.xp), 3)];
-    if (!st.water || st.water.day !== workDate()) st.water = { day: workDate(), ids: [] };
+    if (typeof st.fert !== 'number') st.fert = 2;
+    if (typeof st.clover !== 'number') st.clover = 0;
+    var today = workDate();
+    if (!st.water || st.water.day !== today) st.water = { day: today, ids: [] };
+    if (!st.rep || st.rep.day !== today) st.rep = { day: today, claimed: 0 };
+    if (!st.wheel || st.wheel.day !== today) st.wheel = { day: today, used: 0 };
+    if (!st.streak || typeof st.streak.n !== 'number') st.streak = { n: 0, last: '' };
     return st;
   }
   function fmSave(st) {
@@ -25910,14 +25966,71 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var m = Math.floor(s / 60), r = s % 60;
     return m ? m + ':' + (r < 10 ? '0' : '') + r + ' น.' : r + ' วิ';
   }
+  function fmFriendState(emp) {
+    var saved = !tryOn() && !lookOn() ? LS.get('seoulful.farm.' + emp.id) : null;
+    if (saved && Array.isArray(saved.plots)) return saved;
+    var h = 0;
+    for (var i = 0; i < String(emp.id).length; i++) h = (h * 31 + emp.id.charCodeAt(i)) % 997;
+    var lv = 1 + (h % 4);
+    var decos = [];
+    if (lv >= 2) decos.push(FM_DECOS[h % FM_DECOS.length].id);
+    if (lv >= 3) decos.push(FM_DECOS[(h + 1) % FM_DECOS.length].id);
+    var plots = [0, 1, 2, 3, 4, 5].map(function (idx) {
+      var c = FM_CROPS[(h + idx) % Math.min(FM_CROPS.length, lv + 2)];
+      return { crop: c.id, at: idx % 2 === 0 ? 0 : Date.now() + 90000 };
+    });
+    return { xp: (lv - 1) * (lv - 1) * 35 + 10, decos: decos, plots: plots };
+  }
   function farmCard(l) {
     var b = l && l.block;
     if (b && b.off) return '';
     var st = fmLoad();
     var lv = fmLevelOf(st.xp);
     var ready = st.plots.filter(function (p) { return p && p.at <= Date.now(); }).length;
-    var sub = ready ? 'พร้อมเก็บเกี่ยว ' + ready + ' แปลง · เลเวล ' + lv : 'ปลูกผัก ปรุงเมนูเกาหลี รดน้ำช่วยเพื่อน · เลเวล ' + lv;
-    return html`<button class="card fr-farm" data-act="farm-open"><span class="fr-gm-ic">🌾</span><span class="fr-gm-tx"><b>ฟาร์มโซลฟูล์</b><span>${sub}</span></span>${lookOn() ? '' : icon('right')}</button>`;
+    var repAvail = Math.max(0, fmRepToday() - st.rep.claimed);
+    var pill = repAvail > 0 ? 'รับปุ๋ยทอง +' + (repAvail * 2) : ready ? 'พร้อมเก็บ ' + ready + ' แปลง' : '';
+    var sub = repAvail > 0
+      ? 'วันนี้คุณบอกเรื่องร้านแล้ว แตะเข้าฟาร์มรับปุ๋ยทองเร่งโตเลย'
+      : ready
+        ? 'ผักในฟาร์มโตเต็มที่แล้ว แตะเก็บเกี่ยวและส่งออร์เดอร์'
+        : 'ปลูกผัก ปรุงเมนูเกาหลี แต่งฟาร์ม 3 มิติ และแวะรดน้ำช่วยเพื่อน';
+    return html`<button class="card fr-plaza fr-farm3d" data-act="farm-open">
+      <span class="fr-fm-art"><img src="${fmImg('fm-card-hero')}" alt="ฟาร์มโซลฟูล์ 3 มิติ" loading="lazy" decoding="async">
+        <span class="fr-fm-tags"><span class="fr-fm-pill">ฟาร์ม 3 มิติ · เลเวล ${lv}</span>${pill ? html`<span class="fr-fm-pill glow">${pill}</span>` : ''}</span>
+      </span>
+      <span class="fr-plaza-tx"><b>ฟาร์มโซลฟูล์ 3 มิติ</b><span>${sub}</span></span>${lookOn() ? '' : icon('right')}</button>`;
+  }
+  function fmStageHtml(st, viewEmp) {
+    var tNow = Date.now();
+    var isVisit = !!viewEmp;
+    var me = S.home && S.home.me;
+    var look = isVisit ? teamLook(viewEmp) : ((S.home && S.home.level && S.home.level.look) || (me && teamLook(me)) || {});
+    var decos = st.decos || [];
+    var plots = st.plots || [];
+    return html`<div class="fm3-stage">
+      <img class="fm3-bg" src="${fmImg('fm-bg-day')}" alt="">
+      ${isVisit ? html`<div class="fm3-visit-bar"><span class="fm3-visit-tag">ฟาร์มของ ${ownName(viewEmp)} · เลเวล ${fmLevelOf(st.xp)}</span><button type="button" class="btn sm" data-act="farm-visit" data-id="">กลับฟาร์มฉัน</button></div>` : ''}
+      ${decos.indexOf('fence') >= 0 ? html`<img class="fm3-dec fm3-dec-fence" src="${fmImg('fm-d-fence')}" alt="">` : ''}
+      ${decos.indexOf('pond') >= 0 ? html`<img class="fm3-dec fm3-dec-pond" src="${fmImg('fm-d-pond')}" alt="">` : ''}
+      ${decos.indexOf('sakura') >= 0 ? html`<img class="fm3-dec fm3-dec-sakura" src="${fmImg('fm-d-sakura')}" alt="">` : ''}
+      ${decos.indexOf('cart') >= 0 ? html`<img class="fm3-dec fm3-dec-cart" src="${fmImg('fm-d-cart')}" alt="">` : ''}
+      <span class="fm3-av" aria-hidden="true">${raw(charOf(look))}${look && look.p ? html`<span class="fm3-av-pet">${raw(PET_ART(look.p, look))}</span>` : ''}</span>
+      <div class="fm3-plots">${plots.map(function (p, i) {
+        if (!p) {
+          if (isVisit) return html`<div class="fm3-plot empty" aria-hidden="true"></div>`;
+          return html`<button type="button" class="fm3-plot empty" data-act="farm-plot" data-i="${i}" aria-label="แปลงว่าง ${i + 1}"><span class="fm3-plot-add">${icon('plus')}</span></button>`;
+        }
+        var c = fmBy(FM_CROPS, p.crop) || FM_CROPS[0];
+        var left = Math.max(0, (p.at - tNow) / 1000);
+        var ready = left <= 0;
+        var imgId = ready ? c.img : 'fm-plot-sprout';
+        var lb = ready ? (isVisit ? c.name : 'เก็บเลย') : (FM_UI.fertMode && !isVisit ? 'เร่งโต!' : fmFmtSec(left));
+        if (isVisit) {
+          return html`<div class="fm3-plot${ready ? ' ready' : ''}"><img src="${fmImg(imgId)}" alt="${c.name}"><span class="fm3-plot-lb">${lb}</span></div>`;
+        }
+        return html`<button type="button" class="fm3-plot${ready ? ' ready' : ''}" data-act="farm-plot" data-i="${i}" aria-label="${c.name}"><img src="${fmImg(imgId)}" alt="${c.name}"><span class="fm3-plot-lb">${lb}</span></button>`;
+      })}</div>
+    </div>`;
   }
   function farmBody() {
     var st = fmLoad();
@@ -25925,79 +26038,113 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var tNow = Date.now();
     var tab = FM_UI.tab || 'plots';
     var sel = FM_UI.seed || st.seed || 'cabbage';
-    var bar = html`<div class="fm-bar"><span class="fm-stat">⭐ เลเวล ${lv} (${st.xp} ดาวฟาร์ม)</span><span class="fm-stat">🪙 ${st.gold} ทองฟาร์ม</span></div>`;
-    var decosOn = st.decos.length ? html`<div class="fm-decos">${st.decos.map(function (id) { var d = fmBy(FM_DECOS, id); return d ? html`<span>${d.em} ${d.name}</span>` : ''; })}</div>` : '';
-    var tabs = html`<div class="fm-tabs">
-      <button type="button" data-act="farm-tab" data-tab="plots" aria-pressed="${tab === 'plots'}">🌱 แปลง</button>
-      <button type="button" data-act="farm-tab" data-tab="cook" aria-pressed="${tab === 'cook'}">🍳 ครัว</button>
-      <button type="button" data-act="farm-tab" data-tab="deco" aria-pressed="${tab === 'deco'}">🌸 แต่งฟาร์ม</button>
-      <button type="button" data-act="farm-tab" data-tab="friends" aria-pressed="${tab === 'friends'}">💧 เพื่อน</button>
+    var today = workDate();
+    var repToday = fmRepToday();
+    var repAvail = Math.max(0, repToday - st.rep.claimed);
+    var spinsLeft = Math.max(0, 1 + repToday - st.wheel.used);
+    var visitEmp = FM_UI.visit ? teamList().filter(function (e) { return e.id === FM_UI.visit; })[0] : null;
+    var stageSt = visitEmp ? fmFriendState(visitEmp) : st;
+
+    var hud = html`<div class="fm3-hud">
+      <div class="fm3-stat"><small>เลเวลฟาร์ม</small><b>Lv.${lv}</b></div>
+      <div class="fm3-stat"><small>ทองฟาร์ม</small><b>${st.gold}</b></div>
+      <div class="fm3-stat"><small>ปุ๋ยทอง</small><b><img class="fm3-ico" src="${fmImg('fm-ic-fert')}" alt="">${st.fert}</b></div>
+      <div class="fm3-stat"><small>โคลเวอร์</small><b><img class="fm3-ico" src="${fmImg('fm-ic-water')}" alt="">${st.clover}</b></div>
     </div>`;
+
+    var repBanner = repAvail > 0
+      ? html`<div class="fm3-rep"><img class="fm3-ico-md" src="${fmImg('fm-ic-fert')}" alt=""><div class="fm3-rep-tx"><b>บอกเรื่องร้านแล้ว ${repToday} เรื่องวันนี้!</b><span>รับปุ๋ยทองเร่งโตทันที +${repAvail * 2} ถุง และรอบหมุนวงล้อเพิ่ม</span></div><button type="button" class="btn sm primary" data-act="farm-claim-rep">รับเลย</button></div>`
+      : html`<div class="fm3-rep"><img class="fm3-ico-md" src="${fmImg('fm-ic-fert')}" alt=""><div class="fm3-rep-tx"><b>บอกปัญหาหรือเรื่องในร้าน รับปุ๋ยทอง +2 ทันที</b><span>วันนี้บอกแล้ว ${repToday} เรื่อง · ยิ่งบอกเรื่องร้าน ฟาร์มยิ่งโตไวและลุ้นผลทอง ×2</span></div><button type="button" class="btn sm" data-act="farm-go-tell">บอกเรื่องร้าน</button></div>`;
+
+    var stage = fmStageHtml(stageSt, visitEmp);
+
+    var tabs = html`<div class="fm3-tabs">
+      <button type="button" data-act="farm-tab" data-tab="plots" aria-pressed="${tab === 'plots'}">แปลงปลูก</button>
+      <button type="button" data-act="farm-tab" data-tab="cook" aria-pressed="${tab === 'cook'}">ครัวฮันอก</button>
+      <button type="button" data-act="farm-tab" data-tab="deco" aria-pressed="${tab === 'deco'}">แต่งฟาร์ม</button>
+      <button type="button" data-act="farm-tab" data-tab="friends" aria-pressed="${tab === 'friends'}">ฟาร์มเพื่อน</button>
+    </div>`;
+
     var view = '';
     if (tab === 'plots') {
       var nextEx = st.plots.length < 9 ? FM_EXPAND[st.plots.length - 6] : 0;
       var bagKeys = FM_CROPS.filter(function (c) { return (st.bag[c.id] || 0) > 0; });
-      view = html`<p class="small muted mt0">เลือกเมล็ดแล้วแตะแปลงว่างเพื่อปลูก พืชโตตามเวลาจริงแม้ปิดแอป แตะแปลงที่โตเต็มที่เพื่อเก็บเกี่ยว</p>
-        <div class="fm-seeds">${FM_CROPS.map(function (c) {
+      var canStreak = st.streak.last !== today;
+      var curDay = Math.min(7, (st.streak.n % 7) + (canStreak ? 1 : 0)) || 7;
+      view = html`<div class="fm3-seeds">${FM_CROPS.map(function (c) {
           var locked = lv < c.lv;
-          return html`<button type="button" class="fm-seed" data-act="farm-seed" data-id="${c.id}" aria-pressed="${sel === c.id}" ${locked ? 'disabled' : ''}><span>${c.em} ${c.name}</span><small>${locked ? 'ปลดเลเวล ' + c.lv : Math.round(c.sec / 60) + ' นาที'}</small></button>`;
+          return html`<button type="button" class="fm3-seed" data-act="farm-seed" data-id="${c.id}" aria-pressed="${sel === c.id && !FM_UI.fertMode}" ${locked ? 'disabled' : ''}>
+            <img class="fm3-ico-md" src="${fmImg(c.img)}" alt="${c.name}"><b>${c.name}</b><small>${locked ? 'ปลด Lv.' + c.lv : fmFmtSec(c.sec)}</small></button>`;
         })}</div>
-        <div class="fm-grid">${st.plots.map(function (p, i) {
-          if (!p) return html`<button type="button" class="fm-plot" data-act="farm-plot" data-i="${i}"><span class="fm-em">➕</span><span class="fm-nm">แปลงว่าง</span><span class="fm-tm">แตะปลูก</span></button>`;
-          var c = fmBy(FM_CROPS, p.crop) || FM_CROPS[0];
-          var left = Math.max(0, (p.at - tNow) / 1000);
-          var pct = Math.min(100, Math.max(5, Math.round(100 - (left / c.sec) * 100)));
-          return html`<button type="button" class="fm-plot${left <= 0 ? ' ready' : ''}" data-act="farm-plot" data-i="${i}"><span class="fm-em">${c.em}</span><span class="fm-nm">${c.name}</span>${left <= 0 ? html`<span class="fm-tm">แตะเก็บเกี่ยว</span>` : html`<span class="fm-prog"><i style="width:${pct}%"></i></span><span class="fm-tm">${fmFmtSec(left)}</span>`}</button>`;
-        })}</div>
-        ${nextEx ? html`<div style="margin-top:10px"><button type="button" class="btn sm" data-act="farm-expand" ${st.gold < nextEx ? 'disabled' : ''}>➕ ขยายแปลงปลูกที่ ${st.plots.length + 1} (${nextEx} ทองฟาร์ม)</button></div>` : ''}
-        <div class="fm-bag">${bagKeys.length ? bagKeys.map(function (c) { return html`<span>${c.em} ${c.name} ×${st.bag[c.id]}</span>`; }) : html`<span>ตะกร้าผักยังว่าง · ปลูกแล้วเก็บเกี่ยวได้เลย</span>`}</div>`;
+        <div class="fm3-tools">
+          <button type="button" class="btn sm${FM_UI.fertMode ? ' primary' : ''}" data-act="farm-fert" ${st.fert > 0 || FM_UI.fertMode ? '' : 'disabled'}>
+            <img class="fm3-ico" src="${fmImg('fm-ic-fert')}" alt=""> ${FM_UI.fertMode ? 'แตะแปลงเพื่อเร่งโต (เปิดอยู่)' : 'ใช้ปุ๋ยทองเร่งโต (' + st.fert + ')'}</button>
+          <button type="button" class="btn sm${spinsLeft > 0 ? ' primary' : ''}" data-act="farm-wheel" ${spinsLeft > 0 ? '' : 'disabled'}>วงล้อโชคฟาร์ม (${spinsLeft})</button>
+          ${nextEx ? html`<button type="button" class="btn sm" data-act="farm-expand" ${st.gold < nextEx ? 'disabled' : ''}>ขยายแปลงที่ ${st.plots.length + 1} (${nextEx} ทอง)</button>` : ''}
+        </div>
+        <div class="fm3-bag">${bagKeys.length ? bagKeys.map(function (c) { return html`<span class="fm3-bag-i"><img class="fm3-ico" src="${fmImg(c.img)}" alt="">${c.name} ×${st.bag[c.id]}</span>`; }) : html`<span class="small muted">แตะแปลงว่างบนเกาะ 3 มิติเพื่อปลูกพืชเกาหลีได้เลย</span>`}</div>
+        <div class="fm3-row" style="margin-top:10px"><div class="fm3-row-tx"><b>เช็กอินฟาร์มทุกวัน (${st.streak.n} วันติด)</b><small>${canStreak ? 'แตะรับของขวัญประจำวันที่ ' + curDay : 'รับของเช็กอินวันนี้แล้ว พรุ่งนี้มารับต่อนะ'}</small></div><button type="button" class="btn sm${canStreak ? ' primary' : ''}" data-act="farm-streak" ${canStreak ? '' : 'disabled'}>${canStreak ? 'รับวันนี้' : 'รับแล้ว'}</button></div>
+        <div class="fm3-streak">${FM_STREAK_PRIZES.map(function (p, idx) {
+          var dNo = idx + 1;
+          var cls = dNo < curDay || (!canStreak && dNo <= curDay) ? ' done' : (canStreak && dNo === curDay ? ' now' : '');
+          return html`<div class="fm3-day${cls}"><b>วัน ${dNo}</b><span>${p.label}</span></div>`;
+        })}</div>`;
     } else if (tab === 'cook') {
       var dishKeys = FM_RECIPES.filter(function (r) { return (st.dishes[r.id] || 0) > 0; });
-      view = html`<h4 class="mt0" style="margin-bottom:6px">เตาครัวฟาร์ม (3 เตา)</h4>
-        <div class="fm-grid" style="margin-bottom:12px">${st.ovens.map(function (o, i) {
-          if (!o) return html`<div class="fm-plot"><span class="fm-em">🔥</span><span class="fm-nm">เตาว่าง ${i + 1}</span><span class="fm-tm">เลือกเมนูด้านล่าง</span></div>`;
+      view = html`<h4 class="mt0" style="margin-bottom:6px">เตาครัวฮันอก (3 เตา)</h4>
+        <div class="fm3-ovens">${st.ovens.map(function (o, i) {
+          if (!o) return html`<div class="fm3-oven"><b>เตาว่าง ${i + 1}</b><small>เลือกเมนูด้านล่าง</small></div>`;
           var r = fmBy(FM_RECIPES, o.recipe) || FM_RECIPES[0];
           var left = Math.max(0, (o.at - tNow) / 1000);
-          return html`<button type="button" class="fm-plot${left <= 0 ? ' ready' : ''}" data-act="farm-take" data-i="${i}"><span class="fm-em">${r.em}</span><span class="fm-nm">${r.name}</span><span class="fm-tm">${left <= 0 ? 'แตะเก็บจาน' : fmFmtSec(left)}</span></button>`;
+          return html`<button type="button" class="fm3-oven${left <= 0 ? ' ready' : ''}" data-act="farm-take" data-i="${i}"><img class="fm3-ico-md" src="${fmImg(r.img)}" alt="${r.name}"><b>${r.name}</b><small>${left <= 0 ? 'แตะเก็บจาน' : fmFmtSec(left)}</small></button>`;
         })}</div>
         <h4 style="margin:8px 0 6px">ปรุงเมนูเกาหลี</h4>
         ${FM_RECIPES.map(function (r) {
           var locked = lv < r.lv;
           var ok = !locked && Object.keys(r.need).every(function (k) { return (st.bag[k] || 0) >= r.need[k]; });
           var hasOven = st.ovens.some(function (o) { return !o; });
-          var needTx = Object.keys(r.need).map(function (k) { var c = fmBy(FM_CROPS, k); return (c ? c.em + c.name : k) + ' ' + (st.bag[k] || 0) + '/' + r.need[k]; }).join(' · ');
-          return html`<div class="fm-row"><div><b>${r.em} ${r.name} (${Math.round(r.sec / 60)} นาที)</b><small>${locked ? 'ปลดที่เลเวล ' + r.lv : needTx}</small></div><button type="button" class="btn sm primary" data-act="farm-cook" data-id="${r.id}" ${ok && hasOven ? '' : 'disabled'}>ปรุง</button></div>`;
+          var needTx = Object.keys(r.need).map(function (k) { var c = fmBy(FM_CROPS, k); return (c ? c.name : k) + ' ' + (st.bag[k] || 0) + '/' + r.need[k]; }).join(' · ');
+          return html`<div class="fm3-row"><img class="fm3-ico-lg" src="${fmImg(r.img)}" alt="${r.name}"><div class="fm3-row-tx"><b>${r.name} (${Math.round(r.sec / 60)} นาที)</b><small>${locked ? 'ปลดที่เลเวล ' + r.lv : needTx}</small></div><button type="button" class="btn sm primary" data-act="farm-cook" data-id="${r.id}" ${ok && hasOven ? '' : 'disabled'}>ปรุง</button></div>`;
         })}
-        <h4 style="margin:12px 0 6px">กระดานออร์เดอร์ลูกค้า</h4>
-        ${dishKeys.length ? html`<div class="fm-bag" style="margin:0 0 8px">${dishKeys.map(function (r) { return html`<span>${r.em} ${r.name} ×${st.dishes[r.id]}</span>`; })}</div>` : ''}
+        <h4 style="margin:12px 0 6px">กระดานส่งออร์เดอร์ลูกค้า</h4>
+        ${dishKeys.length ? html`<div class="fm3-bag" style="margin:0 0 8px">${dishKeys.map(function (r) { return html`<span class="fm3-bag-i"><img class="fm3-ico" src="${fmImg(r.img)}" alt="">${r.name} ×${st.dishes[r.id]}</span>`; })}</div>` : ''}
         ${st.orders.map(function (o, i) {
           var r = fmBy(FM_RECIPES, o.item) || FM_RECIPES[0];
           var have = st.dishes[o.item] || 0;
-          return html`<div class="fm-row"><div><b>${o.who}: ${r.em} ${r.name} ×${o.qty}</b><small>มี ${have}/${o.qty} · รับ +${o.xp} ดาวฟาร์ม +${o.gold} ทองฟาร์ม</small></div><button type="button" class="btn sm primary" data-act="farm-order" data-i="${i}" ${have >= o.qty ? '' : 'disabled'}>ส่งจาน</button></div>`;
+          return html`<div class="fm3-row"><img class="fm3-ico-lg" src="${fmImg(r.img)}" alt="${r.name}"><div class="fm3-row-tx"><b>${o.who}: ${r.name} ×${o.qty}</b><small>มี ${have}/${o.qty} · รับ +${o.xp} ดาวฟาร์ม +${o.gold} ทองฟาร์ม</small></div><button type="button" class="btn sm primary" data-act="farm-order" data-i="${i}" ${have >= o.qty ? '' : 'disabled'}>ส่งจาน</button></div>`;
         })}`;
     } else if (tab === 'deco') {
-      view = html`<p class="small muted mt0">ใช้ทองฟาร์มแต่งฟาร์มโซลฟูล์ให้สวยไม่ซ้ำใคร (ไม่กระทบเหรียญหรือแต้มงานจริง)</p>
+      view = html`<p class="small muted mt0">วางของตกแต่ง 3 มิติบนเกาะฟาร์มให้เพื่อนเห็นตอนแวะมารดน้ำ แลกได้ด้วยทองฟาร์มหรือใบโคลเวอร์จากช่วยเพื่อน</p>
         ${FM_DECOS.map(function (d) {
           var owned = st.decos.indexOf(d.id) >= 0;
-          return html`<div class="fm-row"><div><b>${d.em} ${d.name}</b><small>${owned ? 'วางอยู่ในฟาร์มแล้ว' : d.gold + ' ทองฟาร์ม'}</small></div><button type="button" class="btn sm${owned ? '' : ' primary'}" data-act="farm-deco" data-id="${d.id}" ${owned || st.gold < d.gold ? 'disabled' : ''}>${owned ? 'มีแล้ว' : 'วางเลย'}</button></div>`;
+          var canGold = st.gold >= d.gold;
+          var canClover = st.clover >= d.clover;
+          return html`<div class="fm3-row"><img class="fm3-ico-lg" src="${fmImg(d.img)}" alt="${d.name}"><div class="fm3-row-tx"><b>${d.name}</b><small>${owned ? 'วางสวยอยู่บนเกาะฟาร์มแล้ว' : d.gold + ' ทองฟาร์ม · หรือ ' + d.clover + ' โคลเวอร์'}</small></div><button type="button" class="btn sm${owned ? '' : ' primary'}" data-act="farm-deco" data-id="${d.id}" ${owned || (!canGold && !canClover) ? 'disabled' : ''}>${owned ? 'วางแล้ว' : (canClover && !canGold ? 'แลกโคลเวอร์' : 'วางเลย')}</button></div>`;
         })}`;
     } else {
-      var me = farmWho();
-      var friends = teamList().filter(function (e) { return e.id !== me; });
-      view = html`<p class="small muted mt0">แวะรดน้ำช่วยฟาร์มเพื่อนได้คนละครั้งต่อวัน รับ +5 ดาวฟาร์ม +10 ทองฟาร์ม และเร่งแปลงของเราเร็วขึ้น 30 วิ</p>
+      var meId = farmWho();
+      var friends = teamList().filter(function (e) { return e.id !== meId; });
+      view = html`<p class="small muted mt0">แตะชมฟาร์มเพื่อดูเกาะ 3 มิติของเพื่อน และกดรดน้ำช่วยเพื่อนรับ +1 โคลเวอร์ +10 ทองฟาร์ม พร้อมเร่งแปลงของเราเร็วขึ้น 45 วิ</p>
         ${friends.length ? friends.map(function (e) {
           var done = st.water.ids.indexOf(e.id) >= 0;
-          return html`<div class="fm-row"><div><b>🌱 ฟาร์มของ ${e.name}</b><small>${done ? 'วันนี้รดน้ำช่วยเพื่อนคนนี้แล้ว' : 'แตะรดน้ำช่วยเพื่อน (+5 ดาวฟาร์ม +10 ทองฟาร์ม)'}</small></div><button type="button" class="btn sm${done ? '' : ' primary'}" data-act="farm-water" data-id="${e.id}" ${done ? 'disabled' : ''}>${done ? 'รดแล้ว' : '💧 รดน้ำ'}</button></div>`;
+          var fst = fmFriendState(e);
+          var flv = fmLevelOf(fst.xp);
+          var viewing = FM_UI.visit === e.id;
+          return html`<div class="fm3-row"><img class="fm3-ico-md" src="${fmImg('fm-ic-water')}" alt=""><div class="fm3-row-tx"><b>ฟาร์มของ ${ownName(e)} · เลเวล ${flv}</b><small>${done ? 'วันนี้รดน้ำช่วยเพื่อนคนนี้แล้ว' : 'ของแต่งฟาร์ม ' + (fst.decos || []).length + ' ชิ้น · แตะชมหรือรดน้ำช่วยกัน'}</small></div>
+            <button type="button" class="btn sm" data-act="farm-visit" data-id="${viewing ? '' : e.id}">${viewing ? 'ดูอยู่' : 'ชมฟาร์ม'}</button>
+            <button type="button" class="btn sm${done ? '' : ' primary'}" data-act="farm-water" data-id="${e.id}" ${done ? 'disabled' : ''}>${done ? 'รดแล้ว' : 'รดน้ำ'}</button></div>`;
         }) : html`<p class="small muted">ยังไม่มีรายชื่อเพื่อนในร้าน</p>`}`;
     }
-    return html`${bar}${decosOn}${tabs}${view}`;
+    return html`${hud}${repBanner}${stage}${tabs}${view}`;
   }
   function openFarm() {
     if (gameClosedMsg('ฟาร์มโซลฟูล์')) return;
     var st = fmLoad();
     FM_UI.open = true;
+    FM_UI.visit = '';
+    FM_UI.fertMode = false;
     FM_UI.seed = FM_UI.seed || st.seed || 'cabbage';
-    openSheet({ use: 'ฟาร์มโซลฟูล์', title: 'ฟาร์มโซลฟูล์', body: farmBody(), foot: html`<button class="btn" data-act="sheet-close">ปิดฟาร์ม</button>` });
+    openSheet({ use: 'ฟาร์มโซลฟูล์', title: 'ฟาร์มโซลฟูล์ 3 มิติ', wide: true, full: true, body: farmBody(), foot: html`<button class="btn" data-act="sheet-close">ปิดฟาร์ม</button>` });
   }
   function farmRedraw() {
     if (sheetState && sheetState.use === 'ฟาร์มโซลฟูล์') setSheetBody(farmBody());
@@ -26298,15 +26445,18 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   var DL_TASTE_CHIPS = ['เค็มไป', 'หวานไป', 'จืดไป', 'เปรี้ยวไป', 'ชิ้นเล็ก', 'เหนียว', 'ไม่สุก', 'มีกลิ่น'];
   var DL_FIX_ITEMS = ['หลอดไฟ', 'สายชาร์จ', 'ลำโพง/เพลง', 'ซิงก์น้ำรั่ว', 'ฮูดดูดควัน', 'แอร์', 'ปลั๊ก/ชั้นวาง'];
   var DL_FIX_SPARES = ['มีอะไหล่สำรองใช้แทนได้', 'อะไหล่สำรองหมด (แจ้งเจ้าของด่วน)'];
+  // 2.14.85 k654 (แอคชั่น 24 สายชาร์จพัง): ชิปเลือกหัวสายและเครื่องที่ใช้ได้ใน 1 แตะ
+  var DL_FIX_CABLE = ['หัว Type-C', 'หัว Lightning (iPhone)', 'หัว Micro USB', 'เครื่อง POS', 'เครื่องรับออร์เดอร์', 'มือถือร้าน'];
   function dlFields(key, quick) {
     var t = dlTopic(key);
     var v = (dl && dl.items[key]) || { menu: '', detail: '' };
     var tasteChips = key === 'leftover' || key === 'quality';
     var fixOpen = key === 'fix' ? ((dlHome() || {}).fixOpen || []) : [];
+    var isCable = key === 'fix' && String(v.menu || '').indexOf('สายชาร์จ') >= 0;
     return html`<div class="dl-fields" ${quick ? raw('style="padding-left:0"') : ''}>
       ${fixOpen.length ? html`<div class="card" style="background:var(--warn-soft);margin-bottom:8px;padding:10px 12px"><div class="eyebrow">ของเสียที่ค้างอยู่ 14 วันล่าสุด (ซ้ำเรื่องเดิมไม่ต้องแจ้งซ้ำ)</div>${fixOpen.map(function (x) { return html`<div class="small" style="margin-top:3px">• <b>${x.name}</b> <span class="muted">(${x.status} · ${thShort(x.date)})</span></div>`; })}</div>` : ''}
       <div class="dl-name"><input class="input" id="dl-menu-${key}" data-dl="${key}" data-f="menu" maxlength="60" autocomplete="off" placeholder="${t[4]}" value="${v.menu}"><button type="button" class="dl-clear" data-act="dl-clear" data-topic="${key}" aria-label="ล้างชื่อ">${icon('x')}</button></div>${dlPicks(key)}
-      ${key === 'fix' ? html`<div class="chips" style="margin:6px 0">${DL_FIX_ITEMS.map(function (w) { return html`<button type="button" class="chip" data-act="dl-fix-chip" data-f="menu" data-w="${w}">${w}</button>`; })}</div><div class="chips" style="margin:0 0 6px">${DL_FIX_SPARES.map(function (w) { return html`<button type="button" class="chip" data-act="dl-fix-chip" data-f="detail" data-w="${w}">${w}</button>`; })}</div>` : ''}
+      ${key === 'fix' ? html`<div class="chips" style="margin:6px 0">${DL_FIX_ITEMS.map(function (w) { return html`<button type="button" class="chip" data-act="dl-fix-chip" data-f="menu" data-w="${w}">${w}</button>`; })}</div><div class="chips" id="dl-fix-cable" style="margin:0 0 6px"${isCable ? '' : raw(' hidden')}>${DL_FIX_CABLE.map(function (w) { return html`<button type="button" class="chip" data-act="dl-fix-chip" data-f="detail" data-w="${w}">${w}</button>`; })}</div><div class="chips" style="margin:0 0 6px">${DL_FIX_SPARES.map(function (w) { return html`<button type="button" class="chip" data-act="dl-fix-chip" data-f="detail" data-w="${w}">${w}</button>`; })}</div>` : ''}
       ${tasteChips ? html`<div class="chips" style="margin:6px 0">${DL_TASTE_CHIPS.map(function (w) { return html`<button type="button" class="chip" data-act="dl-taste" data-topic="${key}" data-w="${w}">${w}</button>`; })}</div>` : ''}
       <textarea class="input" id="dl-detail-${key}" data-dl="${key}" data-f="detail" maxlength="500" rows="${quick ? 3 : 2}" placeholder="${t[3]}">${v.detail}</textarea>
       ${key === 'fix' ? html`<p class="small muted" style="margin:4px 0 0">ถ่ายรูปอาการเสียแนบด้านล่างได้เลย · ถ้าต้องส่งคลิปสั้น 10 วิ แนบที่ช่องหน้าแรกแล้วเลือก เรื่องแอป ได้</p>` : ''}</div>`;
@@ -33439,7 +33589,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       var f = el.dataset.f || 'menu', w = el.dataset.w || '';
       var box = $('#dl-' + f + '-fix');
       if (!box || !w) return;
-      if (f === 'menu') { box.value = w; }
+      if (f === 'menu') {
+        box.value = w;
+        var cb = $('#dl-fix-cable');
+        if (cb) cb.hidden = w.indexOf('สายชาร์จ') < 0;
+      }
       else { var cur = String(box.value || '').trim(); box.value = cur ? (cur.indexOf(w) >= 0 ? cur : cur + ' · ' + w) : w; }
       if (dl && dl.items) { dl.items.fix = dl.items.fix || { menu: '', detail: '' }; dl.items.fix[f] = box.value; }
     },
@@ -34279,12 +34433,68 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'use-back': function (el) { loadUse(useRep.days, Math.max(0, +el.dataset.back || 0)); },
     // 2.14.83 (k653): ฟาร์มโซลฟูล์ + รวมเมนู 2048 + ประลองน้องสะสม
     'farm-open': function () { openFarm(); },
-    'farm-tab': function (el) { FM_UI.tab = el.dataset.tab || 'plots'; farmRedraw(); },
+    'farm-tab': function (el) { FM_UI.tab = el.dataset.tab || 'plots'; if (FM_UI.tab !== 'friends') FM_UI.visit = ''; farmRedraw(); },
     'farm-seed': function (el) {
       var st = fmLoad();
       FM_UI.seed = el.dataset.id || 'cabbage';
+      FM_UI.fertMode = false;
       st.seed = FM_UI.seed;
       fmSave(st);
+      farmRedraw();
+    },
+    'farm-fert': function () {
+      var st = fmLoad();
+      if (!FM_UI.fertMode && st.fert <= 0) { toast('ปุ๋ยทองหมดแล้ว บอกเรื่องร้านวันนี้เพื่อรับเพิ่ม +2 ทันที', 'ok'); return; }
+      FM_UI.fertMode = !FM_UI.fertMode;
+      farmRedraw();
+    },
+    'farm-claim-rep': function () {
+      var st = fmLoad();
+      var avail = Math.max(0, fmRepToday() - st.rep.claimed);
+      if (!avail) return;
+      st.rep.claimed += avail;
+      st.fert += avail * 2;
+      fmSave(st);
+      toast('รับปุ๋ยทองเร่งโต +' + (avail * 2) + ' ถุงแล้ว! ขอบคุณที่ช่วยบอกเรื่องร้านนะ', 'ok');
+      farmRedraw();
+    },
+    'farm-go-tell': function () {
+      closeSheet();
+      S.tab = 'ideas';
+      S.sub = '';
+      render();
+      setTimeout(function () { var tx = $('#tell-text'); if (tx) tx.focus(); }, 180);
+    },
+    'farm-wheel': function () {
+      var st = fmLoad();
+      var left = Math.max(0, 1 + fmRepToday() - st.wheel.used);
+      if (!left) { toast('วันนี้หมุนครบแล้ว บอกเรื่องร้านเพิ่มรับรอบหมุนอีกทันที', 'ok'); return; }
+      st.wheel.used += 1;
+      var pick = FM_WHEEL[Math.floor(Math.random() * FM_WHEEL.length)];
+      if (pick.gold) st.gold += pick.gold;
+      if (pick.fert) st.fert += pick.fert;
+      if (pick.clover) st.clover += pick.clover;
+      if (pick.crops) { st.bag.cabbage = (st.bag.cabbage || 0) + 1; st.bag.chili = (st.bag.chili || 0) + 1; st.bag.rice = (st.bag.rice || 0) + 1; }
+      fmSave(st);
+      toast('วงล้อโชคฟาร์ม: ได้รับ ' + pick.label + '!', 'ok');
+      farmRedraw();
+    },
+    'farm-streak': function () {
+      var st = fmLoad(), today = workDate();
+      if (st.streak.last === today) return;
+      var yest = addDays(today, -1);
+      st.streak.n = st.streak.last === yest ? st.streak.n + 1 : 1;
+      st.streak.last = today;
+      var p = FM_STREAK_PRIZES[(st.streak.n - 1) % FM_STREAK_PRIZES.length];
+      st.gold += p.gold;
+      st.fert += p.fert;
+      st.clover += p.clover;
+      fmSave(st);
+      toast('เช็กอินวันที่ ' + st.streak.n + ': รับ ' + p.label + ' แล้ว!', 'ok');
+      farmRedraw();
+    },
+    'farm-visit': function (el) {
+      FM_UI.visit = el.dataset.id || '';
       farmRedraw();
     },
     'farm-plot': function (el) {
@@ -34294,18 +34504,34 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       if (!p) {
         var c = fmBy(FM_CROPS, FM_UI.seed || st.seed) || FM_CROPS[0];
         if (fmLevelOf(st.xp) < c.lv) { toast('ปลดล็อกที่เลเวล ' + c.lv, 'bad'); return; }
-        st.plots[i] = { crop: c.id, at: tNow + c.sec * 1000 };
+        st.plots[i] = { crop: c.id, at: tNow + c.sec * 1000, boosted: false };
         fmSave(st);
         farmRedraw();
         return;
       }
-      if (p.at > tNow) { toast('รออีก ' + fmFmtSec((p.at - tNow) / 1000) + ' นะ', 'ok'); return; }
+      if (p.at > tNow) {
+        if (FM_UI.fertMode && st.fert > 0) {
+          st.fert -= 1;
+          p.at = tNow;
+          p.boosted = true;
+          if (st.fert <= 0) FM_UI.fertMode = false;
+          fmSave(st);
+          toast('ใช้ปุ๋ยทองเร่งโตเต็มที่ทันที! แตะเก็บเกี่ยวลุ้นผลทอง ×4 ได้เลย', 'ok');
+          farmRedraw();
+          return;
+        }
+        toast('รออีก ' + fmFmtSec((p.at - tNow) / 1000) + (st.fert > 0 ? ' · กดใช้ปุ๋ยทองเร่งโตทันทีได้' : ''), 'ok');
+        return;
+      }
       var cr = fmBy(FM_CROPS, p.crop) || FM_CROPS[0];
-      st.bag[cr.id] = (st.bag[cr.id] || 0) + 2;
-      st.xp += cr.xp;
+      var lucky = Math.random() < (p.boosted ? 0.5 : 0.2);
+      var qty = lucky ? 4 : 2;
+      st.bag[cr.id] = (st.bag[cr.id] || 0) + qty;
+      st.xp += cr.xp + (lucky ? 4 : 0);
+      if (lucky) st.gold += 8;
       st.plots[i] = null;
       fmSave(st);
-      toast('เก็บ ' + cr.name + ' ×2 (+' + cr.xp + ' ดาวฟาร์ม)', 'ok');
+      toast(lucky ? 'ผลทองออก! เก็บ ' + cr.name + ' ×4 (+8 ทองฟาร์ม)' : 'เก็บ ' + cr.name + ' ×2 (+' + cr.xp + ' ดาวฟาร์ม)', 'ok');
       farmRedraw();
     },
     'farm-expand': function () {
@@ -34359,11 +34585,15 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     },
     'farm-deco': function (el) {
       var st = fmLoad(), d = fmBy(FM_DECOS, el.dataset.id);
-      if (!d || st.decos.indexOf(d.id) >= 0 || st.gold < d.gold) return;
-      st.gold -= d.gold;
+      if (!d || st.decos.indexOf(d.id) >= 0) return;
+      if (st.clover >= d.clover && st.gold < d.gold) {
+        st.clover -= d.clover;
+      } else if (st.gold >= d.gold) {
+        st.gold -= d.gold;
+      } else return;
       st.decos.push(d.id);
       fmSave(st);
-      toast('วาง ' + d.name + ' ในฟาร์มแล้ว!', 'ok');
+      toast('วาง ' + d.name + ' 3 มิติบนเกาะฟาร์มแล้ว!', 'ok');
       farmRedraw();
     },
     'farm-water': function (el) {
@@ -34372,9 +34602,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       st.water.ids.push(id);
       st.xp += 5;
       st.gold += 10;
-      st.plots.forEach(function (p) { if (p && p.at > Date.now()) p.at = Math.max(Date.now(), p.at - 30000); });
+      st.clover += 1;
+      st.plots.forEach(function (p) { if (p && p.at > Date.now()) p.at = Math.max(Date.now(), p.at - 45000); });
       fmSave(st);
-      toast('รดน้ำช่วยเพื่อนแล้ว! +5 ดาวฟาร์ม +10 ทองฟาร์ม และเร่งแปลง 30 วิ', 'ok');
+      toast('รดน้ำช่วยเพื่อนแล้ว! +1 โคลเวอร์ +10 ทองฟาร์ม เร่งแปลง 45 วิ', 'ok');
       farmRedraw();
     },
     'g2048-open': function () { openG2048(); },
