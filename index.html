@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.87","page":"","e3":"5142b289","edge":true,"build":"a861a7b52348"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.88","page":"","e3":"f45fb6c4","edge":true,"build":"4f4ea064d88c"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -13154,6 +13154,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${ideasLink(h)}
       ${clockCard()}
       ${dueRow()}
+      ${dlFixedBanner(h.daily)}
       ${due('say', 'ประกาศร้าน', sayCards(h.says))}
       ${due('lead-todo', 'งานหัวหน้า', leadTodoCard(h.daily, h.check))}
       ${due('plan', 'ใบงาน', planCards(h.plans))}${due('act', 'แบบที่ร้านใช้', actCards(h.acts))}
@@ -13469,8 +13470,14 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var r = (h.level && h.level.rules) || { note: 2 };
     // k279 ข้อ 4 (เจ้าของร้าน 3 ธ.ค. 2569 11:17): เรื่องที่น้องบอกแล้วร้านแก้เดือนนี้ (Daily.gs team.fixed) ขึ้นเมื่อมีอย่างน้อย 1 เรื่อง
     var fixed = (d.team && d.team.fixed) || 0;
-    // k660 (เจ้าของร้าน 15 ธ.ค. 2569 08:22–08:24): ชวนคนยังไม่บอกวันนี้รับแต้มแต่งห้อง/ปุ๋ยทองฟาร์ม และโชว์ยอดเรื่องที่ร้านแก้จริงจากเสียงทีม
-    var nudge = !mine ? (allMine.length < 3 ? ' · บอกเรื่องแรกรับแต้มแต่งห้อง+ปุ๋ยทองฟาร์ม' : ' · รับแต้มแต่งห้อง+ปุ๋ยทองฟาร์ม') + (fixed >= 1 ? ' · ร้านแก้แล้ว ' + fixed + ' เรื่องจากเสียงทีม' : '') : '';
+    // k661 (เจ้าของร้าน 15 ธ.ค. 2569 09:59): ยกเลิกรางวัลคนเงียบถาวร ใช้แต้มเพิ่มเรื่องแรกของวันเท่ากันทุกคน + สตรีคบอกเรื่องติดกัน 3/5 วัน + ป้ายรวม "ร้านแก้แล้ว X เรื่อง"
+    var ns = (h.level && h.level.noteStreak) || null;
+    var firstPts = r.firstOfDay || 1;
+    var nudge = !mine
+      ? ' · เรื่องแรกวันนี้ +' + firstPts + ' แต้มเพิ่ม' + (ns && ns.run >= 1 ? ' · ติดกัน ' + ns.run + ' วัน' : '')
+      : ns && ns.run >= 2
+        ? ' · บอกเรื่องติดกัน ' + ns.run + ' วัน'
+        : '';
     // k211 ข้อ 2 (เจ้าของร้าน 24 พ.ย. 2569 "รู้สึกว่ารีพอร์ตเป็นเรื่องสนุกเป็นเรื่องง่าย"): ปุ่มใหญ่ แตะเดียวเปิดแผ่นบอกเรื่อง (openTellSheet) ไม่พาไปแท็บไอเดีย
     // k507 (เจ้าของร้าน 10 ธ.ค. 2569 00:31 "ทำไมหน้าแรกใช้ยากกว่า…หน้าแรกมันควรกดง่ายกว่าหน้าอื่นไหม" · สรุปการใช้ #235: การ์ดขึ้นจอ 306 ครั้ง แผ่นเปิด 20 ครั้ง
     //   ช่องพิมพ์ไอเดียกดส่ง 84 ครั้ง): การ์ดเป็นช่องพิมพ์ตัวเดียวกับหน้าไอเดีย (tellCard) แตะแล้วพิมพ์ได้เลย ส่งทางเดียวกัน ข้อมูลเท่ากัน
@@ -13478,6 +13485,14 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     // แบบเตี้ย (tight) ตอนยังไม่ลงเวลา: การ์ดลงเวลาอยู่ใต้การ์ดนี้และต้องอยู่จอแรก (ด่าน dev/homeday.js) · ช่องบรรทัดเดียวคู่ปุ่มส่ง แตะแล้วกางเต็ม · เลือกเรื่องหรือแนบรูปไว้แล้ว (หน้าวาดใหม่) กางเต็มเลย
     var st = h.status || {};
     return tellCard(d, html`<span class="tell-sub">${mine ? 'บอกแล้ว ' + mine + ' เรื่อง บอกเพิ่มได้' : 'ถ่ายรูป พูด หรือพิมพ์'} · <em class="nb">เรื่องละ +${r.note} แต้ม</em>${nudge ? html`<span class="tell-nudge">${nudge}</span>` : ''}</span>${fixed >= 1 ? html`<span class="tell-fixed">เดือนนี้ร้านแก้แล้ว ${fixed} เรื่องที่น้องบอก</span>` : ''}`, !(st.checkedIn && st.today));
+  }
+  /** k661 การ์ด/ป้ายแจ้งเตือนบนหน้าแรกเฉพาะตอนเรื่องที่น้องบอกถูกแก้จริง (ไม่ขอบคุณรัวทุกวัน) */
+  function dlFixedBanner(d) {
+    var fixed = dlNews(d).filter(function (x) { return x.status === 'fixed'; });
+    if (!fixed.length) return '';
+    var first = String(fixed[0].menu || fixed[0].detail || '').trim();
+    if (first.length > 28) first = first.slice(0, 27) + '…';
+    return html`<button class="dl-news dl-fixed-hit" style="min-height:44px" data-act="dl-mine">${icon('check')}<span>ร้านแก้เรื่องที่คุณบอกเสร็จแล้ว ${fixed.length} เรื่อง${first ? ' (' + first + ')' : ''}${peekRO() ? '' : ' · แตะดูผล'}</span>${icon('right')}</button>`;
   }
   /** เบราว์เซอร์นี้แปลงเสียงพูดเป็นข้อความเองได้ไหม (ตัวที่เบราว์เซอร์มีให้ ไม่มีก็ไม่ขึ้นปุ่มพูด) */
   function tellHear() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
@@ -20731,6 +20746,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <p class="small muted lv-money" style="margin:0 0 8px">แต้มใช้ขึ้นระดับ แต่งตัว และเปิดกล่อง</p>
       <section class="card"><ul class="lv-rules">
         <li>${icon('note')}<span>บันทึกหน้างาน 1 เรื่อง<small>บันทึกได้ไม่จำกัด · เรื่องเดียวกันเพื่อนบันทึกด้วยได้ ได้แต้มเท่ากันทุกคน · ไม่ต้องรีบ ทำงานก่อน บันทึกหลังเลิกงานได้แต้มเท่ากัน · คนเดิมบันทึกเรื่องเดิมซ้ำในวันเดียวกันนับครั้งเดียว</small></span><b>+${r.note}</b></li>
+        ${r.firstOfDay ? html`<li>${icon('star')}<span>เรื่องแรกของวันทำงาน<small>แต้มเพิ่มเท่ากันทุกคนเมื่อบันทึกหน้างานเรื่องแรกของวัน</small></span><b>+${r.firstOfDay}</b></li>` : ''}
+        ${r.streak3 || r.streak5 ? html`<li>${icon('spark')}<span>บอกเรื่องติดกัน 3 วัน / 5 วันทำงาน<small>วันหยุดและวันลาไม่ตัดความต่อเนื่อง · ครบ 3 วันได้ +${r.streak3 || 2} · ครบ 5 วันได้ +${r.streak5 || 3}</small></span><b>+${r.streak3 || 2} / +${r.streak5 || 3}</b></li>` : ''}
         <li>${icon('tool')}<span>เรื่องที่ร้านกำลังแก้ แล้ววันนี้เจออีก<small>กด "วันนี้เจออีก" ในการ์ดบันทึกหน้างาน วันละครั้ง ไม่ต้องพิมพ์ใหม่ · ช่วยให้ร้านรู้ว่าวิธีแก้ได้ผลหรือยัง</small></span><b>+${r.again || 1}</b></li>
         <li>${icon('check')}<span>เรื่องที่บันทึก แล้วร้านแก้ให้<small>ได้ทุกคนที่บันทึกเรื่องนั้นก่อนร้านเริ่มแก้ คนละครั้ง · แก้แล้วกลับมาเกิดอีก บันทึกได้เป็นเรื่องใหม่${l.fixLuck ? ' · ลุ้นกล่องฟรีด้วย โอกาส 1 ใน ' + l.fixLuck : ''}</small></span><b>+${r.fixed}</b></li>
       </ul>
@@ -28028,7 +28045,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var d = dlHome() || {};
     dlLooked(d.mine || []);
     // Seen now: the card's news goes, without drawing the page again.
-    Array.prototype.forEach.call(document.querySelectorAll('.dl-card .dl-news, .dl-card .fb-mine-btn .dot'), function (el) { el.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.dl-card .dl-news, .dl-card .fb-mine-btn .dot, .dl-fixed-hit'), function (el) { el.remove(); });
     openSheet({ title: 'ที่ฉันบันทึก', body: html`<p class="small muted mt0">เรื่องของวันนี้แก้หรือลบได้จนร้านเริ่มแก้</p><section class="card flush"><div class="list">${dailyMineGroup(d.mine || [], d.today).map(function (g) {
       var x = g.item;
       // k185 เรื่องที่ยังไม่ได้แต้ม: บรรทัดนุ่ม ๆ บอกเหตุผล (x.tell มาเฉพาะเรื่องของตัวเอง) ปุ่มและป้ายสถานะเหมือนเรื่องปกติ ไม่มีสีแดง (แทน k181 ที่ไม่บอกเลย)
