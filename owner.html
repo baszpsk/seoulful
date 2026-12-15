@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.85","page":"owner","e3":"095418c5","edge":true,"build":"b0b5b5f52644"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.86","page":"owner","e3":"095418c5","edge":true,"build":"cc3a2592c490"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -4356,6 +4356,64 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .g2-pad { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; justify-content: center; margin-bottom: 10px; }
 .g2-pad button { height: 44px; border: 0; border-radius: 12px; background: var(--inset); color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer; }
 .g2-pad .g2-sp { visibility: visible; opacity: 0; pointer-events: none; }
+/* === CSS 2.14.86 (k657): ประลองน้องสะสม 3 มิติ (Pokémon × TFT × Cookie Run Kingdom · วางก่อน k114) === */
+.stack.fr > .fr-duel3d { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 0; overflow: hidden; text-align: left; }
+.stack.fr > .fr-duel3d > .fr-dl-art { grid-column: 1 / -1; position: relative; width: 100%; height: 146px; overflow: hidden; background: linear-gradient(135deg, #2a1848, #581c87); }
+.stack.fr > .fr-duel3d > .fr-dl-art > img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; transition: transform .35s ease; }
+.stack.fr > .fr-duel3d:active > .fr-dl-art > img { transform: scale(1.03); }
+.stack.fr > .fr-duel3d > .fr-plaza-tx { padding: 12px 4px 14px 16px; }
+.stack.fr > .fr-duel3d > svg { align-self: center; margin-right: 14px; }
+.dl3-hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.dl3-stat { padding: 7px 6px; border-radius: 13px; background: var(--inset); text-align: center; }
+.dl3-stat small { display: block; font-size: 10.5px; color: var(--muted); }
+.dl3-stat b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.dl3-rep { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, #ede9fe, #fef3c7); border: 1px solid rgba(124, 58, 237, .3); margin-bottom: 10px; }
+:root[data-theme="dark"] .dl3-rep { background: linear-gradient(135deg, rgba(109, 40, 217, .28), rgba(161, 98, 7, .24)); border-color: rgba(167, 139, 250, .35); }
+.dl3-rep-tx { flex: 1 1 auto; min-width: 0; }
+.dl3-rep-tx b { display: block; font-size: 13px; line-height: 1.25; }
+.dl3-rep-tx span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.dl3-arena { position: relative; width: 100%; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: #22143a; box-shadow: 0 10px 26px rgba(34, 14, 68, .28); margin-bottom: 10px; user-select: none; }
+.dl3-arena.shake { animation: dl3Shake .35s ease; }
+.dl3-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.dl3-top { position: absolute; left: 10px; right: 10px; top: 8px; z-index: 6; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.dl3-bar { background: rgba(18, 12, 34, .78); border-radius: 12px; padding: 5px 8px; color: #fff; }
+.dl3-bar-h { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+.dl3-bar-h span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl3-hp { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+.dl3-hp i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22c55e, #86efac); transition: width .35s ease; }
+.dl3-hp.foe i { background: linear-gradient(90deg, #ef4444, #fb923c); }
+.dl3-vs-pill { padding: 4px 9px; border-radius: 99px; background: linear-gradient(135deg, #facc15, #f97316); color: #2b1200; font-size: 11.5px; font-weight: 900; box-shadow: 0 2px 10px rgba(249, 115, 22, .45); }
+.dl3-units { position: absolute; left: 3%; right: 3%; top: 52px; bottom: 44px; z-index: 5; display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; pointer-events: none; }
+.dl3-team { display: flex; align-items: flex-end; gap: 2px; width: 47%; justify-content: center; }
+.dl3-unit { position: relative; flex: 0 1 56px; min-width: 44px; max-width: 60px; display: flex; flex-direction: column; align-items: center; transition: transform .22s ease, opacity .25s ease; }
+.dl3-unit::before { content: ""; position: absolute; bottom: 18px; width: 42px; height: 10px; border-radius: 50%; background: rgba(14, 8, 28, .48); filter: blur(3px); z-index: 0; }
+.dl3-unit .sh-slot { position: relative; z-index: 1; width: 52px; height: 62px; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; pointer-events: none; display: inline-flex; align-items: flex-end; justify-content: center; }
+.dl3-unit .sh-slot svg { width: 52px; height: 62px; filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .42)); }
+.dl3-unit.ko { opacity: .34; filter: grayscale(1); transform: scale(.86); }
+.dl3-unit.atk-l { transform: translateX(28px) scale(1.15); z-index: 8; }
+.dl3-unit.atk-r { transform: translateX(-28px) scale(1.15); z-index: 8; }
+.dl3-unit.hit { animation: dl3Hit .32s ease; }
+.dl3-u-tag { position: relative; z-index: 2; margin-top: 2px; padding: 1px 6px; border-radius: 99px; background: rgba(18, 12, 34, .84); color: #fff; font-size: 9.5px; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.dl3-pop { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); padding: 2px 7px; border-radius: 99px; font-size: 11.5px; font-weight: 900; white-space: nowrap; color: #fff; background: #dc2626; box-shadow: 0 3px 10px rgba(0, 0, 0, .35); animation: dl3Pop .6s ease forwards; z-index: 12; }
+.dl3-pop.crit { background: linear-gradient(135deg, #f59e0b, #ef4444); font-size: 13px; }
+.dl3-pop.heal { background: #16a34a; }
+.dl3-banner { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 9; padding: 5px 10px; border-radius: 10px; background: rgba(18, 12, 34, .84); color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl3-syn { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.dl3-syn-chip { padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: rgba(124, 58, 237, .14); color: var(--ink); border: 1px solid rgba(124, 58, 237, .28); }
+.dl3-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+.dl3-fig { position: relative; min-height: 102px; padding: 7px 5px 6px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; overflow: hidden; }
+.dl3-fig[aria-pressed="true"] { border-color: #7c3aed; background: rgba(124, 58, 237, .12); box-shadow: 0 3px 10px rgba(124, 58, 237, .18); }
+.dl3-fig .sh-slot { width: 46px; height: 55px; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; pointer-events: none; display: inline-flex; align-items: flex-end; justify-content: center; }
+.dl3-fig .sh-slot svg { width: 46px; height: 55px; }
+.dl3-fig b { font-size: 11.5px; text-align: center; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl3-fig small { font-size: 10.5px; color: var(--muted); }
+.dl3-fig-pl { position: absolute; right: 5px; top: 5px; padding: 1px 5px; border-radius: 99px; background: #7c3aed; color: #fff; font-size: 9.5px; font-weight: 800; }
+.dl3-fig-pl.loan { background: #0f766e; }
+.dl3-foes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dl3-foes .chip { flex: 0 1 auto; font-size: 12px; padding: 6px 11px; }
+@keyframes dl3Shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+@keyframes dl3Hit { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-6px) scale(.94); } 65% { transform: translateX(4px); } }
+@keyframes dl3Pop { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.85); } 25% { opacity: 1; transform: translate(-50%, -4px) scale(1.1); } 100% { opacity: 1; transform: translate(-50%, -14px) scale(1); } }
 .dl2-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .dl2-fig { min-height: 76px; padding: 8px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
 .dl2-fig[aria-pressed="true"] { border-color: #7c3aed; background: rgba(124, 58, 237, .14); }
@@ -9450,7 +9508,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   var USE_FORMS = {};
   // k421 ข้อ 10 ทางที่เปิดฟอร์ม (ชื่อปุ่มเท่านั้น) · ข้อ 11 วินาทีและจำนวนแตะจากปุ่มที่เปิดจนส่งสำเร็จ: จดตอนฟอร์มเริ่ม ส่งไปกับขั้น 2
   // ปุ่มที่พาเข้าฟอร์ม ปุ่ม@แท็บ หรือ ปุ่ม@แผ่น · แจ้งเตือน n:ที่ชี้ไป · ไม่ผ่านปุ่ม (พิมพ์ในช่องเลย) ช่อง@แท็บ หรือ แผ่น@แท็บ · ทางเก่ากว่า 15 นาทีไม่ใช้
-  var USE_FROM_ACTS = { 'tell-open': 1, 'fb-new': 1, 'tell-full': 1, 'dl-form': 1, 'dl-broken': 1, 'dl-goto': 1, 'od-extra-open': 1, 'od-shop-open': 1, 'od-arrive': 1, 'od-got': 1, 'od-rc': 1, 'od-notcome': 1, 'block-need-tell': 1, 'block-note': 1, 'block-end-tell': 1 };
+  var USE_FROM_ACTS = { 'tell-open': 1, 'fb-new': 1, 'tell-full': 1, 'dl-form': 1, 'dl-broken': 1, 'dl-goto': 1, 'od-extra-open': 1, 'od-shop-open': 1, 'od-arrive': 1, 'od-got': 1, 'od-rc': 1, 'od-notcome': 1, 'block-need-tell': 1, 'block-note': 1, 'block-end-tell': 1, 'farm-go-tell': 1, 'duel-go-tell': 1 };
   function useFromSet(code) { USE.from = { code: String(code).slice(0, 40), t: performance.now(), taps: USE.taps }; }
   function useRoute() {
     var f = USE.from;
@@ -13766,6 +13824,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <div class="fr-games">${blockCard(l)}${runCard(l)}</div>
       ${blockNews(l)}
       ${farmCard(l)}
+      ${duelCard(l)}
       <p class="small muted fr-home-tip" style="text-align:center;margin:4px 0 0">เข้าห้องเพื่อนและขอแลกน้องสะสม แตะตัวเพื่อนได้ที่หน้าแรก</p>
     </div>`;
   }
@@ -26275,114 +26334,367 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     g2WireSwipe();
   }
 
-  // ---- ประลองน้องสะสม (ข้อ 374) ----
-  var DL2 = { picks: [], foe: 'boss', log: [], myHp: 100, foeHp: 100, myMax: 100, foeMax: 100, res: '' };
-  var DL2_BASE = { c: 24, r: 34, s: 48, x: 64 };
+  // ---- 2.14.86 (k657): ประลองน้องสะสม 3 มิติเต็มรูปแบบ (Pokémon × TFT × Cookie Run Kingdom · ไร้ Emoji · เชื่อมบอกเรื่องร้าน) ----
+  var DL2 = { picks: [], foe: 'boss-1', log: [], myHp: 100, foeHp: 100, myMax: 100, foeMax: 100, res: '', fighting: false, timer: 0, step: 0, turns: [], anim: null, myTeam: [], foeTeam: [], myUnitHp: [], foeUnitHp: [] };
+  var DL2_BASE = { c: 26, r: 38, s: 54, x: 74 };
   var DL2_FALLBACK = [
-    { id: 'f0', name: 'น้องต๊อกจิ๋ว', rar: 'c', plus: 0, em: '🍡' },
-    { id: 'f1', name: 'น้องกิมจิ', rar: 'r', plus: 1, em: '🥬' },
-    { id: 'f2', name: 'น้องหม้อไฟ', rar: 's', plus: 2, em: '🍲' },
+    { id: 'egg', name: 'น้องไข่', rar: 'c', plus: 0, ser: 's1', loan: true },
+    { id: 'tteok', name: 'น้องต๊อกบกกีซอสโรเซ่', rar: 'c', plus: 1, ser: 's3', loan: true },
+    { id: 'notepad', name: 'น้องสมุดจด', rar: 'c', plus: 1, ser: 'sp', loan: true },
   ];
-  function dl2Power(f) { return (DL2_BASE[f.rar] || 24) + (Math.max(0, +f.plus || 0) * 8); }
+  var DL2_MEM = {};
+  function dl2LoadMeta() {
+    var who = farmWho(), k = 'seoulful.duel.' + who;
+    var st = (tryOn() || lookOn()) ? DL2_MEM[who] : LS.get(k);
+    var today = workDate();
+    if (!st || typeof st !== 'object') st = { wins: 0, streak: 0, bestStreak: 0, day: today, plays: 0, repClaimed: 0 };
+    if (st.day !== today) { st.day = today; st.plays = 0; st.repClaimed = 0; }
+    return st;
+  }
+  function dl2SaveMeta(st) {
+    var who = farmWho();
+    DL2_MEM[who] = st;
+    if (!tryOn() && !lookOn()) LS.set('seoulful.duel.' + who, st);
+  }
+  function dl2StopAnim() {
+    if (DL2.timer) { clearTimeout(DL2.timer); DL2.timer = 0; }
+    DL2.fighting = false;
+  }
+  function dl2Power(f) {
+    var base = DL2_BASE[f.rar] || 26;
+    var plus = Math.max(0, +f.plus || 0);
+    var evoBonus = plus >= 10 ? 30 : plus >= 7 ? 16 : plus >= 4 ? 8 : 0;
+    return base + plus * 10 + evoBonus;
+  }
+  function dl2Synergies(team) {
+    var cnt = { s1: 0, s2: 0, s3: 0, sp: 0 };
+    (team || []).forEach(function (f) { if (f.ser && cnt[f.ser] != null) cnt[f.ser]++; });
+    var out = [];
+    if (cnt.s1 >= 2) out.push({ id: 's1', name: 'สายคลาสสิก · เกราะ +15%', def: 0.15 });
+    if (cnt.s2 >= 2) out.push({ id: 's2', name: 'สายของหวาน · ฟื้นฟู +12%', heal: 0.12 });
+    if (cnt.s3 >= 2) out.push({ id: 's3', name: 'สายเมนูเด่น · ไม้ตาย +20%', crit: 0.2 });
+    if (cnt.sp >= 1) out.push({ id: 'sp', name: 'ฮีโร่หน้างาน · พลังทีม +' + (cnt.sp * 12) + '%', atk: cnt.sp * 0.12 });
+    return out;
+  }
   function dl2MyFigs() {
     var d = mineOnly(shelf) && shelf.data;
-    if (!d) return DL2_FALLBACK;
-    var cat = {};
-    allFigs(d).forEach(function (x) { cat[x.id] = x; });
-    var me = (d.people || []).filter(function (p) { return p.id === d.me; })[0];
-    var list = (me && me.figs || []).map(function (f) {
-      var id = typeof f === 'string' ? f : f.id;
-      var meta = cat[id] || { name: id, rar: 'c' };
-      return { id: id, name: meta.name || id, rar: meta.rar || 'c', plus: (typeof f === 'object' && f.plus) || 0, em: '🧸' };
-    });
-    return list.length ? list : DL2_FALLBACK;
+    var list = [];
+    if (d) {
+      var cat = {}, serOf = {};
+      (d.series || []).forEach(function (sr) { (sr.figs || []).forEach(function (x) { cat[x.id] = x; serOf[x.id] = sr.id; }); });
+      var me = (d.people || []).filter(function (p) { return p.id === d.me; })[0];
+      var plusMap = (me && me.plus) || {};
+      list = (me && me.figs || []).map(function (f) {
+        var id = typeof f === 'string' ? f : f.id;
+        var meta = cat[id] || { name: id, rarity: 'c' };
+        var pl = typeof f === 'object' && f.plus != null ? +f.plus : (+plusMap[id] || 0);
+        return { id: id, name: meta.name || id, rar: meta.rarity || meta.rar || 'c', plus: pl, ser: serOf[id] || 's1' };
+      });
+      list.sort(function (a, b) { return dl2Power(b) - dl2Power(a); });
+    }
+    if (list.length < 3) {
+      DL2_FALLBACK.forEach(function (fb) {
+        if (list.length < 3 && !list.some(function (x) { return x.id === fb.id; })) list.push(fb);
+      });
+    }
+    return list;
   }
   function dl2Foes() {
-    var out = [{ id: 'boss', name: 'ทีมบอสครัวโซลฟูล์', figs: [{ name: 'เชฟไฟแรง', rar: 'r', plus: 2 }, { name: 'มังกรต๊อกชีส', rar: 's', plus: 2 }, { name: 'ตำนานหม้อไฟ', rar: 's', plus: 3 }] }];
+    var seed = +(workDate().replace(/-/g, '')) || 20261215;
+    var bosses = [
+      { id: 'boss-1', name: 'บอสฝึกหัดประจำวัน', lv: 1, figs: [{ id: 'rice', name: 'น้องข้าวปั้น', rar: 'c', plus: 0, ser: 's1' }, { id: 'mochi', name: 'น้องโมจิ', rar: 'c', plus: 0, ser: 's2' }, { id: 'gimbap', name: 'น้องคิมบับทอดเนื้อ', rar: 'c', plus: 1, ser: 's3' }] },
+      { id: 'boss-2', name: 'บอสเชฟโซลฟูล์', lv: 2, figs: [{ id: 'shrimp', name: 'น้องกุ้งเทมปุระ', rar: 'r', plus: 3, ser: 's1' }, { id: 'bingsu', name: 'น้องบิงซู', rar: 'r', plus: 3, ser: 's2' }, { id: 'samgyeop', name: 'น้องหมูสามชั้นย่าง', rar: 'r', plus: 4, ser: 's3' }] },
+      { id: 'boss-3', name: 'บอสตำนานหม้อทอง', lv: 3, figs: [{ id: 'golden', name: 'น้องไข่ทองคำ', rar: 'x', plus: 6, ser: 's1' }, { id: 'queen', name: 'น้องคัพเค้กราชินี', rar: 'x', plus: 6, ser: 's2' }, { id: 'king', name: 'น้องบูเดจิเกหม้อทองคำ', rar: 'x', plus: 7 + (seed % 3), ser: 's3' }] },
+    ];
     var d = mineOnly(shelf) && shelf.data;
-    if (!d) return out;
-    var cat = {};
-    allFigs(d).forEach(function (x) { cat[x.id] = x; });
+    if (!d) return bosses;
+    var cat = {}, serOf = {};
+    (d.series || []).forEach(function (sr) { (sr.figs || []).forEach(function (x) { cat[x.id] = x; serOf[x.id] = sr.id; }); });
     (d.people || []).filter(function (p) { return p.id !== d.me && (p.figs || []).length; }).forEach(function (p) {
-      var figs = p.figs.slice(0, 3).map(function (f) {
+      var plusMap = p.plus || {};
+      var all = p.figs.map(function (f) {
         var id = typeof f === 'string' ? f : f.id;
-        var meta = cat[id] || { name: id, rar: 'c' };
-        return { name: meta.name || id, rar: meta.rar || 'c', plus: (typeof f === 'object' && f.plus) || 0 };
+        var meta = cat[id] || { name: id, rarity: 'c' };
+        var pl = typeof f === 'object' && f.plus != null ? +f.plus : (+plusMap[id] || 0);
+        return { id: id, name: meta.name || id, rar: meta.rarity || meta.rar || 'c', plus: pl, ser: serOf[id] || 's1' };
       });
-      out.push({ id: p.id, name: 'ทีมของ ' + p.name, figs: figs });
+      all.sort(function (a, b) { return dl2Power(b) - dl2Power(a); });
+      bosses.push({ id: p.id, name: 'ทีมของ ' + p.name, lv: 0, figs: all.slice(0, 3) });
     });
-    return out;
+    return bosses;
   }
   function duelCard(l) {
     var b = l && l.block;
     if (b && b.off) return '';
-    return html`<button class="card fr-duel" data-act="duel-open"><span class="fr-gm-ic">⚔️</span><span class="fr-gm-tx"><b>ประลองน้อง</b><span>จัดทีม 3 ตัวสู้สนุก ๆ</span></span></button>`;
+    var meta = dl2LoadMeta();
+    var repToday = fmRepToday();
+    var pill = repToday > 0 ? 'พลังฮึด +20%' : meta.streak > 0 ? 'ชนะติด ' + meta.streak : '';
+    var sub = repToday > 0
+      ? 'บอกเรื่องร้านแล้ววันนี้ รับบัฟพลังฮึด +20% พร้อมท้าบอสและทีมเพื่อน'
+      : 'จัดทีมน้องสะสม 3 มิติพร้อมขั้นตีบวกจริง ท้าบอสประจำวันและทีมเพื่อนในร้าน';
+    return html`<button class="card fr-plaza fr-duel3d" data-act="duel-open">
+      <span class="fr-dl-art"><img src="${fmImg('duel-arena')}" alt="สนามประลองน้อง 3 มิติ">
+        <span class="fr-fm-tags"><span class="fr-fm-pill">ประลอง 3 มิติ · ชนะ ${meta.wins} ครั้ง</span>${pill ? html`<span class="fr-fm-pill glow">${pill}</span>` : ''}</span>
+      </span>
+      <span class="fr-plaza-tx"><b>ประลองน้องสะสม 3 มิติ</b><span>${sub}</span></span>${lookOn() ? '' : icon('right')}</button>`;
+  }
+  function dl2UnitHtml(f, side, idx, hp, maxHp) {
+    var a = DL2.anim;
+    var ko = maxHp > 0 && hp <= 0;
+    var atkCls = a && a.side === side && a.atk === idx ? (side === 'my' ? ' atk-l' : ' atk-r') : '';
+    var hitCls = a && a.side !== side && a.def === idx ? ' hit' : '';
+    var pop = '';
+    if (a && a.side !== side && a.def === idx && a.dmg > 0) pop = html`<span class="dl3-pop${a.crit ? ' crit' : ''}">${a.crit ? 'ไม้ตาย ' : ''}-${a.dmg}</span>`;
+    else if (a && a.side === side && a.atk === idx && a.heal > 0) pop = html`<span class="dl3-pop heal">+${a.heal}</span>`;
+    return html`<div class="dl3-unit${ko ? ' ko' : ''}${atkCls}${hitCls}" data-side="${side}" data-idx="${idx}">
+      ${pop}
+      <span class="sh-slot got rz-${f.rar}${f.plus ? ' p' + f.plus + evoCls(f.plus) : ''}">${raw(figAura(f.plus))}${raw(FIG_EVO(f.id, f.plus))}</span>
+      <span class="dl3-u-tag">${f.name.replace(/^น้อง/, '')}${f.plus ? ' +' + f.plus : ''}</span>
+    </div>`;
+  }
+  function duelScanNow() {
+    c3Scan();
+    if (C3.state !== 2) return;
+    var svgs = document.querySelectorAll('#sheet-body .dl3-arena svg[data-c3o], #sheet-body .dl3-picks svg[data-c3o]');
+    for (var i = 0; i < svgs.length; i++) {
+      var s = svgs[i];
+      if (!s.classList.contains('c3o-on') && !c3Has(s)) c3DrawO(s);
+    }
   }
   function duelBody() {
     var figs = dl2MyFigs();
-    if (!DL2.picks.length) DL2.picks = figs.slice(0, Math.min(3, figs.length)).map(function (f) { return f.id; });
+    DL2.picks = DL2.picks.filter(function (id) { return figs.some(function (f) { return f.id === id; }); });
+    if (!DL2.picks.length) {
+      DL2.picks = figs.slice(0, Math.min(3, figs.length)).map(function (f) { return f.id; });
+    }
     var foes = dl2Foes();
     var foe = foes.filter(function (x) { return x.id === DL2.foe; })[0] || foes[0];
     var myTeam = figs.filter(function (f) { return DL2.picks.indexOf(f.id) >= 0; });
-    var myPow = myTeam.reduce(function (a, f) { return a + dl2Power(f); }, 0);
-    var foePow = foe.figs.reduce(function (a, f) { return a + dl2Power(f); }, 0);
+    var meta = dl2LoadMeta();
+    var repToday = fmRepToday();
+    var repBoost = repToday > 0;
+    var repAvail = Math.max(0, repToday - meta.repClaimed);
+    var syns = dl2Synergies(myTeam);
+    var myPow = Math.round(myTeam.reduce(function (a, f) { return a + dl2Power(f); }, 0) * (repBoost ? 1.2 : 1));
     var myPct = Math.max(0, Math.round((DL2.myHp / Math.max(1, DL2.myMax)) * 100));
     var foePct = Math.max(0, Math.round((DL2.foeHp / Math.max(1, DL2.foeMax)) * 100));
-    return html`<p class="small muted mt0">เลือกน้องสะสมสูงสุด 3 ตัว (พลังจากความหายากและขั้นตีบวก +0 ถึง +10) ไปประลองสนุก ๆ ไม่กระทบของจริง</p>
-      <div class="dl2-picks">${figs.slice(0, 9).map(function (f) {
-        var on = DL2.picks.indexOf(f.id) >= 0;
-        return html`<button type="button" class="dl2-fig" data-act="duel-pick" data-id="${f.id}" aria-pressed="${on}"><span>${f.em}</span><b>${f.name}</b><small>${f.plus ? '+' + f.plus + ' · ' : ''}พลัง ${dl2Power(f)}</small></button>`;
-      })}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${foes.map(function (x) {
-        return html`<button type="button" class="chip" data-act="duel-foe" data-id="${x.id}" aria-pressed="${foe.id === x.id}">${x.name}</button>`;
-      })}</div>
-      <div class="dl2-stage">
-        <div class="dl2-vs">
-          <div class="dl2-side"><b>ทีมฉัน (${myTeam.length} ตัว)</b><div class="small muted">พลังรวม ${myPow}</div><div class="dl2-hp"><i style="width:${myPct}%"></i></div></div>
-          <b>VS</b>
-          <div class="dl2-side"><b>${foe.name}</b><div class="small muted">พลังรวม ${foePow}</div><div class="dl2-hp foe"><i style="width:${foePct}%"></i></div></div>
+    var showMy = DL2.myTeam.length ? DL2.myTeam : myTeam;
+    var showFoe = DL2.foeTeam.length ? DL2.foeTeam : foe.figs;
+    return html`<div class="dl3-hud">
+        <div class="dl3-stat"><small>ชนะสะสม</small><b data-dl3="wins">${meta.wins} ครั้ง</b></div>
+        <div class="dl3-stat"><small>ชนะติดกัน</small><b data-dl3="streak">${meta.streak} รอบ</b></div>
+        <div class="dl3-stat"><small>พลังทีมฉัน</small><b>${myPow}${repBoost ? ' (+20%)' : ''}</b></div>
+      </div>
+      ${repAvail > 0
+        ? html`<div class="dl3-rep"><div class="dl3-rep-tx"><b>บอกเรื่องร้านแล้ว ${repToday} เรื่องวันนี้!</b><span>แตะรับพลังฮึดหน้างาน +20% และตรากำลังใจประลอง</span></div><button type="button" class="btn sm primary" data-act="duel-claim-rep">รับพลังฮึด</button></div>`
+        : repBoost
+          ? html`<div class="dl3-rep"><div class="dl3-rep-tx"><b>พลังฮึดหน้างานเปิดอยู่ (+20% พลังโจมตี)</b><span>ขอบคุณที่บอกเรื่องร้านวันนี้ ${repToday} เรื่อง ทีมของคุณแกร่งขึ้นทุกรอบ!</span></div></div>`
+          : html`<div class="dl3-rep"><div class="dl3-rep-tx"><b>บอกปัญหาหรือเรื่องร้าน รับพลังฮึด +20% ทันที</b><span>ช่วยร้านให้ดีขึ้น พร้อมดันพลังทีมน้องสะสมสู้บอสตำนานได้ง่ายขึ้น</span></div><button type="button" class="btn sm" data-act="duel-go-tell">บอกเรื่องร้าน</button></div>`}
+      <div class="dl3-arena${DL2.anim && DL2.anim.crit ? ' shake' : ''}">
+        <img class="dl3-bg" src="${fmImg('duel-arena')}" alt="">
+        <div class="dl3-top">
+          <div class="dl3-bar"><div class="dl3-bar-h"><span>ทีมฉัน</span><span data-dl3="my-pct">${myPct}%</span></div><div class="dl3-hp"><i data-dl3="my-bar" style="width:${myPct}%"></i></div></div>
+          <span class="dl3-vs-pill">VS</span>
+          <div class="dl3-bar"><div class="dl3-bar-h"><span>${foe.name}</span><span data-dl3="foe-pct">${foePct}%</span></div><div class="dl3-hp foe"><i data-dl3="foe-bar" style="width:${foePct}%"></i></div></div>
         </div>
-        ${DL2.res ? html`<p class="small" style="text-align:center;font-weight:700;margin:0 0 8px">${DL2.res}</p>` : ''}
-        ${DL2.log.length ? html`<div class="dl2-log">${DL2.log.map(function (line) { return html`<div>${line}</div>`; })}</div>` : html`<p class="small muted" style="text-align:center;margin:0">แตะปุ่ม เริ่มประลอง ด้านล่างได้เลย</p>`}
-      </div>`;
+        <div class="dl3-units">
+          <div class="dl3-team">${showMy.map(function (f, i) { return dl2UnitHtml(f, 'my', i, DL2.myUnitHp[i] != null ? DL2.myUnitHp[i] : 1, 1); })}</div>
+          <div class="dl3-team">${showFoe.map(function (f, i) { return dl2UnitHtml(f, 'foe', i, DL2.foeUnitHp[i] != null ? DL2.foeUnitHp[i] : 1, 1); })}</div>
+        </div>
+        <div class="dl3-banner" data-dl3="banner">${DL2.anim && DL2.anim.line ? DL2.anim.line : DL2.res ? DL2.res : 'เลือกทีม 3 ตัวแล้วแตะ เริ่มประลอง ด้านล่างได้เลย'}</div>
+      </div>
+      ${syns.length ? html`<div class="dl3-syn">${syns.map(function (s) { return html`<span class="dl3-syn-chip">${s.name}</span>`; })}</div>` : ''}
+      <div class="dl3-foes">${foes.map(function (x) {
+        return html`<button type="button" class="chip" data-act="duel-foe" data-id="${x.id}" aria-pressed="${foe.id === x.id}" ${DL2.fighting ? 'disabled' : ''}>${x.name} (${x.figs.reduce(function (a, f) { return a + dl2Power(f); }, 0)})</button>`;
+      })}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="small muted">จัดทีมน้องสะสม 3 มิติ (เลือกได้สูงสุด 3 ตัว · ไม่กระทบของจริง)</span><button type="button" class="btn sm" data-act="duel-auto" ${DL2.fighting ? 'disabled' : ''}>จัดทีมแกร่งสุด</button></div>
+      <div class="dl3-picks">${figs.slice(0, 12).map(function (f) {
+        var on = DL2.picks.indexOf(f.id) >= 0;
+        return html`<button type="button" class="dl3-fig" data-act="duel-pick" data-id="${f.id}" aria-pressed="${on}" ${DL2.fighting ? 'disabled' : ''}>
+          ${f.loan ? html`<span class="dl3-fig-pl loan">ฝึกหัด</span>` : f.plus ? html`<span class="dl3-fig-pl">+${f.plus}</span>` : ''}
+          <span class="sh-slot got rz-${f.rar}${f.plus ? ' p' + f.plus + evoCls(f.plus) : ''}">${raw(figAura(f.plus))}${raw(FIG_EVO(f.id, f.plus))}</span>
+          <b>${f.name}</b><small>พลัง ${dl2Power(f)}</small></button>`;
+      })}</div>
+      <div class="dl2-log" data-dl3="log">${DL2.log.slice(-5).map(function (line) { return html`<div>${line}</div>`; })}</div>`;
+  }
+  function duelPatchAnim() {
+    var body = $('#sheet-body');
+    if (!body) return false;
+    var arena = body.querySelector('.dl3-arena');
+    if (!arena) return false;
+    var myPct = Math.max(0, Math.round((DL2.myHp / Math.max(1, DL2.myMax)) * 100));
+    var foePct = Math.max(0, Math.round((DL2.foeHp / Math.max(1, DL2.foeMax)) * 100));
+    var myP = body.querySelector('[data-dl3="my-pct"]'), foeP = body.querySelector('[data-dl3="foe-pct"]');
+    var myB = body.querySelector('[data-dl3="my-bar"]'), foeB = body.querySelector('[data-dl3="foe-bar"]');
+    var ban = body.querySelector('[data-dl3="banner"]'), lg = body.querySelector('[data-dl3="log"]');
+    var wEl = body.querySelector('[data-dl3="wins"]'), sEl = body.querySelector('[data-dl3="streak"]');
+    if (myP) myP.textContent = myPct + '%';
+    if (foeP) foeP.textContent = foePct + '%';
+    if (myB) myB.style.width = myPct + '%';
+    if (foeB) foeB.style.width = foePct + '%';
+    var meta = dl2LoadMeta();
+    if (wEl) wEl.textContent = meta.wins + ' ครั้ง';
+    if (sEl) sEl.textContent = meta.streak + ' รอบ';
+    var a = DL2.anim;
+    arena.classList.remove('shake');
+    if (a && a.crit) { void arena.offsetWidth; arena.classList.add('shake'); }
+    if (ban) ban.textContent = a && a.line ? a.line : DL2.res ? DL2.res : 'เลือกทีม 3 ตัวแล้วแตะ เริ่มประลอง ด้านล่างได้เลย';
+    var units = body.querySelectorAll('.dl3-unit');
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      var side = u.getAttribute('data-side'), idx = +u.getAttribute('data-idx');
+      var hpArr = side === 'my' ? DL2.myUnitHp : DL2.foeUnitHp;
+      var hp = hpArr[idx] != null ? hpArr[idx] : 1;
+      u.classList.toggle('ko', hp <= 0);
+      u.classList.toggle('atk-l', !!(a && a.side === side && a.atk === idx && side === 'my'));
+      u.classList.toggle('atk-r', !!(a && a.side === side && a.atk === idx && side === 'foe'));
+      u.classList.remove('hit');
+      if (a && a.side !== side && a.def === idx) { void u.offsetWidth; u.classList.add('hit'); }
+      var oldPop = u.querySelector('.dl3-pop');
+      if (oldPop) oldPop.remove();
+      if (a && a.side !== side && a.def === idx && a.dmg > 0) {
+        var sp = document.createElement('span');
+        sp.className = 'dl3-pop' + (a.crit ? ' crit' : '');
+        sp.textContent = (a.crit ? 'ไม้ตาย ' : '') + '-' + a.dmg;
+        u.insertBefore(sp, u.firstChild);
+      } else if (a && a.side === side && a.atk === idx && a.heal > 0) {
+        var hpSp = document.createElement('span');
+        hpSp.className = 'dl3-pop heal';
+        hpSp.textContent = '+' + a.heal;
+        u.insertBefore(hpSp, u.firstChild);
+      }
+    }
+    var dis = !!DL2.fighting;
+    body.querySelectorAll('[data-act="duel-foe"], [data-act="duel-pick"], [data-act="duel-auto"]').forEach(function (el) { el.disabled = dis; });
+    if (lg) {
+      lg.innerHTML = '';
+      DL2.log.slice(-5).forEach(function (line) {
+        var d = document.createElement('div');
+        d.textContent = line;
+        lg.appendChild(d);
+      });
+    }
+    setSheetFoot(duelFoot());
+    return true;
+  }
+  function duelRedraw() {
+    if (sheetState && sheetState.use === 'ประลองน้อง') {
+      setSheetBody(duelBody());
+      setSheetFoot(duelFoot());
+      duelScanNow();
+    }
+  }
+  function duelFoot() {
+    if (DL2.fighting) return html`<button class="btn" data-act="duel-skip">ข้ามดูผลทันที</button>`;
+    return html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="duel-fight">เริ่มประลอง</button>`;
+  }
+  function duelFinish() {
+    dl2StopAnim();
+    var meta = dl2LoadMeta();
+    var won = DL2.foeHp <= DL2.myHp;
+    meta.plays++;
+    if (won) { meta.wins++; meta.streak++; if (meta.streak > meta.bestStreak) meta.bestStreak = meta.streak; }
+    else meta.streak = 0;
+    dl2SaveMeta(meta);
+    DL2.anim = null;
+    DL2.res = won
+      ? 'ชนะแล้ว! ทีมน้องสะสมของคุณเก่งมาก (ชนะติด ' + meta.streak + ' รอบ)'
+      : 'สูสีมาก! ลองจัดสายพลัง ตีบวกน้อง หรือบอกเรื่องร้านรับพลังฮึด +20% แล้วสู้ใหม่ได้เลย';
+    if (!duelPatchAnim()) duelRedraw();
+  }
+  function duelStepNext() {
+    if (!sheetState || sheetState.use !== 'ประลองน้อง') { dl2StopAnim(); return; }
+    if (DL2.step >= DL2.turns.length) { duelFinish(); return; }
+    var t = DL2.turns[DL2.step++];
+    DL2.myHp = t.myHp; DL2.foeHp = t.foeHp;
+    DL2.myUnitHp = t.myUnitHp; DL2.foeUnitHp = t.foeUnitHp;
+    DL2.anim = t;
+    DL2.log.push(t.line);
+    if (!duelPatchAnim()) duelRedraw();
+    DL2.timer = setTimeout(duelStepNext, 620);
   }
   function duelFight() {
+    dl2StopAnim();
     var figs = dl2MyFigs();
     var myTeam = figs.filter(function (f) { return DL2.picks.indexOf(f.id) >= 0; });
     if (!myTeam.length) { toast('เลือกน้องลงทีมอย่างน้อย 1 ตัวก่อนนะ', 'bad'); return; }
     var foes = dl2Foes();
     var foe = foes.filter(function (x) { return x.id === DL2.foe; })[0] || foes[0];
-    var myMax = myTeam.reduce(function (a, f) { return a + dl2Power(f) * 3; }, 0);
-    var foeMax = foe.figs.reduce(function (a, f) { return a + dl2Power(f) * 3; }, 0);
-    var myHp = myMax, foeHp = foeMax, log = [];
-    for (var rd = 1; rd <= 6 && myHp > 0 && foeHp > 0; rd++) {
-      var a = myTeam[(rd - 1) % myTeam.length];
-      var b = foe.figs[(rd - 1) % foe.figs.length];
-      var crit = Math.random() < 0.25;
-      var hit1 = Math.round(dl2Power(a) * (0.85 + Math.random() * 0.35) * (crit ? 1.4 : 1));
-      foeHp = Math.max(0, foeHp - hit1);
-      log.push('รอบ ' + rd + ': ' + a.name + (crit ? ' ใช้ท่าไม้ตาย!' : ' โจมตี') + ' ทำพลัง ' + hit1);
-      if (foeHp <= 0) break;
-      var hit2 = Math.round(dl2Power(b) * (0.8 + Math.random() * 0.35));
-      myHp = Math.max(0, myHp - hit2);
-      log.push('รอบ ' + rd + ': ' + b.name + ' สวนกลับ ทำพลัง ' + hit2);
+    var syns = dl2Synergies(myTeam);
+    var atkMul = (fmRepToday() > 0 ? 1.2 : 1) + syns.reduce(function (a, s) { return a + (s.atk || 0); }, 0);
+    var defMul = 1 - syns.reduce(function (a, s) { return a + (s.def || 0); }, 0);
+    var critChance = 0.22 + syns.reduce(function (a, s) { return a + (s.crit || 0); }, 0);
+    var healRate = syns.reduce(function (a, s) { return a + (s.heal || 0); }, 0);
+    var myUnitHp = myTeam.map(function (f) { return dl2Power(f) * 3; });
+    var foeUnitHp = foe.figs.map(function (f) { return dl2Power(f) * 3; });
+    var myMax = myUnitHp.reduce(function (a, v) { return a + v; }, 0);
+    var foeMax = foeUnitHp.reduce(function (a, v) { return a + v; }, 0);
+    var turns = [];
+    var pickAlive = function (arr, start) { for (var k = 0; k < arr.length; k++) { var idx = (start + k) % arr.length; if (arr[idx] > 0) return idx; } return -1; };
+    for (var rd = 0; rd < 8; rd++) {
+      var ai = pickAlive(myUnitHp, rd);
+      var di = pickAlive(foeUnitHp, rd);
+      if (ai < 0 || di < 0) break;
+      var a = myTeam[ai], b = foe.figs[di];
+      var crit = Math.random() < critChance;
+      var dmg = Math.max(8, Math.round(dl2Power(a) * atkMul * (0.88 + Math.random() * 0.26) * (crit ? 1.45 : 1)));
+      foeUnitHp[di] = Math.max(0, foeUnitHp[di] - dmg);
+      var heal = healRate > 0 ? Math.round(dmg * healRate) : 0;
+      if (heal > 0) myUnitHp[ai] = Math.min(dl2Power(a) * 3, myUnitHp[ai] + heal);
+      turns.push({
+        side: 'my', atk: ai, def: di, dmg: dmg, crit: crit, heal: heal,
+        myHp: myUnitHp.reduce(function (s, v) { return s + v; }, 0),
+        foeHp: foeUnitHp.reduce(function (s, v) { return s + v; }, 0),
+        myUnitHp: myUnitHp.slice(), foeUnitHp: foeUnitHp.slice(),
+        line: a.name + (crit ? ' ปล่อยท่าไม้ตาย!' : ' โจมตี') + ' ' + b.name + ' -' + dmg + (heal ? ' (ฟื้น +' + heal + ')' : ''),
+      });
+      if (foeUnitHp.every(function (v) { return v <= 0; })) break;
+      var fai = pickAlive(foeUnitHp, rd);
+      var fdi = pickAlive(myUnitHp, rd);
+      if (fai < 0 || fdi < 0) break;
+      var fa = foe.figs[fai], fb = myTeam[fdi];
+      var fcrit = Math.random() < 0.18;
+      var fdmg = Math.max(6, Math.round(dl2Power(fa) * defMul * (0.84 + Math.random() * 0.26) * (fcrit ? 1.35 : 1)));
+      myUnitHp[fdi] = Math.max(0, myUnitHp[fdi] - fdmg);
+      turns.push({
+        side: 'foe', atk: fai, def: fdi, dmg: fdmg, crit: fcrit, heal: 0,
+        myHp: myUnitHp.reduce(function (s, v) { return s + v; }, 0),
+        foeHp: foeUnitHp.reduce(function (s, v) { return s + v; }, 0),
+        myUnitHp: myUnitHp.slice(), foeUnitHp: foeUnitHp.slice(),
+        line: fa.name + (fcrit ? ' สวนไม้ตาย!' : ' สวนกลับ') + ' ' + fb.name + ' -' + fdmg,
+      });
+      if (myUnitHp.every(function (v) { return v <= 0; })) break;
     }
-    DL2.myMax = myMax; DL2.foeMax = foeMax; DL2.myHp = myHp; DL2.foeHp = foeHp; DL2.log = log;
-    DL2.res = foeHp <= myHp ? '🎉 ทีมของคุณชนะแล้ว! น้องในตู้เก่งมาก' : '💪 สูสีมาก! ลองตีบวกน้องหรือเปลี่ยนทีมแล้วสู้ใหม่ได้เลย';
-    if (sheetState && sheetState.use === 'ประลองน้อง') setSheetBody(duelBody());
+    DL2.myTeam = myTeam; DL2.foeTeam = foe.figs;
+    DL2.myMax = myMax; DL2.foeMax = foeMax;
+    DL2.myHp = myMax; DL2.foeHp = foeMax;
+    DL2.myUnitHp = myTeam.map(function (f) { return dl2Power(f) * 3; });
+    DL2.foeUnitHp = foe.figs.map(function (f) { return dl2Power(f) * 3; });
+    DL2.turns = turns; DL2.step = 0; DL2.log = []; DL2.res = ''; DL2.fighting = true; DL2.anim = null;
+    duelStepNext();
   }
   function openDuel() {
     if (gameClosedMsg('ประลองน้องสะสม')) return;
-    if (!mineOnly(shelf)) loadFriends();
-    DL2.log = []; DL2.res = ''; DL2.myHp = DL2.myMax = 100; DL2.foeHp = DL2.foeMax = 100;
+    dl2StopAnim();
+    if (!mineOnly(shelf)) {
+      shelf = { data: null, who: staffId(), fresh: '', tab: 'room', viewer: staffId() };
+      call('shelf', {}, staffAuth()).then(function (d) {
+        if (shelf) shelf.data = d;
+        duelRedraw();
+      }, function () {});
+    }
+    DL2.log = []; DL2.res = ''; DL2.anim = null; DL2.myTeam = []; DL2.foeTeam = [];
+    DL2.myHp = DL2.myMax = 100; DL2.foeHp = DL2.foeMax = 100;
     openSheet({
       use: 'ประลองน้อง',
-      title: 'ประลองน้องสะสม',
+      title: 'ประลองน้องสะสม 3 มิติ',
+      wide: true,
+      full: true,
       body: duelBody(),
-      foot: html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="duel-fight">⚔️ เริ่มประลอง</button>`,
+      foot: duelFoot(),
     });
+    duelScanNow();
   }
-
   // ---- the day's notes (Daily.gs) ---------------------------------------------
   // Each topic's picture, and its name on a tile.
   var DL_ICON = { stock: 'box', waste: 'trash', quality: 'alert', mistake: 'xmark', recipe: 'scale', leftover: 'bowl', ask: 'ask', want: 'star', swap: 'swap', nomeat: 'leaf', topping: 'layers', praise: 'heart', complaint: 'frown', fix: 'tool', clean: 'shield', other: 'chat' };
@@ -34622,17 +34934,53 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     },
     'duel-open': function () { openDuel(); },
     'duel-pick': function (el) {
+      if (DL2.fighting) return;
       var id = el.dataset.id, ix = DL2.picks.indexOf(id);
       if (ix >= 0) DL2.picks.splice(ix, 1);
       else if (DL2.picks.length < 3) DL2.picks.push(id);
       else toast('จัดทีมได้สูงสุด 3 ตัว แตะตัวเดิมออกก่อนนะ', 'ok');
-      if (sheetState && sheetState.use === 'ประลองน้อง') setSheetBody(duelBody());
+      DL2.myTeam = []; DL2.res = ''; DL2.log = [];
+      duelRedraw();
     },
     'duel-foe': function (el) {
-      DL2.foe = el.dataset.id || 'boss';
-      if (sheetState && sheetState.use === 'ประลองน้อง') setSheetBody(duelBody());
+      if (DL2.fighting) return;
+      DL2.foe = el.dataset.id || 'boss-1';
+      DL2.foeTeam = []; DL2.res = ''; DL2.log = [];
+      duelRedraw();
     },
     'duel-fight': function () { duelFight(); },
+    'duel-skip': function () {
+      if (!DL2.fighting) return;
+      if (DL2.turns.length) {
+        var last = DL2.turns[DL2.turns.length - 1];
+        DL2.myHp = last.myHp; DL2.foeHp = last.foeHp;
+        DL2.myUnitHp = last.myUnitHp; DL2.foeUnitHp = last.foeUnitHp;
+        DL2.log = DL2.turns.map(function (t) { return t.line; });
+      }
+      duelFinish();
+    },
+    'duel-auto': function () {
+      if (DL2.fighting) return;
+      DL2.picks = dl2MyFigs().slice(0, 3).map(function (f) { return f.id; });
+      DL2.myTeam = []; DL2.res = ''; DL2.log = [];
+      toast('จัดทีมน้อง 3 ตัวที่แกร่งที่สุดให้แล้ว', 'ok');
+      duelRedraw();
+    },
+    'duel-claim-rep': function () {
+      var meta = dl2LoadMeta(), repToday = fmRepToday();
+      var avail = Math.max(0, repToday - meta.repClaimed);
+      if (avail <= 0) { toast('รับพลังฮึดของวันนี้ครบแล้ว', 'ok'); return; }
+      meta.repClaimed = repToday;
+      dl2SaveMeta(meta);
+      toast('เปิดบัฟพลังฮึดหน้างาน +20% แล้ว ลุยบอสได้เลย!', 'ok');
+      duelRedraw();
+    },
+    'duel-go-tell': function () {
+      dl2StopAnim();
+      closeSheet();
+      S.tab = 'home'; S.sub = null; render();
+      setTimeout(function () { var el = document.getElementById('tell-text'); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 180);
+    },
   };
 
   document.addEventListener('click', function (ev) {
