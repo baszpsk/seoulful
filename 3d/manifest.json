@@ -415,7 +415,7 @@
   }
  },
  "credits": {},
- "v": "9d30e17f",
+ "v": "2bfa8b34",
  "props": [
   "a-balloon",
   "a-boba",
@@ -555,6 +555,32 @@
   "lamp": 46,
   "mega": 60,
   "magnify": 63,
-  "trophy": 52
+  "trophy": 52,
+  "hotteok": 58,
+  "goguma": 59,
+  "eomuk": 58,
+  "eggbread": 58,
+  "gimmari": 59,
+  "dakkochi": 59,
+  "tanghulu": 58,
+  "dalgona": 57,
+  "croffle": 58,
+  "bananauyu": 59,
+  "yakgwa": 58,
+  "jjinppang": 59,
+  "moonrabbit": 59,
+  "polar": 59,
+  "penguin": 59,
+  "seal": 58,
+  "snowbunny": 58,
+  "squirrel": 58,
+  "hedgehog": 59,
+  "redfox": 58,
+  "reindeer": 58,
+  "snowowl": 58,
+  "raccoon": 59,
+  "redpanda": 58,
+  "whitetiger": 58,
+  "icewhale": 58
  }
 }
