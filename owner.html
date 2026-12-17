@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.92","page":"owner","e3":"b80445e1","r3":"83cb1021","edge":true,"build":"c1e450d6e60d"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.93","page":"owner","e3":"b80445e1","r3":"83cb1021","edge":true,"build":"cba57fa57b0d"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -5414,6 +5414,94 @@ button.clock-one { min-height: 32px; margin-top: 2px; cursor: pointer; text-deco
 .home-stack > .clock-mini .btn svg { color: var(--ink) !important; fill: none; }
 /* ท้ายจอหน้าแรกจางลงใต้แถบล่าง (ใต้แผ่นและแถบล่าง ไม่รับการแตะ) */
 body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; height: 110px; pointer-events: none; background: var(--home-fade); }
+/* k685 เมนูที่น้องใหม่ครัวทำเป็นแล้ว (ตามหน้าตัวอย่างของห้องสูตรครัว 16 ธ.ค. 2569) */
+.kcl-page { gap: 10px; }
+.kcl-top { display: flex; align-items: center; gap: 8px; }
+.kcl-find { position: relative; flex: 1; min-width: 0; display: block; }
+.kcl-find svg { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--muted); pointer-events: none; }
+.kcl-find input { display: block; width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px 0 38px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); font: inherit; font-size: 16px; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.kcl-find input::placeholder { color: var(--muted); }
+.kcl-hd { padding: 2px 2px 0; }
+.kcl-t { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.3; }
+.kcl-sub { font-size: 12.5px; color: var(--muted); }
+.card.kcl-card { padding: 12px 14px; }
+.kcl-pl { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; }
+.kcl-prog { height: 10px; background: var(--inset); border-radius: 9px; overflow: hidden; margin: 6px 0 2px; }
+.kcl-prog.thin { height: 7px; }
+.kcl-prog i { display: block; height: 100%; background: #d2ac6b; border-radius: 9px; }
+.kcl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.kcl-chips span { font-size: 12.5px; background: var(--inset); border-radius: 999px; padding: 2px 10px; font-weight: 700; }
+.kcl-cheer { background: var(--gold-soft); font-size: 14px; font-weight: 600; line-height: 1.6; }
+.kcl-cheer p { margin: 0; }
+.kcl-seg { display: inline-block; }
+.kcl-nw { white-space: nowrap; }
+.kcl-tabs { display: flex; gap: 6px; }
+.kcl-tab { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; overflow-wrap: anywhere; text-align: center; min-height: 40px; padding: 6px 2px; border-radius: 12px; border: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; box-shadow: var(--shadow-1); }
+.kcl-tab.on { background: var(--accent); color: var(--accent-ink); }
+.kcl-list { min-height: 40px; }
+.kcl-cat { font-size: 13px; font-weight: 800; color: var(--gold-ink); margin: 14px 2px 4px; }
+.kcl-list > .kcl-cat:first-child { margin-top: 2px; }
+.kcl-row { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 14px; padding: 10px 12px; margin: 6px 0; box-shadow: var(--shadow-1); }
+.kcl-row.done { box-shadow: inset 4px 0 0 var(--ok), var(--shadow-1); }
+.kcl-nm { flex: 1; min-width: 0; }
+.kcl-name { font-size: 15px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.kcl-name.sm { font-size: 14px; }
+.kcl-sz { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 0 9px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; line-height: 1.6; }
+.kcl-sz.s { background: #dcebfa; color: #1d4f80; border: 1.5px solid #8fbbe6; }
+.kcl-sz.l { background: #9b3d12; color: #fff; border: 1.5px solid #9b3d12; }
+.kcl-sz.big { font-size: 18px; padding: 2px 16px; margin: 6px 0 0; }
+.kcl-ok { font-size: 12.5px; color: var(--ok); margin-top: 2px; line-height: 1.5; }
+.kcl-ok.gray, .kcl-ok.wait { color: var(--muted); }
+.kcl-back { display: inline-block; background: #fff1d6; color: #8a5a00; border: 1px solid #e3bb6c; border-radius: 6px; font-size: 12px; padding: 0 6px; margin-left: 6px; font-weight: 800; line-height: 1.5; }
+.kcl-undo { background: none; border: 0; padding: 4px 2px; margin-left: 6px; font: inherit; font-size: 12.5px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.kcl-offl { display: block; color: var(--bad); }
+.btn.kcl-give { flex: none; white-space: nowrap; }
+.kcl-none, .kcl-more { text-align: center; font-size: 13px; color: var(--muted); margin: 12px 0; }
+.kcl-left { margin-top: 4px; }
+.kcl-left > summary { font-size: 13.5px; font-weight: 700; color: var(--ink-2); padding: 10px 2px; cursor: pointer; }
+.kcl-lbl { font-size: 13px; font-weight: 800; color: var(--gold-ink); margin-bottom: 6px; }
+.kcl-show { font-size: 14px; line-height: 1.6; }
+.kcl-lock { background: #d2ac6b; color: #171412; text-align: center; font-weight: 800; font-size: 13px; padding: 7px; border-radius: 10px; margin-bottom: 10px; }
+.kcl-big2 { font-size: 20px; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.kcl-big2 span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.kcl-srow { margin-top: 10px; }
+.kcl-showline { margin-top: 12px; background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; text-align: center; }
+.kcl-show2 { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; text-align: center; }
+.kcl-rrow { padding: 8px 0; border-top: 1px solid var(--line); }
+.kcl-lbl + .kcl-rrow { border-top: 0; }
+.kcl-rrow.off .kcl-name { text-decoration: line-through; color: var(--muted); }
+.kcl-rt { text-align: right; margin-top: 6px; }
+.kcl-law p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; }
+.kcl-as { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.kcl-part > summary { font-size: 14px; font-weight: 800; cursor: pointer; }
+.card + .kcl-part, .kcl-part + .kcl-part { margin-top: 10px; }
+/* แผ่นติ๊ก */
+.kcl-big { font-size: 25px; font-weight: 800; line-height: 1.25; margin-top: 2px; overflow-wrap: anywhere; }
+.kcl-sheet .kcl-lbl { color: var(--muted); font-size: 13px; margin: 14px 0 4px; }
+.kcl-days, .kcl-pick { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+.kcl-days input, .kcl-pick input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.kcl-days label, .kcl-pick > label:not(.kcl-date) { flex: 1 1 auto; white-space: nowrap; text-align: center; padding: 9px 6px; border-radius: 10px; border: 1px solid var(--line-strong); font-size: 13px; font-weight: 700; cursor: pointer; }
+.kcl-days input:checked + label { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.kcl-pick { display: none; margin-top: 6px; }
+.kcl-pick input:checked + label { background: #d2ac6b; border-color: #d2ac6b; color: #171412; }
+.kcl-date { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.kcl-date input { flex: 1; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font: inherit; font-size: 16px; color: var(--ink); }
+.kcl-sheet:has(#kcl-dpick:checked) .kcl-pick { display: flex; }
+.kcl-back2 { display: none; }
+.kcl-sheet:has(.kcl-days input:checked:not([data-today])) .kcl-back2 { display: inline-block; }
+.kcl-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.kcl-meta { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.kcl-tiny { flex: 1 1 100%; font-size: 12.5px; color: var(--muted); text-align: center; margin: 0; }
+body.look .kcl-undo[data-off] { display: none !important; }
+.kcl-rule { flex: 1 1 100%; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; color: var(--ink); }
+.kcl-ok.again { color: #8a5a00; }
+.kcl-again-b { display: inline-block; background: #fff1d6; color: #8a5a00; border: 1px solid #e3bb6c; border-radius: 6px; font-size: 12px; padding: 0 6px; margin-left: 6px; font-weight: 800; line-height: 1.5; }
+.kcl-inv { font-size: 13px; color: var(--ink-2); margin: 0 2px 4px; }
+.kcl-ul { margin: 0 0 8px; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+.kcl-ul li { overflow-wrap: anywhere; }
+.kcl-left + .kcl-left > summary { border-top: 1px solid var(--line); }
+body:not(.look) .kcl-lookonly { display: none; }
+body.look .kcl-again[data-off] { display: none !important; }
 </style>
 </head>
 <body>
@@ -9272,7 +9360,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (LONG_WRITES.indexOf(action) >= 0) return 180000;
     try { return JSON.stringify(data || {}).length > BIG_BODY ? 90000 : WRITE_MAX; } catch (e) { return 90000; }
   }
-  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm'];
+  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'kcl'];
   // Reads not sent twice when slow (sendHedged): the shop screen's check-in every 45 seconds, which nobody
   // waits on; pictures and files, slow to come by their size, not by Google; and those slow by their nature
   // (GitHub, the week's use); the shop's tables as a file, slow by its size.
@@ -9285,10 +9373,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // สลับด้วย ?work=1 / ?work=0 ครั้งเดียว จำในแท็บนั้น (k189 เดิมจำในเครื่อง) แล้วลบออกจากที่อยู่ (แบบ ?setup=) · กันกดพลาดและให้ดูง่าย ไม่ใช่ความปลอดภัย (รหัสเจ้าของเดียวกัน)
   // หน้าตัวอย่างลองเล่น (มีตัวสลับบทบาท ไม่มี SITE.page): ค่าเริ่มต้นเป็นโหมดทำงาน ให้ลองกดได้ครบ · ?work=0 ดูหน้าดูอย่างเดียว
   var LOOK_CALLS = ['owner', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees', 'ownerHi',
-    'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves'];
+    'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl'];
   // (k465 · เจ้าของร้าน 8 ธ.ค. 2569 00:57 "ช่องของแทนกันควรมีรูปด้วยนะ") od-pic แตะรูปสินค้าดูรูปใหญ่ อ่านอย่างเดียว ไม่ส่งคำสั่ง ·
   //   เดิมไม่อยู่ในรายการ รูปสินค้าทุกที่ในโหมดดู (ของที่ใช้แทนกันได้ ตัวถูกสุด แผ่นดูของทั้งหมด) จึงถูกซ่อนทั้งรูป
-  var LOOK_ACTS = ['lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'coupon-admin', 'own-hi', 'own-hi-go'];
+  var LOOK_ACTS = ['lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'coupon-admin', 'own-hi', 'own-hi-go', 'kcl-owner', 'kcl-all', 'kcl-as'];
   // (k227 · เจ้าของร้าน 25 พ.ย. 2569 18:12 "ทำไมยังมีให้ฉันกดอยู่อีกดูตัวอื่นด้วยหาวิธีไม่ให้ผิดพลาดแบบนี้อีก") LOOK_ACTS เป็นรายการอนุญาตเดียวของโหมดดู: เปิดดู ปิดแผ่น เลื่อน เปลี่ยนวัน
   //   ดูภาพ เล่นเสียงวิดีโอ กระดิ่ง หน้าแบบที่น้องเห็น · นอกรายการ (รวมปุ่มใหม่ในอนาคต) ซ่อนเองทุกครั้งที่วาด (lookText lookGuard) แตะไม่ติด และ call() ไม่ส่ง
   //   push-on อยู่ได้เพราะเปิดแจ้งเตือนของมือถือเครื่องนี้ ระบบมือถือให้เจ้าของเครื่องแตะเองเท่านั้น · ปิดเรื่อง สั่งใหม่ รอต่อ ยกเลิก กดในโหมดทำงาน
@@ -9300,11 +9388,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   // (k187) ดูหน้าจอน้อง (ทั้งโหมดดูและโหมดทำงาน): ส่งได้แค่คำสั่งอ่านของน้องที่หลังบ้านยอมให้ดูแทน (Api.gs PEEK_ROUTES_ · boot ไม่ถามรหัส)
   //   กดได้แค่ปุ่มเปลี่ยนแท็บ เปิดหน้าย่อย เปิดกระดิ่ง ปิดแผ่น และกลับ (PEEK_ACTS ใช้เฉพาะตอนดูหน้าจอน้อง ไม่ปนกับปุ่มของหน้าเจ้าของโหมดดู)
   //   · ปุ่มเข้าออกการดู (peek-open peek-back) อยู่ใน LOOK_ACTS และคำสั่งดูทุกตัวอยู่ใน LOOK_CALLS (k187-peek.test.js ตรวจ)
-  var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm'];
+  var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm', 'kcl'];
   // (k189) เพิ่มปุ่มเปิดแผ่นและเลื่อนดูของ แต่งตัว ห้องของฉัน ลาน: เปลี่ยนแค่สิ่งที่วาดบนจอ ไม่ส่งคำสั่งเขียน (ซื้อ ใส่ ลอง จัดห้อง เปิดกล่อง ลูบสัตว์ ยังปิด)
-  var PEEK_ACTS = ['peek-back', 'tab', 'me-go', 'open-slip', 'open-history', 'close-sub', 'month-nav', 'cal-nav', 'cal-pick', 'fr-reload', 'bell-open', 'sheet-close', 'retry-load', 'shop-open', 'char-open', 'shelf-open', 'plaza-open', 'shop-slot', 'shop-mode', 'sh-who', 'rm-tab', 'col-fold', 'way-open', 'fg-back', 'rm-things', 'r3-who', 'r3-col', 'r3-cab', 'r3-notes', 'r3-pop-x', 'r3-cheer-x', 'pz-who',
+  var PEEK_ACTS = ['peek-back', 'tab', 'dl-go-me', 'me-go', 'open-slip', 'open-history', 'close-sub', 'month-nav', 'cal-nav', 'cal-pick', 'fr-reload', 'bell-open', 'sheet-close', 'retry-load', 'shop-open', 'char-open', 'shelf-open', 'plaza-open', 'shop-slot', 'shop-mode', 'sh-who', 'rm-tab', 'col-fold', 'way-open', 'fg-back', 'rm-things', 'r3-who', 'r3-col', 'r3-cab', 'r3-notes', 'r3-pop-x', 'r3-cheer-x', 'pz-who',
     'od-open', 'od-go', 'od-pic', 'od-how', 'od-coming',
-    'meet-open', 'talk-open', 'lv-open', 'quest-open', 'sales-open', 'vacation-info', 'howto-open'];
+    'meet-open', 'talk-open', 'lv-open', 'quest-open', 'sales-open', 'vacation-info', 'howto-open', 'kcl-open', 'kcl-tab'];
   // (k207 · เจ้าของร้าน 24 พ.ย. 2569 แตะการ์ด คุณนำประชุมทีม ในหน้าแบบที่น้องเห็นแล้วไม่เปิด) บรรทัดบน: การ์ดที่แค่เปิดอ่าน เปิดได้
   //   ประชุมทีม (วาระ 4 ขั้นและคำถามนำ กางพับได้เอง) คำถามคุยตัวต่อตัว ระดับ ภารกิจทีม เป้ายอดขาย คำอธิบายวันพักร้อน วิธีใช้แอป
   //   · ตัวปุ่มและแผ่นที่เปิดไม่ส่งคำสั่งเขียนและไม่เขียนลงเครื่อง (วิธีใช้แอปอ่านด้วย howTo ที่ดูแทนได้อยู่แล้ว)
@@ -9371,7 +9459,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     shopSell: { shop: 'shop' }, lookBoxOpen: { shop: 'shop' }, boxOpen: { shelf: 'shelf' }, boxMelt: { shelf: 'shelf' }, boxPick: { shelf: 'shelf' }, figUp: { shelf: 'shelf' }, petPat: { shelf: 'shelf' }, plazaFind: { plaza: 'plaza' },
     swapOffer: { shelf: 'shelf' }, swapTake: { shelf: 'shelf' }, swapCancel: { shelf: 'shelf' }, swapAnswer: { shelf: 'shelf' },
     blockStart: { game: 'blockGame' }, blockSend: { game: 'blockGame' }, blockOff: { game: 'blockGame' },
-    meetSum: { home: 'home' }, leadTalk: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
+    meetSum: { home: 'home' }, leadTalk: { home: 'home' }, meetX: { home: 'home' }, askSave: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
     orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderTry: { home: 'home' }, orderParSet: { home: 'home' }, creatorHoursSave: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
     tellDo: { home: 'home' }, teamNote: { home: 'home' }, teamNoteDone: { home: 'home' }, teamLostBack: { home: 'home' }, menuInfo: {},
     peopleAct: { home: 'home' },
@@ -9379,6 +9467,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     reviewSeen: {}, reviewFix: { home: 'home' },
     // k491 คำสั่งรับของของ k425 (ย้อน รับทีละอย่าง หัวหน้าตอบของมาหรือยัง ตอบของตัวใหม่) ลองได้ ไม่ออกจากเครื่อง
     orderRecvUndo: { list: 'orderList' }, orderArriveItem: { list: 'orderList' }, orderRecvLead: { list: 'orderList' }, orderRecvLate: { list: 'orderList' }, orderSubAns: {},
+    // k685 พี่ครัวติ๊กหรือยกเลิกเมนูที่น้องใหม่ทำเป็นแล้ว: ลองได้ หน้าเปลี่ยนตามจริง ไม่ออกจากเครื่อง
+    kclTick: { kcl: 'kcl' }, kclUndo: { kcl: 'kcl' },
   };
   // (k214 · เจ้าของร้าน 24 พ.ย. 2569 "อยากเข้าหน้าของน้องได้ กดเทสได้") ลองได้ครบทุกคำสั่งที่น้องกด: สิ่งที่ลองไว้จำใน S.peek.sim
   //   (หน่วยความจำ ทิ้งเมื่อออกหรือเริ่มใหม่) แล้ววางทับคำตอบของคำสั่งอ่านทุกครั้ง หน้าจึงเห็นผลต่อเนื่องเหมือนของจริง · ไม่มีอะไรออกจากเครื่อง
@@ -9820,6 +9910,16 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       tryHome(out, function (h) { var m = (h.daily || {}).leadMeet; if (m && m.mine) { m.sent = true; m.canSend = false; } });
       out.leadMeet = (out.home.daily || {}).leadMeet;
     },
+    meetX: function (out, data) {
+      // k687 ลองรับเรื่องหรือกดแก้แล้ว: การ์ดเปลี่ยนเหมือนของจริง ไม่บันทึก
+      data = data || {};
+      tryHome(out, function (h) { var m = (h.daily || {}).leadMeet; if (!m) return; if (data.do === 'take') (m.xin || []).forEach(function (x) { if (x.id === data.id) { x.by = 'คนที่เลือก'; x.due = data.due; } }); if (data.do === 'fix') m.care = (m.care || []).filter(function (x) { return x.key !== data.key; }); });
+      out.leadMeet = (out.home.daily || {}).leadMeet;
+    },
+    askSave: function (out) {
+      tryHome(out, function (h) { var a = (h.daily || {}).ask; if (a) a.done = true; });
+      out.ask = (out.home.daily || {}).ask;
+    },
     leadTalk: function (out, data) {
       tryHome(out, function (h) { var t = (h.daily || {}).talk; if (!t || !t.team) return; t.team.forEach(function (p) { if (p.id === data.empId) p.done = !!data.done; }); t.done = t.team.filter(function (p) { return p.done; }).length; });
       out.talk = (out.home.daily || {}).talk;
@@ -9869,6 +9969,27 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     // k342 ส่วนผสมเมนูอ่านจากหลังบ้านด้วยรหัสน้อง โหมดลองส่งออกจากเครื่องไม่ได้: แผ่นบอกตรง ๆ ว่ารายการเปิดดูได้ในแอปจริง
     //   ธง tried กันไม่ให้แผ่นจำรายการว่างนี้ไว้ใช้หลังออกจากโหมดลอง (openMenuInfo อ่านใหม่)
     menuInfo: function (out) { out.tried = true; out.menus = []; out.promo = [{ q: 'โหมดลอง', a: 'ส่วนผสมเมนูและคำตอบลูกค้าเปิดดูได้ในแอปจริง' }]; },
+    // k685 ลองกดยืนยันเมนูที่น้องใหม่ทำเป็นแล้ว: ตรวจแบบหลังบ้าน (KitchenLearn.gs apiKclTick_) แล้วแถวนั้นขึ้นว่าทำเป็นแล้วจนออกจากโหมดลอง
+    kclTick: function (out, data) {
+      var k = out.kcl || {}, d = data || {};
+      if (k.mode !== 'give') throw trySay('ปุ่มนี้สำหรับพี่ครัวที่สอนน้อง');
+      var has = (k.list || []).some(function (g) { return (g[2] || []).some(function (x) { return x[0] === d.id; }); });
+      if (!has) throw trySay('ไม่พบเมนูนี้ ลองเปิดหน้าใหม่อีกครั้ง');
+      if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(d.day || ''))) throw trySay('เลือกวันที่น้องทำก่อน');
+      if (d.day > k.today) throw trySay('วันที่น้องทำต้องไม่เกินวันนี้');
+      if (k.who && k.who.start && d.day < k.who.start) throw trySay('วันที่น้องทำต้องตั้งแต่วันเริ่มงาน');
+      var was = (k.done || {})[d.id];
+      if (was) throw trySay(was.mine ? 'คุณยืนยันเมนูนี้ไว้แล้ว' : 'เมนูนี้' + was.by + 'ยืนยันไว้แล้ว');
+      var x = { by: k.me, day: d.day, at: tryNow().toISOString(), back: d.day !== k.today, mine: true };
+      trySet('kcl', out.kcl, function (v) { if (v && v.done && !v.done[d.id]) { v.done[d.id] = Object.assign({}, x); if (v.again) delete v.again[d.id]; } });
+    },
+    kclUndo: function (out, data) {
+      var k = out.kcl || {}, id = (data || {}).id;
+      if (k.mode !== 'give') throw trySay('ปุ่มนี้สำหรับพี่ครัวที่สอนน้อง');
+      var was = (k.done || {})[id];
+      if (was && !was.mine) throw trySay('ยกเลิกได้เฉพาะที่คุณกดเอง');
+      trySet('kcl', out.kcl, function (v) { if (v && v.done) delete v.done[id]; });
+    },
   };
   var tryNext = false;
   function tryOn() { return !!(S.peek && S.peek.try); }
@@ -10351,7 +10472,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   var USE_AGAIN = EDGE ? 20000 : 600000;
   var USE = { cur: null, page: '', act: null, wait: {}, seq: 0, dev: '', last: '', seen: {}, go: '', taps: 0, from: null };
   var USE_VIEW = { kioskSetup: 'หน้าตั้งจอจากลิงก์', loading: 'กำลังเปิด', moved: 'แอปย้ายที่', error: 'เปิดไม่ได้', offline: 'ไม่มีเน็ต', start: 'เลือกชื่อ', pin: 'ใส่ PIN', ownerLogin: 'ใส่รหัสเจ้าของร้าน', ownerCode: 'ใส่รหัสจากอีเมล' };
-  var USE_TAB = { home: 'หน้าแรก', team: 'ทีม', friends: 'เพื่อน', ideas: 'ไอเดีย', me: 'ฉัน', settings: 'บัญชีและตั้งค่า', history: 'ประวัติการทำงาน', slips: 'สลิปเงินเดือน', leave: 'วันลา', order: 'สั่งของ', approve: 'อนุมัติ' };
+  var USE_TAB = { home: 'หน้าแรก', team: 'ทีม', friends: 'เพื่อน', ideas: 'ไอเดีย', me: 'ฉัน', settings: 'บัญชีและตั้งค่า', history: 'ประวัติการทำงาน', slips: 'สลิปเงินเดือน', leave: 'วันลา', order: 'สั่งของ', approve: 'อนุมัติ', kcl: 'เมนูที่น้องใหม่ทำเป็นแล้ว' };
   var USE_OWNER_TAB = { overview: 'ภาพรวม', pay: 'เงินเดือน', team: 'ทีม', staff: 'พนักงาน', settings: 'ตั้งค่า' };
   var USE_KIOSK = { names: 'เลือกชื่อ', pin: 'ใส่ PIN', confirm: 'ยืนยัน', result: 'ลงเวลาแล้ว' };
   function useId() {
@@ -12440,6 +12561,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     lockRelease();
     pushCantTell();
     if (S.sub === 'order' && $('#od-cats')) { odSpySet(S.odAt || 0, true); odSpy(); odWarmSoon(); odMoreSoon(); }
+    if (S.sub === 'kcl') kclBind(); // k685 โหลดของคนนี้และผูกช่องค้นหาเมนู
     odPreload();
     glideLenses();
     runCardPics();
@@ -13673,7 +13795,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (S.wasLock) { S.wasLock = false; (window.scrollTo(0, 0), scrollNow = 0); }
     var me = h.me;
     var tab = S.sub || S.tab;
-    var body = tab === 'history' ? historyView() : tab === 'order' ? orderView() : tab === 'leave' ? leaveView() : tab === 'slips' ? slipsView() : tab === 'team' ? (isApprover() ? teamApproveView() : teamView()) : tab === 'approve' ? approveView() : tab === 'friends' ? friendsView() : tab === 'ideas' ? ideasView() : tab === 'me' ? meView() : tab === 'settings' ? staffSettingsView() : homeView();
+    var body = tab === 'kcl' ? kclView() : tab === 'history' ? historyView() : tab === 'order' ? orderView() : tab === 'leave' ? leaveView() : tab === 'slips' ? slipsView() : tab === 'team' ? (isApprover() ? teamApproveView() : teamView()) : tab === 'approve' ? approveView() : tab === 'friends' ? friendsView() : tab === 'ideas' ? ideasView() : tab === 'me' ? meView() : tab === 'settings' ? staffSettingsView() : homeView();
     return html`${topbar({ name: nameTag(me, ownName(me)), sub: clockedSub(h), av: avatar(me) }, 'staff-menu', S.home && S.home.bell)}
       <main class="wrap page">${body}</main>${tabBar(staffTabs(), S.tab, 'tab')}`;
   };
@@ -14127,6 +14249,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${due('welcome', 'ตอบคำถาม', welcomeAsk(h.welcome))}
       ${due('daily', 'ส่งสรุปท้ายกะ', dailyDue(h.daily))}
       ${due('lead', 'ประชุมหัวหน้า', leadDue(h.daily) ? leadCard(h.daily) : '')}
+      ${due('ask', 'ถาม 1 ข้อ', askRow(h.daily))}
       ${due('review', 'รีวิว', rvLeadCard(h.reviews))}
       ${due('check', 'เช็กมาตรฐาน', leadTodoOn(h.daily) ? '' : checkDue(h.check))}
       ${due('kit', 'ครัววันนี้', kitCard(h.teamWork && h.teamWork.kit), ((h.teamWork && h.teamWork.kit && h.teamWork.kit.due) || []).length)}
@@ -15672,6 +15795,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function leadDue(d) {
     var lm = d && d.leadMeet;
     if (!lm) return false;
+    if ((lm.xin || []).some(function (x) { return !x.by; })) return true; // k687 อีกฝั่งส่งเรื่องมา รอกดรับ
     var m = lm.mine ? lm : null;
     if (m && !m.sent && (m.today || m.canSend)) return true;
     var o = !lm.mine ? lm : m && m.up;
@@ -15684,6 +15808,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var me = h.me;
     var sales = (!S.peek || S.peek.try) && me.role === 'approver';
     var parts = [
+      kclMeRow(h.kcl), // k685 เมนูที่น้องใหม่ครัวทำเป็นแล้ว (พี่ครัวและน้องใหม่ เมื่อเปิดให้พนักงานแล้ว)
       leadDue(h.daily) ? '' : leadCard(h.daily),
       talkRow(h.daily),
       planRoleCard(h.planRoles),
@@ -15699,6 +15824,314 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       sales ? html`<button class="card row sales-entry-row" style="width:100%;text-align:left" data-act="sales-entry">${icon('star')}<span class="grow"><b>ใส่ยอดขาย</b></span>${icon('right')}</button>` : '',
     ].filter(function (x) { return String(x) !== ''; });
     return parts.length ? html`<h3 class="me-h">งานทีมและร้าน</h3>${parts}` : '';
+  }
+  // ---- k685 เมนูที่น้องใหม่ครัวทำเป็นแล้ว (KitchenLearn.gs · เจ้าของร้าน 16 ธ.ค. 2569) ----
+  // พี่ครัวกดทีละเมนูว่าน้องใหม่ทำเป็นแล้ว (แผ่นยืนยันปุ่มเดียว เกณฑ์เป็นข้อความ เลือกวันที่น้องทำ ย้อนได้ · เจ้าของร้าน 21:24 ไม่มีช่องติ๊ก)
+  // แถวที่ทำเป็นแล้วทุกหน้าขึ้น ✓ ชื่อคนกด · วัน เวลาที่กด · น้องใหม่ดูความคืบหน้าและเมนูที่เหลือแยกหมวด ไม่มีปุ่มยืนยัน
+  // เจ้าของร้านดูได้ 3 มุม: แถวในหน้าเจ้าของ (แผ่นสรุป ทุกข้อ ประวัติ วันตามกฎแรงงาน) และลองเป็นพี่ครัวหรือน้องใหม่ (โหมดลอง ไม่บันทึกจริง)
+  //   ให้ฝึกเมนูนี้อีกครั้ง (kcl-again) เป็นปุ่มของโหมดทำงาน: มือถือเจ้าของร้านเป็นโหมดดู (k186 k227) บอกในแชตแล้วห้องกดแทน
+  // ยังไม่เปิดให้พนักงาน (ค่าตั้ง kclOpen): หลังบ้านไม่ส่งแถวในแท็บฉัน และคำสั่งตอบเหมือนไม่มีคำสั่งนี้
+  // หน้าพนักงานไม่มีคำว่า ผ่าน หรือ สอบ (test/k685-screen.test.js)
+  var KCL_RULE = 'กดเมื่อ: น้องทำเองจนเสร็จ (ดูสูตรได้ พี่ไม่ช่วยทำ) · รสตรง · หน้าตาตรง';
+  var KCL_BACK_DAYS = 7; // ชิปวันย้อนหลังในแผ่นยืนยัน (เก่ากว่านี้เลือกจากปฏิทิน)
+  var kclBusy = '';
+  /** ข้อทั้งหมดเป็นแถวเดียว {id, part, cat, name, size} */
+  function kclItems(d) {
+    var out = [];
+    ((d && d.list) || []).forEach(function (g) { (g[2] || []).forEach(function (x) { out.push({ id: x[0], part: g[0], cat: g[1], name: x[1], size: x[2] || '' }); }); });
+    return out;
+  }
+  /** แต่ละส่วน {k, label, done, total} นับจากข้อที่ติ๊กอยู่ */
+  function kclParts(d) {
+    var all = kclItems(d), done = (d && d.done) || {};
+    return ((d && d.parts) || []).map(function (p) {
+      var mine = all.filter(function (it) { return it.part === p[0]; });
+      return { k: p[0], label: p[1], total: mine.length, done: mine.filter(function (it) { return !!done[it.id]; }).length };
+    });
+  }
+  function kclNorm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function kclAdd(ymd, n) { return ymdOf(new Date(new Date(ymd + 'T12:00:00+07:00').getTime() + n * 86400000)); }
+  /** 26 ก.พ. 70 */
+  function kclDateY(ymd) { return ymd ? thShort(ymd) + ' ' + ('0' + ((+ymd.slice(0, 4) + 543) % 100)).slice(-2) : ''; }
+  /** วันและเวลาที่กด: 15 ธ.ค. 22:10 */
+  function kclAt(iso) { var t = iso ? new Date(iso) : null; return t && !isNaN(t) ? thShort(ymdOf(t)) + ' ' + hmOf(t) : ''; }
+  function kclLeft(n) { return n > 0 ? 'เหลือ ' + n + ' วัน' : n === 0 ? 'วันนี้' : 'เลยมา ' + -n + ' วัน'; }
+  function kclPct(n, of) { return of ? Math.round((n * 100) / of) : 0; }
+  function kclBar(label, n, of, thin) {
+    return html`<div class="kcl-pl"><span>${label}</span><span>${thin ? n + '/' + of + ' · ' : ''}${kclPct(n, of)}%</span></div><div class="kcl-prog${thin ? ' thin' : ''}"><i style="width:${of ? ((n * 100) / of).toFixed(1) : 0}%"></i></div>`;
+  }
+  function kclSize(size, big) {
+    if (!size) return '';
+    return html`<span class="kcl-sz ${/เล็ก/.test(size) ? 's' : 'l'}${big ? ' big' : ''}">${size}</span>`;
+  }
+  /** ข้อความที่มี · ตัดบรรทัดที่ช่วงคำ ไม่ตัดกลางวลี */
+  function kclSegs(line) {
+    return html`${String(line || '').split(' · ').map(function (s, i) { return html`${i ? ' · ' : ''}<span class="kcl-seg">${s}</span>`; })}`;
+  }
+  /** ✓ ชื่อคนกด · วัน เวลาที่กด (· น้องทำ วัน + ป้ายลงย้อน เมื่อวันทำไม่ตรงวันกด) */
+  function kclWho(x) {
+    return html`✓ ${x.by}${x.at ? ' · ' + kclAt(x.at) : ''}${x.back || !x.at ? ' · น้องทำ ' + thShort(x.day) : ''}${x.back ? html`<span class="kcl-back">ลงย้อน</span>` : ''}`;
+  }
+  /** ฝึกอีกครั้ง · เคยยืนยันโดย ชื่อ วัน เวลา */
+  function kclAgainLine(a) { return 'ฝึกอีกครั้ง · เคยยืนยันโดย ' + a.by + (a.at ? ' ' + kclAt(a.at) : ''); }
+  /** แถวของเมนู: give = ปุ่มทำเป็นแล้ว และยกเลิกของที่ตัวเองกด · new owner = ดูอย่างเดียว · plain = ไม่บอกว่ายังเหลือ */
+  function kclRow(d, it, plain) {
+    var x = (d.done || {})[it.id], a = !x && (d.again || {})[it.id];
+    var give = d.mode === 'give';
+    var line = x ? html`<div class="kcl-ok">${kclWho(x)}${give && x.mine ? html`<button class="kcl-undo" data-act="kcl-undo" data-id="${it.id}">ยกเลิก</button>` : ''}</div>`
+      : a ? html`<div class="kcl-ok again">${kclAgainLine(a)}</div>`
+      : give || plain ? '' : html`<div class="kcl-ok wait">อยู่ในเมนูที่เหลือ</div>`;
+    return html`<div class="kcl-row${x ? ' done' : ''}"><div class="kcl-nm"><div class="kcl-name">${it.name}${kclSize(it.size)}</div>${line}</div>${!x && give ? html`<button class="btn sm primary kcl-give" data-act="kcl-give" data-id="${it.id}">ทำเป็นแล้ว</button>` : ''}</div>`;
+  }
+  /** แถวเรียงตามหมวดของหน้าเมนูร้าน */
+  function kclGroups(d, items, plain) {
+    var out = [], cat = null;
+    items.forEach(function (it) {
+      if (it.cat !== cat) { cat = it.cat; out.push(html`<div class="kcl-cat">${cat}</div>`); }
+      out.push(kclRow(d, it, plain));
+    });
+    return html`${out}`;
+  }
+  /** เมนูที่เหลือของน้องใหม่ แยกตามหมวดของหน้าเมนูร้านครบทุกหมวด (ซอส เปิดร้าน ปิดร้าน เป็นหมวดของตัวเอง) กดขยายดูรายชื่อ */
+  function kclLeftList(d) {
+    var done = d.done || {}, again = d.again || {};
+    return html`${(d.list || []).map(function (g) {
+      var left = (g[2] || []).filter(function (x) { return !done[x[0]]; });
+      return html`<details class="kcl-left"><summary>${g[1]} · เหลือ ${left.length}${left.length ? '' : ' · ครบแล้ว'}</summary>${left.length ? html`<ul class="kcl-ul">${left.map(function (x) { return html`<li>${x[1]}${x[2] ? ' ' + x[2] : ''}${again[x[0]] ? html`<span class="kcl-again-b">ฝึกอีกครั้ง</span>` : ''}</li>`; })}</ul>` : ''}</details>`;
+    })}`;
+  }
+  /** รายการใต้แท็บ: มีคำค้น = ค้นทุกส่วน (ทั้งที่ทำเป็นแล้วและที่เหลือ) · พี่ครัว = ส่วนที่เลือก · น้องใหม่ = เมนูที่เหลือแยกหมวด แล้วเพิ่งทำเป็น */
+  function kclList(d) {
+    var all = kclItems(d), done = d.done || {};
+    var toks = String(S.kclQ || '').trim().split(/\s+/).map(kclNorm).filter(Boolean);
+    if (toks.length) {
+      var hit = all.filter(function (it) { var h = kclNorm(it.name + ' ' + it.size + ' ' + it.cat); return toks.every(function (t) { return h.indexOf(t) >= 0; }); });
+      return hit.length ? kclGroups(d, hit) : html`<p class="kcl-none">ไม่เจอเมนูที่พิมพ์</p>`;
+    }
+    if (d.mode === 'give') return kclGroups(d, all.filter(function (it) { return it.part === (S.kclPart || 'f'); }));
+    var got = all.filter(function (it) { return !!done[it.id]; }).sort(function (a, b) { return String(done[b.id].at || '').localeCompare(String(done[a.id].at || '')); });
+    return html`<div class="kcl-cat">เมนูที่เหลือ</div><p class="kcl-inv">อยากปลดล็อกเมนูไหน บอกพี่ขอทำเองได้เลย</p>${kclLeftList(d)}
+      <div class="kcl-cat">เพิ่งทำเป็น</div>${got.length ? got.map(function (it) { return kclRow(d, it); }) : html`<p class="kcl-none">ทำเป็นเมนูไหน พี่ครัวกดยืนยันให้ แล้วขึ้นที่นี่</p>`}
+      <p class="kcl-more">พี่ครัวเป็นคนกดยืนยันในเครื่องของพี่</p>`;
+  }
+  function kclShowCard(d) {
+    return html`<section class="card kcl-card kcl-show"><div class="kcl-lbl">ทำเป็นครบแล้ว ถึงวันโชว์ฝีมือ</div><div>วันโชว์ฝีมือ: สุ่ม ${d.showN} เมนู เล่าสูตร <span class="kcl-seg">(ของ ปริมาณ วิธีทำ)</span>${d.show ? html` ภายใน <span class="kcl-nw">${kclDateY(d.show)}</span>` : ''}</div></section>`;
+  }
+  /** หน้าย่อยในแท็บฉัน (S.sub = kcl): ช่องค้นหาบนสุด หัวหน้า ความคืบหน้า แล้วรายการ */
+  function kclView() {
+    var me = staffId();
+    var k = S.kcl && S.kcl.for === me ? S.kcl : null;
+    var d = k && k.d;
+    var ok = !!d && (d.mode === 'give' || d.mode === 'new');
+    var top = html`<div class="kcl-top"><button class="btn ghost sm" data-act="close-sub">${icon('left')} กลับ</button>${ok ? html`<label class="kcl-find">${icon('search')}<input id="kcl-q" type="search" placeholder="พิมพ์ชื่อเมนู เช่น โคชู" aria-label="ค้นหาเมนู" autocomplete="off" enterkeyhint="search"></label>` : ''}</div>`;
+    if (!d) return html`<div class="stack kcl-page">${top}${k && k.err ? html`<section class="card pad-lg center"><p class="muted mt0">${k.err}</p><button class="btn" data-act="kcl-open">${icon('refresh')} ลองอีกครั้ง</button></section>` : html`<div class="skel" style="height:110px"></div><div class="skel" style="height:360px"></div>`}</div>`;
+    if (!ok) return html`<div class="stack kcl-page">${top}<section class="card pad-lg center"><p class="muted mt0">หน้านี้สำหรับพี่ครัวและน้องใหม่ครัว</p></section></div>`;
+    var give = d.mode === 'give';
+    var parts = kclParts(d);
+    var n = parts.reduce(function (a, p) { return a + p.done; }, 0), of = parts.reduce(function (a, p) { return a + p.total; }, 0);
+    return html`<div class="stack kcl-page">${top}
+      <div class="kcl-hd"><h2 class="kcl-t">เมนูที่${d.who.name}ทำเป็นแล้ว</h2><div class="kcl-sub">เข้าแอปเป็น ${d.me}</div></div>
+      <section class="card kcl-card">${kclBar('ทำเป็นแล้ว ' + n + '/' + of, n, of)}${give ? '' : html`<div class="kcl-chips">${parts.map(function (p) { return html`<span>${p.label} ${p.done}/${p.total}</span>`; })}</div>`}</section>
+      ${give ? '' : html`<section class="card kcl-card kcl-cheer">${(d.cheer || []).map(function (l) { return html`<p>${kclSegs(l)}</p>`; })}</section>`}
+      ${give ? html`<div class="kcl-tabs">${parts.map(function (p) { var on = p.k === (S.kclPart || 'f'); return html`<button class="kcl-tab${on ? ' on' : ''}" data-act="kcl-tab" data-k="${p.k}" aria-pressed="${on ? 'true' : 'false'}">${p.label} ${p.total}</button>`; })}</div>` : ''}
+      <div id="kcl-list" class="kcl-list">${kclList(d)}</div>
+      ${give ? '' : kclShowCard(d)}
+    </div>`;
+  }
+  /** แถวในแท็บฉัน (หลังบ้านส่งมาเมื่อเปิดให้พนักงานแล้ว หรือเจ้าของร้านลองเป็นคนนั้น) */
+  function kclMeRow(k) {
+    if (!k || (k.mode !== 'give' && k.mode !== 'new')) return '';
+    var sub = k.mode === 'new' ? 'ทำเป็นแล้ว ' + k.done + '/' + k.total + ' เมนู · พี่ครัวเป็นคนกดยืนยัน' : 'ทำเป็นแล้ว ' + k.done + '/' + k.total + ' · พี่กดยืนยันทีละเมนู';
+    return html`<button class="card row kcl-me" style="width:100%;text-align:left" data-act="kcl-open">${icon('bowl')}<span class="grow"><b>${k.mode === 'new' ? 'เมนูที่ฉันทำเป็นแล้ว' : 'เมนูที่' + k.who + 'ทำเป็นแล้ว'}</b><span class="small muted" style="display:block">${sub}</span></span>${icon('right')}</button>`;
+  }
+  function kclOpen() {
+    S.sub = 'kcl'; S.kclQ = ''; S.kclPart = 'f'; S.kcl = null;
+    (window.scrollTo(0, 0), scrollNow = 0);
+    render();
+  }
+  function kclLoad() {
+    var me = staffId();
+    if (!me) return;
+    kclBusy = me;
+    call('kcl', {}, staffAuth(), { fresh: true }).then(function (d) {
+      if (kclBusy === me) kclBusy = '';
+      if (staffId() !== me) return;
+      S.kcl = { for: me, d: d || { mode: 'none' } };
+      if (S.view === 'staff' && S.sub === 'kcl') render();
+    }, function (e) {
+      if (kclBusy === me) kclBusy = '';
+      if (staffId() !== me) return;
+      S.kcl = { for: me, err: (e && e.message) || 'เปิดไม่สำเร็จ ลองอีกครั้ง' };
+      if (S.view === 'staff' && S.sub === 'kcl') render();
+    });
+  }
+  /** หลังวาด: โหลดเมื่อยังไม่มีของคนนี้ · ผูกช่องค้นหาที่ตัวช่อง (ตัวฟังของทั้งหน้าปิดตอนดูหรือลองเป็นน้อง) */
+  function kclBind() {
+    if (S.view !== 'staff' || S.sub !== 'kcl') return;
+    var me = staffId();
+    if (!(S.kcl && S.kcl.for === me) && kclBusy !== me) kclLoad();
+    var q = $('#kcl-q');
+    if (!q || q.kclOn) return;
+    q.kclOn = true;
+    if (S.kclQ && q.value !== S.kclQ) q.value = S.kclQ;
+    q.addEventListener('input', function () { S.kclQ = q.value; kclRedraw(); });
+  }
+  function kclRedraw() {
+    var box = $('#kcl-list'), d = S.kcl && S.kcl.d;
+    if (!box || !d) return;
+    redraw(box, lookText(String(kclList(d))));
+  }
+  /** แผ่นยืนยัน: ชื่อเมนูและขนาดตัวใหญ่ วันที่น้องทำ (วันนี้ เมื่อวาน เลือกวัน) คนกดแอปใส่เอง · เกณฑ์เป็นข้อความเหนือปุ่มเดียว กดได้ทันที */
+  function kclGive(id) {
+    var d = S.kcl && S.kcl.d;
+    if (!d || d.mode !== 'give') return;
+    var it = kclItems(d).filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    var today = d.today, start = (d.who && d.who.start) || '';
+    var yest = kclAdd(today, -1);
+    var back = [];
+    for (var i = KCL_BACK_DAYS; i >= 2; i--) { var dd = kclAdd(today, -i); if (!start || dd >= start) back.push(dd); }
+    var older = !start || start < kclAdd(today, -KCL_BACK_DAYS);
+    var canYest = !start || yest >= start;
+    openSheet({
+      title: d.who.name + 'ทำเป็นแล้ว?',
+      body: html`<div class="kcl-sheet" id="kcl-tick" data-id="${it.id}">
+        <div class="kcl-big">${it.name}</div>${it.size ? kclSize(it.size, true) : ''}
+        <div class="kcl-lbl">วันที่น้องทำ <span class="kcl-back kcl-back2">ลงย้อน</span></div>
+        <div class="kcl-days">
+          <input type="radio" name="kcl-day" id="kcl-d0" value="${today}" data-today="1" checked><label for="kcl-d0">วันนี้ ${thShort(today)}</label>
+          ${canYest ? html`<input type="radio" name="kcl-day" id="kcl-d1" value="${yest}"><label for="kcl-d1">เมื่อวาน ${thShort(yest)}</label>` : ''}
+          ${back.length || older ? html`<input type="radio" name="kcl-day" id="kcl-dpick" value="pick"><label for="kcl-dpick">เลือกวัน</label>` : ''}
+        </div>
+        <div class="kcl-pick">${back.map(function (x) { return html`<input type="radio" name="kcl-d2" id="kcl-p${x}" value="${x}"><label for="kcl-p${x}">${thShort(x)}</label>`; })}
+          ${older ? html`<label class="kcl-date">วันอื่น <input type="date" id="kcl-date" max="${kclAdd(today, -2)}" min="${start}"></label>` : ''}</div>
+        <div class="kcl-note">เลือกย้อนหลังได้${start ? ' ตั้งแต่วันเริ่มงาน ' + thShort(start) : ''}</div>
+        <div class="kcl-meta">คนกด: <b>${d.me}</b> (แอปใส่จากบัญชีที่เข้าแอป)</div>
+        <div class="kcl-meta">แอปจดวันเวลาที่กดให้เอง</div>
+      </div>`,
+      foot: html`<div class="kcl-rule">${kclSegs(KCL_RULE)}</div><p class="kcl-tiny">ยังไม่ตรง ไม่ต้องกด ฝึกเมนูนี้ต่อได้เลย</p><button class="btn primary block kcl-go" data-act="kcl-ok" data-id="${it.id}">ยืนยัน ทำเป็นแล้ว</button><p class="kcl-tiny">กดผิด ยกเลิกเองได้ที่แถวนั้น</p>`,
+    });
+    var dt = $('#kcl-date');
+    var chips = document.querySelectorAll('#kcl-tick input[name="kcl-d2"]');
+    if (dt) dt.onchange = function () { Array.prototype.forEach.call(chips, function (x) { x.checked = false; }); };
+    Array.prototype.forEach.call(chips, function (x) { x.onchange = function () { if (dt) dt.value = ''; }; });
+  }
+  /** วันที่น้องทำจากแผ่น ('' = ยังไม่ได้เลือก) */
+  function kclDay(box) {
+    var r = box.querySelector('input[name="kcl-day"]:checked');
+    if (!r) return '';
+    if (r.value !== 'pick') return r.value;
+    var dt = box.querySelector('#kcl-date');
+    if (dt && dt.value) return dt.value;
+    var c = box.querySelector('input[name="kcl-d2"]:checked');
+    return c ? c.value : '';
+  }
+  function kclTick(btn) {
+    var box = $('#kcl-tick');
+    if (!box) return;
+    var day = kclDay(box);
+    if (!day) { toast('เลือกวันที่น้องทำก่อน', 'bad'); return; }
+    var me = staffId();
+    run(btn, call('kclTick', { id: box.dataset.id, day: day }, staffAuth()), function (v) { return v && v.notice; }, function (v) {
+      if (v && v.kcl && staffId() === me) S.kcl = { for: me, d: v.kcl };
+      closeSheet();
+      render();
+    }).catch(function () {});
+  }
+  function kclUndo(btn) {
+    var d = S.kcl && S.kcl.d, id = btn.dataset.id;
+    var it = kclItems(d).filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    var me = staffId();
+    confirmSheet({ title: 'ยกเลิกที่กดยืนยันไว้?', text: it.name + (it.size ? ' ' + it.size : '') + ' · ยกเลิกแล้วกดใหม่ได้ เจ้าของร้านเห็นประวัติ', yes: 'ยกเลิกที่กด', no: 'ไม่ยกเลิก', danger: true }).then(function (yes) {
+      if (!yes) return;
+      run(btn, call('kclUndo', { id: id }, staffAuth()), function (v) { return v && v.notice; }, function (v) {
+        if (v && v.kcl && staffId() === me) S.kcl = { for: me, d: v.kcl };
+        render();
+      }).catch(function () {});
+    });
+  }
+  /** แถวในหน้าเจ้าของร้าน (ทั้งโหมดดูและโหมดทำงาน): แตะแล้วเปิดแผ่นสรุป · ไม่มีน้องใหม่ในค่าตั้ง = ไม่ขึ้น */
+  function kclOwnerRow(k) {
+    if (!k || !k.who || !S.owner || S.peek) return '';
+    var sub = k.who.name + ' ' + k.done + '/' + k.total + (k.show && k.left != null ? ' · วันโชว์ฝีมือ' + kclLeft(k.left) : '') + (k.open ? '' : ' · น้องยังไม่เห็น');
+    return html`<section class="card flush" data-look="kcl"><button class="item" data-act="kcl-owner">${icon('bowl')}<div class="grow"><div class="t">เมนูที่น้องครัวทำเป็นแล้ว</div><div class="s">${sub}</div></div>${icon('right')}</button></section>`;
+  }
+  /** แถวประวัติของเจ้าของร้าน: ✓ ชื่อคนกด · วันเวลา (ลงย้อน) · ฝึกอีกครั้ง · เคยยืนยันโดย · ยกเลิกเอง · ปุ่มให้ฝึกเมนูนี้อีกครั้ง (โหมดทำงาน) */
+  function kclLogRow(r, from) {
+    var st = r.again ? html`<div class="kcl-ok again">${kclAgainLine(r)}</div><div class="kcl-ok gray">เจ้าของให้ฝึกอีกครั้ง ${kclAt(r.againAt)}</div>`
+      : html`<div class="kcl-ok${r.off ? ' gray' : ''}">${kclWho(r)}${r.off ? html`<span class="kcl-offl">ยกเลิก ${kclAt(r.off)}${r.offBy ? ' โดย ' + r.offBy : ''}</span>` : ''}</div>`;
+    return html`<div class="kcl-rrow${r.off ? ' off' : ''}"><div class="kcl-name sm">${r.name}${kclSize(r.size)}</div>${st}${r.on ? html`<div class="kcl-rt"><button class="btn sm kcl-again" data-act="kcl-again" data-id="${r.id}" data-from="${from}">ให้ฝึกเมนูนี้อีกครั้ง</button></div>` : ''}</div>`;
+  }
+  /** แผ่นของเจ้าของร้าน: ความคืบหน้าแยกส่วน วันโชว์ฝีมือ คนยืนยัน ล่าสุด วันตามกฎแรงงาน และลองดูหน้าแบบที่พนักงานเห็น */
+  function kclOwnerBody(k) {
+    if (!k || !k.who) return html`<p class="muted">ยังไม่มีน้องใหม่ในรายการนี้</p>`;
+    var givers = k.givers || [];
+    var law = k.law;
+    return html`${k.open ? '' : html`<div class="kcl-lock">ยังไม่เปิดให้พนักงานเห็น</div>`}
+      <section class="card kcl-card">
+        <div class="kcl-big2">${k.who.name} <span>${k.done}/${k.total} · ${kclPct(k.done, k.total)}%</span></div>
+        <div class="kcl-prog"><i style="width:${k.total ? ((k.done * 100) / k.total).toFixed(1) : 0}%"></i></div>
+        <div class="kcl-sub">${k.who.start ? 'เริ่ม ' + thShort(k.who.start) : 'ยังไม่มีวันเริ่มงาน'}${givers.map(function (g) { return ' · ' + g.name + ' ยืนยัน ' + g.n; }).join('')}${k.again ? ' · ให้ฝึกอีกครั้ง ' + k.again : ''}</div>
+        ${(k.parts || []).map(function (p) { return html`<div class="kcl-srow">${kclBar(p.label, p.done, p.total, true)}</div>`; })}
+        ${k.show ? html`<div class="kcl-showline">วันโชว์ฝีมือภายใน ${kclDateY(k.show)} · ${kclLeft(k.left)}</div><div class="kcl-show2">วันโชว์ฝีมือ: สุ่ม ${k.showN} เมนู เล่าสูตร <span class="kcl-seg">(ของ ปริมาณ วิธีทำ)</span> ภายใน <span class="kcl-nw">${kclDateY(k.show)}</span></div>` : html`<div class="kcl-show2">ยังไม่มีวันเริ่มงานของ${k.who.name} วันโชว์ฝีมือจึงยังคิดไม่ได้</div>`}
+      </section>
+      <section class="card kcl-card"><div class="kcl-lbl">ล่าสุด · ใครยืนยันเมนูไหน เมื่อไร</div>
+        ${(k.recent || []).length ? k.recent.map(function (r) { return kclLogRow(r, 'card'); }) : html`<p class="small muted">ยังไม่มีเมนูที่พี่ครัวยืนยัน</p>`}
+        ${k.undone ? html`<p class="small muted">พี่ครัวยกเลิกเอง ${k.undone} ครั้ง · อยู่ในประวัติทั้งหมด</p>` : ''}
+        <p class="small muted kcl-lookonly">เมนูไหนทำผิดภายหลัง บอกในแชตให้ฝึกเมนูนั้นอีกครั้งได้ · ประวัติเดิมไม่หาย</p>
+        <div class="kcl-rt"><button class="btn sm" data-act="kcl-all">ดูทุกข้อ</button></div>
+      </section>
+      ${law ? html`<section class="card kcl-card kcl-law"><div class="kcl-lbl">วันตามกฎแรงงาน · เห็นเฉพาะเจ้าของร้าน</div><p>ม.17 แจ้งผลเป็นหนังสือภายในวันจ่าย <span class="kcl-nw">${kclDateY(law.notice)}</span></p><p>ม.118 ครบ 120 วัน <span class="kcl-nw">${kclDateY(law.d120)}</span> · เลิกจ้างมีผลช้าสุดวันจ่าย <span class="kcl-nw">${kclDateY(law.end)}</span></p></section>` : ''}
+      <section class="card kcl-card"><div class="kcl-lbl">ลองดูหน้าแบบที่พนักงานเห็น</div><p class="small muted mt0">ลองใช้ได้ · ไม่บันทึกจริง · น้องไม่เห็น</p>
+        <div class="kcl-as">${givers.map(function (g) { return html`<button class="btn sm" data-act="kcl-as" data-id="${g.id}">แบบพี่ครัว ${g.name}</button>`; })}<button class="btn sm" data-act="kcl-as" data-id="${k.who.id}">แบบน้องใหม่ ${k.who.name}</button></div></section>`;
+  }
+  function kclOwnerOpen() {
+    var k = S.ownerHome && S.ownerHome.kcl;
+    openSheet({ title: 'เมนูที่น้องครัวทำเป็นแล้ว', body: kclOwnerBody(k) });
+  }
+  /** ทุกข้อและประวัติทั้งหมด (รวมที่ยกเลิก) · อ่านด้วยคำสั่ง kcl ของเจ้าของร้าน */
+  function kclAllBody(d) {
+    if (!d || !d.card) return html`<p class="muted">ยังไม่มีน้องใหม่ในรายการนี้</p>`;
+    var all = kclItems(d), log = d.log || [];
+    var row = function (r) { return kclLogRow(r, 'all'); };
+    return html`<section class="card kcl-card"><div class="kcl-lbl">ประวัติทั้งหมด ${log.length} ครั้ง · ใหม่สุดก่อน</div>${log.length ? log.slice(0, 12).map(row) : html`<p class="small muted">ยังไม่มีเมนูที่พี่ครัวยืนยัน</p>`}${log.length > 12 ? html`<details class="kcl-left"><summary>ดูอีก ${log.length - 12} ครั้ง</summary>${log.slice(12).map(row)}</details>` : ''}</section>
+      ${kclParts(d).map(function (p) { return html`<details class="card kcl-card kcl-part"><summary>${p.label} ${p.done}/${p.total}</summary>${kclGroups(d, all.filter(function (it) { return it.part === p.k; }), true)}</details>`; })}`;
+  }
+  function kclAllOpen() {
+    var st = { title: 'ทุกข้อและประวัติ', body: html`<div class="skel" style="height:260px"></div>` };
+    openSheet(st);
+    call('kcl', {}, ownerAuth(), { fresh: true }).then(function (d) {
+      if (sheetState === st) setSheetBody(kclAllBody(d));
+    }, function (e) {
+      if (sheetState === st) setSheetBody(html`<p class="muted">${(e && e.message) || 'เปิดไม่สำเร็จ'}</p>`);
+    });
+  }
+  /** ให้ฝึกเมนูนี้อีกครั้ง (โหมดทำงาน · ห้องกดแทนหลังเจ้าของร้านบอกในแชต): ถามก่อน แล้วเปิดแผ่นเดิมกลับมาด้วยข้อมูลใหม่ */
+  function kclAgain(btn) {
+    var id = btn.dataset.id, from = btn.dataset.from === 'all' ? 'all' : 'card';
+    var row = btn.closest('.kcl-rrow'), nm = row && row.querySelector('.kcl-name');
+    var k = S.ownerHome && S.ownerHome.kcl;
+    var back = function () { if (from === 'all') kclAllOpen(); else kclOwnerOpen(); };
+    confirmSheet({ title: 'ให้ฝึกเมนูนี้อีกครั้ง?', text: (nm ? nm.textContent.trim() + ' · ' : '') + 'กลับไปอยู่ในเมนูที่เหลือของ' + ((k && k.who && k.who.name) || 'น้องใหม่') + ' ประวัติเดิมยังอยู่', yes: 'ให้ฝึกอีกครั้ง', no: 'ไม่เปลี่ยน' }).then(function (yes) {
+      if (!yes) { back(); return; }
+      run(null, call('kclAgain', { id: id }, ownerAuth()), function (v) { return v && v.notice; }, function (v) {
+        if (v && v.kcl && S.ownerHome) S.ownerHome.kcl = v.kcl.card;
+        if (from === 'all' && v && v.kcl) openSheet({ title: 'ทุกข้อและประวัติ', body: kclAllBody(v.kcl) });
+        else back();
+        render();
+      }).catch(function () {});
+    });
+  }
+  /** เจ้าของร้านลองเป็นพี่ครัวหรือน้องใหม่ (โหมดลอง: กดได้ทุกปุ่ม ไม่ออกจากเครื่อง) แล้วเปิดหน้านี้ */
+  function kclAs(id) {
+    if (!S.owner || S.peek) return;
+    if (!empById(id)) { toast('ไม่พบชื่อนี้ในรายชื่อพนักงาน', 'bad'); return; }
+    if (sheetState) closeSheet();
+    tryStart(id);
+    if (!tryOn()) return;
+    S.sub = 'kcl'; S.kclQ = ''; S.kclPart = 'f'; S.kcl = null;
+    render();
   }
   // ---- ฉัน: one's own things: history, slips, leave, the room, the look, the settings ----
   function meView() {
@@ -18999,34 +19432,6 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var b = ((S.leaves && S.leaves.balances) || []).filter(function (x) { return x.id === emp.value; })[0];
     return b && b.dayOff != null ? b.dayOff : null;
   }
-  /** คำขอลาและสลับวันหยุดของคนในฟอร์มลา */
-  function lvReqs() {
-    var emp = $('#lv-emp');
-    if (!emp) return (S.home && S.home.leave && S.home.leave.requests) || [];
-    var L = S.leaves || { pending: [], recent: [] };
-    return L.pending.concat(L.recent).filter(function (x) { return x.empId === emp.value; });
-  }
-  /**
-   * ทำงานติดกันกี่วันถ้ามาทำงาน work (วันหยุดประจำ) แล้วหยุด off แทน: นับวันร้านปิด การลาและการสลับวันหยุดที่อนุมัติแล้ว
-   * หรือรออนุมัติ (แบบเดียวกับ daySwapRun_ ใน Payroll.gs · หลังบ้านคิดอีกครั้งตอนส่ง)
-   */
-  function swapRun(dayOff, work, off, reqs) {
-    var fixed = (B.rules && B.rules.fixedHolidays) || [];
-    var offs = {}, works = {};
-    (reqs || []).forEach(function (l) {
-      if (l.status !== 'approved' && l.status !== 'pending') return;
-      if (l.swap) { offs[l.from] = true; if (l.workOn) works[l.workOn] = true; return; }
-      for (var d = l.from, i = 0; d <= (l.to || l.from) && i < 62; d = addDays(d, 1), i++) offs[d] = true;
-    });
-    offs[off] = true;
-    works[work] = true;
-    var isOff = function (d) { return fixed.indexOf(d.slice(5)) >= 0 || !!offs[d] || (dowOf(d) === dayOff && !works[d]); };
-    if (isOff(work)) return 0;
-    var a = work, b = work;
-    for (var i = 0; i < 62 && !isOff(addDays(a, -1)); i++) a = addDays(a, -1);
-    for (var j = 0; j < 62 && !isOff(addDays(b, 1)); j++) b = addDays(b, 1);
-    return daysBetween(a, b) + 1;
-  }
   /** ฟอร์มลาเมื่อเลือกสลับวันหยุด: วันที่มาทำงานและวันหยุดแทน ซ่อนช่องของการลา และเตือนเมื่อทำงานติดกันนานเกิน · คืน true เมื่อเป็นสลับวันหยุด */
   function lvSwapSync(swap) {
     var show = function (id, on) { var x = $(id); if (x) x.hidden = !on; };
@@ -19053,13 +19458,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     if (note) note.textContent = S.view === 'owner' ? 'มาทำงานวันหยุดประจำ แล้วหยุดวันอื่นแทน ก่อนหรือหลังก็ได้ ข้ามรอบเงินเดือนได้ · วันหยุดประจำที่มาทำได้ค่าแรงเพิ่ม 1 วัน วันหยุดแทนไม่รับค่าจ้าง · วันหยุดประจำที่ร้านปิดสลับไม่ได้ ได้พักร้อนเพิ่ม 1 วันแทน' : 'มาทำงานวันหยุดประจำ แล้วหยุดวันอื่นแทน ก่อนหรือหลังก็ได้ · วันหยุดประจำที่ร้านปิดสลับไม่ได้';
     var wn = $('#lv-work-note');
     if (wn) wn.textContent = dayOff != null ? 'วันหยุดประจำ: วัน' + TH_DAYS_LONG[dayOff] : $('#lv-emp') && S.leaves ? (S.view === 'owner' ? 'ยังไม่ได้ตั้งวันหยุดประจำ — ตั้งได้ที่ พนักงาน' : 'ยังไม่ได้ตั้งวันหยุดประจำ') : '';
-    var r = B.rules || {};
-    var text = 'มาทำได้ค่าแรงเพิ่ม 1 วัน · วันหยุดแทนไม่รับค่าจ้าง', warn = '';
-    if (dayOff != null && work && off && dowOf(work) === dayOff && dowOf(off) !== dayOff) {
-      var n = swapRun(dayOff, work, off, lvReqs());
-      if (n > (r.maxRun || 6) && r.swapWarn) text = warn = String(r.swapWarn).replace('{N}', n);
-    }
-    lvCostPut($('#lv-cost'), text, warn);
+    // (k686 · เจ้าของร้าน 16 ธ.ค. 2569) ไม่มีเงื่อนไขทำงานติดกันแล้ว ไม่เตือน
+    lvCostPut($('#lv-cost'), 'มาทำได้ค่าแรงเพิ่ม 1 วัน · วันหยุดแทนไม่รับค่าจ้าง', '');
     return true;
   }
   /** The leave form as it is filled in: what shows for the type and the days, what it costs. */
@@ -20403,9 +20803,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <section class="card flush">${L.pending.length ? html`<div class="list">${L.pending.map(function (l) {
         var mine = S.view !== 'owner' && S.home && S.home.me && l.empId === S.home.me.id;
         return html`<div class="item stacked">${avatar(empById(l.empId) || { name: l.name })}<div class="grow"><div class="t">${l.name} · ${l.type}</div><div class="s">${l.swap ? leaveWhen(l) + (S.view === 'owner' ? ' · วันหยุดประจำที่มาทำได้ค่าแรงเพิ่ม 1 วัน วันหยุดแทนไม่รับค่าจ้าง' : '') : thRange(l.from, l.to) + ' · ' + l.days + ' วัน'}${l.reason ? ' · ' + l.reason : ''}</div>${l.warn ? html`<div class="s" style="color:var(--warn)">${l.warn}</div>` : ''}<div class="s">ขอเมื่อ ${whenAt(l.requestedAt)}${!l.swap && leaveAskedOnDay(l) && l.type !== sickType() && !l.ill ? ' · ขอในวันลา' : ''}</div>${leaveFreeTag(l)}</div>
-          <div class="row" style="width:100%;justify-content:flex-end">${mine
-            ? html`<span class="pill">รอเจ้าของร้านอนุมัติ</span>`
-            : html`${l.swap ? '' : html`<button class="btn sm tap" data-act="open-leave-free" data-id="${l.id}" data-decide="1">${l.type === sickType() ? 'ใบแพทย์…' : S.view === 'owner' ? 'ไม่หัก…' : 'มีเหตุ…'}</button>`}<button class="btn sm tap" data-act="decide-leave" data-id="${l.id}" data-ok="false">ไม่อนุมัติ</button><button class="btn sm tap" data-act="decide-leave" data-id="${l.id}" data-ok="true">อนุมัติ</button>`}</div></div>`;
+          <div class="row" style="width:100%;justify-content:flex-end">${html`${l.swap || mine ? '' : html`<button class="btn sm tap" data-act="open-leave-free" data-id="${l.id}" data-decide="1">${l.type === sickType() ? 'ใบแพทย์…' : S.view === 'owner' ? 'ไม่หัก…' : 'มีเหตุ…'}</button>`}<button class="btn sm tap" data-act="decide-leave" data-id="${l.id}" data-ok="false">ไม่อนุมัติ</button><button class="btn sm tap" data-act="decide-leave" data-id="${l.id}" data-ok="true">อนุมัติ</button>`}</div></div>`;
       })}</div>` : html`<div class="empty">ไม่มีคำขอรออนุมัติ</div>`}</section>
       ${part === 'wait' ? '' : recent}`;
   }
@@ -20990,7 +21388,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var body = tab === 'pay' ? payView() : tab === 'team' ? html`${S.leaves && S.leaves.pending.length ? html`<div class="stack" style="margin-bottom:22px">${leaveApprovals()}</div>` : ''}${teamView()}` : tab === 'staff' ? staffEditor() : tab === 'settings' ? settingsView() : overview();
     return html`${topbar({ name: 'เจ้าของร้าน', sub: o.brand.name + ' Staff', av: ownerSeal() }, 'owner-menu', o.bell)}
       <main class="wrap page">${body}</main>
-      ${tabBar([['overview', 'home', 'ภาพรวม'], ['pay', 'money', 'เงินเดือน'], ['team', 'team', 'ทีม', o.pendingLeaves], ['staff', 'user', 'พนักงาน'], ['settings', 'settings', 'ตั้งค่า']], tab, 'owner-tab')}`;
+      ${tabBar([['overview', 'home', 'ภาพรวม'], ['pay', 'money', 'เงินเดือน'], ['team', 'team', 'ทีม'], ['staff', 'user', 'พนักงาน'], ['settings', 'settings', 'ตั้งค่า']], tab, 'owner-tab')}`;
   };
   /** 2.14.7 (k150 ภาพรวมคลีน · ผลตรวจหน้าเจ้าของ ซ2 ซ4): กล่อง "รอคุณ" เป็นการ์ดแรกใต้คำทักทาย แถวละเรื่อง แตะเดียวถึงงาน
    *  (น้องบอกเรื่องใหม่ · คำขอลารออนุมัติ · สิ่งที่ต้องทำเดิมทุกรายการ) · ไม่มีอะไรรอ บอกบรรทัดเดียว
@@ -20999,7 +21397,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var f = o.feedback || {};
     var rows = [];
     if (f.fresh) rows.push(['chat', 'น้องบอกเรื่องใหม่ ' + f.fresh + ' เรื่อง', 'fb-inbox', '']);
-    if (o.pendingLeaves) rows.push(['approve', 'คำขอลารออนุมัติ ' + o.pendingLeaves + ' รายการ', 'owner-tab', 'team']);
+    // (k686 · เจ้าของร้าน 16 ธ.ค. 2569 21:01) คำขอลาไม่ขึ้นเป็นเรื่องรอเจ้าของร้าน ผู้อนุมัติกดเองได้
     todo.forEach(function (t) { rows.push([t[0], t[1], 'owner-tab', t[2], t[3]]); }); // (2.14.21 k175) t[3] = 'more' ค่าที่แก้อยู่ในกล่อง ค่าตั้งอื่น ๆ กางกล่องให้
     return html`<section class="card flush wait-box"><div class="card-h" style="padding:16px 16px 0"><span class="eyebrow">รอคุณ</span></div>${rows.length ? html`<div class="list">${rows.map(function (r) { return html`<button class="item" data-act="${r[2]}" data-tab="${r[3]}" data-more="${r[4] ? '1' : ''}">${icon(r[0])}<span class="grow">${r[1]}</span>${icon('right')}</button>`; })}</div>` : html`<p class="small muted" style="margin:6px 16px 16px">วันนี้ไม่มีอะไรรอคุณ</p>`}</section>`;
   }
@@ -21205,7 +21603,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var rows = [];
     var c = (o.problems && o.problems.counts) || {};
     var d = o.dash || {};
-    if (o.pendingLeaves) rows.push(['approve', 'คำขอลารออนุมัติ ' + o.pendingLeaves + ' รายการ', 'lk-leaves', '']);
+    // (k686) คำขอลาไม่ขึ้นเป็นเรื่องรอเจ้าของร้าน
     var ans = (o.feedback && o.feedback.answered) || 0;
     if (ans) rows.push(['note', 'คำตอบถึงน้องรอคุณอนุมัติ ' + ans + ' เรื่อง', 'fb-inbox', '']);
     if (c.owner) rows.push(['note', 'ปัญหารอคุณตอบ ' + c.owner + ' เรื่อง', 'ld-go', 'owner']);
@@ -21339,6 +21737,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
         <div class="hello">${greeting()}<small>${thDateLong(workDate())}</small>${ownerReleaseStrip(o)}${S.ownerErr ? staleNote(S.ownerAt) : ''}</div>
         ${ownerDashCard(o, useRankCard(o.usage && o.usage.rank))}
         ${peekLine()}
+        ${kclOwnerRow(o.kcl)}
         ${couponOwnerCard()}
         ${push ? html`<details class="card flush lk-more lk-push"><summary>${icon('bell')} เครื่องนี้ยังไม่เปิดแจ้งเตือน · ดูวิธีเปิด</summary>${push}</details>` : ''}
         <section class="card flush" data-look="today"><div class="card-h" style="padding:16px 16px 0"><span class="eyebrow">วันนี้</span></div>
@@ -21373,6 +21772,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${waitBox(o, todo)}
       ${teamUseCard(o.team)}
       ${peekCard()}
+      ${kclOwnerRow(o.kcl)}
       ${couponOwnerCard()}
       ${o.update ? updateCard(o.update) : ''}
       ${morningCard(o.morning)}
@@ -21573,7 +21973,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     ['ความคิดเห็นจากพนักงาน', [], githubHelp],
     ['บันทึกหน้างาน', ['dailyLeads', 'dailyAsk']],
     ['เกมของทีม', ['gameClosed']],
-    ['คนและกิจกรรมของทีม', ['teamNews', 'hireReply', 'partyDay', 'partyBudget', 'partyNote', 'nextDoorDeal']],
+    ['คนและกิจกรรมของทีม', ['teamNews', 'hireReply', 'partyDay', 'partyBudget', 'partyNote', 'nextDoorDeal', 'kclOpen', 'kclNew', 'kclBy']], // k685 เปิดเมนูที่น้องใหม่ครัวทำเป็นแล้วให้พนักงานเห็น (หลังเจ้าของร้านอนุมัติ)
     ['เช็กมาตรฐาน (หัวหน้าเช็ก)', ['checkFront', 'checkKitchen', 'noiseMin', 'noiseRounds', 'followDays', 'lostKeepDays']],
     ['หน้าร้านและลูกค้า (น้องเห็นข้อความนี้)', ['shopNews', 'pushMenu', 'saySeat', 'lastOrder', 'songList', 'decorUntil', 'netSlow']],
     ['เป้ายอดขายทีม (แต้มทุกคน)', ['salesTarget', 'salesPoints']],
@@ -30870,7 +31270,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   }
 
   // ---- 2.14.86 (k657): ประลองน้องสะสม 3 มิติเต็มรูปแบบ (Pokémon × TFT × Cookie Run Kingdom · ไร้ Emoji · เชื่อมบอกเรื่องร้าน) ----
-  var DL2 = { picks: [], foe: 'boss-1', log: [], myHp: 100, foeHp: 100, myMax: 100, foeMax: 100, res: '', fighting: false, timer: 0, step: 0, turns: [], anim: null, myTeam: [], foeTeam: [], myUnitHp: [], foeUnitHp: [] };
+  var DL2 = { picks: [], foe: 'boss-1', tac: 'rush', log: [], myHp: 100, foeHp: 100, myMax: 100, foeMax: 100, res: '', fighting: false, timer: 0, step: 0, turns: [], anim: null, myTeam: [], foeTeam: [], myUnitHp: [], foeUnitHp: [] };
   var DL2_BASE = { c: 26, r: 38, s: 54, x: 74 };
   var DL2_FALLBACK = [
     { id: 'egg', name: 'น้องไข่', rar: 'c', plus: 0, ser: 's1', loan: true },
@@ -30878,6 +31278,33 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     { id: 'notepad', name: 'น้องสมุดจด', rar: 'c', plus: 1, ser: 'sp', loan: true },
   ];
   var DL2_MEM = {};
+  // k688 ข้อ 484 482 (น้อง 15 ธ.ค. 2569 บอกว่าประลองแค่ตีกันไปมา ชนะติดกันสิบกว่ารอบแล้วไม่ท้าทาย): เลือกท่าทีก่อนประลอง
+  // ท่าทีแพ้ทางกันเป็นวง ตั้งรับชนะบุกแรง บุกแรงชนะเล็งไม้ตาย เล็งไม้ตายชนะตั้งรับ · คู่ประลองบอกท่าทีของวันล่วงหน้า
+  // ชนะติดกันคู่ประลองแกร่งขึ้นรอบละ 7% สูงสุด 70% ที่ชนะติด 10 รอบ · แพ้แล้วนับใหม่
+  var DL2_TACS = {
+    rush: { name: 'บุกแรง', tip: 'ตีแรงขึ้น 25% แต่โดนตีแรงขึ้น 15%', atk: 0.25, take: 0.15, crit: 0, beats: 'focus' },
+    guard: { name: 'ตั้งรับ', tip: 'โดนตีเบาลง 30% แต่ตีเบาลง 10%', atk: -0.1, take: -0.3, crit: 0, beats: 'rush' },
+    focus: { name: 'เล็งไม้ตาย', tip: 'ออกไม้ตายบ่อยขึ้นเกือบเท่าตัว', atk: 0, take: 0, crit: 0.18, beats: 'guard' },
+  };
+  var DL2_TAC_IDS = ['rush', 'guard', 'focus'];
+  function dl2FoeScale(streak) { return 1 + Math.min(10, Math.max(0, +streak || 0)) * 0.07; }
+  function dl2FoeTac(foeId, day, streak) {
+    var s = String(foeId) + '|' + day + '|' + (+streak || 0), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+    return DL2_TAC_IDS[h % 3];
+  }
+  function dl2TacEdge(mine, theirs) {
+    var a = DL2_TACS[mine], b = DL2_TACS[theirs];
+    if (!a || !b || mine === theirs) return 0;
+    return a.beats === theirs ? 1 : b.beats === mine ? -1 : 0;
+  }
+  function dl2Mods(mine, theirs, streak) {
+    var id = DL2_TACS[mine] ? mine : 'rush', t = DL2_TACS[id], edge = dl2TacEdge(id, theirs), sc = dl2FoeScale(streak);
+    var line = 'ท่าทีของคุณ ' + t.name + ' · คู่ประลอง ' + ((DL2_TACS[theirs] || DL2_TACS.rush).name) +
+      (edge > 0 ? ' · คุณแก้ทางได้ ตีแรงขึ้นอีก 15%' : edge < 0 ? ' · โดนแก้ทาง โดนตีแรงขึ้น 15%' : '') +
+      (sc > 1 ? ' · คู่ประลองแกร่งขึ้น ' + Math.round((sc - 1) * 100) + '%' : '');
+    return { id: id, edge: edge, scale: sc, atk: t.atk + (edge > 0 ? 0.15 : 0), take: (1 + t.take) * (edge < 0 ? 1.15 : 1) * sc, crit: t.crit, foeHp: sc, line: line };
+  }
   function dl2LoadMeta() {
     var who = farmWho(), k = 'seoulful.duel.' + who;
     var st = (tryOn() || lookOn()) ? DL2_MEM[who] : LS.get(k);
@@ -31042,6 +31469,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <div class="dl3-foes">${foes.map(function (x) {
         return html`<button type="button" class="chip" data-act="duel-foe" data-id="${x.id}" aria-pressed="${foe.id === x.id}" ${DL2.fighting ? 'disabled' : ''}>${x.name} (${x.figs.reduce(function (a, f) { return a + dl2Power(f); }, 0)})</button>`;
       })}</div>
+      ${duelTacRow(foe, meta)}
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="small muted">จัดทีมน้องสะสม 3 มิติ (เลือกได้สูงสุด 3 ตัว · ไม่กระทบของจริง)</span><button type="button" class="btn sm" data-act="duel-auto" ${DL2.fighting ? 'disabled' : ''}>จัดทีมแกร่งสุด</button></div>
       <div class="dl3-picks">${figs.slice(0, 12).map(function (f) {
         var on = DL2.picks.indexOf(f.id) >= 0;
@@ -31051,6 +31479,15 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
           <b>${f.name}</b><small>พลัง ${dl2Power(f)}</small></button>`;
       })}</div>
       <div class="dl2-log" data-dl3="log">${DL2.log.slice(-5).map(function (line) { return html`<div>${line}</div>`; })}</div>`;
+  }
+  function duelTacRow(foe, meta) {
+    var tac = DL2_TACS[DL2.tac] ? DL2.tac : 'rush', ftac = dl2FoeTac(foe.id, workDate(), meta.streak), sc = dl2FoeScale(meta.streak);
+    return html`<div class="dl3-tac" style="margin:8px 0">
+      <span class="small muted">${foe.name} วันนี้ใช้ท่าที <b>${DL2_TACS[ftac].name}</b>${sc > 1 ? ' · แกร่งขึ้น ' + Math.round((sc - 1) * 100) + '% จากชนะติด ' + meta.streak + ' รอบ' : ''} · ตั้งรับชนะบุกแรง บุกแรงชนะเล็งไม้ตาย เล็งไม้ตายชนะตั้งรับ</span>
+      <div class="chips">${DL2_TAC_IDS.map(function (id) {
+        return html`<button type="button" class="chip" data-act="duel-tac" data-id="${id}" aria-pressed="${tac === id}" ${DL2.fighting ? 'disabled' : ''}>${DL2_TACS[id].name}</button>`;
+      })}</div>
+      <small class="muted">${DL2_TACS[tac].tip}</small></div>`;
   }
   function duelPatchAnim() {
     var body = $('#sheet-body');
@@ -31100,7 +31537,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       }
     }
     var dis = !!DL2.fighting;
-    body.querySelectorAll('[data-act="duel-foe"], [data-act="duel-pick"], [data-act="duel-auto"]').forEach(function (el) { el.disabled = dis; });
+    body.querySelectorAll('[data-act="duel-foe"], [data-act="duel-pick"], [data-act="duel-auto"], [data-act="duel-tac"]').forEach(function (el) { el.disabled = dis; });
     if (lg) {
       lg.innerHTML = '';
       DL2.log.slice(-5).forEach(function (line) {
@@ -31133,8 +31570,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     dl2SaveMeta(meta);
     DL2.anim = null;
     DL2.res = won
-      ? 'ชนะแล้ว! ทีมน้องสะสมของคุณเก่งมาก (ชนะติด ' + meta.streak + ' รอบ)'
-      : 'สูสีมาก! ลองจัดสายพลัง ตีบวกน้อง หรือบอกเรื่องร้านรับพลังฮึด +20% แล้วสู้ใหม่ได้เลย';
+      ? 'ชนะแล้ว! ทีมน้องสะสมของคุณเก่งมาก (ชนะติด ' + meta.streak + ' รอบ · รอบหน้าคู่ประลองแกร่งขึ้น)'
+      : 'สูสีมาก! ลองเปลี่ยนท่าทีแก้ทางคู่ประลอง จัดสายพลัง ตีบวกน้อง หรือบอกเรื่องร้านรับพลังฮึด +20% แล้วสู้ใหม่ได้เลย';
     if (!duelPatchAnim()) duelRedraw();
   }
   function duelStepNext() {
@@ -31156,12 +31593,14 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var foes = dl2Foes();
     var foe = foes.filter(function (x) { return x.id === DL2.foe; })[0] || foes[0];
     var syns = dl2Synergies(myTeam);
-    var atkMul = (fmRepToday() > 0 ? 1.2 : 1) + syns.reduce(function (a, s) { return a + (s.atk || 0); }, 0);
-    var defMul = 1 - syns.reduce(function (a, s) { return a + (s.def || 0); }, 0);
-    var critChance = 0.22 + syns.reduce(function (a, s) { return a + (s.crit || 0); }, 0);
+    var st0 = dl2LoadMeta().streak, md = dl2Mods(DL2.tac, dl2FoeTac(foe.id, workDate(), st0), st0);
+    var atkMul = (fmRepToday() > 0 ? 1.2 : 1) + md.atk + syns.reduce(function (a, s) { return a + (s.atk || 0); }, 0);
+    var defMul = (1 - syns.reduce(function (a, s) { return a + (s.def || 0); }, 0)) * md.take;
+    var critChance = 0.22 + md.crit + syns.reduce(function (a, s) { return a + (s.crit || 0); }, 0);
     var healRate = syns.reduce(function (a, s) { return a + (s.heal || 0); }, 0);
     var myUnitHp = myTeam.map(function (f) { return dl2Power(f) * 3; });
-    var foeUnitHp = foe.figs.map(function (f) { return dl2Power(f) * 3; });
+    var foeUnitHp = foe.figs.map(function (f) { return Math.round(dl2Power(f) * 3 * md.foeHp); });
+    var foeStart = foeUnitHp.slice();
     var myMax = myUnitHp.reduce(function (a, v) { return a + v; }, 0);
     var foeMax = foeUnitHp.reduce(function (a, v) { return a + v; }, 0);
     var turns = [];
@@ -31204,8 +31643,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     DL2.myMax = myMax; DL2.foeMax = foeMax;
     DL2.myHp = myMax; DL2.foeHp = foeMax;
     DL2.myUnitHp = myTeam.map(function (f) { return dl2Power(f) * 3; });
-    DL2.foeUnitHp = foe.figs.map(function (f) { return dl2Power(f) * 3; });
-    DL2.turns = turns; DL2.step = 0; DL2.log = []; DL2.res = ''; DL2.fighting = true; DL2.anim = null;
+    DL2.foeUnitHp = foeStart;
+    DL2.turns = turns; DL2.step = 0; DL2.log = [md.line]; DL2.res = ''; DL2.fighting = true; DL2.anim = null;
     duelStepNext();
   }
   function openDuel() {
@@ -31279,7 +31718,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${meetRow(d.meet)}
       ${news.length ? html`<button class="dl-news" data-act="dl-mine">${icon('check')}<span>${news.some(function (x) { return x.replyAt; }) ? 'ร้านตอบเรื่องที่คุณบอกแล้ว ' + news.filter(function (x) { return x.replyAt; }).length + ' เรื่อง · แตะเพื่ออ่าน' : 'ร้านรับเรื่องที่คุณบันทึกแล้ว ' + news.length + ' เรื่อง · ขอบคุณที่บอกนะ'}</span>${icon('right')}</button>` : ''}
       <div class="fb-foot"><span>${icon('team')}<span>${team.today ? 'วันนี้ทีมบันทึก ' + team.today + ' เรื่อง' : 'วันนี้ยังไม่มีใครบันทึก บอกเป็นคนแรกเลย'}${team.fixed && !(S.home && S.home.level) ? html`<br>เดือนนี้ร้านแก้แล้ว ${team.fixed} เรื่อง` : ''}</span></span>${(d.mine || []).length ? html`<button class="fb-mine-btn" data-act="dl-mine">บันทึกของฉัน${mineToday ? ' ' + mineToday : ''}${news.length ? html`<i class="dot" aria-label="ร้านอ่านแล้ว"></i>` : ''}${icon('right')}</button>` : ''}</div>
-      ${d.lead ? html`<div class="small muted" style="margin-top:8px">ประชุมทีมและคุยตัวต่อตัวดูได้ที่แท็บฉัน</div>` : ''}
+      ${d.lead ? html`<div style="margin-top:8px"><button class="link small" data-act="dl-go-me">ประชุมทีมและคุยตัวต่อตัวดูได้ที่แท็บฉัน ›</button></div>` : ''}
     </section>`;
   }
   /** แต้มของบันทึก 1 เรื่อง (Levels.gs LEVEL_POINTS.note) ทุกหัวข้อเท่ากัน */
@@ -31398,7 +31837,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   function dlCount() { return Object.keys(dl.items).filter(function (k) { return dlFilled(dl.items[k]); }).length; }
   function dailyFormBody() {
     if (dl.rep) return lrBody();
-    return html`<p class="small muted mt0">แตะหัวข้อที่มีเรื่อง แล้วพิมพ์สั้น ๆ · ส่งได้ตั้งแต่ก่อนเข้างาน แต้มจะเข้าทันทีเมื่อลงเวลา · เล่าว่าเกิดอะไร ไม่ต้องบอกว่าใครทำ</p>
+    return html`<p class="small muted mt0">แตะหัวข้อที่มีเรื่อง แล้วพิมพ์สั้น ๆ · ส่งได้ตั้งแต่ก่อนเข้างานหรือวันหยุด ได้แต้มทันทีที่ส่ง · เล่าว่าเกิดอะไร ไม่ต้องบอกว่าใครทำ</p>
       <div class="dl-list">${dlTopics().map(function (t) {
         var v = dl.items[t[0]];
         var has = dlFilled(v);
@@ -33583,7 +34022,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <div class="row" style="margin-top:8px"><button class="btn grow" data-act="tm-lend-send">จดของให้ยืม</button></div>
       <div class="eyebrow" style="margin-top:14px">เบียร์สดและมักกอลลีขายดี</div>
       <div class="card" style="margin-bottom:8px">
-        <div class="small"><b>เบียร์สด:</b> ${keg.full != null ? 'ถังเต็ม ' + keg.full + ' · ถังเปล่า ' + keg.empty : 'ยังไม่ได้นับ'}${keg.openedOn ? ' · เปิดถังล่าสุด ' + thShort(keg.openedOn) + ' (' + keg.daysOpen + ' วัน)' : ''}</div>
+        <div class="small"><b>เบียร์สด:</b> ${keg.full != null ? 'ถังเต็ม ' + keg.full + ' · ถังเปล่า ' + keg.empty : 'ยังไม่ได้นับ'}${keg.low ? ' · ใกล้หมด แจ้งเจ้าของร้านให้สั่งแล้ว' : ''}${keg.emptyMany ? ' · ถังเปล่าค้างหลายถัง แจ้งเจ้าของร้านให้นัดรับคืนแล้ว' : ''}${keg.openedOn ? ' · เปิดถังล่าสุด ' + thShort(keg.openedOn) + ' (' + keg.daysOpen + ' วัน)' : ''}</div>
         ${keg.tasteWarn ? html`<div class="small" style="color:var(--warn);font-weight:700;margin-top:4px">${icon('alert')} เปิดถังมาครบ ${keg.daysOpen} วันแล้ว — ชิมก่อนเสิร์ฟกันรสเปรี้ยว</div>` : ''}
         <div class="row" style="gap:6px;margin-top:8px"><input class="input" id="tm-keg-full" type="number" min="0" max="99" value="${keg.full != null ? keg.full : ''}" placeholder="ถังเต็ม" style="width:86px"><input class="input" id="tm-keg-empty" type="number" min="0" max="99" value="${keg.empty != null ? keg.empty : ''}" placeholder="ถังเปล่า" style="width:86px"><button class="btn sm grow" data-act="tm-keg-count">บันทึกถัง</button></div>
         <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm grow" data-act="tm-keg-open">${icon('spark')} เปิดถังเบียร์สดใหม่วันนี้</button></div>
@@ -35669,11 +36108,12 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
   //   และบ่นเยอะ · เรื่องงานคุยในวง เรื่องตัวคนคุยตัวต่อตัว · เล่าปัญหาพร้อมทางแก้ที่อยากลอง 1 อย่าง · คำถามที่ต้องใช้ข้อมูลอีกฝั่ง แอปเตรียมให้
   //   หรือถามฝั่งนั้นตรง ๆ (คำชมให้คนนำอ่าน แล้วถามฝั่งหน้าร้าน) · เวลาเท่าเดิม: ทีม 25 นาที ตัวต่อตัวราว 10 นาที เจ้าของร้านกับหัวหน้าราว 15 นาที
   // วาระ 4 ขั้น [นาที, ชื่อขั้น, บทคนนำ (เห็นเฉพาะคนนำ), คำถามนำ (ทุกคนเห็น)] · ชุดใหม่ 3 5 12 5 รวม 25 นาทีเท่าเดิม
+  // k687 (เจ้าของร้าน 16 ธ.ค. 2569 21:22 "สั้นง่ายแล้วก็กระชับแต่ว่ามีประสิทธิภาพมากที่สุด"): วงละ 10 นาที 3 ขั้น หัวหน้าแผนกนำ
+  //  ขั้นกลางวนทีละคน คนละ 3 ข้อ ดี · ติดพร้อมทางแก้ · ขออีกฝั่ง · เรื่องที่ต้องให้อีกฝั่งทำ แตะ ส่งอีกฝั่ง ในสรุป
   var MEET_STEPS = [
-    [3, 'เรื่องดี', 'อ่านคำชมของลูกค้าจากรายการ แล้วถามฝั่งหน้าร้านว่ามีอีกไหม (ไม่มีบันทึกเลย ถามฝั่งหน้าร้านทันที) · คุณขอบคุณก่อน 1 คน เรื่องที่เห็นจริง และขอบคุณคนที่เล่าปัญหาในสัปดาห์ด้วย แล้วชวนอีก 2–3 คน', ['สัปดาห์นี้ลูกค้าชม …', 'ฝั่งหน้าร้าน มีลูกค้าชมเมนูไหนอีกไหม', 'อยากขอบคุณใคร เรื่องไหน']],
-    [5, 'ทบทวนสิ่งที่ตกลงไว้', 'ถามคนดูแลทีละเรื่องว่าได้ตามที่ตั้งใจไว้ไหม แล้วถามทุกคนว่าที่ตกลงกันไว้ข้อไหนทำตามยาก ถามว่าเพราะอะไร ไม่ถามว่าใครไม่ทำ', ['เรื่องนี้ตั้งใจไว้ว่า … ตอนนี้ได้ตามนั้นไหม', 'ติดอะไร อยากให้ใครช่วยอะไร', 'ยังเสร็จทันวันที่ตั้งใจไหม', 'ที่ตกลงกันไว้ มีข้อไหนทำตามยาก เพราะอะไร']],
-    [12, 'วนคนละเรื่อง', 'วนถามทีละคน คนละเรื่อง คนละราว 1.5 นาที เล่าพร้อมทางแก้ที่อยากลอง 1 อย่าง เรื่องเล็กก็เล่าได้ คุยกันที่ต้นเหตุ ไม่ต้องบอกว่าใครทำ · ท้ายขั้นถามทั้งครัวและหน้าร้าน', ['สัปดาห์นี้เจออะไรที่ทำให้งานช้า ติด หรือไม่ได้ตามที่วางไว้', 'คิดว่าต้นเหตุคืออะไร', 'อยากลองแก้แบบไหน 1 อย่าง', 'ครัวกับหน้าร้าน ส่งงานกันตรงไหนสะดุดบ้าง']],
-    [5, 'ตกลงก่อนแยกย้าย', 'แต่ละเรื่องได้คนดูแล วันเสร็จ และวิธีดูว่าได้ผล เช่น บันทึกหน้างานเรื่องนี้ลดลง · เรื่องที่ทีมตัดสินเองไม่ได้ส่งให้เจ้าของร้าน · ปิดด้วยชวนคนที่มีเรื่องอยากคุยตัวต่อตัว', ['เรื่องไหนลงมือก่อน', 'ใครดูแล เสร็จวันไหน', 'สัปดาห์หน้าเราจะรู้ได้ยังไงว่าได้ผล', 'เรื่องไหนต้องให้เจ้าของร้านตัดสิน', 'ใครมีเรื่องอยากคุยตัวต่อตัว บอกหัวหน้าหลังประชุมได้เลย']],
+    [2, 'เปิดวงและตามผล', 'อ่านกติกาวงกับคำชมของลูกค้า แล้วถามคนดูแลทีละเรื่องว่าได้ตามที่ตั้งใจไหม เรื่องที่เสร็จแล้วแตะ แก้แล้ว บนการ์ด', ['สัปดาห์นี้ลูกค้าชม …', 'เรื่องนี้ได้ตามที่ตั้งใจไหม ติดอะไร']],
+    [6, 'วนคนละ 3 ข้อ', 'วนทีละคน คนละราว 1 นาที ตอบสั้น ๆ 3 ข้อ คุยกันที่ต้นเหตุ ไม่ต้องบอกว่าใครทำ · แตะชื่อเมื่อพูดแล้ว', ['ดี: สัปดาห์นี้อะไรดี อยากขอบคุณใคร', 'ติด: อะไรทำให้งานช้าหรือติด อยากลองแก้แบบไหน 1 อย่าง', 'ขออีกฝั่ง: อยากให้อีกฝั่งช่วยอะไร 1 อย่าง']],
+    [2, 'ตกลงก่อนแยกย้าย', 'แต่ละเรื่องแตะ ตกลง (คนดูแล วันเสร็จ) · ส่งอีกฝั่ง · หรือ รอเจ้าของร้านตัดสิน แล้วส่งสรุป', ['เรื่องไหนลงมือก่อน ใครดูแล เสร็จวันไหน', 'เรื่องไหนส่งอีกฝั่ง']],
   ];
   // กติกาวง: คนนำอ่านตอนเปิด ราว 30 วินาที · ขึ้นบนหัวแผ่นประชุมทุกแผ่น (คนนำ น้อง เจ้าของร้าน)
   // (ข้อ 3 เขียน "ถึงเจ้าของร้าน" ไม่ใช่ "คนเดียว": รายการบันทึกหน้างานเปิดได้ด้วยรหัสเจ้าของร้านเท่านั้น และเรื่องที่มีชื่อคนหรือคำเรียกตำแหน่ง
@@ -35731,7 +36171,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     }
     MS = { on: m.on, pick: {}, spoke: {}, n: got ? got.spoke : null, base: base };
     (got ? got.items : []).forEach(function (it) {
-      MS.pick[it.key] = it.wait ? { m: 'wait', wait: it.wait } : { m: 'ok', by: it.by, due: it.due };
+      MS.pick[it.key] = it.wait ? { m: 'wait', wait: it.wait } : it.send ? { m: 'send' } : { m: 'ok', by: it.by, due: it.due };
     });
     return MS;
   }
@@ -35764,18 +36204,40 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     MEET_LAST = m;
     if (!m) return '';
     var a = m.agenda;
-    var sum = m.sum;
-    var wait = sum ? sum.wait.filter(function (x) { return !x.done; }).length : 0;
     var own = (a.own || []).length + (a.ownMore || 0);
     return html`<section class="card pad-lg mt-card"><button class="mt-open" data-act="meet-open">
-      <div class="card-h"><span class="eyebrow">ประชุมทีม · ${m.started ? meetWhen(m) : 'ยังไม่เริ่ม'}</span></div>
-      <p style="margin:4px 0 0"><b>${m.started ? (m.lead ? m.lead + ' นำ' : 'ยังไม่มีหัวหน้านำ') + ' · ' + meetWhen(m, 1) + ' · คุณไม่ต้องเข้า' : 'เริ่มเองเมื่อน้องเริ่มใช้แอป'}</b></p>
-      ${m.started && m.next ? html`<p class="small muted mt-next" style="margin:6px 0 0">ครั้งหน้า ${m.next} นำ</p>` : ''}
-      ${sum ? html`<p class="small" style="margin:6px 0 0">สรุปประชุมทีม ${dlDay(sum.on)} · ${sum.lead} นำ · ตกลง ${sum.ok.length} เรื่อง${wait ? html` · <b class="mt-wait">รอคุณตัดสิน ${wait} เรื่อง</b>` : ''}${(sum.news || []).length ? ' · เรื่องใหม่ไม่ได้สรุป ' + sum.news.length : ''}${sum.of ? ' · ได้พูด ' + sum.spoke + '/' + sum.of + ' คน' : ''}</p>` : ''}
-      ${m.missed ? html`<p class="small muted" style="margin:6px 0 0">ประชุม ${dlDay(m.missed)} ยังไม่มีสรุปจากหัวหน้า</p>` : ''}
+      <div class="card-h"><span class="eyebrow">ประชุมแยกวง · ${m.started ? 'หัวหน้าแต่ละฝั่งนำ' : 'ยังไม่เริ่ม'}</span></div>
+      <p style="margin:4px 0 0"><b>${m.started ? 'คุณไม่ต้องเข้า รับแค่สรุป' : 'เริ่มเองเมื่อน้องเริ่มใช้แอป'}</b></p>
+      ${m.started ? (m.sides || []).map(function (v) { return meetSideLine(v); }) : ''}
+      ${mxOwnLine(m)}
       ${own ? html`<p class="small" style="margin:6px 0 0">ถึงคุณคนเดียว ${own} เรื่อง (เขียนถึงตัวคน หัวหน้าไม่เห็น)</p>` : ''}
       <p class="small muted" style="margin:8px 0 0">${m.started ? 'แตะดูสรุปและหัวข้อครั้งถัดไป' : 'ตอนนี้ยังไม่แจ้งใคร · แตะดูหัวข้อตัวอย่างจากบันทึกสัปดาห์นี้'}</p>
     </button>${talkPart(t)}</section>`;
+  }
+  /** k687 บรรทัดของวงหนึ่งบนการ์ดเจ้าของร้าน: วันประชุม คนนำ สรุปล่าสุด และครั้งที่ไม่ได้ประชุมตั้งแต่แยกวง */
+  function meetSideLine(v) {
+    var s2 = v.sum;
+    var w2 = s2 ? s2.wait.filter(function (x) { return !x.done; }).length : 0;
+    return html`<p class="small mt-side" style="margin:6px 0 0"><b>วง${v.label}</b> · ${v.lead || 'ยังไม่มีหัวหน้า'} นำ · ${meetWhen(v)}${s2 ? html` · สรุป ${dlDay(s2.on)} ตกลง ${s2.ok.length}${(s2.sent || []).length ? ' ส่งอีกฝั่ง ' + s2.sent.length : ''}${w2 ? html` · <b class="mt-wait">รอคุณ ${w2}</b>` : ''}` : ' · ยังไม่มีสรุป'}${v.missed ? ' · ' + dlDay(v.missed) + ' ไม่มีสรุป' : ''}${v.missN ? ' · พลาด ' + v.missN + ' ครั้ง' : ''}</p>`;
+  }
+  /** k687 เรื่องข้ามฝั่งที่ยังไม่แก้บนการ์ดเจ้าของร้าน: บรรทัดเดียว ค้างเกิน 2 วันหรือเลยวันเสร็จเน้น */
+  function mxOwnLine(m) {
+    var xs = m.xs || [];
+    if (!xs.length) return '';
+    var bad = xs.filter(function (x) { return x.state === 'late' || x.state === 'over'; }).length;
+    return html`<p class="small" style="margin:6px 0 0">เรื่องข้ามฝั่ง ${xs.length} เรื่อง${bad ? html` · <b class="mt-wait">ค้าง ${bad} เรื่อง</b>` : ' · กำลังทำ'}</p>`;
+  }
+  /** k687 แผ่นเจ้าของร้าน: เรื่องข้ามฝั่งทุกเรื่องที่ยังไม่แก้ พร้อมสถานะ */
+  function mxOwnList(m) {
+    var xs = m.xs || [];
+    if (!xs.length) return '';
+    var st = { late: 'ยังไม่มีคนรับ เกิน ' + (m.xDays || 2) + ' วัน', over: 'เลยวันเสร็จ', wait: 'รออีกฝั่งรับ', taken: 'รับแล้ว' };
+    return html`<section class="card"><div class="card-h"><span class="eyebrow">เรื่องข้ามฝั่ง · ยังไม่แก้ ${xs.length} เรื่อง</span></div><ul class="mt-list">${xs.map(function (x) { return html`<li>${meetLine(x)} <span class="pill${x.state === 'late' || x.state === 'over' ? ' mt-waitp' : ''}">${st[x.state] || ''}</span><br><span class="muted">${x.from} ส่งถึง${x.to} ${dlDay(x.sent)}${x.by ? ' · ' + x.by + ' ดูแล · เสร็จ ' + dlDay(x.due) : ''}</span></li>`; })}</ul></section>`;
+  }
+  /** k687 การ์ดถามน้องบนหน้าเจ้าของร้าน (แทนรอบคุณคุยกับน้อง): ตอบแล้วกี่คน แตะดูคำตอบ · หัวหน้าไม่เห็น */
+  function askPart(a) {
+    if (!a) return '';
+    return html`<details class="mt-done" style="margin-top:12px"><summary class="mt-one">${icon('chat')}<span>ถามน้อง ${thShort(a.from)} – ${thShort(a.to)} · <b>ตอบแล้ว ${a.done}/${a.of} คน</b></span>${icon('right')}</summary><p class="small muted" style="margin:6px 0 0">${a.q} · ทุก 2 เดือน · หัวหน้าไม่เห็น</p>${a.said.length ? html`<ul class="mt-list">${a.said.map(function (x) { return html`<li><b>${x.name}</b> · ${x.said}</li>`; })}</ul>` : html`<p class="small muted mt0">ยังไม่มีคำตอบ</p>`}</details>`;
   }
   // คุยตัวต่อตัวบนหน้าเจ้าของร้าน (2.13.54 ตัวนับ · 2.13.60 หัวหน้าคุยกับทีม เจ้าของร้านคุยกับหัวหน้า): หัวหน้าแต่ละคนคุยครบทีมไหม
   // และแตะชื่อหัวหน้าเมื่อคุยแล้ว แตะซ้ำยกเลิก · เห็นเฉพาะหน้าเจ้าของร้าน (Daily.gs talkView_) · ชื่อที่กำลังบันทึกขึ้น กำลังบันทึก… จนหลังบ้านตอบ
@@ -35797,7 +36259,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       ${c ? html`<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px"><span class="eyebrow">คุณคุยกับหัวหน้า · ${thShort(c.from)} – ${thShort(c.to)}</span><b class="small">คุยแล้ว ${c.done}/${c.of} คน</b></div>
       <div class="chips" role="group" aria-label="คุยตัวต่อตัวกับหัวหน้า">${c.people.map(function (p) { return talkChip('meet-talk', p); })}</div>
       <p class="small muted" style="margin:8px 0 0">คนละราว 15 นาที ${TALK_LEAD.length} หัวข้อ · เดือนละครั้ง · แตะชื่อเมื่อคุยแล้ว แตะอีกครั้งเพื่อยกเลิก</p>
-      <button class="btn sm" data-act="talk-open" style="margin-top:8px">${icon('chat')} ดูหัวข้อ</button>` : ''}${talkStaff(t.staff, talkDone(t))}`;
+      <button class="btn sm" data-act="talk-open" style="margin-top:8px">${icon('chat')} ดูหัวข้อ</button>` : ''}${talkStaff(t.staff, talkDone(t))}${askPart(t.asks)}`;
     // (2.13.62) หัวหน้าทุกคนคุยครบทีมและคุณคุยครบรอบนี้: ย่อเหลือบรรทัดเดียว แตะขยายแก้ติ๊กผิดได้ · ยังไม่ครบแสดงเต็ม
     return talkDone(t) ? html`<details class="mt-talk mt-done"><summary class="mt-one">${icon('check')}<span>คุยตัวต่อตัว · ${monthName(t.month)} · <b>ครบทุกคนแล้ว</b></span>${icon('right')}</summary>${body}</details>` : html`<div class="mt-talk">${body}</div>`;
   }
@@ -35856,8 +36318,57 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       <button class="btn sm" data-act="talk-open" style="margin-top:8px">${icon('chat')} ดูคำถาม</button>`;
     var talk = !t ? '' : talkDone(t) ? html`<details class="mt-done${m || o ? ' mt-talk' : ''}"><summary class="mt-one">${icon('check')}<span>คุยตัวต่อตัวกับทีม · ${monthName(t.month)} · <b>ครบ ${t.of} คนแล้ว</b></span>${icon('right')}</summary>${body}</details>` : html`<details class="mt-done mt-due${m || o ? ' mt-talk' : ''}"${TALK_JUST ? ' open' : ''}><summary class="mt-one">${icon('chat')}<span>คุยตัวต่อตัวกับทีม · ${monthName(t.month)} · <b>คุยแล้ว ${t.done}/${t.of} คน</b></span>${icon('right')}</summary>${body}</details>`;
     // หัวหน้าเพิ่งแตะคุยแล้ว (k29): ชวนเขียนเรื่องที่ร้านต้องแก้ลงบันทึกหน้างาน (ถามน้องก่อน) อยู่นอกส่วนที่พับ · เนื้อหาที่คุยไม่ส่งถึงเจ้าของร้าน
+    var xin = m || o ? mxPart(d.leadMeet) : '';
     var just = t && TALK_JUST && (t.team || []).some(function (p) { return p.id === TALK_JUST && p.done; }) ? html`<div class="mt-just"><p class="small" style="margin:10px 0 0">มีเรื่องที่ร้านต้องแก้ ถามน้องก่อน แล้วเขียนลงบันทึกหน้างาน</p><button class="btn sm" data-act="dl-all" style="margin-top:6px">${icon('note')} เปิดบันทึกหน้างาน</button></div>` : '';
-    return html`<section class="card pad-lg mt-card mt-lead">${meet}${nextLine}${other}${talk}${just}</section>`;
+    return html`<section class="card pad-lg mt-card mt-lead">${meet}${nextLine}${other}${xin}${talk}${just}</section>`;
+  }
+  /**
+   * k687 บนการ์ดหัวหน้า: เรื่องที่อีกฝั่งส่งมา (แตะ รับ เลือกคนดูแลและวันเสร็จ · ไม่รับใน 2 วันเจ้าของร้านเห็น) และเรื่องที่ทีมดูแลอยู่ (แตะ แก้แล้ว)
+   * · ชื่อเมนูของร้านเท่านั้น ไม่มีข้อความที่น้องพิมพ์ · ข้อความสั้น ตัดบรรทัดเองในจอแคบ
+   */
+  function mxPart(lm) {
+    var xin = (lm && lm.xin) || [], care = (lm && lm.care) || [];
+    var wait = xin.filter(function (x) { return !x.by; });
+    if (!wait.length && !care.length) return '';
+    return html`<div class="mt-talk mx-part">${wait.length ? html`<p class="small" style="margin:0"><b>อีกฝั่งส่งมา รอคุณรับ ${wait.length} เรื่อง</b></p><ul class="mt-list">${wait.map(function (x) { return html`<li>${meetLine(x)}<br><span class="muted">จาก${x.from} · ${dlDay(x.sent)}${x.state === 'late' ? ' · เกิน ' + (lm.xDays || 2) + ' วันแล้ว' : ''}</span><br><button class="btn sm" data-act="mx-take" data-id="${x.id}" style="margin-top:6px">รับ เลือกคนดูแล</button></li>`; })}</ul>` : ''}${care.length ? html`<p class="small" style="margin:${wait.length ? '10px' : '0'} 0 0"><b>ทีมดูแลอยู่ ${care.length} เรื่อง</b> · เสร็จแล้วแตะ แก้แล้ว</p><ul class="mt-list">${care.map(function (x) { return html`<li>${meetLine(x)}<br><span class="muted">${x.by} ดูแล${x.due ? ' · เสร็จ ' + dlDay(x.due) : ''}${x.x ? ' · จากอีกฝั่ง' : ''}</span><br><button class="btn sm" data-act="mx-fix" data-key="${x.key}" style="margin-top:6px">${icon('check')} แก้แล้ว</button></li>`; })}</ul>` : ''}</div>`;
+  }
+  /** k687 แผ่นรับเรื่องจากอีกฝั่ง: คนในวง (หัวหน้าก่อน) และวันเสร็จ แตะเลือกแล้วกดรับ */
+  var MX = { id: '', by: '', due: '' };
+  function mxTakeOpen(el) {
+    var lm = (dlHome() || {}).leadMeet;
+    var x = lm && (lm.xin || []).filter(function (y) { return y.id === el.dataset.id; })[0];
+    if (!x) return;
+    if (MX.id !== x.id) MX = { id: x.id, by: '', due: '' };
+    var today = workDate();
+    var chip = function (f, v, label) { return html`<button class="chip" data-act="mx-pick" data-f="${f}" data-v="${v}" aria-pressed="${MX[f] === v ? 'true' : 'false'}">${label}</button>`; };
+    openSheet({ title: 'รับเรื่องจากฝั่ง' + x.from, body: html`<div class="stack mt-sheet"><p class="small mt0"><b>${meetLine(x)}</b></p>
+      <span class="small muted">คนดูแล</span><div class="chips">${(lm.people || []).map(function (q) { return chip('by', q.id, q.name); })}</div>
+      <span class="small muted">เสร็จ</span><div class="chips">${meetDues(today).map(function (d) { return chip('due', d[1], d[0]); })}</div>
+      <button class="btn primary" data-act="mx-send">รับเรื่องนี้</button><p class="small muted mt0">ฝั่ง${x.from}เห็นว่ารับแล้ว ใครดูแล เสร็จวันไหน</p></div>` });
+  }
+  function mxPick(el) {
+    MX[el.dataset.f] = el.dataset.v || '';
+    var box = el.closest('.chips');
+    if (box) Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
+  }
+  function mxSend(el) {
+    if (!MX.by || !MX.due) { toast('เลือกคนดูแลกับวันเสร็จก่อนกดรับ', 'bad'); return; }
+    el.textContent = 'กำลังบันทึก…';
+    run(el, call('meetX', { do: 'take', id: MX.id, by: MX.by, due: MX.due }, staffAuth()), 'รับเรื่องแล้ว' + (tryOn() ? ' (ลอง · ไม่บันทึกจริง)' : '')).then(function (d) {
+      var h = dlHome();
+      if (h && d) h.leadMeet = d.leadMeet;
+      MX = { id: '', by: '', due: '' };
+      if (sheetState) closeSheet();
+      softRender();
+    }, function () { el.textContent = 'รับเรื่องนี้'; });
+  }
+  function mxFix(el) {
+    el.textContent = 'กำลังบันทึก…';
+    run(el, call('meetX', { do: 'fix', key: el.dataset.key }, staffAuth()), 'บันทึกแก้แล้ว' + (tryOn() ? ' (ลอง · ไม่บันทึกจริง)' : '')).then(function (d) {
+      var h = dlHome();
+      if (h && d) h.leadMeet = d.leadMeet;
+      softRender();
+    }, function () { el.textContent = 'แก้แล้ว'; });
   }
   /** 2.14.31 (k185) บรรทัดบนการ์ดประชุมของหัวหน้า: ครั้งนี้ใครนำ ครั้งหน้าใครนำ (คนดูเอง = คุณ) */
   function meetTurn(x) {
@@ -35926,9 +36437,10 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       return xs.length ? html`<ul class="mt-list">${xs.map(function (x) { return html`<li>${one ? one(x) : meetLine(x)}</li>`; })}</ul>` : '';
     };
     var none = function (t) { return html`<p class="small muted mt0">${t}</p>`; };
+    var asks = a.asks || [];
     return [
-      html`${list(a.good, meetGood) || none('สัปดาห์นี้ยังไม่มีบันทึกลูกค้าชม ถามฝั่งหน้าร้านว่าลูกค้าชมเมนูไหนบ้าง')}${meetCheers(a)}`,
-      html`${follow ? html`<p class="small mt0"><b>ตามผล ${follow} เรื่อง</b> (ดูสรุป ${thShort(m.sum.on)})</p>` : ''}${list(fixing, function (x) { return html`${meetLine(x)}${meetWait(x, mode === 'owner')}${x.plan ? html`<br><span class="muted">ร้าน: ${x.plan}</span>` : ''}<br><span class="muted">${x.by ? 'ดูแลโดย ' + x.by : 'ยังไม่มีคนดูแล'}${x.due ? ' · ตั้งใจเสร็จ ' + dlDay(x.due) : ''}${x.again ? ' · เจออีก ' + x.again + ' ครั้ง' : ''}${x.from === 'meet' ? ' · ตกลงในประชุมครั้งก่อน' : ''}</span>`; }) || (follow ? '' : none('ตอนนี้ไม่มีเรื่องที่ตกลงไว้หรือที่ร้านกำลังแก้'))}`,
+      html`${list(a.good, meetGood) || none('สัปดาห์นี้ยังไม่มีบันทึกลูกค้าชม')}${meetCheers(a)}${asks.length ? html`<p class="small" style="margin:10px 0 0"><b>อีกฝั่งส่งมา ${asks.length} เรื่อง</b></p>${list(asks, function (x) { return html`${meetLine(x)}<br><span class="muted">จาก${x.from} · ${x.by ? x.by + ' ดูแล · เสร็จ ' + dlDay(x.due) : 'ยังไม่รับ'}</span>`; })}` : ''}
+      ${follow ? html`<p class="small mt0"><b>ตามผล ${follow} เรื่อง</b> (ดูสรุป ${thShort(m.sum.on)})</p>` : ''}${list(fixing, function (x) { return html`${meetLine(x)}${meetWait(x, mode === 'owner')}${x.plan ? html`<br><span class="muted">ร้าน: ${x.plan}</span>` : ''}<br><span class="muted">${x.by ? 'ดูแลโดย ' + x.by : 'ยังไม่มีคนดูแล'}${x.due ? ' · ตั้งใจเสร็จ ' + dlDay(x.due) : ''}${x.again ? ' · เจออีก ' + x.again + ' ครั้ง' : ''}${x.from === 'meet' ? ' · ตกลงในประชุมครั้งก่อน' : ''}</span>`; }) || (follow ? '' : none('ตอนนี้ไม่มีเรื่องที่ตกลงไว้หรือที่ร้านกำลังแก้'))}`,
       html`${a.top.length ? html`${list(a.top, function (x) { return html`${meetLine(x)}${meetWait(x, mode === 'owner')}`; })}${a.more ? none('และอีก ' + a.more + ' เรื่อง') : ''}` : (a.news || []).length ? '' : none('สัปดาห์นี้ยังไม่มีเรื่องที่ต้องแก้ ชวนทุกคนเล่าสิ่งที่เจอ')}${meetNews(a)}${mode === 'lead' ? html`${meetSteer()}${msRound(m)}` : ''}`,
       html`${list(a.fixed, function (x) { return 'แก้แล้ว: ' + meetLine(x) + (x.plan ? ' · ' + x.plan : ''); })}${mode === 'lead' ? msBuild(m) : none(mode === 'owner' ? 'หัวหน้าแตะเลือกคนดูแลและวันเสร็จ แล้วส่งสรุปถึงการ์ดประชุมทีมของคุณ' : 'เรื่องที่ตกลงกันขึ้นในหัวข้อเรื่องที่ร้านกำลังแก้ของประชุมครั้งถัดไป พร้อมคนดูแล')}`,
     ];
@@ -35962,7 +36474,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
    * สรุปประชุมทีมถึงเจ้าของร้าน (k29): วัน คนนำ ได้พูดกี่คนจากทีม · รอคุณตัดสิน พร้อมปุ่มไปเรื่องนั้นในบันทึกหน้างาน · ตกลง (คนดูแล
    * วันเสร็จ สถานะตอนนี้) · เรื่องใหม่วันนี้ (บันทึกวันประชุม พร้อมผลในสรุป) · ที่ตกลงประชุมครั้งก่อนเสร็จหรือยัง · ไม่มีว่าใครพูดอะไร
    */
-  function ownerSum(s, prev) {
+  function ownerSum(s, prev, label) {
     var today = workDate();
     var left = s.wait.filter(function (x) { return !x.done; }).length;
     var news = s.news || [];
@@ -35974,10 +36486,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     };
     // เรื่องเดียวขึ้นที่เดียว (k29): เรื่องใหม่ที่ตกลงหรือรอตัดสินอยู่กลุ่มนั้นพร้อมป้าย ใหม่ · กลุ่มเรื่องใหม่วันนี้เหลือเรื่องที่ไม่ได้สรุป
     var fresh = function (x) { return x.news ? html` <span class="pill">ใหม่</span>` : ''; };
-    return html`<section class="card mt-sum"><div class="card-h"><span class="eyebrow">สรุปประชุมทีม · ${dlDay(s.on)}</span></div>
+    return html`<section class="card mt-sum"><div class="card-h"><span class="eyebrow">สรุปประชุม${label ? 'วง' + label : 'ทีม'} · ${dlDay(s.on)}</span></div>
         <p class="small mt0">${s.lead} นำ${s.of ? ' · ได้พูด ' + s.spoke + ' จากทีม ' + s.of + ' คน' : ''}</p>
         ${s.wait.length ? html`<p class="small" style="margin:8px 0 0"><b>${left ? 'รอคุณตัดสิน ' + left + ' เรื่อง' : 'เรื่องที่รอคุณตัดสิน ตัดสินครบแล้ว'}</b></p>${list(s.wait, function (x) { return html`${x.done ? html`<span class="pill ok">ตัดสินแล้ว</span>` : html`<span class="pill">${x.wait}</span>`} ${meetLine(x)}${fresh(x)}${!x.done && x.key ? html`<br><button class="btn sm" data-act="dl-inbox" data-key="${x.key}" style="margin-top:6px">${icon('note')} เปิดในบันทึกหน้างาน</button>` : ''}`; })}` : ''}
         <p class="small" style="margin:8px 0 0"><b>ตกลงกันแล้ว ${s.ok.length} เรื่อง</b></p>${s.ok.length ? list(s.ok, function (x) { return html`${meetLine(x)}${fresh(x)}${state(x)}<br><span class="muted">ดูแลโดย ${x.by} · เสร็จ ${dlDay(x.due)}</span>`; }) : html`<p class="small muted mt0">ไม่มีเรื่องที่ตกลง</p>`}
+        ${(s.sent || []).length ? html`<p class="small" style="margin:8px 0 0"><b>ส่งอีกฝั่ง ${s.sent.length} เรื่อง</b></p>${list(s.sent, function (x) { return html`${meetLine(x)}${state(x)}<br><span class="muted">ถึง${x.to} · ${x.take ? x.take.by + ' ดูแล · เสร็จ ' + dlDay(x.take.due) : 'ยังไม่รับ'}</span>`; })}` : ''}
         ${news.length ? html`<p class="small" style="margin:8px 0 0"><b>เรื่องใหม่วันนี้ ${news.length} เรื่อง</b> · น้องบันทึกวันประชุม หัวหน้าไม่ได้สรุป</p>${list(news, function (x) { return meetLine(x); })}` : ''}
         ${prev ? html`<p class="small" style="margin:8px 0 0"><b>ที่ตกลงประชุม ${dlDay(prev.on)} · เสร็จแล้ว ${prev.done}/${prev.ok.length} เรื่อง</b></p>${list(prev.ok, function (x) { return html`${meetLine(x)}${state(x) || html` <span class="pill">ยังไม่เสร็จ</span>`}<br><span class="muted">ดูแลโดย ${x.by}${x.due ? ' · เสร็จ ' + dlDay(x.due) : ''}</span>`; })}` : ''}
         <button class="btn sm" data-act="dl-inbox" style="margin-top:10px">${icon('note')} เปิดบันทึกหน้างาน</button></section>`;
@@ -35989,9 +36502,9 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     var parts = meetParts(m, 'owner');
     var list = function (xs, one) { return html`<ul class="mt-list">${xs.map(function (x) { return html`<li>${one(x)}</li>`; })}</ul>`; };
     return html`<div class="stack mt-sheet">
-      <p class="small muted mt0">${m.started ? 'ครั้งถัดไป ' + meetWhen(m) + ' · ' + (m.lead ? m.lead + ' นำ' : 'ยังไม่มีหัวหน้านำ') + ' · ' + meetWhen(m, 1) + ' · คุณไม่ต้องเข้า รับแค่สรุป' : (m.at ? 'เริ่มเองสัปดาห์แรกหลังน้องเริ่มใช้แอป' : 'เริ่มเองวันอังคารแรกหลังน้องเริ่มใช้แอป') + ' ตอนนี้ยังไม่แจ้งใคร'}</p>
-      ${s ? ownerSum(s, m.prev) : ''}
-      ${m.missed ? html`<p class="small muted mt0">ประชุม ${dlDay(m.missed)} ยังไม่มีสรุปจากหัวหน้า</p>` : ''}
+      <p class="small muted mt0">${m.started ? 'ประชุมแยกวง หัวหน้าแต่ละฝั่งนำ วงละ 10 นาที · คุณไม่ต้องเข้า รับแค่สรุป' : (m.at ? 'เริ่มเองสัปดาห์แรกหลังน้องเริ่มใช้แอป' : 'เริ่มเองวันอังคารแรกหลังน้องเริ่มใช้แอป') + ' ตอนนี้ยังไม่แจ้งใคร'}</p>
+      ${(m.sides || []).map(function (v) { return v.sum ? ownerSum(v.sum, v.prev, v.label) : html`<p class="small muted mt0">วง${v.label} ยังไม่มีสรุป · ${meetWhen(v)} ${v.lead} นำ</p>`; })}
+      ${mxOwnList(m)}
       ${(a.own || []).length ? html`<section class="card"><div class="card-h"><span class="eyebrow">ถึงคุณคนเดียว · หัวหน้าและทีมไม่เห็น</span></div>${list(a.own, function (x) { return meetLine(x); })}${a.ownMore ? html`<p class="small muted mt0">และอีก ${a.ownMore} เรื่อง</p>` : ''}</section>` : ''}
       <p class="small muted mt0">หัวข้อครั้งถัดไปจากบันทึกหน้างาน ${thShort(a.from)} – ${thShort(a.on)} · ${meetCount(a)} · ไม่มีชื่อคนบันทึก</p>
       ${meetRules()}
@@ -36031,22 +36544,24 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       return html`<button class="chip" data-act="meet-pick" data-key="${x.key}" data-f="${f}" data-v="${v}" aria-pressed="${on ? 'true' : 'false'}">${label}</button>`;
     };
     return html`<div class="ms-item"><b class="small">${meetLine(x)}${meetWait(x)}</b>
-      <div class="chips">${chip('m', '', 'ข้าม', !p.m)}${chip('m', 'ok', 'ตกลง', p.m === 'ok')}${chip('m', 'wait', 'รอเจ้าของร้านตัดสิน', p.m === 'wait')}</div>
+      <div class="chips">${chip('m', '', 'ข้าม', !p.m)}${chip('m', 'ok', 'ตกลง', p.m === 'ok')}${m.other ? chip('m', 'send', 'ส่งอีกฝั่ง', p.m === 'send') : ''}${chip('m', 'wait', 'รอเจ้าของร้านตัดสิน', p.m === 'wait')}</div>
+      ${p.m === 'send' ? html`<span class="small muted">ฝั่ง${m.other}กดรับ เลือกคนดูแลและวันเสร็จเอง</span>` : ''}
       ${p.m === 'ok' ? html`<span class="small muted">คนดูแล</span><div class="chips">${m.people.map(function (q) { return chip('by', q.id, q.name, p.by === q.id); })}</div><span class="small muted">เสร็จ</span><div class="chips">${meetDues(m.on).map(function (d) { return chip('due', d[1], d[0], p.due === d[1]); })}</div>` : ''}
       ${p.m === 'wait' ? html`<span class="small muted">เรื่องอะไร</span><div class="chips">${MEET_WAIT.map(function (w) { return chip('wait', w[0], w[1], p.wait === w[0]); })}</div>` : ''}
     </div>`;
   }
   function msCountText(m) {
     var ms = msOf(m);
-    var ok = 0, wait = 0, miss = 0;
+    var ok = 0, wait = 0, miss = 0, send = 0;
     meetPickable(m).forEach(function (x) {
       var p = ms.pick[x.key];
       if (!p || !p.m) return;
-      if (p.m === 'ok') { if (p.by && p.due) ok++; else miss++; }
+      if (p.m === 'send') send++;
+      else if (p.m === 'ok') { if (p.by && p.due) ok++; else miss++; }
       else if (p.wait) wait++;
       else miss++;
     });
-    return 'ตกลง ' + ok + ' เรื่อง · รอเจ้าของร้านตัดสิน ' + wait + ' เรื่อง' + (miss ? ' · ยังเลือกไม่ครบ ' + miss + ' เรื่อง' : '');
+    return 'ตกลง ' + ok + ' เรื่อง' + (send ? ' · ส่งอีกฝั่ง ' + send + ' เรื่อง' : '') + ' · รอเจ้าของร้านตัดสิน ' + wait + ' เรื่อง' + (miss ? ' · ยังเลือกไม่ครบ ' + miss + ' เรื่อง' : '');
   }
   /** ขั้น 4 ของหัวหน้า: แต่ละเรื่องแตะ ตกลง (คนดูแล วันเสร็จ) หรือ รอเจ้าของร้านตัดสิน (หมวด) แล้วส่งสรุป ไม่ต้องพิมพ์ */
   function msBuild(m) {
@@ -36056,7 +36571,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     (m.agenda.news || []).forEach(function (x) { fresh[x.key] = true; });
     var old = xs.filter(function (x) { return !fresh[x.key]; });
     var news = xs.filter(function (x) { return fresh[x.key]; });
-    return html`<div class="ms-build"><p class="small" style="margin:10px 0 0"><b>สรุปถึงเจ้าของร้าน</b> · แตะ ตกลง แล้วเลือกคนดูแลกับวันเสร็จ หรือ รอเจ้าของร้านตัดสิน ไม่ต้องพิมพ์</p>
+    return html`<div class="ms-build"><p class="small" style="margin:10px 0 0"><b>สรุปวง${m.side || ''}</b> · แตะ ตกลง แล้วเลือกคนดูแลกับวันเสร็จ${m.other ? ' · ส่งอีกฝั่ง' : ''} หรือ รอเจ้าของร้านตัดสิน ไม่ต้องพิมพ์</p>
       ${xs.length ? html`${old.map(function (x) { return msItem(x, m); })}${news.length ? html`<p class="small" style="margin:12px 0 0"><b>เรื่องใหม่วันนี้ ${news.length} เรื่อง</b> · บันทึกวันประชุม</p>${news.map(function (x) { return msItem(x, m); })}` : ''}` : html`<p class="small muted mt0">สัปดาห์นี้ไม่มีเรื่องให้สรุป ส่งสรุปได้เลย</p>`}
       <p class="small muted" id="ms-count" style="margin:8px 0">${msCountText(m)}</p>
       ${m.canSend ? html`<button class="btn primary" data-act="meet-send">${m.sent ? 'ส่งสรุปใหม่แทนฉบับเดิม' : 'ส่งสรุปถึงเจ้าของร้าน'}</button>` : html`<p class="small muted mt0">ปุ่มส่งสรุปขึ้นวัน${TH_DAYS_LONG[dowOf(m.on)]} ${thShort(m.on)} · ที่เลือกไว้จำในเครื่องนี้</p>`}
@@ -36139,7 +36654,8 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     meetPickable(m).forEach(function (x) {
       var p = ms.pick[x.key];
       if (!p || !p.m) return;
-      if (p.m === 'ok') {
+      if (p.m === 'send') items.push({ key: x.key, send: 1 });
+      else if (p.m === 'ok') {
         if (p.by && p.due) items.push({ key: x.key, by: p.by, due: p.due });
         else miss++;
       } else if (p.wait) items.push({ key: x.key, wait: p.wait });
@@ -36214,6 +36730,30 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     openSheet({ title: own ? 'คุยตัวต่อตัวกับหัวหน้า' : t.head ? 'คุยตัวต่อตัวกับทีม' : 'คุยตัวต่อตัวกับหัวหน้า', body: html`<div class="stack mt-sheet">${body}</div>` });
   }
   // ---- จบประชุมทีม ----
+  // k687 การ์ดถามน้อง 1 ข้อ (ย้ายออกจากส่วนประชุม 17 ธ.ค. 2569: งานถามน้องทุก 2 เดือน ไม่ใช่แผ่นประชุม ส่วนประชุมคงไม่มีช่องพิมพ์ตาม team-meeting)
+  /** k687 การ์ดถามน้องทุก 2 เดือน บนหน้าแรกของน้อง: ยังไม่ตอบขึ้นแถวเดียว แตะเปิดช่องพิมพ์ · คำตอบถึงเจ้าของร้านคนเดียว หัวหน้าไม่เห็น */
+  function askRow(d) {
+    var a = d && d.ask;
+    if (!a || a.done) return '';
+    return html`<button class="card dl-due" data-act="hq-open">${icon('chat')}<div class="grow"><b>${a.q}</b><span>ถึงเจ้าของร้านคนเดียว หัวหน้าไม่เห็น · ตอบได้ถึง ${thShort(a.to)}</span></div>${icon('right')}</button>`;
+  }
+  function askOpen() {
+    var a = (dlHome() || {}).ask;
+    var q = (a && a.q) || 'อยากให้หัวหน้าทำอะไรเพิ่ม หรือแก้อะไร';
+    openSheet({ title: 'ถาม 1 ข้อ', body: html`<div class="stack mt-sheet"><p class="small mt0"><b>${q}</b></p><p class="small muted mt0">คำตอบถึงเจ้าของร้านคนเดียว หัวหน้าไม่เห็น · พิมพ์สั้น ๆ ได้เลย</p><textarea id="ask-text" rows="4" maxlength="${(a && a.max) || 300}" style="width:100%;box-sizing:border-box"></textarea><button class="btn primary" data-act="hq-send">ส่งถึงเจ้าของร้าน</button></div>` });
+  }
+  function askSend(el) {
+    var box = $('#ask-text');
+    var text = box ? String(box.value || '').trim() : '';
+    if (!text) { toast('พิมพ์สั้น ๆ ก่อนส่งนะ', 'bad'); return; }
+    el.textContent = 'กำลังบันทึก…';
+    run(el, call('askSave', { text: text }, staffAuth()), 'ส่งถึงเจ้าของร้านแล้ว ขอบคุณนะ' + (tryOn() ? ' (ลอง · ไม่บันทึกจริง)' : '')).then(function (d) {
+      var h = dlHome();
+      if (h && d && d.ask) h.ask = d.ask;
+      if (sheetState) closeSheet();
+      softRender();
+    }, function () { el.textContent = 'ส่งถึงเจ้าของร้าน'; });
+  }
   function dailyOwnerCard(o) {
     if (!o) return '';
     // วันที่เปิดมาเจอใช้ข้อมูลสดของหน้าแรกเสมอ · วันอื่นใช้ที่เพิ่งโหลดมา
@@ -37510,6 +38050,14 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       }
       if (S.tab === 'leave' && S.home && S.home.leave.calendar) prefetchCalendar(S.home.leave.calendar.month);
       if ((S.tab === 'home' || S.tab === 'leave' || S.tab === 'slips') && Date.now() - (S.homeAt || 0) > FRESH_MS) loadHome(true);
+    },
+    // k688 ข้อ 417 (น้องบอกของที่เคยอยู่หน้าแรกย้ายไปหน้าอื่นแล้วหาไม่เจอ): แตะบรรทัดบนการ์ดบันทึกหน้างาน พาไปแท็บฉันตรงการ์ดประชุมทีมหรือคุยตัวต่อตัว
+    'dl-go-me': function () {
+      ACTIONS.tab({ dataset: { tab: 'me' } });
+      setTimeout(function () {
+        var el = $('.me-page [data-act="meet-open"]') || $('.me-page [data-act="talk-open"]') || $('.me-page .mt-open');
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: MOTION ? 'smooth' : 'auto' });
+      }, 150);
     },
     'open-history': function () {
       S.sub = 'history'; (window.scrollTo(0, 0), scrollNow = 0); render();
@@ -38991,6 +39539,12 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'meet-round': function (el) { meetRound(el); },
     'meet-pick': function (el) { meetPick(el); },
     'meet-send': function (el) { meetSend(el); },
+    'mx-take': function (el) { mxTakeOpen(el); },
+    'mx-pick': function (el) { mxPick(el); },
+    'mx-send': function (el) { mxSend(el); },
+    'mx-fix': function (el) { mxFix(el); },
+    'hq-open': function () { askOpen(); },
+    'hq-send': function (el) { askSend(el); },
     'lead-talk': function (el) { meetTalkTap(el); },
     'talk-open': function (el) { openTalk(el && el.dataset.k); },
     'dl-fix': function (el) { askDailyFix(el.dataset.ids); },
@@ -39201,6 +39755,16 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
     'tm-done': function (el) { var d = { id: el.dataset.id }; if (el.dataset.why) d.why = el.dataset.why; teamSend(el, d, 'teamNoteDone'); },
     'tm-back': function (el) { teamSend(el, { id: el.dataset.id }, 'teamLostBack'); },
     'tm-menu': function (el) { openMenuInfo(el); },
+    // k685 เมนูที่น้องใหม่ครัวทำเป็นแล้ว: หน้าในแท็บฉัน แผ่นติ๊ก ยกเลิก · เจ้าของร้านดูแผ่นสรุป ทุกข้อ และลองเป็นพี่ครัวหรือน้องใหม่
+    'kcl-open': function () { kclOpen(); },
+    'kcl-tab': function (el) { S.kclPart = el.dataset.k || 'f'; render(); },
+    'kcl-give': function (el) { kclGive(el.dataset.id); },
+    'kcl-ok': function (el) { kclTick(el); },
+    'kcl-undo': function (el) { kclUndo(el); },
+    'kcl-owner': function () { kclOwnerOpen(); },
+    'kcl-all': function () { kclAllOpen(); },
+    'kcl-as': function (el) { kclAs(el.dataset.id); },
+    'kcl-again': function (el) { kclAgain(el); },
     // k676 หน้าร้านวันนี้ พูดกับลูกค้า วัดเน็ต (Front.gs)
     'front-open': function () { openFront(false); },
     'front-crowd': function (el) { frontSend(el, el.dataset.k === 'crew' ? { kind: 'crew' } : { kind: 'quiet', type: 'on' }); },
@@ -39508,8 +40072,6 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       var ask = function (text) {
         confirmSheet({ title: 'ยืนยันอนุมัติ', text: text, yes: 'อนุมัติ', no: 'ยังไม่อนุมัติ' }).then(function (yes) { if (yes) decide(true); });
       };
-      var waiting = S.leaves ? S.leaves.pending.filter(function (x) { return x.id === id; })[0] : null;
-      if (ok && waiting && waiting.warn) return ask(waiting.warn);
       decide(false);
       function decide(confirmed) {
         // (2.13.41 g-b1) ขึ้นผลเมื่อบันทึกสำเร็จจริง (CLAUDE.md ปุ่มที่บันทึก · เดิมขึ้นว่าอนุมัติแล้วก่อนหลังบ้านตอบ): ระหว่างรอปุ่มหมุน
@@ -40242,6 +40804,12 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
       if (DL2.fighting) return;
       DL2.foe = el.dataset.id || 'boss-1';
       DL2.foeTeam = []; DL2.res = ''; DL2.log = [];
+      duelRedraw();
+    },
+    'duel-tac': function (el) {
+      if (DL2.fighting) return;
+      DL2.tac = DL2_TACS[el.dataset.id] ? el.dataset.id : 'rush';
+      DL2.res = '';
       duelRedraw();
     },
     'duel-fight': function () { duelFight(); },
