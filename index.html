@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.99","page":"","e3":"b80445e1","r3":"10d5db56","edge":true,"build":"f825773db798"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.100","page":"","e3":"b80445e1","r3":"10d5db56","edge":true,"build":"0b1ad6dddef5"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -3686,6 +3686,11 @@ body.noscroll #app .up-fx::before, body.noscroll #app .up-fx::after, body.noscro
 .fg-result { min-height: 22px; margin: 0 0 8px; text-align: center; font-weight: 700; color: var(--gold-ink); }
 .fg-result.bad { color: var(--muted); }
 .fg-odds { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 14px; }
+/* k691 แต้มการันตีตีบวก: จุดเต็มเมื่อพลาด ครบแล้วครั้งถัดไปติดแน่ */
+.fg-sure { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 0; padding: 6px 10px; border-radius: 12px; background: var(--gold-soft, rgba(250, 204, 21, .14)); color: var(--gold-ink); font-weight: 700; }
+.fg-sure-dots { display: inline-flex; gap: 4px; }
+.fg-sure-dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.fg-sure-dots i.on { background: currentColor; }
 .fg-odds b { font-size: 20px; }
 .fg-coins { white-space: nowrap; }
 .fg-coin { margin-top: 10px; }
@@ -3797,6 +3802,9 @@ html.i3-box-s1-body.i3-box-s1-lid .bx-svg.s1 .bx-body, html.i3-box-s2-body.i3-bo
 .bx-set svg { width: 17px; height: 17px; flex: none; }
 .bx-foot { position: relative; z-index: 6; display: flex; gap: 10px; width: min(100%, 440px); min-height: 50px; padding-top: 12px; }
 .bx-foot .btn { flex: 1; animation: bx-in .45s var(--ease-out) .45s both; }
+/* k691 ปุ่มตีบวกตัวซ้ำที่เพิ่งได้: แถวเต็มใต้ปุ่มเดิม (จอ 360 px ปุ่ม 3 ตัวในแถวเดียวเบียดจนตัวหนังสือล้น) */
+.bx-foot { flex-wrap: wrap; } /* ปุ่มเดิม flex: 1 ฐาน 0 ยังอยู่แถวเดียวเหมือนเดิม */
+.bx-foot .btn.bx-upbtn { flex: 1 1 100%; order: 3; }
 .bx-foot .btn:not(.primary) { background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
 .bx-foot .btn.primary { background: linear-gradient(180deg, #f7e2a8, #d4ad66); color: #2b1f12; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 10px 24px -10px rgba(212, 173, 102, .7); }
 /* A whole set's look: a ring of colours turning round the picture. */
@@ -5234,6 +5242,27 @@ html.i3-rm-t-wood .hb-rm.hb-th.th-t-wood .hb-floor, html.i3-rm-t-white .hb-rm.hb
 .hb-rm.r3-ok .hb-ch, .hb-rm.r3-ok .hb-shelf, .hb-rm.r3-ok .hb-col, .hb-rm.r3-ok .hb-hrt { opacity: 0; transition: opacity .35s; }
 .hb-rm.r3-ok .hb-fig { animation: none; }
 .hb-rm.r3-now .hb-ch, .hb-rm.r3-now .hb-shelf, .hb-rm.r3-now .hb-col, .hb-rm.r3-now .hb-hrt { transition: none; }
+/* k706 (เจ้าของร้าน 18 ธ.ค. 2569 23:16 ภาพ IMG_4286): ห้องที่แต่งของ ชุดเด่น หรือแสงกลางคืน/ปาร์ตี้ มีแสงเคลื่อนผ่านและประกายเบา 100% GPU (transform/opacity เท่านั้น) · ห้องโล่งนิ่งเรียบจูงใจให้แต่ง */
+.hb-rm.r3-fx .hb-clip::before { content: ""; position: absolute; inset: -12%; z-index: 2; pointer-events: none; background: linear-gradient(112deg, transparent 34%, var(--r3-sh, rgba(255, 250, 236, .34)) 50%, transparent 66%); transform: translate3d(-120%, 0, 0); opacity: 0; animation: r3-sheen var(--r3-sh-dur, 5.6s) ease-in-out infinite; }
+.hb-rm.r3-fx .hb-clip::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle 2.5px at 80% 22%, var(--r3-sp, rgba(255, 248, 220, .92)) 0 45%, transparent 100%), radial-gradient(circle 2px at 22% 34%, var(--r3-sp, rgba(255, 248, 220, .82)) 0 45%, transparent 100%), radial-gradient(circle 1.8px at 72% 62%, var(--r3-sp, rgba(255, 244, 210, .75)) 0 45%, transparent 100%); opacity: 0; transform: scale(.88); animation: r3-spark var(--r3-sp-dur, 3.4s) ease-in-out infinite; }
+.hb-rm.r3-fx-hi { --r3-sh: rgba(255, 240, 192, .42); --r3-sp: rgba(255, 242, 186, .95); --r3-sh-dur: 4.8s; --r3-sp-dur: 2.9s; }
+.hb-rm.r3-fx-star { --r3-sh: rgba(255, 224, 126, .46); --r3-sp: rgba(255, 228, 132, .98); --r3-sh-dur: 4.4s; --r3-sp-dur: 2.6s; }
+.hb-rm.r3-fx-night { --r3-sh: rgba(196, 220, 255, .36); --r3-sp: rgba(214, 234, 255, .95); --r3-sh-dur: 5.2s; --r3-sp-dur: 3s; }
+.hb-rm.r3-fx-party { --r3-sh: rgba(255, 192, 236, .42); --r3-sp: rgba(255, 210, 246, .96); --r3-sh-dur: 4.2s; --r3-sp-dur: 2.5s; }
+.hb-row > .hb-rm.r3-fx:nth-child(2) .hb-clip::before { animation-delay: -1.4s; }
+.hb-row > .hb-rm.r3-fx:nth-child(3) .hb-clip::before { animation-delay: -2.8s; }
+.hb-row > .hb-rm.r3-fx:nth-child(4) .hb-clip::before { animation-delay: -4.1s; }
+.hb-row + .hb-row > .hb-rm.r3-fx:nth-child(odd) .hb-clip::before { animation-delay: -.9s; }
+.hb-row > .hb-rm.r3-fx:nth-child(2) .hb-clip::after { animation-delay: -.8s; }
+.hb-row > .hb-rm.r3-fx:nth-child(3) .hb-clip::after { animation-delay: -1.7s; }
+.hb-row > .hb-rm.r3-fx:nth-child(4) .hb-clip::after { animation-delay: -2.4s; }
+.hb-row + .hb-row > .hb-rm.r3-fx:nth-child(even) .hb-clip::after { animation-delay: -1.2s; }
+.hb-rm.r3-live { box-shadow: 0 0 0 2px rgba(232, 174, 72, .72), 0 4px 12px rgba(201, 125, 42, .24); }
+.hb-rm.r3-live.me { box-shadow: 0 0 0 2px rgba(232, 174, 72, .72), 0 4px 12px rgba(201, 125, 42, .24); }
+.hb-rm.r3-live.star { box-shadow: 0 0 0 2.5px #e2b23a, 0 4px 16px rgba(226, 178, 58, .55); }
+@keyframes r3-sheen { 0%, 62% { transform: translate3d(-120%, 0, 0); opacity: 0; } 74% { opacity: .9; } 88% { opacity: .85; } 100% { transform: translate3d(120%, 0, 0); opacity: 0; } }
+@keyframes r3-spark { 0%, 100% { opacity: .12; transform: scale(.88); } 48% { opacity: .92; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hb-rm.r3-fx .hb-clip::before, .hb-rm.r3-fx .hb-clip::after { animation: none; opacity: 0; } }
 /* แผ่นห้องเต็มจอ: สีของตัวเองทั้งสองโหมดสี (ห้องอบอุ่นบนพื้นครีม) */
 .r3p { --btn: #fff; --btn-line: rgba(92, 68, 36, .12); --ink: #37271a; --ink-2: #6b543f; --inset: #fbf1e2; --line: rgba(92, 68, 36, .12); position: relative; flex: 1; min-height: 0; overflow: hidden; background: radial-gradient(120% 64% at 50% 34%, #fff6e8, #f6e2c6 62%, #e8cba4); color: var(--ink); }
 #sheet-root .sheet.immersive:has(.r3p) { background: #f3dcbb; }
@@ -9967,9 +9996,10 @@ body.look .kcl-again[data-off] { display: none !important; }
       var byDup = data.pay === 'dup';
       if (byDup && !((me.dup || {})[data.fig] > 0)) throw trySay('ยังไม่มีตัวซ้ำของ' + f.name + ' · ใช้เหรียญตีบวกได้');
       if (!byDup) { tryLeft(out, step[0]); tryPay(out, step[0]); }
-      var ok = Math.random() * 100 < step[1];
+      var tf = ((me.fails || {})[data.fig]) || 0, sure = d.upSure || 0; // k691 แต้มการันตีแบบเดียวกับหลังบ้าน
+      var ok = Math.random() * 100 < (sure && tf >= sure ? 100 : step[1] + Math.min(100 - step[1], tf * (d.upPity || 10)));
       var plus = ok ? was + 1 : was;
-      trySet('shelf', d, function (x) { var y = tryMe(x); if (!y) return; if (plus) y.plus[data.fig] = plus; else delete y.plus[data.fig]; if (byDup) tryGive(x, data.fig, -1); });
+      trySet('shelf', d, function (x) { var y = tryMe(x); if (!y) return; if (plus) y.plus[data.fig] = plus; else delete y.plus[data.fig]; y.fails = y.fails || {}; y.fails[data.fig] = ok ? 0 : tf + 1; if (byDup) tryGive(x, data.fig, -1); });
       out.up = { fig: data.fig, name: f.name, from: was, plus: plus, ok: ok, pay: byDup ? 'dup' : 'coin', dups: ((tryMe(d) || {}).dup || {})[data.fig] || 0, dropped: false, broke: false };
     },
     swapOffer: function (out, data) {
@@ -23873,7 +23903,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   var R3 = { up: {}, mod: null, wait: null, mem: {}, db: null, open: null, queue: [], busy: false, fail: 0, life: null, turn: -1, timer: 0, draft: null, saving: null, seed: 0 };
   var rm3 = null; // แผ่นห้องที่เปิดอยู่: { who, name, edit, cat, h, scene, have, kit, styles, pop, item }
   var R3_KEEP = 24; // ภาพห้องที่เก็บในเครื่อง
-  var R3_ITEMS = 60, R3_LIFE_MS = 7500, R3_SAVE_MS = 1500;
+  var R3_ITEMS = 60, R3_LIFE_MS = 4500, R3_LIFE_START_MS = 800, R3_FX_MIN = 3, R3_FX_HI = 8, R3_SAVE_MS = 1500;
   var HF_R3 = 190; // การ์ดห้องบนหน้าแรกสูงสุดกี่จุด (homeFit ยืดเมื่อจอมีที่เหลือ)
   var R3_STYLES = ['อบอุ่น', 'คาเฟ่', 'ปาร์ตี้'];
   var R3_CATS = [['new', 'ซื้อของ'], ['fig', 'น้องสะสม'], ['furn', 'เฟอร์นิเจอร์'], ['w', 'ผนัง'], ['f', 'พื้น'], ['l', 'แสง'], ['pet', 'สัตว์เลี้ยง'], ['move', 'ท่าของฉัน']];
@@ -23994,6 +24024,32 @@ body.look .kcl-again[data-off] { display: none !important; }
     } catch (e) { /* เก็บเฉพาะรอบนี้ */ }
     return rec;
   }
+  /** k706 ตรวจว่าเครื่องเล่นเอฟเฟกต์เบาและห้องสดบนหน้าแรกได้ (เคารพ reduced-motion และเครื่องแรงน้อย) */
+  function r3FxCan() {
+    return !!(MOTION && !c3LowRam() && !fxLite() && !(typeof lowPhone === 'function' && lowPhone()));
+  }
+  /** k706 แสงของห้องจากข้อความห้องที่ย่อไว้ ('day'|'eve'|'night'|'party') */
+  function r3RoomLight(c) {
+    if (!c || !c.room) return 'day';
+    var s = typeof room3Open_ === 'function' ? room3Open_(c.room) : null;
+    return (s && s.l) || String(c.room).split('|')[2] || 'day';
+  }
+  /** k706 ใส่คลาสเอฟเฟกต์ CSS เบา 100% GPU เฉพาะห้องที่แต่งของ (n >= 3) ชุดเด่น หรือแสงกลางคืน/ปาร์ตี้ · ห้องโล่งนิ่งเรียบ */
+  function r3CardFx(card, n, light) {
+    if (!card || !card.classList) return;
+    var cl = card.classList;
+    var ok = r3FxCan();
+    var num = +n || 0;
+    var star = cl.contains('star');
+    var night = light === 'night';
+    var party = light === 'party';
+    var on = ok && (num >= R3_FX_MIN || star || night || party);
+    cl.toggle('r3-fx', on);
+    cl.toggle('r3-fx-hi', on && num >= R3_FX_HI);
+    cl.toggle('r3-fx-star', on && star);
+    cl.toggle('r3-fx-night', on && night);
+    cl.toggle('r3-fx-party', on && party);
+  }
   /** ภาพห้องขึ้นการ์ด: ใหม่เฟดทับของเดิม ที่เก็บไว้ขึ้นทันที */
   function r3Put(card, rec, fade) {
     var clip = card.querySelector('.hb-clip');
@@ -24003,6 +24059,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     // ของที่เห็นในห้อง และของที่มี (ด่านหน้าตา dev/room-look.js)
     box.setAttribute('data-n', rec.n);
     box.setAttribute('data-have', rec.h || 0);
+    var light = r3RoomLight(r3Card(rec.id));
+    box.setAttribute('data-l', light);
     var img = document.createElement('img');
     img.alt = '';
     img.decoding = fade ? 'async' : 'sync';
@@ -24015,10 +24073,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     R3.up[rec.id] = true;
     card.classList.toggle('r3-now', !fade);
     card.classList.add('r3-ok');
+    r3CardFx(card, rec.n, light);
   }
   /** หลังวาดหน้าแรก: ภาพที่มีขึ้นทันที ที่ขาดเข้าคิววาดทีละห้อง ของตัวเองก่อน */
   function r3Home() {
-    if (S.view !== 'staff' || S.tab !== 'home' || S.sub) { r3LifeStop(); return; }
+    if (S.view !== 'staff' || S.tab !== 'home' || S.sub) { clearTimeout(R3.timer); R3.turn = -1; r3LifeStop(); return; }
     if (!r3On()) return;
     if (!R3.read) { R3.read = true; r3Db().then(function () { R3.ready = true; r3Home(); }); }
     var me = staffId(), want = [];
@@ -24027,19 +24086,29 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (!c) return;
       var ratio = Math.min(1.3, Math.max(0.5, Math.round((card.offsetWidth / Math.max(1, card.offsetHeight)) * 10) / 10));
       var key = r3Key(c, ratio);
-      if (card._r3 === key && card.querySelector('.hb-r3 img')) return;
+      var light = r3RoomLight(c);
+      if (card._r3 === key && card.querySelector('.hb-r3 img')) {
+        var curBox = card.querySelector('.hb-r3');
+        if (curBox) curBox.setAttribute('data-l', light);
+        r3CardFx(card, +(curBox && curBox.getAttribute('data-n')) || 0, light);
+        return;
+      }
       if (R3.mem[key]) { r3Put(card, R3.mem[key], !!card._r3); card._r3 = key; return; }
       // ห้องเปลี่ยนแล้วภาพใหม่ยังไม่มา: ภาพล่าสุดของคนนี้อยู่ไปก่อน
       if (!card._r3) {
         var last = Object.keys(R3.mem).map(function (k) { return R3.mem[k]; }).filter(function (r) { return r.id === id; }).sort(function (a, b) { return b.at - a.at; })[0];
         if (last) { r3Put(card, last, false); card._r3 = last.k; }
       }
+      if (!card.querySelector('.hb-r3 img')) {
+        var sc0 = c.room && typeof room3Open_ === 'function' ? room3Open_(c.room) : null;
+        r3CardFx(card, sc0 ? sc0.items.length + sc0.pets.length : 0, light);
+      }
       want.push({ key: key, c: c, ratio: ratio });
     });
     want.sort(function (a, b) { return (b.c.id === me) - (a.c.id === me); });
     R3.queue = want;
     if (R3.ready && want.length) r3Work();
-    r3LifeSoon(2600);
+    if (!R3.life) r3LifeSoon(R3_LIFE_START_MS);
   }
   /** จอว่างพอจะวาดห้อง: หน้าแรกอยู่บนสุด ไม่มีแผ่นทับ ไม่ได้เลื่อนอยู่ */
   function r3Calm() { return !document.hidden && S.view === 'staff' && S.tab === 'home' && !S.sub && !sheetState && Date.now() - (C3.scrollAt || 0) > 400; }
@@ -24048,7 +24117,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     R3.busy = true;
     var step = function () {
       var w = R3.queue[0];
-      if (!w) { R3.busy = false; r3LifeSoon(1500); return; }
+      if (!w) { R3.busy = false; if (!R3.life) r3LifeSoon(R3_LIFE_START_MS); return; }
       if (!r3Calm()) { setTimeout(step, 600); return; }
       if (R3.mem[w.key]) { R3.queue.shift(); r3Show(w); setTimeout(step, 30); return; }
       r3Load().then(function (m) {
@@ -24075,29 +24144,76 @@ body.look .kcl-again[data-off] { display: none !important; }
     card._r3 = w.key;
   }
 
-  // -- ห้องมีชีวิตทีละห้อง เวียนกัน · พักเมื่อมีแผ่นทับ เลื่อนพ้นจอ หรือเครื่องแรมน้อย (ภาพนิ่ง)
-  function r3LifeSoon(ms) { clearTimeout(R3.timer); if (MOTION && !c3LowRam() && !fxLite()) R3.timer = setTimeout(r3LifeGo, ms); }
+  // -- ห้องมีชีวิตทีละห้อง เวียนกันแบบถ่วงน้ำหนัก (k706) · พักเมื่อมีแผ่นทับ เลื่อนพ้นจอ หรือเครื่องแรงน้อย (ภาพนิ่ง)
+  /** k706 น้ำหนักเวียนห้องสด (1–4): ห้องแต่งเยอะ ชุดเด่น และห้องตัวเองออกโรงบ่อยกว่าห้องโล่ง · ห้องโล่งยังได้เวียน (1) */
+  function r3LifeWeight(card) {
+    var box = card && card.querySelector ? card.querySelector('.hb-r3') : null;
+    var n = +(box && box.getAttribute('data-n')) || 0;
+    var w = 1;
+    if (n >= R3_FX_HI) w += 2;
+    else if (n >= R3_FX_MIN) w += 1;
+    if (card && card.classList && card.classList.contains('star')) w += 1;
+    if (card && card.classList && card.classList.contains('me')) w += 1;
+    return Math.min(4, w);
+  }
+  /** k706 จัดลำดับเวียนห้องสดแบบถ่วงน้ำหนักกระจายเรียบ (ทุกห้องได้เวียน ห้องแต่งเยอะ/ชุดเด่น/ห้องฉันออกบ่อยและเริ่มก่อน) */
+  function r3LifeOrder(cards) {
+    if (!cards || cards.length <= 1) return cards ? cards.slice() : [];
+    var items = cards.map(function (card, idx) {
+      var box = card && card.querySelector ? card.querySelector('.hb-r3') : null;
+      var n = +(box && box.getAttribute('data-n')) || 0;
+      var star = !!(card && card.classList && card.classList.contains('star'));
+      var me = !!(card && card.classList && card.classList.contains('me'));
+      return { card: card, w: r3LifeWeight(card), n: n, star: star ? 1 : 0, me: me ? 1 : 0, idx: idx, cur: 0 };
+    });
+    items.sort(function (a, b) {
+      return (b.w - a.w) || (b.n - a.n) || (b.star - a.star) || (b.me - a.me) || (a.idx - b.idx);
+    });
+    var total = items.reduce(function (s, x) { return s + x.w; }, 0);
+    var out = [];
+    for (var step = 0; step < total; step++) {
+      var best = null;
+      for (var i = 0; i < items.length; i++) {
+        items[i].cur += items[i].w;
+        if (!best || items[i].cur > best.cur) best = items[i];
+      }
+      best.cur -= total;
+      out.push(best.card);
+    }
+    var m = out.length;
+    if (m > 2 && out[0] === out[m - 1] && out[m - 2] !== out[0] && (m < 4 || out[m - 3] !== out[0])) {
+      var tmp = out[m - 1];
+      out[m - 1] = out[m - 2];
+      out[m - 2] = tmp;
+    }
+    return out;
+  }
+  function r3LifeSoon(ms) { clearTimeout(R3.timer); if (r3FxCan()) R3.timer = setTimeout(r3LifeGo, ms); }
   function r3LifeStop() {
     var l = R3.life;
     R3.life = null;
     if (!l) return;
+    if (l.card && l.card.classList) l.card.classList.remove('r3-live');
     try { if (l.h) l.h.stop(); } catch (e) { /* หยุดแล้ว */ }
     if (l.el.parentNode) l.el.parentNode.removeChild(l.el);
   }
   function r3LifeGo() {
     r3LifeStop();
-    if (!R3.mod || R3.busy || C3.live || (C3.mod && C3.mod.R3 && C3.mod.R3.live) || !r3Calm() || (typeof mvfCalm === 'function' && mvfCalm())) { r3LifeSoon(3000); return; }
+    if (!r3FxCan() || !R3.mod || R3.busy || C3.live || (C3.mod && C3.mod.R3 && C3.mod.R3.live) || !r3Calm() || (typeof mvfCalm === 'function' && mvfCalm())) { r3LifeSoon(3000); return; }
     var cards = Array.prototype.filter.call(document.querySelectorAll('main .hb-rm.r3-ok'), function (c) {
       var r = c.getBoundingClientRect();
       return r.top > 0 && r.bottom < innerHeight && r3Card(c.getAttribute('data-id'));
     });
     if (!cards.length) { r3LifeSoon(3000); return; }
-    R3.turn = (R3.turn + 1) % cards.length;
-    var card = cards[R3.turn], c = r3Card(card.getAttribute('data-id')), box = card.querySelector('.hb-r3');
+    var seq = r3LifeOrder(cards);
+    R3.turn = (R3.turn + 1) % seq.length;
+    var card = seq[R3.turn], c = r3Card(card.getAttribute('data-id')), box = card.querySelector('.hb-r3');
+    if (!box) { r3LifeSoon(1500); return; }
     var el = document.createElement('span');
     el.className = 'hb-r3-live';
     box.appendChild(el);
-    var l = (R3.life = { el: el, h: null });
+    card.classList.add('r3-live');
+    var l = (R3.life = { el: el, h: null, card: card });
     try {
       l.h = R3.mod.live(el, { scene: r3SceneOf(c, R3.mod), look: c.look, plus: r3Plus(c.pl), name: '' }, { edit: false, low: true, card: true, onReady: function () {
         if (R3.life !== l) return;
@@ -24106,9 +24222,9 @@ body.look .kcl-again[data-off] { display: none !important; }
       } });
     } catch (e) { r3LifeStop(); }
     clearTimeout(R3.timer);
-    R3.timer = setTimeout(function () { el.classList.remove('in'); setTimeout(r3LifeGo, 380); }, R3_LIFE_MS);
+    R3.timer = setTimeout(function () { el.classList.remove('in'); R3.timer = setTimeout(r3LifeGo, 380); }, R3_LIFE_MS);
   }
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { r3LifeStop(); r3Flush(); } else if (S.view === 'staff') r3LifeSoon(2000); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(R3.timer); r3LifeStop(); r3Flush(); } else if (S.view === 'staff') r3LifeSoon(R3_LIFE_START_MS); });
   window.addEventListener('pagehide', function () { r3Flush(); });
 
   // -- แผ่นห้อง: เต็มจอ ซูมจากการ์ดที่แตะ
@@ -25394,6 +25510,20 @@ body.look .kcl-again[data-off] { display: none !important; }
     setTimeout(function () { var h = $('.fg-hero'); if (h) figGo(h, +h.dataset.plus || 0); }, 380);
   }
   /** k676 ขั้นแต่ง +11 ถึง +15 ยังไปต่อได้ไหม: ใช้ตัวซ้ำ 1 ตัว ติดทุกครั้ง (Levels.gs FIG_DECO) · น้องฮีโร่หน้างานไม่มีตัวซ้ำ หยุดที่ +10 */
+  /** k691 โอกาสติดตีบวกครั้งถัดไปของน้องตัวนี้ รวมโบนัสสะสมและแต้มการันตี (Levels.gs figUpChance_) · ขั้นแต่ง 100 · ตีไม่ได้แล้ว 0 */
+  function figUpPct(d, p, id) {
+    var plus = ((p && p.plus) || {})[id] || 0, step = (d.up || [])[plus];
+    if (!step) return figDecoNext(d, id, plus) ? 100 : 0;
+    var fails = ((p && p.fails) || {})[id] || 0, sure = d.upSure || 0;
+    return sure && fails >= sure ? 100 : step[1] + Math.min(100 - step[1], fails * (d.upPity || 10));
+  }
+  /** k691 (ข้อน้อง 505 13 ธ.ค. 2569 เปิดได้ตัวเดิมซ้ำหลายรอบ ไม่อยากเปิดแล้ว): ตัวซ้ำที่เพิ่งได้มีค่าอะไรทันที บอกเป็นตัวเลข */
+  function dupWorth(d, fig) {
+    var me = shelfOf(d.me) || {}, pct = figUpPct(d, me, fig.id), melt = (d.melt || {})[fig.rarity] || 0;
+    var plus = (me.plus || {})[fig.id] || 0;
+    var up = pct ? 'ตีบวก' + fig.name + ' +' + plus + ' → +' + (plus + 1) + ' ได้ 1 ครั้ง (โอกาสติด ' + pct + '%)' : '';
+    return 'ตัวซ้ำ = ' + [up, melt ? 'หลอมได้ฝุ่นดาว ' + melt : '', 'แลกกับเพื่อน'].filter(String).join(' หรือ ') + ' · มี ' + fig.dups + ' ตัว';
+  }
   function figDecoNext(d, id, plus) { var top = (d.up || []).length; return plus >= top && plus < top + (+d.upDeco || 0) && !figIsWork(d, id); }
   function figBody() {
     var d = shelf.data;
@@ -25407,7 +25537,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     var fails = (p.fails || {})[f.id] || 0;
     var step = (d.up || [])[plus];
     var pity = d.upPity || 10;
-    var bonus = step ? Math.min(100 - step[1], fails * pity) : 0;
+    var sure = d.upSure || 0; // k691 แต้มการันตี: พลาดติดกันครบ sure ครั้ง ครั้งถัดไปติดแน่ (Levels.gs FIG_UP_SURE)
+    var bonus = step ? (sure && fails >= sure ? 100 - step[1] : Math.min(100 - step[1], fails * pity)) : 0;
     var chance = step ? step[1] + bonus : 0;
     var last = fg.last;
     var nextEvos = EVO.filter(function (e) { return e[0] > plus; });
@@ -25424,7 +25555,8 @@ body.look .kcl-again[data-off] { display: none !important; }
       <section class="card"><div class="row between"><span class="eyebrow">ตีบวก</span><button class="btn sm" data-act="fg-how">${icon('info')} วิธีตีบวก</button></div>
         ${upNext(p, f, plus)}
         ${step ? html`<div class="fg-odds"><span>+${plus} → <b>+${plus + 1}</b></span><span>โอกาสติด <b>${chance}%</b>${bonus ? html` <small class="muted">(+${bonus}% สะสม)</small>` : ''}</span>${dup ? html`<span>ตัวซ้ำ 1</span>` : html`<span><span class="coin"></span> ${step[0]}</span>`}</div>
-          <p class="small muted" style="margin:8px 0 0">${figIsWork(d, f.id) ? 'ใช้เหรียญ ' + step[0] + ' ต่อครั้ง · ไม่ติดบวกเท่าเดิม เสียแค่เหรียญครั้งนั้น · พลาดติดกันสะสมโอกาสติดเพิ่มครั้งละ +' + pity + '% จนถึง 100%' : html`ใช้ตัวซ้ำของ${f.name} 1 ตัว หรือเหรียญ ${step[0]} ต่อครั้ง · ไม่ติดบวกเท่าเดิม เสียแค่ตัวซ้ำหรือเหรียญครั้งนั้น · พลาดติดกันสะสมโอกาสติดเพิ่มครั้งละ +${pity}% จนถึง 100%`}</p>
+          ${sure && step[1] < 100 ? html`<p class="small fg-sure"><span>แต้มการันตี <b>${Math.min(fails, sure)}/${sure}</b></span><span class="fg-sure-dots" aria-hidden="true">${raw(new Array(sure + 1).join('.').split('').map(function (x, i) { return '<i class="' + (i < fails ? 'on' : '') + '"></i>'; }).join(''))}</span><span>${fails >= sure ? 'ครั้งนี้ติดแน่' : 'ไม่ติดอีก ' + (sure - fails) + ' ครั้ง ครั้งถัดไปติดแน่'}</span></p>` : ''}
+          <p class="small muted" style="margin:8px 0 0">${figIsWork(d, f.id) ? 'ใช้เหรียญ ' + step[0] + ' ต่อครั้ง · ไม่ติดบวกเท่าเดิม เสียแค่เหรียญครั้งนั้น · พลาดติดกันสะสมโอกาสติดเพิ่มครั้งละ +' + pity + '%' + (sure ? ' พลาดครบ ' + sure + ' ครั้ง ครั้งถัดไปติดแน่' : ' จนถึง 100%') : html`ใช้ตัวซ้ำของ${f.name} 1 ตัว หรือเหรียญ ${step[0]} ต่อครั้ง · ไม่ติดบวกเท่าเดิม เสียแค่ตัวซ้ำหรือเหรียญครั้งนั้น · พลาดติดกันสะสมโอกาสติดเพิ่มครั้งละ +${pity}%${sure ? ' พลาดครบ ' + sure + ' ครั้ง ครั้งถัดไปติดแน่' : ' จนถึง 100%'}`}</p>
           <p class="small muted fg-coins" style="margin:2px 0 0">มีเหรียญ ${cntSeen('coins', d.coins.left)}</p>
           ${held ? html`<p class="small muted" style="margin:6px 0 0">ตัวซ้ำ ${held} ตัวตั้งแลกไว้อยู่ ใช้ตีบวกได้เมื่อยกเลิกการแลก</p>` : ''}
           ${dup && d.coins.left >= step[0] ? html`<button class="btn sm fg-coin" data-act="fg-up" data-id="${f.id}"><span class="coin"></span> ใช้เหรียญ ${step[0]} แทน</button>` : ''}`
@@ -25691,13 +25823,13 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (gs && !sure) sure = gs.n >= gs.of ? '' : 'ทอง ' + gs.n + '/' + gs.of + ' · ทองใน ' + gs.sure + ' กล่อง';
       $('.bx-info', el).innerHTML = String(html`<span class="rz rz-${rz}">${d.rarity[rz][0]}</span>
         <h2 class="${r.fig.gold ? 'goldtext' : rz === 'x' ? 'rainbow' : ''}">${r.fig.gold ? 'แบบสีทอง! ' : rz === 'x' && !r.fig.dup ? 'ซีเคร็ต! ' : ''}${r.fig.name}</h2>
-        <p>${r.fig.gold ? 'ตัวทองอยู่ในตู้ของคุณแล้ว เพื่อนเห็นด้วย' : r.fig.dup ? 'ตัวซ้ำ · มี ' + r.fig.dups + ' ตัว ใช้ตีบวก แลกกับเพื่อน หรือหลอมเป็นฝุ่นดาว' : 'ตัวใหม่! ' + (r.series ? r.series.name + ' ' : '') + 'สะสมแล้ว ' + r.have + '/' + r.of}${r.fig.gift ? ' · กล่องฟรี' : ''}</p>
+        <p>${r.fig.gold ? 'ตัวทองอยู่ในตู้ของคุณแล้ว เพื่อนเห็นด้วย' : r.fig.dup ? dupWorth(d, r.fig) : 'ตัวใหม่! ' + (r.series ? r.series.name + ' ' : '') + 'สะสมแล้ว ' + r.have + '/' + r.of}${r.fig.gift ? ' · กล่องฟรี' : ''}</p>
         ${sure ? html`<p class="bx-sure">แน่นอน: ${sure}</p>` : ''}
         ${r.set ? html`<div class="bx-set">${icon('spark')}<span>ครบชุด${r.set.name}แล้ว! ได้ <b>${r.set.look.name}</b> · ต่อจากนี้ล่าแบบสีทองได้</span></div>` : ''}
         ${r.goldSet ? html`<div class="bx-set gold">${icon('spark')}<span>ทองครบทั้งชุด${r.goldSet.name}! ได้ <b>ชั้นทอง</b> ในห้อง</span></div>` : ''}`);
       $('.bx-foot', el).innerHTML = String(r.set
         ? html`<button class="btn" data-act="bx-close">ดูในห้อง</button><button class="btn primary" data-act="bx-wear" data-id="${r.set.look.id}">${icon('spark')} ใส่${r.set.look.name}</button>`
-        : html`<button class="btn" data-act="bx-close">ดูในห้อง</button>${go.can ? html`<button class="btn primary" data-act="bx-again">${icon('gift')} ${go.free ? 'เปิดกล่องฟรีอีก' : go.label}</button>` : ''}`);
+        : html`<button class="btn" data-act="bx-close">ดูในห้อง</button>${r.fig.dup && !r.fig.gold && figUpPct(d, shelfOf(d.me), r.fig.id) ? html`<button class="btn bx-upbtn" data-act="bx-up" data-id="${r.fig.id}">${icon('spark')} ตีบวกตัวนี้</button>` : ''}${go.can ? html`<button class="btn primary" data-act="bx-again">${icon('gift')} ${go.free ? 'เปิดกล่องฟรีอีก' : go.label}</button>` : ''}`);
     }, rz === 'c' ? 650 : rz === 'r' ? 1000 : 1500);
   }
   /** Away with the box; the room (and the home screen's chip) as they are now. */
@@ -29886,11 +30018,24 @@ body.look .kcl-again[data-off] { display: none !important; }
     { id: 'd-tea', name: 'โต๊ะจิบชาสไตล์โซล', cat: 'เฟอร์นิเจอร์', w: 2, h: 2, gold: 130, clover: 0, lv: 3, rot: 1, brush: 0, layer: 2, img: 'fm-d-tea' },
     { id: 'd-arch', name: 'ซุ้มดอกซากุระหัวใจ', cat: 'มุมถ่ายรูป', w: 2, h: 1, gold: 140, clover: 3, lv: 3, rot: 1, brush: 0, layer: 2, img: 'fm-d-arch' },
     { id: 'd-pavilion', name: 'ศาลาชมจันทร์ฮันอก', cat: 'แลนด์มาร์ก', w: 2, h: 2, gold: 320, clover: 7, lv: 4, rot: 1, brush: 0, layer: 2, img: 'fm-d-pavilion' },
+    // k691 (ข้อน้อง 496 15 ธ.ค. 2569 「…อยากให้มีเพิ่มอีกเยอะเยอะ ตอนนี้จะซื้อของตกแต่งบ้านครบแล้ว」): ของแต่งใหม่ 10 ชิ้น ราคาไล่จากถูกไปแพง
+    // ให้มีเป้าต่อหลังซื้อครบ · ภาพสามมิติจากชุดลานโซลฟูล์ (site/3d/i/pz-*) · ร้านจิ๋ว 3 หลังปลดที่ Lv.4–6
+    { id: 'd-khom', name: 'โคมกระดาษเรืองแสง', cat: 'ฤดูหนาว & ปีใหม่', w: 1, h: 1, gold: 30, clover: 0, lv: 1, rot: 0, brush: 1, layer: 2, img: 'pz-khom', glow: 1, fresh: 1 },
+    { id: 'd-roundtree', name: 'ต้นไม้พุ่มกลม', cat: 'ต้นไม้', w: 1, h: 1, gold: 45, clover: 0, lv: 1, rot: 1, brush: 1, layer: 2, img: 'pz-tree', fresh: 1 },
+    { id: 'd-streetlamp', name: 'เสาไฟถนนโซล', cat: 'แสงไฟ', w: 1, h: 1, gold: 55, clover: 0, lv: 2, rot: 0, brush: 1, layer: 2, img: 'pz-lamp-lit', glow: 1, fresh: 1 },
+    { id: 'd-gift', name: 'กล่องของขวัญยักษ์', cat: 'ฤดูหนาว & ปีใหม่', w: 1, h: 1, gold: 80, clover: 1, lv: 2, rot: 1, brush: 0, layer: 2, img: 'pz-gift', fresh: 1 },
+    { id: 'd-pumpkin', name: 'โคมฟักทองยิ้มแฉ่ง', cat: 'แสงไฟ', w: 1, h: 1, gold: 90, clover: 1, lv: 3, rot: 1, brush: 0, layer: 2, img: 'pz-pumpkin', glow: 1, fresh: 1 },
+    { id: 'd-krathong', name: 'แพกระทงสามสี', cat: 'สวน & น้ำ', w: 2, h: 1, gold: 120, clover: 2, lv: 3, rot: 1, brush: 0, layer: 2, img: 'pz-krathong', glow: 1, fresh: 1 },
+    { id: 'd-xtree', name: 'ต้นคริสต์มาสประดับไฟ', cat: 'ฤดูหนาว & ปีใหม่', w: 1, h: 1, gold: 180, clover: 3, lv: 3, rot: 0, brush: 0, layer: 2, img: 'pz-xtree', glow: 1, fresh: 1 },
+    { id: 'd-cafe', name: 'ร้านกาแฟโดนัทจิ๋ว', cat: 'บ้านและร้านจิ๋ว', w: 2, h: 2, gold: 380, clover: 6, lv: 4, rot: 1, brush: 0, layer: 2, img: 'pz-cafe-lit', glow: 1, fresh: 1 },
+    { id: 'd-snack', name: 'ร้านขนมกันสาดแดง', cat: 'บ้านและร้านจิ๋ว', w: 2, h: 2, gold: 450, clover: 7, lv: 5, rot: 1, brush: 0, layer: 2, img: 'pz-shop-lit', glow: 1, fresh: 1 },
+    { id: 'd-mart', name: 'มินิมาร์ตหัวมุม', cat: 'บ้านและร้านจิ๋ว', w: 2, h: 2, gold: 520, clover: 8, lv: 6, rot: 1, brush: 0, layer: 2, img: 'pz-mart-lit', glow: 1, fresh: 1 },
     { id: 'd-m-gate', name: 'ซุ้มโคมไฟฮันอกตำนาน', cat: 'ตำนานทีม', w: 2, h: 1, gold: 0, clover: 0, lv: 1, rot: 1, brush: 0, layer: 2, img: 'fm-d-mgate', team: 0, glow: 1 },
     { id: 'd-m-fountain', name: 'น้ำพุซากุระเรืองแสง', cat: 'ตำนานทีม', w: 2, h: 2, gold: 0, clover: 0, lv: 1, rot: 1, brush: 0, layer: 2, img: 'fm-d-mfount', team: 1, glow: 1 },
     { id: 'd-m-castle', name: 'ปราสาทแมวโซลฟูล์ทองคำ', cat: 'ตำนานทีม', w: 2, h: 2, gold: 0, clover: 0, lv: 1, rot: 1, brush: 0, layer: 2, img: 'fm-d-mcastle', team: 2, glow: 1 },
   ];
   var FM_DECOS = FM_CATALOG.filter(function (c) { return c.id !== 'plot'; });
+  var FM_NEW_DECO = FM_CATALOG.filter(function (c) { return c.fresh; }).length; // k691 ของแต่งใหม่
   var FM_BUILDINGS = {
     'b-kitchen': { name: 'โรงครัวฮันอก', w: 2, h: 2, layer: 2, movable: 1, img: 'fm-b-kitchen' },
     'b-boat': { name: 'ท่าเรือร่วมใจทั้งร้าน', w: 2, h: 2, layer: 2, movable: 0, x: 10, y: 14, img: 'fm-b-boat', glow: 1 },
@@ -30141,13 +30286,14 @@ body.look .kcl-again[data-off] { display: none !important; }
     }
   }
   function fmQueueServerSave() {
-    if (tryOn() || lookOn() || S.peek || DEMO_PAGE) return;
+    if (tryOn() || lookOn() || S.peek || DEMO_PAGE || fmSolo()) return; // k691 ฟาร์มเดิมบันทึกในเครื่อง หลังบ้านรับเฉพาะเกาะสามมิติ
     clearTimeout(FM_SAVE_TMR);
     FM_SAVE_TMR = setTimeout(fmFlushServerSave, 3000);
   }
   function fmFlushServerSave() {
     clearTimeout(FM_SAVE_TMR); FM_SAVE_TMR = null;
-    if (tryOn() || lookOn() || S.peek || DEMO_PAGE || !S.staff) return;
+    // k691 ฟาร์มเดิมของน้องบันทึกในเครื่องเท่านั้น: หลังบ้าน farmAct เป็นของเกาะสามมิติ ถ้าตอบกลับเป็นข้อมูลเกาะจะทับฟาร์มเดิมในเครื่อง
+    if (tryOn() || lookOn() || S.peek || DEMO_PAGE || !S.staff || fmSolo()) return;
     call('farmAct', { op: 'save', state: fmLoad() }, staffAuth()).then(function (r) {
       if (r && r.me) { FM_MEM[farmWho()] = fmNormalize(r.me); LS.set('seoulful.farm.' + farmWho(), FM_MEM[farmWho()]); }
     }, function () { /* offline ok */ });
@@ -30858,6 +31004,12 @@ body.look .kcl-again[data-off] { display: none !important; }
     var boatFilled = coop.boat.crates.filter(function (c) { return !!c.by; }).length;
     var boatHelp = coop.boat.crates.filter(function (c) { return c.help && !c.by; }).length;
     if (repAvail > 0) return { tx: 'มีกล่องกำลังใจข่าวร้านรอรับ +' + repAvail + ' ชุด (เมล็ดทอง+ปุ๋ย+ตั๋ว)', btn: 'เปิดตู้จดหมาย', act: 'farm-modal', tab: 'mailbox' };
+    if (fmSolo()) {
+      if (readyPlots > 0) return { tx: 'ผักสุก ' + readyPlots + ' แปลง! แตะเคียวลากปาดเก็บทีเดียวได้', btn: 'ปรุงอาหาร', act: 'farm-modal', tab: 'cook' };
+      if (readyOrders > 0) return { tx: 'ออร์เดอร์รถส่งของพร้อมเสิร์ฟ ' + readyOrders + ' ใบ!', btn: 'ส่งออร์เดอร์', act: 'farm-modal', tab: 'orders' };
+      if (readyOvens > 0) return { tx: 'โรงครัวฮันอกปรุงสุกแล้ว ' + readyOvens + ' เตา!', btn: 'เก็บจาน', act: 'farm-modal', tab: 'cook' };
+      return { tx: 'ลาก 1 นิ้วเลื่อนแผนที่ · จีบ 2 นิ้วซูม · แตะแปลงปลูก/เก็บ', btn: 'ของแต่งใหม่', act: 'farm-modal', tab: 'shop' };
+    }
     if (readyPlots > 0) return { tx: 'ผักสุก ' + readyPlots + ' แปลง! แตะเคียวลากปาดเก็บทีเดียวได้', btn: 'เรือทีม ' + boatFilled + '/8', act: 'farm-modal', tab: 'boat' };
     if (boatHelp > 0) return { tx: 'เรือทีม ' + boatFilled + '/8 ลัง · เพื่อนปักธงขอช่วย ' + boatHelp + ' ลัง!', btn: 'ไปช่วยเรือ', act: 'farm-modal', tab: 'boat' };
     if (readyOrders > 0) return { tx: 'ออร์เดอร์รถส่งของพร้อมเสิร์ฟ ' + readyOrders + ' ใบ!', btn: 'ส่งออร์เดอร์', act: 'farm-modal', tab: 'orders' };
@@ -30928,22 +31080,29 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   function isleDropPv() { ISLE.pvGone = 0; if (document.querySelector('.isle-pv-slot')) return; if (ISLE.pv) { ISLE.pv.dispose(); ISLE.pv = null; } if (ISLE.pvEl) { ISLE.pvEl.remove(); ISLE.pvEl = null; } }
 
-  /* การ์ดฟาร์มและ Live Mini-Farm Showcase ในแท็บเพื่อน — อยู่ใต้ Feature Flag 100% */
+  /* การ์ดฟาร์มและ Live Mini-Farm Showcase ในแท็บเพื่อน
+     k691 (ข้อน้อง 495 15 ธ.ค. 2569 「เกมปลูกผัก หายไปไหน」 · 496 「…อยากให้มีเพิ่มอีกเยอะเยอะ」 · 510 511 ขอเกมใหม่):
+     ฟาร์มหายจากหน้าน้องตั้งแต่ 2.14.87 ที่ซ่อนไว้รอเกาะสามมิติ · น้องเล่นฟาร์มเดิมต่อได้ (บันทึกในเครื่องเหมือนรุ่น 2.14.83 ของเดิมอยู่ครบ)
+     แบบเล่นคนเดียว (fmSolo) จนเกาะสามมิติเปิดจริง · เกาะยังเปิดเฉพาะโหมดลองเป็นน้องและเดโม (isleOn) · แถบฟาร์มเพื่อนยังซ่อน (ข้อมูลจำลอง) */
+  function fmSolo() { return !tryOn() && !DEMO_PAGE; }
+  // ส่วนเล่นกับเพื่อนของฟาร์มเดิมใช้ข้อมูลจำลองในเครื่อง (fmDemoCoop fmFriendState) น้องจริงจึงไม่เห็นส่วนนี้
+  var FM_SOLO_OFF = ['friends', 'stall', 'reqs', 'boat', 'cheer'];
   function farmCard(l) {
-    if (!tryOn() && !DEMO_PAGE) return '';
     if (isleOn()) return (l && l.block && l.block.off) ? '' : isleCard();
     var b = l && l.block;
     if (b && b.off) return '';
     var st = fmLoad(), lv = fmLevelOf(st.xp), plots = fmAllPlots(st), tNow = Date.now();
     var ready = plots.filter(function (p) { return p.crop && p.at <= tNow; }).length;
     var repAvail = Math.max(0, Math.min(3, fmRepToday()) - ((st.rep && st.rep.claimed) || 0));
-    var pill = repAvail > 0 ? 'กล่องกำลังใจ +' + repAvail : ready ? 'พร้อมปาดเก็บ ' + ready + ' แปลง' : 'โลก 16×16 เต็มจอ';
-    var sub = repAvail > 0 ? 'วันนี้บอกเรื่องร้านแล้ว แตะเข้าฟาร์มรับเมล็ดทองและปุ๋ยที่ตู้จดหมาย' : 'โลกฟาร์ม 16×16 เต็มจอ แต่งอิสระ 10 ธีม + เรือ Co-op ร่วมใจทั้งร้าน';
+    var solo = fmSolo();
+    var pill = repAvail > 0 ? 'กล่องกำลังใจ +' + repAvail : ready ? 'พร้อมปาดเก็บ ' + ready + ' แปลง' : solo ? 'ของแต่งใหม่ ' + FM_NEW_DECO + ' ชิ้น' : 'โลก 16×16 เต็มจอ';
+    var sub = repAvail > 0 ? 'วันนี้บอกเรื่องร้านแล้ว แตะเข้าฟาร์มรับเมล็ดทองและปุ๋ยที่ตู้จดหมาย' : solo ? 'ปลูกผัก ทำอาหารเกาหลี แต่งฟาร์มของคุณ · บอกเรื่องร้านได้ของเร่งโต' : 'โลกฟาร์ม 16×16 เต็มจอ แต่งอิสระ 10 ธีม + เรือ Co-op ร่วมใจทั้งร้าน';
+    var name = solo ? 'ฟาร์มโซลฟูล์' : 'ฟาร์มโซลฟูล์ V3';
     return html`<button class="card fr-plaza fr-farm3d" data-act="farm-open">
-      <span class="fr-fm-art"><img src="${fmImg('fm-card-hero')}" alt="ฟาร์มโซลฟูล์ V3" loading="lazy" decoding="async">
-        <span class="fr-fm-tags"><span class="fr-fm-pill">ฟาร์มโซลฟูล์ V3 · เลเวล ${lv}</span><span class="fr-fm-pill glow">${pill}</span></span>
+      <span class="fr-fm-art"><img src="${fmImg('fm-card-hero')}" alt="${name}" loading="lazy" decoding="async">
+        <span class="fr-fm-tags"><span class="fr-fm-pill">${name} · เลเวล ${lv}</span><span class="fr-fm-pill glow">${pill}</span></span>
       </span>
-      <span class="fr-plaza-tx"><b>ฟาร์มโซลฟูล์ V3 เต็มจอ</b><span>${sub}</span></span>${lookOn() ? '' : icon('right')}</button>`;
+      <span class="fr-plaza-tx"><b>${solo ? 'ฟาร์มโซลฟูล์' : 'ฟาร์มโซลฟูล์ V3 เต็มจอ'}</b><span>${sub}</span></span>${lookOn() ? '' : icon('right')}</button>`;
   }
   function farmShowcaseStrip(l) {
     if (!tryOn() && !DEMO_PAGE) return '';
@@ -31167,7 +31326,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         : html`<div class="fm3-quest"><span class="fm3-quest-dot"></span><span class="fm3-quest-tx">${q.tx}</span>${q.btn ? html`<button type="button" class="fm3-qbtn" data-act="${q.act}" ${q.tab ? raw('data-tab="' + q.tab + '"') : ''}>${q.btn}</button>` : ''}</div>`;
 
     var leftStack = !visitEmp && !FM_UI.edit ? html`<div class="fm3-left-stack">
-      <button type="button" class="fm3-side-btn gold" data-act="farm-modal" data-tab="mailbox">ทีม ${mN}/${mGoal}</button>
+      <button type="button" class="fm3-side-btn gold" data-act="farm-modal" data-tab="mailbox">${fmSolo() ? 'ข่าวร้าน' : 'ทีม ' + mN + '/' + mGoal}</button>
       <button type="button" class="fm3-side-btn" data-act="farm-modal" data-tab="lucky">โชค${canLucky ? html`<i class="fm3-dot"></i>` : ''}</button>
     </div>` : '';
 
@@ -31188,10 +31347,10 @@ body.look .kcl-again[data-off] { display: none !important; }
           </div>
         </div>`
       : html`<div class="fm3-corners">
-          <div class="fm3-cgrp">
+          ${fmSolo() ? '' : html`<div class="fm3-cgrp">
             <button type="button" class="fm3-cbtn" data-act="farm-modal" data-tab="friends"><img src="${fmImg('fm-ic-water')}" alt=""><span>เพื่อน</span>${helpCnt ? html`<i class="fm3-badge">${helpCnt}</i>` : ''}</button>
             <button type="button" class="fm3-cbtn" data-act="farm-modal" data-tab="reqs"><img src="${fmImg('fm-b-mailbox')}" alt=""><span>ขอของ</span>${inboxN ? html`<i class="fm3-badge">${inboxN}</i>` : ''}</button>
-          </div>
+          </div>`}
           <div class="fm3-cgrp">
             <button type="button" class="fm3-cbtn" data-act="farm-modal" data-tab="theme"><img src="${fmImg('fm-d-lantern')}" alt=""><span>ธีม/คลัง</span></button>
             <button type="button" class="fm3-cbtn${FM_UI.edit ? ' on' : ''}" data-act="farm-edit">${icon('edit')}<span>แต่งผัง</span></button>
@@ -31348,21 +31507,21 @@ body.look .kcl-again[data-off] { display: none !important; }
         { i: 1, need: 25, id: 'd-m-fountain', name: 'น้ำพุซากุระเรืองแสง', img: 'fm-d-mfount' },
         { i: 2, need: 50, id: 'd-m-castle', name: 'ปราสาทแมวโซลฟูล์ทองคำ', img: 'fm-d-mcastle' },
       ];
-      title = 'ตู้จดหมายข่าวร้าน & หลอดร่วมใจทั้งทีม';
+      title = fmSolo() ? 'ตู้จดหมายข่าวร้าน' : 'ตู้จดหมายข่าวร้าน & หลอดร่วมใจทั้งทีม';
       body = html`<div class="fm3-row${repAvail > 0 ? ' ready' : ''}"><img class="fm3-ico-lg" src="${fmImg('fm-c-goldberry')}" alt=""><div class="fm3-row-tx"><b>กล่องกำลังใจวันนี้ (${repToday}/3 เรื่องที่ผ่านเกณฑ์)</b><small>ทุก 1 เรื่องรับ +1 เมล็ดสตรอว์เบอร์รีทอง +2 ปุ๋ยทอง +1 ตั๋วเร่งเรือ (กติกาเดียวกันทุกคน)</small></div>${repAvail > 0
           ? html`<button type="button" class="btn sm primary" data-act="farm-claim-rep">รับ ×${repAvail}</button>`
           : html`<button type="button" class="btn sm primary" data-act="farm-go-tell">ไปบอกเรื่องร้าน</button>`}</div>
-        <div style="margin:8px 0 4px;font-size:12.5px;font-weight:800">ความร่วมมือทั้งร้านเดือนนี้: ${mN} / 50 เรื่อง (ปลดของแต่งตำนานฟรีทุกคน!)</div>
+        ${fmSolo() ? '' : html`<div style="margin:8px 0 4px;font-size:12.5px;font-weight:800">ความร่วมมือทั้งร้านเดือนนี้: ${mN} / 50 เรื่อง (ปลดของแต่งตำนานฟรีทุกคน!)</div>
         <div class="fm3-bar"><i style="width:${Math.min(100, Math.round(mN * 2))}%"></i></div>
         ${tiers.map(function (t) {
           var got = st.mClaimed.indexOf(t.i) >= 0, ok = mN >= t.need && !got;
           return html`<div class="fm3-row${ok ? ' ready' : ''}"><img class="fm3-ico-md" src="${fmImg(t.img)}" alt=""><div class="fm3-row-tx"><b>ขั้น ${t.i + 1} (${t.need} เรื่อง): ${t.name}</b><small>${got ? 'รับเข้าคลังแล้ว กดแต่งผังวางอวดได้เลย' : (ok ? 'ถึงเป้าแล้ว! แตะรับฟรีเข้าคลัง' : 'รวมพลังทั้งร้านอีก ' + (t.need - mN) + ' เรื่อง')}</small></div><button type="button" class="btn sm${ok ? ' primary' : ''}" data-act="farm-milestone" data-i="${t.i}" ${ok ? '' : 'disabled'}>${got ? 'รับแล้ว' : 'รับฟรี'}</button></div>`;
-        })}`;
+        })}`}`;
     } else if (d === 'shop') {
-      var cats = ['all', 'โครงสร้าง', 'ทางเดิน & รั้ว', 'สวน & น้ำ', 'มุมเกาหลี', 'แสงไฟ', 'ต้นไม้', 'เฟอร์นิเจอร์', 'แลนด์มาร์ก'];
+      var cats = ['all', 'ใหม่', 'ฤดูหนาว & ปีใหม่', 'บ้านและร้านจิ๋ว', 'โครงสร้าง', 'ทางเดิน & รั้ว', 'สวน & น้ำ', 'มุมเกาหลี', 'แสงไฟ', 'ต้นไม้', 'เฟอร์นิเจอร์', 'แลนด์มาร์ก'];
       var curCat = FM_UI.drawerSub || 'all';
-      var list = FM_CATALOG.filter(function (c) { return c.team == null && (curCat === 'all' || c.cat === curCat); });
-      title = 'ร้านฟาร์ม & ของแต่งวางอิสระ (24 ชิ้น)';
+      var list = FM_CATALOG.filter(function (c) { return c.team == null && (curCat === 'all' || c.cat === curCat || (curCat === 'ใหม่' && c.fresh)); });
+      title = 'ร้านฟาร์ม & ของแต่งวางอิสระ (' + FM_CATALOG.filter(function (c) { return c.team == null; }).length + ' ชิ้น)';
       body = html`<div class="fm3-tabs">${cats.map(function (c) {
           return html`<button type="button" data-act="farm-tab" data-tab="${c}" aria-pressed="${curCat === c}">${c === 'all' ? 'ทั้งหมด' : c}</button>`;
         })}</div>
@@ -31705,7 +31864,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (gameClosedMsg('ฟาร์มโซลฟูล์')) return;
     var st = fmLoad();
     FM_UI.open = true;
-    FM_UI.visit = visitId && visitId !== farmWho() ? visitId : '';
+    FM_UI.visit = visitId && visitId !== farmWho() && !fmSolo() ? visitId : '';
     FM_UI.drawer = ''; FM_UI.ctx = null; FM_UI.edit = false; FM_UI.editGhost = null; FM_UI.editSel = null;
     FM_UI.seed = FM_UI.seed || st.seed || 'cabbage';
     FM_UI.actor = { x: FM_UI.visit ? 7.2 : 6.4, y: FM_UI.visit ? 10.6 : 9.2, face: 1, path: [], speed: 2.6, walking: false };
@@ -40021,6 +40180,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     'bx-tap': function () { tapBox(); },
     'bx-close': function () { closeBox(); },
     'bx-again': function () { var was = closeBox(true); openBox(was && was.series); },
+    // k691 ได้ตัวซ้ำแล้วไปตีบวกตัวนั้นทันที (แผ่นน้องตัวนั้น ปุ่มตีบวกด้วยตัวซ้ำอยู่ท้ายแผ่น)
+    'bx-up': function (el) { closeBox(true); if (shelf && shelf.data) openFig(el.dataset.id); },
     'bx-wear': function (el) {
       var id = el.dataset.id;
       spin(el, true);
@@ -40393,10 +40554,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     },
     'fg-how': function () {
       var pity = (shelf && shelf.data && shelf.data.upPity) || 10;
+      var sure = (shelf && shelf.data && shelf.data.upSure) || 0; // k691
       infoSheet('วิธีตีบวก', [
         ['spark', 'ใช้ตัวซ้ำของน้องตัวนั้น 1 ตัว หรือใช้เหรียญเพื่อเพิ่มระดับ +1 ถึง +10'],
         ['heart', 'ถ้าตีไม่ติด ระดับบวกเท่าเดิมไม่ลดลง เสียแค่ตัวซ้ำหรือเหรียญครั้งนั้น'],
-        ['star', 'พลาดติดกันที่ขั้นเดิม โอกาสติดรอบหน้าสะสมเพิ่มครั้งละ +' + pity + '% จนถึง 100%'],
+        ['star', 'พลาดติดกันที่ขั้นเดิม โอกาสติดรอบหน้าสะสมเพิ่มครั้งละ +' + pity + '%' + (sure ? ' และได้แต้มการันตีครั้งละ 1 แต้ม ครบ ' + sure + ' แต้ม ครั้งถัดไปติดแน่' : ' จนถึง 100%')],
         ['gift', 'ระดับ +1 +3 +5 +7 +10 ปลดล็อกท่าเต้น แสงออร่า และป้ายโชว์บนหน้าแรก'],
         ['spark', 'ถึง +10 แล้ว ใช้ตัวซ้ำแต่งต่อได้ถึง +15 สวยขึ้นอย่างเดียว ติดทุกครั้ง ไม่ใช้เหรียญ'],
       ]);
@@ -41077,7 +41239,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     'farm-open': function () { openFarm(); },
     'farm-mini-visit': function (el) { openFarm(el.dataset.id || ''); },
     'isle-open': function () { openIsle(''); },
-    'farm-modal': function (el) { FM_UI.drawer = el.dataset.tab || ''; FM_UI.drawerSub = 'all'; FM_UI.ctx = null; sfx('tap'); fmPatchHud(); },
+    'farm-modal': function (el) { if (fmSolo() && FM_SOLO_OFF.indexOf(el.dataset.tab) >= 0) return; FM_UI.drawer = el.dataset.tab || ''; FM_UI.drawerSub = 'all'; FM_UI.ctx = null; sfx('tap'); fmPatchHud(); },
     'farm-modal-x': function () { FM_UI.drawer = ''; fmPatchHud(); },
     'farm-cam-center': function () { FM_UI.cam.follow = true; FM_UI.cam.s = FM_DEF_ZOOM; fmCenterOnActor(true); sfx('tap'); },
     'farm-tab': function (el) {

@@ -1,160 +1,4745 @@
 {
-"armchair": {"file":"pack_furniture.glb","node":"armchair","size":[1,1,0.65],"kind":"decor","parts":[],"tris":1140,"cat":"furniture","th":"อาร์มแชร์กลางสวน"},
-"balloon": {"file":"pack_toy.glb","node":"balloon","size":[2,2,3.57],"kind":"decor","parts":["balloon_air~bob"],"tris":1152,"cat":"toy","th":"บอลลูนลมร้อน"},
-"bamboo-pot": {"file":"pack_garden.glb","node":"bamboo-pot","size":[1,1,1.25],"kind":"decor","parts":[],"tris":946,"cat":"garden","th":"ไผ่ในกระถาง"},
-"bar-counter": {"file":"pack_kitchen.glb","node":"bar-counter","size":[2,1,0.96],"kind":"decor","parts":[],"tris":968,"cat":"kitchen","th":"เคาน์เตอร์ไม้หน้าร้าน"},
-"beach-set": {"file":"pack_furniture.glb","node":"beach-set","size":[2,2,2.03],"kind":"decor","parts":[],"tris":1436,"cat":"furniture","th":"ร่มชายหาด"},
-"bench": {"file":"decor_a.glb","node":"bench","size":[2,1,1],"kind":"decor","parts":["bench_a~seat","bench_b~seat"],"tris":892},
-"bench-park": {"file":"pack_furniture.glb","node":"bench-park","size":[2,1,1.27],"kind":"decor","parts":[],"tris":700,"cat":"furniture","th":"ม้านั่งสวน"},
-"bench-sky": {"file":"pack_furniture.glb","node":"bench-sky","size":[2,1,1.2],"kind":"decor","parts":[],"tris":1130,"cat":"furniture","th":"ม้านั่งพนักโค้ง"},
-"bingsu": {"file":"pack_food.glb","node":"bingsu","size":[1,1,0.7],"kind":"decor","parts":[],"tris":1211,"cat":"food","th":"บิงซูสตรอว์เบอร์รี"},
-"bluebell-patch": {"file":"pack_nature.glb","node":"bluebell-patch","size":[1,1,0.54],"kind":"decor","parts":[],"tris":920,"cat":"nature","th":"กอดอกไม้ฟ้า"},
-"boots-planter": {"file":"pack_garden.glb","node":"boots-planter","size":[1,1,0.91],"kind":"decor","parts":[],"tris":1498,"cat":"garden","th":"รองเท้าบูตปลูกดอกไม้"},
-"bread-basket": {"file":"pack_food.glb","node":"bread-basket","size":[1,1,1.18],"kind":"decor","parts":[],"tris":1252,"cat":"food","th":"ตะกร้าขนมปัง"},
-"buoy": {"file":"pack_dock.glb","node":"buoy","size":[1,1,0.64],"kind":"boat","parts":[],"tris":352,"cat":"dock","th":"ทุ่นลอยน้ำ"},
-"bush-round": {"file":"pack_nature.glb","node":"bush-round","size":[1,1,0.54],"kind":"tree","parts":[],"tris":212,"cat":"nature","th":"พุ่มไม้กลม"},
-"bush-wide": {"file":"pack_nature.glb","node":"bush-wide","size":[2,1,0.81],"kind":"tree","parts":[],"tris":348,"cat":"nature","th":"พุ่มไม้กว้าง"},
-"cabbage-1": {"file":"crops_a.glb","node":"cabbage-1","size":[1,1,0.17],"kind":"crop","parts":[],"tris":239},
-"cabbage-2": {"file":"crops_a.glb","node":"cabbage-2","size":[1,1,0.26],"kind":"crop","parts":[],"tris":469},
-"cabbage-3": {"file":"crops_a.glb","node":"cabbage-3","size":[1,1,0.32],"kind":"crop","parts":[],"tris":597},
-"cabbage-4": {"file":"crops_a.glb","node":"cabbage-4","size":[1,1,0.5],"kind":"crop","parts":[],"tris":665},
-"cactus-mini": {"file":"pack_garden.glb","node":"cactus-mini","size":[1,1,0.72],"kind":"decor","parts":[],"tris":252,"cat":"garden","th":"กระบองเพชรกระถางเล็ก"},
-"cactus-pot": {"file":"pack_garden.glb","node":"cactus-pot","size":[1,1,0.9],"kind":"decor","parts":[],"tris":478,"cat":"garden","th":"กระบองเพชรกระถางใหญ่"},
-"cafe-set": {"file":"pack_furniture.glb","node":"cafe-set","size":[2,2,2.11],"kind":"decor","parts":[],"tris":1480,"cat":"furniture","th":"โต๊ะร่มริมทาง"},
-"cake-party": {"file":"pack_festive.glb","node":"cake-party","size":[1,1,0.56],"kind":"decor","parts":[],"tris":1479,"cat":"festive","th":"เค้กฉลองปลายปี"},
-"cake-strawberry": {"file":"pack_food.glb","node":"cake-strawberry","size":[1,1,0.4],"kind":"decor","parts":[],"tris":1480,"cat":"food","th":"เค้กสตรอว์เบอร์รี"},
-"candy-cane": {"file":"pack_festive.glb","node":"candy-cane","size":[1,1,1.3],"kind":"decor","parts":[],"tris":816,"cat":"festive","th":"ไม้เท้าลูกกวาด"},
-"chili-1": {"file":"crops_a.glb","node":"chili-1","size":[1,1,0.19],"kind":"crop","parts":[],"tris":98},
-"chili-2": {"file":"crops_a.glb","node":"chili-2","size":[1,1,0.37],"kind":"crop","parts":[],"tris":164},
-"chili-3": {"file":"crops_a.glb","node":"chili-3","size":[1,1,0.56],"kind":"crop","parts":[],"tris":506},
-"chili-4": {"file":"crops_a.glb","node":"chili-4","size":[1,1,0.66],"kind":"crop","parts":[],"tris":643},
-"cooler": {"file":"pack_furniture.glb","node":"cooler","size":[1,1,0.43],"kind":"decor","parts":[],"tris":1132,"cat":"furniture","th":"กล่องเย็นปิกนิก"},
-"counter-prep": {"file":"pack_kitchen.glb","node":"counter-prep","size":[1,1,0.85],"kind":"decor","parts":[],"tris":1466,"cat":"kitchen","th":"เคาน์เตอร์เตรียมผัก"},
-"counter-sink": {"file":"pack_kitchen.glb","node":"counter-sink","size":[1,1,0.86],"kind":"decor","parts":[],"tris":1428,"cat":"kitchen","th":"เคาน์เตอร์อ่างล้าง"},
-"cow": {"file":"cow.glb","node":"cow","size":[1,2,1.42],"kind":"animal","parts":["cow_head","cow_legFL","cow_legFR","cow_legBL","cow_legBR","cow_tail"],"tris":2839},
-"crate-cabbage": {"file":"pack_kitchen.glb","node":"crate-cabbage","size":[1,1,0.43],"kind":"decor","parts":[],"tris":1450,"cat":"kitchen","th":"ลังผักกาด"},
-"crate-carrot": {"file":"pack_kitchen.glb","node":"crate-carrot","size":[1,1,0.41],"kind":"decor","parts":[],"tris":1450,"cat":"kitchen","th":"ลังแคร์รอต"},
-"crate-onion": {"file":"pack_kitchen.glb","node":"crate-onion","size":[1,1,0.4],"kind":"decor","parts":[],"tris":1450,"cat":"kitchen","th":"ลังหอมใหญ่"},
-"crate-potato": {"file":"pack_kitchen.glb","node":"crate-potato","size":[1,1,0.42],"kind":"decor","parts":[],"tris":1354,"cat":"kitchen","th":"ลังมันฝรั่ง"},
-"crate-tomato": {"file":"pack_kitchen.glb","node":"crate-tomato","size":[1,1,0.4],"kind":"decor","parts":[],"tris":1450,"cat":"kitchen","th":"ลังมะเขือเทศ"},
-"croissant": {"file":"pack_food.glb","node":"croissant","size":[1,1,0.29],"kind":"decor","parts":[],"tris":404,"cat":"food","th":"ครัวซองต์"},
-"cupcake": {"file":"pack_food.glb","node":"cupcake","size":[1,1,0.66],"kind":"decor","parts":[],"tris":778,"cat":"food","th":"คัปเค้ก"},
-"daisy-patch": {"file":"pack_nature.glb","node":"daisy-patch","size":[1,1,0.55],"kind":"decor","parts":[],"tris":1024,"cat":"nature","th":"กอเดซี่ขาว"},
-"deck-wood": {"file":"pack_path.glb","node":"deck-wood","size":[2,2,0.18],"kind":"decor","parts":[],"tris":630,"cat":"path","th":"พื้นไม้ระเบียง"},
-"delivery-scooter": {"file":"pack_kitchen.glb","node":"delivery-scooter","size":[2,1,1.08],"kind":"decor","parts":[],"tris":1287,"cat":"kitchen","th":"สกู๊ตเตอร์ส่งอาหาร"},
-"donut-pink": {"file":"pack_food.glb","node":"donut-pink","size":[1,1,0.32],"kind":"decor","parts":[],"tris":948,"cat":"food","th":"โดนัทชมพู"},
-"doormat": {"file":"pack_path.glb","node":"doormat","size":[1,1,0.07],"kind":"decor","parts":[],"tris":276,"cat":"path","th":"พรมหน้าร้าน"},
-"duck-boat": {"file":"pack_dock.glb","node":"duck-boat","size":[2,2,1.57],"kind":"boat","parts":[],"tris":1182,"cat":"dock","th":"เรือเป็ดแม่น้ำฮัน"},
-"duck-carousel": {"file":"pack_toy.glb","node":"duck-carousel","size":[3,3,2.56],"kind":"building","parts":["duck-carousel_ride~spinY"],"tris":2796,"cat":"toy","th":"ม้าหมุนเป็ดยาง"},
-"fish-crate": {"file":"pack_dock.glb","node":"fish-crate","size":[1,1,0.61],"kind":"decor","parts":[],"tris":1425,"cat":"dock","th":"ลังปลาสด"},
-"fishing-spot": {"file":"pack_dock.glb","node":"fishing-spot","size":[1,1,1.87],"kind":"decor","parts":[],"tris":1159,"cat":"dock","th":"มุมตกปลา"},
-"flower-cart": {"file":"pack_garden.glb","node":"flower-cart","size":[1,2,0.88],"kind":"decor","parts":[],"tris":1498,"cat":"garden","th":"รถเข็นดอกไม้"},
-"flower-fence": {"file":"pack_fence.glb","node":"flower-fence","size":[2,1,1.02],"kind":"decor","parts":[],"tris":1498,"cat":"fence","th":"รั้วกุหลาบเลื้อย"},
-"foliage": {"file":"pack_nature.glb","node":"foliage","size":[1,1,0.52],"kind":"decor","parts":[],"tris":650,"cat":"nature","th":"กอใบอวบ"},
-"food-truck": {"file":"pack_building.glb","node":"food-truck","size":[3,2,2.22],"kind":"building","parts":[],"tris":3999,"cat":"building","th":"รถขายรามยอน"},
-"fountain": {"file":"pack_garden.glb","node":"fountain","size":[3,3,1.12],"kind":"decor","parts":[],"tris":2254,"cat":"garden","th":"น้ำพุกลีบดอกไม้"},
-"fridge-retro": {"file":"pack_kitchen.glb","node":"fridge-retro","size":[1,1,1.7],"kind":"decor","parts":[],"tris":1356,"cat":"kitchen","th":"ตู้เย็นย้อนยุค"},
-"gift-mint": {"file":"pack_festive.glb","node":"gift-mint","size":[1,1,0.71],"kind":"decor","parts":[],"tris":832,"cat":"festive","th":"กล่องของขวัญมินต์"},
-"gift-pile": {"file":"pack_festive.glb","node":"gift-pile","size":[2,1,0.71],"kind":"decor","parts":[],"tris":1500,"cat":"festive","th":"กองของขวัญ"},
-"gift-red": {"file":"pack_festive.glb","node":"gift-red","size":[1,1,0.8],"kind":"decor","parts":[],"tris":864,"cat":"festive","th":"กล่องของขวัญแดง"},
-"ginger-house": {"file":"pack_festive.glb","node":"ginger-house","size":[3,3,2.97],"kind":"building","parts":[],"tris":3988,"cat":"festive","th":"บ้านขนมปังขิง"},
-"grapes": {"file":"pack_food.glb","node":"grapes","size":[1,1,0.45],"kind":"decor","parts":[],"tris":742,"cat":"food","th":"องุ่นเขียวมัสคัต"},
-"grass-tuft": {"file":"pack_nature.glb","node":"grass-tuft","size":[1,1,0.5],"kind":"decor","parts":[],"tris":520,"cat":"nature","th":"กอหญ้าใบหนา"},
-"hanok-house": {"file":"pack_building.glb","node":"hanok-house","size":[4,3,2.71],"kind":"building","parts":[],"tris":3896,"cat":"building","th":"บ้านฮันอก"},
-"hedge": {"file":"pack_fence.glb","node":"hedge","size":[1,1,0.77],"kind":"decor","parts":[],"tris":350,"cat":"fence","th":"รั้วพุ่มไม้"},
-"hedge-corner": {"file":"pack_fence.glb","node":"hedge-corner","size":[2,2,1.09],"kind":"decor","parts":[],"tris":788,"cat":"fence","th":"รั้วพุ่มไม้มุม"},
-"hedge-long": {"file":"pack_fence.glb","node":"hedge-long","size":[2,1,0.76],"kind":"decor","parts":[],"tris":550,"cat":"fence","th":"รั้วพุ่มไม้ยาว"},
-"home-cottage": {"file":"pack_building.glb","node":"home-cottage","size":[3,3,3.23],"kind":"building","parts":[],"tris":1841,"cat":"building","th":"กระท่อมหลังคาส้มพลับ"},
-"home-timber": {"file":"pack_building.glb","node":"home-timber","size":[3,3,3.44],"kind":"building","parts":[],"tris":2448,"cat":"building","th":"บ้านไม้สองชั้น"},
-"house-pink": {"file":"pack_building.glb","node":"house-pink","size":[3,3,3.03],"kind":"building","parts":[],"tris":3759,"cat":"building","th":"บ้านหลังคาซากุระ"},
-"house-tile": {"file":"pack_building.glb","node":"house-tile","size":[3,3,3.03],"kind":"building","parts":[],"tris":3759,"cat":"building","th":"บ้านหลังคากระเบื้องคราม"},
-"hydrangea": {"file":"pack_nature.glb","node":"hydrangea","size":[1,1,0.5],"kind":"decor","parts":[],"tris":1252,"cat":"nature","th":"พุ่มไฮเดรนเยีย"},
-"jar-shelf": {"file":"pack_kitchen.glb","node":"jar-shelf","size":[2,1,1.11],"kind":"decor","parts":[],"tris":1384,"cat":"kitchen","th":"ชั้นโหลเครื่องปรุง"},
-"jjigae": {"file":"pack_food.glb","node":"jjigae","size":[1,1,0.27],"kind":"decor","parts":[],"tris":612,"cat":"food","th":"จิเกหม้อร้อน"},
-"kalguksu": {"file":"pack_food.glb","node":"kalguksu","size":[1,1,0.5],"kind":"decor","parts":[],"tris":1458,"cat":"food","th":"คัลกุกซูชามแดง"},
-"kimbap-plate": {"file":"pack_food.glb","node":"kimbap-plate","size":[1,1,0.24],"kind":"decor","parts":[],"tris":1416,"cat":"food","th":"คิมบับเรียงจาน"},
-"kimchi-yard": {"file":"yard.glb","node":"kimchi-yard","size":[3,3,1.78],"kind":"building","parts":[],"tris":6779},
-"kitchen": {"file":"kitchen.glb","node":"kitchen","size":[4,4,4.22],"kind":"building","parts":["kitchen_curtain~swing","kitchen_chimney~smoke","kitchen_lanternL~swing","kitchen_lanternR~swing"],"tris":11683},
-"kite": {"file":"pack_toy.glb","node":"kite","size":[1,1,2.82],"kind":"decor","parts":["kite_kite~bob"],"tris":813,"cat":"toy","th":"ว่าวโล่เกาหลี"},
-"lantern-stone": {"file":"decor_a.glb","node":"lantern-stone","size":[1,1,1.43],"kind":"decor","parts":[],"tris":862},
-"lavender-bed": {"file":"pack_nature.glb","node":"lavender-bed","size":[2,1,0.66],"kind":"decor","parts":[],"tris":1500,"cat":"nature","th":"แปลงลาเวนเดอร์"},
-"lifebuoy-stand": {"file":"pack_dock.glb","node":"lifebuoy-stand","size":[1,1,1.34],"kind":"decor","parts":[],"tris":736,"cat":"dock","th":"เสาห่วงชูชีพ"},
-"lighthouse": {"file":"pack_building.glb","node":"lighthouse","size":[2,2,3.97],"kind":"building","parts":[],"tris":2706,"cat":"building","th":"ประภาคารแดงขาว"},
-"lily-pads": {"file":"pack_garden.glb","node":"lily-pads","size":[1,1,0.13],"kind":"decor","parts":[],"tris":1324,"cat":"garden","th":"ใบบัวกับดอกบัว"},
-"log-fence": {"file":"pack_fence.glb","node":"log-fence","size":[2,1,0.94],"kind":"decor","parts":[],"tris":596,"cat":"fence","th":"รั้วท่อนซุง"},
-"log-steps": {"file":"pack_path.glb","node":"log-steps","size":[1,1,0.11],"kind":"decor","parts":[],"tris":864,"cat":"path","th":"แผ่นไม้ซุงเหยียบ"},
-"long-table": {"file":"pack_furniture.glb","node":"long-table","size":[3,2,0.81],"kind":"decor","parts":[],"tris":1500,"cat":"furniture","th":"โต๊ะยาวตลาดนัด"},
-"low-table": {"file":"pack_furniture.glb","node":"low-table","size":[2,2,0.49],"kind":"decor","parts":[],"tris":1470,"cat":"furniture","th":"โต๊ะเตี้ยกับจิเก"},
-"mandu-plate": {"file":"pack_food.glb","node":"mandu-plate","size":[1,1,0.31],"kind":"decor","parts":[],"tris":1500,"cat":"food","th":"มันดูนึ่ง"},
-"market-hall": {"file":"pack_building.glb","node":"market-hall","size":[4,4,2.13],"kind":"building","parts":[],"tris":3655,"cat":"building","th":"ตลาดผักริมทาง"},
-"menu-board": {"file":"pack_kitchen.glb","node":"menu-board","size":[1,1,0.93],"kind":"decor","parts":[],"tris":1324,"cat":"kitchen","th":"ป้ายเมนูหน้าร้าน"},
-"mill-wood": {"file":"pack_building.glb","node":"mill-wood","size":[3,3,4],"kind":"building","parts":["mill-wood_fan~spinZ"],"tris":3427,"cat":"building","th":"กังหันลมไม้"},
-"mushroom-ring": {"file":"pack_nature.glb","node":"mushroom-ring","size":[1,1,0.45],"kind":"decor","parts":[],"tris":1499,"cat":"nature","th":"วงเห็ดแดง"},
-"oven-red": {"file":"pack_kitchen.glb","node":"oven-red","size":[1,1,0.91],"kind":"decor","parts":[],"tris":891,"cat":"kitchen","th":"เตาอบแดง"},
-"palace-gate": {"file":"pack_building.glb","node":"palace-gate","size":[6,4,4],"kind":"building","parts":[],"tris":3896,"cat":"building","th":"ประตูวังเกาหลี"},
-"parcel-stack": {"file":"pack_garden.glb","node":"parcel-stack","size":[1,1,0.62],"kind":"decor","parts":[],"tris":464,"cat":"garden","th":"กองพัสดุรอส่ง"},
-"pavilion": {"file":"pack_building.glb","node":"pavilion","size":[3,3,3.04],"kind":"building","parts":[],"tris":3495,"cat":"building","th":"ศาลาเก๋งเกาหลี"},
-"picket": {"file":"pack_fence.glb","node":"picket","size":[2,1,1.02],"kind":"decor","parts":[],"tris":556,"cat":"fence","th":"รั้วไม้ปลายแหลม"},
-"picket-corner": {"file":"pack_fence.glb","node":"picket-corner","size":[2,2,1.04],"kind":"decor","parts":[],"tris":528,"cat":"fence","th":"รั้วไม้มุมฉาก"},
-"picket-gate": {"file":"pack_fence.glb","node":"picket-gate","size":[2,1,0.95],"kind":"decor","parts":[],"tris":1306,"cat":"fence","th":"ประตูรั้วไม้"},
-"picnic-blue": {"file":"pack_furniture.glb","node":"picnic-blue","size":[2,2,0.62],"kind":"decor","parts":[],"tris":1500,"cat":"furniture","th":"ปิกนิกผ้าฟ้า"},
-"picnic-red": {"file":"pack_furniture.glb","node":"picnic-red","size":[2,2,0.39],"kind":"decor","parts":[],"tris":1499,"cat":"furniture","th":"ปิกนิกผ้าแดง"},
-"pie-cherry": {"file":"pack_food.glb","node":"pie-cherry","size":[1,1,0.21],"kind":"decor","parts":[],"tris":769,"cat":"food","th":"พายเชอร์รี"},
-"pier-long": {"file":"pack_dock.glb","node":"pier-long","size":[2,4,0.73],"kind":"decor","parts":[],"tris":1450,"cat":"dock","th":"ท่าไม้ยาว"},
-"pier-stairs": {"file":"pack_dock.glb","node":"pier-stairs","size":[2,2,0.83],"kind":"decor","parts":[],"tris":994,"cat":"dock","th":"บันไดลงท่า"},
-"pier-wide": {"file":"pack_dock.glb","node":"pier-wide","size":[3,4,0.72],"kind":"decor","parts":[],"tris":1450,"cat":"dock","th":"ลานท่าไม้กว้าง"},
-"pine-small": {"file":"pack_nature.glb","node":"pine-small","size":[1,1,1.75],"kind":"tree","parts":[],"tris":712,"cat":"nature","th":"สนต้นเล็ก"},
-"pine-tall": {"file":"pack_nature.glb","node":"pine-tall","size":[2,2,3.2],"kind":"tree","parts":[],"tris":652,"cat":"nature","th":"สนสามชั้น"},
-"pinwheel": {"file":"pack_toy.glb","node":"pinwheel","size":[1,1,1.87],"kind":"decor","parts":["pinwheel_wheel~spinZ"],"tris":1497,"cat":"toy","th":"กังหันลมของเล่น"},
-"plant-pot": {"file":"pack_garden.glb","node":"plant-pot","size":[1,1,0.76],"kind":"decor","parts":[],"tris":624,"cat":"garden","th":"ต้นไม้ใบในกระถาง"},
-"planter-box": {"file":"pack_garden.glb","node":"planter-box","size":[2,1,0.85],"kind":"decor","parts":[],"tris":1508,"cat":"garden","th":"กระบะดอกไม้ยาว"},
-"plot": {"file":"plots.glb","node":"plot","size":[1,1,0.2],"kind":"building","parts":["plot~slot1"],"tris":511},
-"plot-wet": {"file":"plots.glb","node":"plot-wet","size":[1,1,0.2],"kind":"building","parts":["plot-wet_plot~slot1"],"tris":510},
-"postbox": {"file":"pack_garden.glb","node":"postbox","size":[1,1,1.25],"kind":"decor","parts":[],"tris":746,"cat":"garden","th":"ตู้จดหมายเหลือง"},
-"prep-table": {"file":"pack_kitchen.glb","node":"prep-table","size":[2,1,0.96],"kind":"decor","parts":[],"tris":1480,"cat":"kitchen","th":"โต๊ะเตรียมอาหาร"},
-"produce-stand": {"file":"pack_kitchen.glb","node":"produce-stand","size":[2,1,1.79],"kind":"decor","parts":[],"tris":1500,"cat":"kitchen","th":"แผงผักผลไม้"},
-"pyeongsang": {"file":"pack_furniture.glb","node":"pyeongsang","size":[2,2,0.83],"kind":"decor","parts":[],"tris":1500,"cat":"furniture","th":"แคร่ไม้กับแตงโม"},
-"radio": {"file":"pack_furniture.glb","node":"radio","size":[1,1,0.5],"kind":"decor","parts":[],"tris":972,"cat":"furniture","th":"วิทยุปิกนิก"},
-"ramyeon": {"file":"pack_food.glb","node":"ramyeon","size":[1,1,0.43],"kind":"decor","parts":[],"tris":1490,"cat":"food","th":"รามยอนชามดำ"},
-"reed-patch": {"file":"pack_garden.glb","node":"reed-patch","size":[1,1,0.95],"kind":"decor","parts":[],"tris":766,"cat":"garden","th":"กกริมน้ำ"},
-"rose-arch": {"file":"pack_fence.glb","node":"rose-arch","size":[2,1,2.2],"kind":"decor","parts":[],"tris":1498,"cat":"fence","th":"ซุ้มกุหลาบ"},
-"rose-bush": {"file":"pack_nature.glb","node":"rose-bush","size":[1,1,0.52],"kind":"decor","parts":[],"tris":1498,"cat":"nature","th":"พุ่มกุหลาบแดง"},
-"rowboat": {"file":"pack_dock.glb","node":"rowboat","size":[3,2,0.39],"kind":"boat","parts":[],"tris":902,"cat":"dock","th":"เรือพาย"},
-"sailboat": {"file":"pack_dock.glb","node":"sailboat","size":[3,2,2.71],"kind":"boat","parts":[],"tris":1054,"cat":"dock","th":"เรือใบลายทาง"},
-"sakura": {"file":"trees.glb","node":"sakura","size":[2,2,2.41],"kind":"tree","parts":[],"tris":2069},
-"sakura-big": {"file":"trees.glb","node":"sakura-big","size":[4,4,4.05],"kind":"tree","parts":[],"tris":2994},
-"sandwich": {"file":"pack_food.glb","node":"sandwich","size":[1,1,0.46],"kind":"decor","parts":[],"tris":690,"cat":"food","th":"แซนด์วิช"},
-"seesaw": {"file":"pack_toy.glb","node":"seesaw","size":[3,1,0.98],"kind":"decor","parts":["seesaw_plank~swing"],"tris":1025,"cat":"toy","th":"ไม้กระดก"},
-"sleigh": {"file":"pack_festive.glb","node":"sleigh","size":[2,1,0.9],"kind":"decor","parts":[],"tris":1396,"cat":"festive","th":"เลื่อนหิมะ"},
-"snowman": {"file":"pack_festive.glb","node":"snowman","size":[1,1,1.26],"kind":"decor","parts":[],"tris":1467,"cat":"festive","th":"มนุษย์หิมะ"},
-"sofa-garden": {"file":"pack_furniture.glb","node":"sofa-garden","size":[2,1,0.73],"kind":"decor","parts":[],"tris":1138,"cat":"furniture","th":"โซฟานั่งเล่น"},
-"spring-duck": {"file":"pack_toy.glb","node":"spring-duck","size":[1,1,1.06],"kind":"decor","parts":["spring-duck_duck~swing"],"tris":1095,"cat":"toy","th":"เป็ดสปริงโยก"},
-"stall": {"file":"stall.glb","node":"stall","size":[2,2,1.88],"kind":"building","parts":["stall_lanternL~swing","stall_lanternR~swing"],"tris":5821},
-"steamer": {"file":"pack_kitchen.glb","node":"steamer","size":[1,1,0.66],"kind":"decor","parts":[],"tris":1222,"cat":"kitchen","th":"ซึ้งนึ่งมันดู"},
-"steps-garden": {"file":"pack_path.glb","node":"steps-garden","size":[2,2,0.07],"kind":"decor","parts":[],"tris":1312,"cat":"path","th":"ลานกรวดก้อนมน"},
-"steps-round": {"file":"pack_path.glb","node":"steps-round","size":[1,1,0.07],"kind":"decor","parts":[],"tris":448,"cat":"path","th":"แผ่นหินกลมเหยียบ"},
-"steps-slab": {"file":"pack_path.glb","node":"steps-slab","size":[1,1,0.05],"kind":"decor","parts":[],"tris":484,"cat":"path","th":"หินแผ่นวางสลับ"},
-"stone-wall": {"file":"pack_fence.glb","node":"stone-wall","size":[2,1,0.69],"kind":"decor","parts":[],"tris":344,"cat":"fence","th":"กำแพงหินเตี้ย"},
-"stool-wood": {"file":"pack_furniture.glb","node":"stool-wood","size":[1,1,0.39],"kind":"decor","parts":[],"tris":324,"cat":"furniture","th":"เก้าอี้เตี้ย"},
-"stove-mint": {"file":"pack_kitchen.glb","node":"stove-mint","size":[1,1,0.61],"kind":"decor","parts":[],"tris":1356,"cat":"kitchen","th":"เตาแก๊สสี่หัว"},
-"stove-soup": {"file":"pack_kitchen.glb","node":"stove-soup","size":[1,1,0.91],"kind":"decor","parts":[],"tris":1479,"cat":"kitchen","th":"เตาต้มซุปเดือด"},
-"street-lamp": {"file":"pack_garden.glb","node":"street-lamp","size":[1,1,2.25],"kind":"decor","parts":[],"tris":520,"cat":"garden","th":"โคมไฟถนน"},
-"string-lights": {"file":"pack_festive.glb","node":"string-lights","size":[3,1,2.2],"kind":"decor","parts":[],"tris":1498,"cat":"festive","th":"เสาไฟราว"},
-"swing-set": {"file":"pack_toy.glb","node":"swing-set","size":[2,2,1.93],"kind":"decor","parts":["swing-set_seat~swing"],"tris":1418,"cat":"toy","th":"ชิงช้าไม้"},
-"tea-set": {"file":"pack_food.glb","node":"tea-set","size":[1,1,0.52],"kind":"decor","parts":[],"tris":1336,"cat":"food","th":"ชุดน้ำชา"},
-"teacup-ride": {"file":"pack_toy.glb","node":"teacup-ride","size":[3,3,1.2],"kind":"building","parts":["teacup-ride_ride~spinY"],"tris":2414,"cat":"toy","th":"ถ้วยชาหมุน"},
-"topiary": {"file":"pack_garden.glb","node":"topiary","size":[1,1,1.45],"kind":"decor","parts":[],"tris":1074,"cat":"garden","th":"ต้นไม้ตัดแต่งในกระถาง"},
-"trash-bin": {"file":"pack_garden.glb","node":"trash-bin","size":[1,1,0.78],"kind":"decor","parts":[],"tris":696,"cat":"garden","th":"ถังขยะสวน"},
-"tree-ginkgo": {"file":"pack_nature.glb","node":"tree-ginkgo","size":[2,2,3.2],"kind":"tree","parts":[],"tris":880,"cat":"nature","th":"ต้นแปะก๊วยเหลือง"},
-"tree-orange": {"file":"pack_nature.glb","node":"tree-orange","size":[2,2,2.5],"kind":"tree","parts":[],"tris":1360,"cat":"nature","th":"ต้นส้มเชจู"},
-"tree-peach": {"file":"pack_nature.glb","node":"tree-peach","size":[2,2,2.5],"kind":"tree","parts":[],"tris":560,"cat":"nature","th":"ต้นท้อบาน"},
-"tree-round": {"file":"pack_nature.glb","node":"tree-round","size":[2,2,2.7],"kind":"tree","parts":[],"tris":660,"cat":"nature","th":"ต้นไม้พุ่มกลม"},
-"tree-tall": {"file":"pack_nature.glb","node":"tree-tall","size":[2,2,3.3],"kind":"tree","parts":[],"tris":892,"cat":"nature","th":"ต้นไม้สองชั้น"},
-"tulip-bed": {"file":"pack_nature.glb","node":"tulip-bed","size":[2,1,0.66],"kind":"decor","parts":[],"tris":1392,"cat":"nature","th":"แถวทิวลิป"},
-"waffle": {"file":"pack_food.glb","node":"waffle","size":[1,1,0.48],"kind":"decor","parts":[],"tris":1144,"cat":"food","th":"วาฟเฟิลครีม"},
-"watermelon": {"file":"pack_food.glb","node":"watermelon","size":[1,1,0.47],"kind":"decor","parts":[],"tris":880,"cat":"food","th":"แตงโมผ่าซีก"},
-"watermill": {"file":"pack_building.glb","node":"watermill","size":[3,3,3.74],"kind":"building","parts":["watermill_wheel~spinZ"],"tris":3057,"cat":"building","th":"โรงสีกังหันน้ำ"},
-"well-roof": {"file":"pack_building.glb","node":"well-roof","size":[2,2,2.22],"kind":"building","parts":[],"tris":1284,"cat":"building","th":"บ่อน้ำมีหลังคา"},
-"wreath-arch": {"file":"pack_festive.glb","node":"wreath-arch","size":[2,1,2.06],"kind":"decor","parts":[],"tris":1496,"cat":"festive","th":"ซุ้มพวงมาลัยปลายปี"},
-"xmas-tree": {"file":"pack_festive.glb","node":"xmas-tree","size":[2,2,3.1],"kind":"tree","parts":[],"tris":1498,"cat":"festive","th":"ต้นคริสต์มาส"}
+ "arch": {
+  "file": "decor_c.glb",
+  "node": "arch",
+  "size": [
+   2,
+   1,
+   1.95
+  ],
+  "kind": "decor",
+  "parts": [
+   "arch_lantern~swing"
+  ],
+  "tris": 1549,
+  "calls": 3,
+  "budget": 1600,
+  "over": false,
+  "kb": 24.2
+ },
+ "armchair": {
+  "file": "pack_furniture.glb",
+  "node": "armchair",
+  "size": [
+   1,
+   1,
+   0.65
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1140,
+  "cat": "furniture",
+  "th": "อาร์มแชร์กลางสวน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.4
+ },
+ "balloon": {
+  "file": "pack_toy.glb",
+  "node": "balloon",
+  "size": [
+   2,
+   2,
+   3.57
+  ],
+  "kind": "decor",
+  "parts": [
+   "balloon_air~bob"
+  ],
+  "tris": 1128,
+  "cat": "toy",
+  "th": "บอลลูนลมร้อน",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.9
+ },
+ "bamboo-pot": {
+  "file": "pack_garden.glb",
+  "node": "bamboo-pot",
+  "size": [
+   1,
+   1,
+   1.25
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 946,
+  "cat": "garden",
+  "th": "ไผ่ในกระถาง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 10.1
+ },
+ "bar-counter": {
+  "file": "pack_kitchen.glb",
+  "node": "bar-counter",
+  "size": [
+   2,
+   1,
+   0.96
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 968,
+  "cat": "kitchen",
+  "th": "เคาน์เตอร์ไม้หน้าร้าน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.9
+ },
+ "beach-set": {
+  "file": "pack_furniture.glb",
+  "node": "beach-set",
+  "size": [
+   2,
+   2,
+   2.03
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1410,
+  "cat": "furniture",
+  "th": "ร่มชายหาด",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 15.4
+ },
+ "bench": {
+  "file": "decor_a.glb",
+  "node": "bench",
+  "size": [
+   2,
+   1,
+   1
+  ],
+  "kind": "decor",
+  "parts": [
+   "bench_a~seat",
+   "bench_b~seat"
+  ],
+  "tris": 892,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.9
+ },
+ "bench-park": {
+  "file": "pack_furniture.glb",
+  "node": "bench-park",
+  "size": [
+   2,
+   1,
+   1.27
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 700,
+  "cat": "furniture",
+  "th": "ม้านั่งสวน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.6
+ },
+ "bench-sky": {
+  "file": "pack_furniture.glb",
+  "node": "bench-sky",
+  "size": [
+   2,
+   1,
+   1.2
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1130,
+  "cat": "furniture",
+  "th": "ม้านั่งพนักโค้ง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.3
+ },
+ "bingsu": {
+  "file": "pack_food.glb",
+  "node": "bingsu",
+  "size": [
+   1,
+   1,
+   0.7
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1211,
+  "cat": "food",
+  "th": "บิงซูสตรอว์เบอร์รี",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.8
+ },
+ "bluebell-patch": {
+  "file": "pack_nature.glb",
+  "node": "bluebell-patch",
+  "size": [
+   1,
+   1,
+   0.54
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 920,
+  "cat": "nature",
+  "th": "กอดอกไม้ฟ้า",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.1
+ },
+ "boots-planter": {
+  "file": "pack_garden.glb",
+  "node": "boots-planter",
+  "size": [
+   1,
+   1,
+   0.91
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "garden",
+  "th": "รองเท้าบูตปลูกดอกไม้",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.1
+ },
+ "bread-basket": {
+  "file": "pack_food.glb",
+  "node": "bread-basket",
+  "size": [
+   1,
+   1,
+   1.18
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1252,
+  "cat": "food",
+  "th": "ตะกร้าขนมปัง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.2
+ },
+ "buoy": {
+  "file": "pack_dock.glb",
+  "node": "buoy",
+  "size": [
+   1,
+   1,
+   0.64
+  ],
+  "kind": "boat",
+  "parts": [],
+  "tris": 352,
+  "cat": "dock",
+  "th": "ทุ่นลอยน้ำ",
+  "calls": 2,
+  "budget": 2500,
+  "over": false,
+  "kb": 4.3
+ },
+ "bush-round": {
+  "file": "pack_nature.glb",
+  "node": "bush-round",
+  "size": [
+   1,
+   1,
+   0.54
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 212,
+  "cat": "nature",
+  "th": "พุ่มไม้กลม",
+  "calls": 1,
+  "budget": 3000,
+  "over": false,
+  "kb": 2.1
+ },
+ "bush-wide": {
+  "file": "pack_nature.glb",
+  "node": "bush-wide",
+  "size": [
+   2,
+   1,
+   0.81
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 348,
+  "cat": "nature",
+  "th": "พุ่มไม้กว้าง",
+  "calls": 1,
+  "budget": 3000,
+  "over": false,
+  "kb": 3.5
+ },
+ "cabbage-1": {
+  "file": "crops_a.glb",
+  "node": "cabbage-1",
+  "size": [
+   1,
+   1,
+   0.17
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 239,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.2
+ },
+ "cabbage-2": {
+  "file": "crops_a.glb",
+  "node": "cabbage-2",
+  "size": [
+   1,
+   1,
+   0.26
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 469,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 8.2
+ },
+ "cabbage-3": {
+  "file": "crops_a.glb",
+  "node": "cabbage-3",
+  "size": [
+   1,
+   1,
+   0.32
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 597,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.4
+ },
+ "cabbage-4": {
+  "file": "crops_a.glb",
+  "node": "cabbage-4",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 581,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.1
+ },
+ "cactus-mini": {
+  "file": "pack_garden.glb",
+  "node": "cactus-mini",
+  "size": [
+   1,
+   1,
+   0.72
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 252,
+  "cat": "garden",
+  "th": "กระบองเพชรกระถางเล็ก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 2.7
+ },
+ "cactus-pot": {
+  "file": "pack_garden.glb",
+  "node": "cactus-pot",
+  "size": [
+   1,
+   1,
+   0.9
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 478,
+  "cat": "garden",
+  "th": "กระบองเพชรกระถางใหญ่",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.1
+ },
+ "cafe-set": {
+  "file": "pack_furniture.glb",
+  "node": "cafe-set",
+  "size": [
+   2,
+   2,
+   2.11
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1480,
+  "cat": "furniture",
+  "th": "โต๊ะร่มริมทาง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.1
+ },
+ "cake-party": {
+  "file": "pack_festive.glb",
+  "node": "cake-party",
+  "size": [
+   1,
+   1,
+   0.56
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1479,
+  "cat": "festive",
+  "th": "เค้กฉลองปลายปี",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.3
+ },
+ "cake-strawberry": {
+  "file": "pack_food.glb",
+  "node": "cake-strawberry",
+  "size": [
+   1,
+   1,
+   0.4
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1480,
+  "cat": "food",
+  "th": "เค้กสตรอว์เบอร์รี",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.8
+ },
+ "candy-cane": {
+  "file": "pack_festive.glb",
+  "node": "candy-cane",
+  "size": [
+   1,
+   1,
+   1.3
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 816,
+  "cat": "festive",
+  "th": "ไม้เท้าลูกกวาด",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.3
+ },
+ "carrot-1": {
+  "file": "crops_b.glb",
+  "node": "carrot-1",
+  "size": [
+   1,
+   1,
+   0.1
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 216,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.5
+ },
+ "carrot-2": {
+  "file": "crops_b.glb",
+  "node": "carrot-2",
+  "size": [
+   1,
+   1,
+   0.19
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 480,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.1
+ },
+ "carrot-3": {
+  "file": "crops_b.glb",
+  "node": "carrot-3",
+  "size": [
+   1,
+   1,
+   0.3
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 582,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 12.2
+ },
+ "carrot-4": {
+  "file": "crops_b.glb",
+  "node": "carrot-4",
+  "size": [
+   1,
+   1,
+   0.39
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 582,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 12.2
+ },
+ "cat": {
+  "file": "beasts.glb",
+  "node": "cat",
+  "size": [
+   1,
+   1,
+   0.82
+  ],
+  "kind": "animal",
+  "parts": [
+   "cat_head~head",
+   "cat_legFL~legA",
+   "cat_legFR~legB",
+   "cat_legBL~legC",
+   "cat_legBR~legD",
+   "cat_tail~tail"
+  ],
+  "tris": 1987,
+  "calls": 7,
+  "budget": 3500,
+  "over": false,
+  "kb": 23.7
+ },
+ "chick": {
+  "file": "beasts.glb",
+  "node": "chick",
+  "size": [
+   1,
+   1,
+   0.47
+  ],
+  "kind": "animal",
+  "parts": [
+   "chick_head~head",
+   "chick_wingL~wingA",
+   "chick_wingR~wingB",
+   "chick_tail~tail",
+   "chick_legL~legA",
+   "chick_legR~legB"
+  ],
+  "tris": 1181,
+  "calls": 7,
+  "budget": 3500,
+  "over": false,
+  "kb": 14.1
+ },
+ "chicken": {
+  "file": "beasts.glb",
+  "node": "chicken",
+  "size": [
+   1,
+   1,
+   0.94
+  ],
+  "kind": "animal",
+  "parts": [
+   "chicken_head~head",
+   "chicken_wingL~wingA",
+   "chicken_wingR~wingB",
+   "chicken_tail~tail",
+   "chicken_legL~legA",
+   "chicken_legR~legB"
+  ],
+  "tris": 1631,
+  "calls": 7,
+  "budget": 3500,
+  "over": false,
+  "kb": 19.5
+ },
+ "chili-1": {
+  "file": "crops_a.glb",
+  "node": "chili-1",
+  "size": [
+   1,
+   1,
+   0.19
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 98,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 1.7
+ },
+ "chili-2": {
+  "file": "crops_a.glb",
+  "node": "chili-2",
+  "size": [
+   1,
+   1,
+   0.37
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 164,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.9
+ },
+ "chili-3": {
+  "file": "crops_a.glb",
+  "node": "chili-3",
+  "size": [
+   1,
+   1,
+   0.56
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 506,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 8.8
+ },
+ "chili-4": {
+  "file": "crops_a.glb",
+  "node": "chili-4",
+  "size": [
+   1,
+   1,
+   0.66
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 598,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.4
+ },
+ "cooler": {
+  "file": "pack_furniture.glb",
+  "node": "cooler",
+  "size": [
+   1,
+   1,
+   0.43
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1132,
+  "cat": "furniture",
+  "th": "กล่องเย็นปิกนิก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.3
+ },
+ "corn-1": {
+  "file": "crops_d.glb",
+  "node": "corn-1",
+  "size": [
+   1,
+   1,
+   0.12
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 180,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.7
+ },
+ "corn-2": {
+  "file": "crops_d.glb",
+  "node": "corn-2",
+  "size": [
+   1,
+   1,
+   0.48
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 360,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 7.4
+ },
+ "corn-3": {
+  "file": "crops_d.glb",
+  "node": "corn-3",
+  "size": [
+   1,
+   1,
+   0.96
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 597,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 12.3
+ },
+ "corn-4": {
+  "file": "crops_d.glb",
+  "node": "corn-4",
+  "size": [
+   1,
+   1,
+   1.21
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 582,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 11.9
+ },
+ "counter-prep": {
+  "file": "pack_kitchen.glb",
+  "node": "counter-prep",
+  "size": [
+   1,
+   1,
+   0.85
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1466,
+  "cat": "kitchen",
+  "th": "เคาน์เตอร์เตรียมผัก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 18.0
+ },
+ "counter-sink": {
+  "file": "pack_kitchen.glb",
+  "node": "counter-sink",
+  "size": [
+   1,
+   1,
+   0.86
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1428,
+  "cat": "kitchen",
+  "th": "เคาน์เตอร์อ่างล้าง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.6
+ },
+ "cow": {
+  "file": "cow.glb",
+  "node": "cow",
+  "size": [
+   1,
+   2,
+   1.42
+  ],
+  "kind": "animal",
+  "parts": [
+   "cow_head~head",
+   "cow_legFL~legA",
+   "cow_legFR~legB",
+   "cow_legBL~legC",
+   "cow_legBR~legD",
+   "cow_tail~tail"
+  ],
+  "tris": 2839,
+  "calls": 7,
+  "budget": 3500,
+  "over": false,
+  "kb": 33.4
+ },
+ "crate-cabbage": {
+  "file": "pack_kitchen.glb",
+  "node": "crate-cabbage",
+  "size": [
+   1,
+   1,
+   0.43
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1450,
+  "cat": "kitchen",
+  "th": "ลังผักกาด",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "crate-carrot": {
+  "file": "pack_kitchen.glb",
+  "node": "crate-carrot",
+  "size": [
+   1,
+   1,
+   0.41
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1450,
+  "cat": "kitchen",
+  "th": "ลังแคร์รอต",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "crate-onion": {
+  "file": "pack_kitchen.glb",
+  "node": "crate-onion",
+  "size": [
+   1,
+   1,
+   0.4
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1450,
+  "cat": "kitchen",
+  "th": "ลังหอมใหญ่",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "crate-potato": {
+  "file": "pack_kitchen.glb",
+  "node": "crate-potato",
+  "size": [
+   1,
+   1,
+   0.42
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1354,
+  "cat": "kitchen",
+  "th": "ลังมันฝรั่ง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.6
+ },
+ "crate-tomato": {
+  "file": "pack_kitchen.glb",
+  "node": "crate-tomato",
+  "size": [
+   1,
+   1,
+   0.4
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1450,
+  "cat": "kitchen",
+  "th": "ลังมะเขือเทศ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "croissant": {
+  "file": "pack_food.glb",
+  "node": "croissant",
+  "size": [
+   1,
+   1,
+   0.29
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 404,
+  "cat": "food",
+  "th": "ครัวซองต์",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 4.6
+ },
+ "cucumber-1": {
+  "file": "crops_d.glb",
+  "node": "cucumber-1",
+  "size": [
+   1,
+   1,
+   0.09
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 114,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.3
+ },
+ "cucumber-2": {
+  "file": "crops_d.glb",
+  "node": "cucumber-2",
+  "size": [
+   1,
+   1,
+   0.63
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 198,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 4.1
+ },
+ "cucumber-3": {
+  "file": "crops_d.glb",
+  "node": "cucumber-3",
+  "size": [
+   1,
+   1,
+   0.98
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 443,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 9.1
+ },
+ "cucumber-4": {
+  "file": "crops_d.glb",
+  "node": "cucumber-4",
+  "size": [
+   1,
+   1,
+   0.98
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 580,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 11.9
+ },
+ "cupcake": {
+  "file": "pack_food.glb",
+  "node": "cupcake",
+  "size": [
+   1,
+   1,
+   0.66
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 778,
+  "cat": "food",
+  "th": "คัปเค้ก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 8.8
+ },
+ "daisy-patch": {
+  "file": "pack_nature.glb",
+  "node": "daisy-patch",
+  "size": [
+   1,
+   1,
+   0.55
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1024,
+  "cat": "nature",
+  "th": "กอเดซี่ขาว",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 10.2
+ },
+ "deck-wood": {
+  "file": "pack_path.glb",
+  "node": "deck-wood",
+  "size": [
+   2,
+   2,
+   0.18
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 630,
+  "cat": "path",
+  "th": "พื้นไม้ระเบียง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 6.6
+ },
+ "delivery-scooter": {
+  "file": "pack_kitchen.glb",
+  "node": "delivery-scooter",
+  "size": [
+   2,
+   1,
+   1.08
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1279,
+  "cat": "kitchen",
+  "th": "สกู๊ตเตอร์ส่งอาหาร",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 15.7
+ },
+ "donut-pink": {
+  "file": "pack_food.glb",
+  "node": "donut-pink",
+  "size": [
+   1,
+   1,
+   0.32
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 948,
+  "cat": "food",
+  "th": "โดนัทชมพู",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 10.8
+ },
+ "doormat": {
+  "file": "pack_path.glb",
+  "node": "doormat",
+  "size": [
+   1,
+   1,
+   0.07
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 276,
+  "cat": "path",
+  "th": "พรมหน้าร้าน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 2.9
+ },
+ "duck-boat": {
+  "file": "pack_dock.glb",
+  "node": "duck-boat",
+  "size": [
+   2,
+   2,
+   1.57
+  ],
+  "kind": "boat",
+  "parts": [],
+  "tris": 1182,
+  "cat": "dock",
+  "th": "เรือเป็ดแม่น้ำฮัน",
+  "calls": 1,
+  "budget": 2500,
+  "over": false,
+  "kb": 14.5
+ },
+ "duck-carousel": {
+  "file": "pack_toy.glb",
+  "node": "duck-carousel",
+  "size": [
+   3,
+   3,
+   2.56
+  ],
+  "kind": "building",
+  "parts": [
+   "duck-carousel_ride~spinY"
+  ],
+  "tris": 2754,
+  "cat": "toy",
+  "th": "ม้าหมุนเป็ดยาง",
+  "calls": 3,
+  "budget": 12000,
+  "over": false,
+  "kb": 24.3
+ },
+ "eggplant-1": {
+  "file": "crops_d.glb",
+  "node": "eggplant-1",
+  "size": [
+   1,
+   1,
+   0.15
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 144,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.0
+ },
+ "eggplant-2": {
+  "file": "crops_d.glb",
+  "node": "eggplant-2",
+  "size": [
+   1,
+   1,
+   0.31
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 175,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.6
+ },
+ "eggplant-3": {
+  "file": "crops_d.glb",
+  "node": "eggplant-3",
+  "size": [
+   1,
+   1,
+   0.48
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 509,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.5
+ },
+ "eggplant-4": {
+  "file": "crops_d.glb",
+  "node": "eggplant-4",
+  "size": [
+   1,
+   1,
+   0.57
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 581,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 11.9
+ },
+ "fish-crate": {
+  "file": "pack_dock.glb",
+  "node": "fish-crate",
+  "size": [
+   1,
+   1,
+   0.61
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1425,
+  "cat": "dock",
+  "th": "ลังปลาสด",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.5
+ },
+ "fishing-spot": {
+  "file": "pack_dock.glb",
+  "node": "fishing-spot",
+  "size": [
+   1,
+   1,
+   1.87
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1159,
+  "cat": "dock",
+  "th": "มุมตกปลา",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.2
+ },
+ "flag": {
+  "file": "decor_c.glb",
+  "node": "flag",
+  "size": [
+   1,
+   1,
+   1.95
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 391,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 6.1
+ },
+ "flower-cart": {
+  "file": "pack_garden.glb",
+  "node": "flower-cart",
+  "size": [
+   1,
+   2,
+   0.88
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "garden",
+  "th": "รถเข็นดอกไม้",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.1
+ },
+ "flower-fence": {
+  "file": "pack_fence.glb",
+  "node": "flower-fence",
+  "size": [
+   2,
+   1,
+   1.02
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "fence",
+  "th": "รั้วกุหลาบเลื้อย",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.6
+ },
+ "foliage": {
+  "file": "pack_nature.glb",
+  "node": "foliage",
+  "size": [
+   1,
+   1,
+   0.52
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 650,
+  "cat": "nature",
+  "th": "กอใบอวบ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 6.5
+ },
+ "food-bibim": {
+  "file": "food.glb",
+  "node": "food-bibim",
+  "size": [
+   1,
+   1,
+   0.28
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 1516,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 20.8
+ },
+ "food-gbingsu": {
+  "file": "food.glb",
+  "node": "food-gbingsu",
+  "size": [
+   1,
+   1,
+   0.48
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 1338,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 18.4
+ },
+ "food-hwachae": {
+  "file": "food.glb",
+  "node": "food-hwachae",
+  "size": [
+   1,
+   1,
+   0.34
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 1310,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 18.0
+ },
+ "food-kimchi": {
+  "file": "food.glb",
+  "node": "food-kimchi",
+  "size": [
+   1,
+   1,
+   0.18
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 832,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.4
+ },
+ "food-pajeon": {
+  "file": "food.glb",
+  "node": "food-pajeon",
+  "size": [
+   1,
+   1,
+   0.11
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 1072,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.7
+ },
+ "food-ramen": {
+  "file": "food.glb",
+  "node": "food-ramen",
+  "size": [
+   1,
+   1,
+   0.32
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 1299,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "food-truck": {
+  "file": "pack_building.glb",
+  "node": "food-truck",
+  "size": [
+   3,
+   2,
+   2
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3980,
+  "cat": "building",
+  "th": "รถขายรามยอน",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 49.4
+ },
+ "food-tteok": {
+  "file": "food.glb",
+  "node": "food-tteok",
+  "size": [
+   1,
+   1,
+   0.34
+  ],
+  "kind": "food",
+  "parts": [],
+  "tris": 1203,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.5
+ },
+ "fountain": {
+  "file": "pack_garden.glb",
+  "node": "fountain",
+  "size": [
+   3,
+   3,
+   1.12
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "garden",
+  "th": "น้ำพุกลีบดอกไม้",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.1
+ },
+ "fridge-retro": {
+  "file": "pack_kitchen.glb",
+  "node": "fridge-retro",
+  "size": [
+   1,
+   1,
+   1.7
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1356,
+  "cat": "kitchen",
+  "th": "ตู้เย็นย้อนยุค",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.7
+ },
+ "garlic-1": {
+  "file": "crops_b.glb",
+  "node": "garlic-1",
+  "size": [
+   1,
+   1,
+   0.12
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 150,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.2
+ },
+ "garlic-2": {
+  "file": "crops_b.glb",
+  "node": "garlic-2",
+  "size": [
+   1,
+   1,
+   0.23
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 270,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 5.7
+ },
+ "garlic-3": {
+  "file": "crops_b.glb",
+  "node": "garlic-3",
+  "size": [
+   1,
+   1,
+   0.34
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 500,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.5
+ },
+ "garlic-4": {
+  "file": "crops_b.glb",
+  "node": "garlic-4",
+  "size": [
+   1,
+   1,
+   0.47
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 564,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 11.9
+ },
+ "gate": {
+  "file": "gate.glb",
+  "node": "gate",
+  "size": [
+   2,
+   1,
+   2.59
+  ],
+  "kind": "decor",
+  "parts": [
+   "gate_lanternL~swing",
+   "gate_lanternR~swing"
+  ],
+  "tris": 1549,
+  "calls": 4,
+  "budget": 1600,
+  "over": false,
+  "kb": 34.5
+ },
+ "gift-mint": {
+  "file": "pack_festive.glb",
+  "node": "gift-mint",
+  "size": [
+   1,
+   1,
+   0.71
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 832,
+  "cat": "festive",
+  "th": "กล่องของขวัญมินต์",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.5
+ },
+ "gift-pile": {
+  "file": "pack_festive.glb",
+  "node": "gift-pile",
+  "size": [
+   2,
+   1,
+   0.71
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "festive",
+  "th": "กองของขวัญ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.5
+ },
+ "gift-red": {
+  "file": "pack_festive.glb",
+  "node": "gift-red",
+  "size": [
+   1,
+   1,
+   0.8
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 864,
+  "cat": "festive",
+  "th": "กล่องของขวัญแดง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.8
+ },
+ "ginger-house": {
+  "file": "pack_festive.glb",
+  "node": "ginger-house",
+  "size": [
+   3,
+   3,
+   2.97
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3988,
+  "cat": "festive",
+  "th": "บ้านขนมปังขิง",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 35.8
+ },
+ "grapes": {
+  "file": "pack_food.glb",
+  "node": "grapes",
+  "size": [
+   1,
+   1,
+   0.45
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 742,
+  "cat": "food",
+  "th": "องุ่นเขียวมัสคัต",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 8.4
+ },
+ "grass-tuft": {
+  "file": "pack_nature.glb",
+  "node": "grass-tuft",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 520,
+  "cat": "nature",
+  "th": "กอหญ้าใบหนา",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.2
+ },
+ "hanok-house": {
+  "file": "pack_building.glb",
+  "node": "hanok-house",
+  "size": [
+   4,
+   3,
+   2.71
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3896,
+  "cat": "building",
+  "th": "บ้านฮันอก",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 48.3
+ },
+ "hedge": {
+  "file": "pack_fence.glb",
+  "node": "hedge",
+  "size": [
+   1,
+   1,
+   0.77
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 798,
+  "cat": "fence",
+  "th": "รั้วพุ่มไม้",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.8
+ },
+ "hedge-corner": {
+  "file": "pack_fence.glb",
+  "node": "hedge-corner",
+  "size": [
+   2,
+   2,
+   1.15
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1198,
+  "cat": "fence",
+  "th": "รั้วพุ่มไม้มุม",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.7
+ },
+ "hedge-long": {
+  "file": "pack_fence.glb",
+  "node": "hedge-long",
+  "size": [
+   2,
+   1,
+   0.79
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1198,
+  "cat": "fence",
+  "th": "รั้วพุ่มไม้ยาว",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.7
+ },
+ "home-cottage": {
+  "file": "pack_building.glb",
+  "node": "home-cottage",
+  "size": [
+   3,
+   3,
+   3.23
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 1841,
+  "cat": "building",
+  "th": "กระท่อมหลังคาส้มพลับ",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 22.8
+ },
+ "home-timber": {
+  "file": "pack_building.glb",
+  "node": "home-timber",
+  "size": [
+   3,
+   3,
+   3.44
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 2448,
+  "cat": "building",
+  "th": "บ้านไม้สองชั้น",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 30.4
+ },
+ "house-pink": {
+  "file": "pack_building.glb",
+  "node": "house-pink",
+  "size": [
+   3,
+   3,
+   3.03
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3759,
+  "cat": "building",
+  "th": "บ้านหลังคาซากุระ",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 46.6
+ },
+ "house-tile": {
+  "file": "pack_building.glb",
+  "node": "house-tile",
+  "size": [
+   3,
+   3,
+   3.03
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3759,
+  "cat": "building",
+  "th": "บ้านหลังคากระเบื้องคราม",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 46.6
+ },
+ "hydrangea": {
+  "file": "pack_nature.glb",
+  "node": "hydrangea",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1252,
+  "cat": "nature",
+  "th": "พุ่มไฮเดรนเยีย",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.4
+ },
+ "jangseung": {
+  "file": "decor_c.glb",
+  "node": "jangseung",
+  "size": [
+   1,
+   1,
+   1.35
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1551,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 24.3
+ },
+ "jar-shelf": {
+  "file": "pack_kitchen.glb",
+  "node": "jar-shelf",
+  "size": [
+   2,
+   1,
+   1.11
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1384,
+  "cat": "kitchen",
+  "th": "ชั้นโหลเครื่องปรุง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.0
+ },
+ "jjigae": {
+  "file": "pack_food.glb",
+  "node": "jjigae",
+  "size": [
+   1,
+   1,
+   0.27
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 612,
+  "cat": "food",
+  "th": "จิเกหม้อร้อน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.0
+ },
+ "kalguksu": {
+  "file": "pack_food.glb",
+  "node": "kalguksu",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1458,
+  "cat": "food",
+  "th": "คัลกุกซูชามแดง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.6
+ },
+ "kimbap-plate": {
+  "file": "pack_food.glb",
+  "node": "kimbap-plate",
+  "size": [
+   1,
+   1,
+   0.11
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1489,
+  "cat": "food",
+  "th": "คิมบับเรียงจาน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.9
+ },
+ "kimchi-yard": {
+  "file": "yard.glb",
+  "node": "kimchi-yard",
+  "size": [
+   3,
+   3,
+   1.78
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 6779,
+  "calls": 2,
+  "budget": 12000,
+  "over": false,
+  "kb": 86.6
+ },
+ "kitchen": {
+  "file": "kitchen.glb",
+  "node": "kitchen",
+  "size": [
+   4,
+   4,
+   4.22
+  ],
+  "kind": "building",
+  "parts": [
+   "kitchen_curtain~swing",
+   "kitchen_chimney~smoke",
+   "kitchen_lanternL~swing",
+   "kitchen_lanternR~swing"
+  ],
+  "tris": 11906,
+  "noslim": [
+   "curtain"
+  ],
+  "calls": 6,
+  "budget": 12000,
+  "over": false,
+  "kb": 166.4
+ },
+ "kite": {
+  "file": "pack_toy.glb",
+  "node": "kite",
+  "size": [
+   1,
+   1,
+   2.82
+  ],
+  "kind": "decor",
+  "parts": [
+   "kite_kite~bob"
+  ],
+  "tris": 811,
+  "cat": "toy",
+  "th": "ว่าวโล่เกาหลี",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.2
+ },
+ "lantern-post": {
+  "file": "decor_b.glb",
+  "node": "lantern-post",
+  "size": [
+   1,
+   1,
+   1.78
+  ],
+  "kind": "decor",
+  "parts": [
+   "lantern-post_lanternL~swing",
+   "lantern-post_lanternR~swing"
+  ],
+  "tris": 799,
+  "calls": 4,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.0
+ },
+ "lantern-stone": {
+  "file": "decor_a.glb",
+  "node": "lantern-stone",
+  "size": [
+   1,
+   1,
+   1.23
+  ],
+  "kind": "decor",
+  "parts": [
+   "lantern-stone_lamp~swing"
+  ],
+  "tris": 809,
+  "calls": 3,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.6
+ },
+ "lavender-bed": {
+  "file": "pack_nature.glb",
+  "node": "lavender-bed",
+  "size": [
+   2,
+   1,
+   0.66
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "nature",
+  "th": "แปลงลาเวนเดอร์",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.9
+ },
+ "lettuce-1": {
+  "file": "crops_b.glb",
+  "node": "lettuce-1",
+  "size": [
+   1,
+   1,
+   0.11
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 96,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.0
+ },
+ "lettuce-2": {
+  "file": "crops_b.glb",
+  "node": "lettuce-2",
+  "size": [
+   1,
+   1,
+   0.18
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 216,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.5
+ },
+ "lettuce-3": {
+  "file": "crops_b.glb",
+  "node": "lettuce-3",
+  "size": [
+   1,
+   1,
+   0.28
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 408,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 8.6
+ },
+ "lettuce-4": {
+  "file": "crops_b.glb",
+  "node": "lettuce-4",
+  "size": [
+   1,
+   1,
+   0.34
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 596,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 12.5
+ },
+ "lifebuoy-stand": {
+  "file": "pack_dock.glb",
+  "node": "lifebuoy-stand",
+  "size": [
+   1,
+   1,
+   1.34
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 732,
+  "cat": "dock",
+  "th": "เสาห่วงชูชีพ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.0
+ },
+ "lighthouse": {
+  "file": "pack_building.glb",
+  "node": "lighthouse",
+  "size": [
+   2,
+   2,
+   3.97
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 2636,
+  "cat": "building",
+  "th": "ประภาคารแดงขาว",
+  "calls": 2,
+  "budget": 12000,
+  "over": false,
+  "kb": 32.7
+ },
+ "lily-pads": {
+  "file": "pack_garden.glb",
+  "node": "lily-pads",
+  "size": [
+   1,
+   1,
+   0.13
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1324,
+  "cat": "garden",
+  "th": "ใบบัวกับดอกบัว",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.2
+ },
+ "log-fence": {
+  "file": "pack_fence.glb",
+  "node": "log-fence",
+  "size": [
+   2,
+   1,
+   0.94
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 596,
+  "cat": "fence",
+  "th": "รั้วท่อนซุง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.8
+ },
+ "log-steps": {
+  "file": "pack_path.glb",
+  "node": "log-steps",
+  "size": [
+   1,
+   1,
+   0.11
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 816,
+  "cat": "path",
+  "th": "แผ่นไม้ซุงเหยียบ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 8.5
+ },
+ "long-table": {
+  "file": "pack_furniture.glb",
+  "node": "long-table",
+  "size": [
+   3,
+   2,
+   0.81
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "furniture",
+  "th": "โต๊ะยาวตลาดนัด",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.4
+ },
+ "low-table": {
+  "file": "pack_furniture.glb",
+  "node": "low-table",
+  "size": [
+   2,
+   2,
+   0.49
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1470,
+  "cat": "furniture",
+  "th": "โต๊ะเตี้ยกับจิเก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.0
+ },
+ "mandu-plate": {
+  "file": "pack_food.glb",
+  "node": "mandu-plate",
+  "size": [
+   1,
+   1,
+   0.31
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "food",
+  "th": "มันดูนึ่ง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.1
+ },
+ "market-hall": {
+  "file": "pack_building.glb",
+  "node": "market-hall",
+  "size": [
+   4,
+   4,
+   2.13
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3655,
+  "cat": "building",
+  "th": "ตลาดผักริมทาง",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 45.3
+ },
+ "menu-board": {
+  "file": "pack_kitchen.glb",
+  "node": "menu-board",
+  "size": [
+   1,
+   1,
+   0.93
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1324,
+  "cat": "kitchen",
+  "th": "ป้ายเมนูหน้าร้าน",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.3
+ },
+ "mill-wood": {
+  "file": "pack_building.glb",
+  "node": "mill-wood",
+  "size": [
+   3,
+   3,
+   4
+  ],
+  "kind": "building",
+  "parts": [
+   "mill-wood_fan~spinZ"
+  ],
+  "tris": 3427,
+  "cat": "building",
+  "th": "กังหันลมไม้",
+  "calls": 2,
+  "budget": 12000,
+  "over": false,
+  "kb": 42.5
+ },
+ "mushroom-1": {
+  "file": "crops_e.glb",
+  "node": "mushroom-1",
+  "size": [
+   1,
+   1,
+   0.32
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 457,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 7.9
+ },
+ "mushroom-2": {
+  "file": "crops_e.glb",
+  "node": "mushroom-2",
+  "size": [
+   1,
+   1,
+   0.38
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 580,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 10.0
+ },
+ "mushroom-3": {
+  "file": "crops_e.glb",
+  "node": "mushroom-3",
+  "size": [
+   1,
+   1,
+   0.46
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 590,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 10.2
+ },
+ "mushroom-4": {
+  "file": "crops_e.glb",
+  "node": "mushroom-4",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 580,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 10.0
+ },
+ "mushroom-ring": {
+  "file": "pack_nature.glb",
+  "node": "mushroom-ring",
+  "size": [
+   1,
+   1,
+   0.45
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1499,
+  "cat": "nature",
+  "th": "วงเห็ดแดง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.9
+ },
+ "onggi": {
+  "file": "decor_c.glb",
+  "node": "onggi",
+  "size": [
+   1,
+   1,
+   0.81
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 833,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.0
+ },
+ "onggi-set": {
+  "file": "decor_c.glb",
+  "node": "onggi-set",
+  "size": [
+   2,
+   1,
+   0.94
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1590,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 24.9
+ },
+ "oven-red": {
+  "file": "pack_kitchen.glb",
+  "node": "oven-red",
+  "size": [
+   1,
+   1,
+   0.91
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 891,
+  "cat": "kitchen",
+  "th": "เตาอบแดง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.0
+ },
+ "palace-gate": {
+  "file": "palace.glb",
+  "node": "palace-gate",
+  "size": [
+   5,
+   3,
+   4.13
+  ],
+  "kind": "building",
+  "parts": [
+   "palace-gate_lanternL~swing",
+   "palace-gate_lanternR~swing",
+   "palace-gate_flagL~swing",
+   "palace-gate_flagR~swing"
+  ],
+  "tris": 11666,
+  "calls": 7,
+  "budget": 12000,
+  "over": false,
+  "kb": 159.8
+ },
+ "parcel-stack": {
+  "file": "pack_garden.glb",
+  "node": "parcel-stack",
+  "size": [
+   1,
+   1,
+   0.62
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 464,
+  "cat": "garden",
+  "th": "กองพัสดุรอส่ง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.0
+ },
+ "pavilion": {
+  "file": "pack_building.glb",
+  "node": "pavilion",
+  "size": [
+   3,
+   3,
+   3.04
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 3495,
+  "cat": "building",
+  "th": "ศาลาเก๋งเกาหลี",
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 43.4
+ },
+ "perilla-1": {
+  "file": "crops_c.glb",
+  "node": "perilla-1",
+  "size": [
+   1,
+   1,
+   0.15
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 144,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.6
+ },
+ "perilla-2": {
+  "file": "crops_c.glb",
+  "node": "perilla-2",
+  "size": [
+   1,
+   1,
+   0.33
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 245,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.5
+ },
+ "perilla-3": {
+  "file": "crops_c.glb",
+  "node": "perilla-3",
+  "size": [
+   1,
+   1,
+   0.47
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 305,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 5.6
+ },
+ "perilla-4": {
+  "file": "crops_c.glb",
+  "node": "perilla-4",
+  "size": [
+   1,
+   1,
+   0.67
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 395,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 7.3
+ },
+ "picket": {
+  "file": "pack_fence.glb",
+  "node": "picket",
+  "size": [
+   2,
+   1,
+   1.02
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 556,
+  "cat": "fence",
+  "th": "รั้วไม้ปลายแหลม",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.4
+ },
+ "picket-corner": {
+  "file": "pack_fence.glb",
+  "node": "picket-corner",
+  "size": [
+   2,
+   2,
+   1.04
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 528,
+  "cat": "fence",
+  "th": "รั้วไม้มุมฉาก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.2
+ },
+ "picket-gate": {
+  "file": "pack_fence.glb",
+  "node": "picket-gate",
+  "size": [
+   2,
+   1,
+   0.95
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1306,
+  "cat": "fence",
+  "th": "ประตูรั้วไม้",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.8
+ },
+ "picnic-blue": {
+  "file": "pack_furniture.glb",
+  "node": "picnic-blue",
+  "size": [
+   2,
+   2,
+   0.62
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "furniture",
+  "th": "ปิกนิกผ้าฟ้า",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.3
+ },
+ "picnic-red": {
+  "file": "pack_furniture.glb",
+  "node": "picnic-red",
+  "size": [
+   2,
+   2,
+   0.39
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1497,
+  "cat": "furniture",
+  "th": "ปิกนิกผ้าแดง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.3
+ },
+ "pie-cherry": {
+  "file": "pack_food.glb",
+  "node": "pie-cherry",
+  "size": [
+   1,
+   1,
+   0.21
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 769,
+  "cat": "food",
+  "th": "พายเชอร์รี",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 8.7
+ },
+ "pier-long": {
+  "file": "pack_dock.glb",
+  "node": "pier-long",
+  "size": [
+   2,
+   4,
+   0.73
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1450,
+  "cat": "dock",
+  "th": "ท่าไม้ยาว",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "pier-stairs": {
+  "file": "pack_dock.glb",
+  "node": "pier-stairs",
+  "size": [
+   2,
+   2,
+   0.83
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 994,
+  "cat": "dock",
+  "th": "บันไดลงท่า",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.2
+ },
+ "pier-wide": {
+  "file": "pack_dock.glb",
+  "node": "pier-wide",
+  "size": [
+   3,
+   4,
+   0.72
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1450,
+  "cat": "dock",
+  "th": "ลานท่าไม้กว้าง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 17.8
+ },
+ "pig": {
+  "file": "beasts.glb",
+  "node": "pig",
+  "size": [
+   1,
+   1,
+   1.03
+  ],
+  "kind": "animal",
+  "parts": [
+   "pig_head~head",
+   "pig_legFL~legA",
+   "pig_legFR~legB",
+   "pig_legBL~legC",
+   "pig_legBR~legD",
+   "pig_tail~tail"
+  ],
+  "tris": 2190,
+  "calls": 7,
+  "budget": 3500,
+  "over": false,
+  "kb": 26.2
+ },
+ "pine-small": {
+  "file": "pack_nature.glb",
+  "node": "pine-small",
+  "size": [
+   1,
+   1,
+   1.75
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 712,
+  "cat": "nature",
+  "th": "สนต้นเล็ก",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 7.1
+ },
+ "pine-tall": {
+  "file": "pack_nature.glb",
+  "node": "pine-tall",
+  "size": [
+   2,
+   2,
+   3.2
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 652,
+  "cat": "nature",
+  "th": "สนสามชั้น",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 6.5
+ },
+ "pinwheel": {
+  "file": "pack_toy.glb",
+  "node": "pinwheel",
+  "size": [
+   1,
+   1,
+   1.87
+  ],
+  "kind": "decor",
+  "parts": [
+   "pinwheel_wheel~spinZ"
+  ],
+  "tris": 1497,
+  "cat": "toy",
+  "th": "กังหันลมของเล่น",
+  "calls": 3,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.2
+ },
+ "plant-pot": {
+  "file": "pack_garden.glb",
+  "node": "plant-pot",
+  "size": [
+   1,
+   1,
+   0.76
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 624,
+  "cat": "garden",
+  "th": "ต้นไม้ใบในกระถาง",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 6.7
+ },
+ "planter-box": {
+  "file": "pack_garden.glb",
+  "node": "planter-box",
+  "size": [
+   2,
+   1,
+   0.85
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1508,
+  "cat": "garden",
+  "th": "กระบะดอกไม้ยาว",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.2
+ },
+ "plot": {
+  "file": "plots.glb",
+  "node": "plot",
+  "size": [
+   1,
+   1,
+   0.2
+  ],
+  "kind": "building",
+  "parts": [
+   "plot~slot1"
+  ],
+  "tris": 511,
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 7.5
+ },
+ "plot-wet": {
+  "file": "plots.glb",
+  "node": "plot-wet",
+  "size": [
+   1,
+   1,
+   0.2
+  ],
+  "kind": "building",
+  "parts": [
+   "plot-wet_plot~slot1"
+  ],
+  "tris": 510,
+  "calls": 1,
+  "budget": 12000,
+  "over": false,
+  "kb": 7.5
+ },
+ "postbox": {
+  "file": "pack_garden.glb",
+  "node": "postbox",
+  "size": [
+   1,
+   1,
+   1.07
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 866,
+  "cat": "garden",
+  "th": "ตู้ไปรษณีย์แดงเกาหลี",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.3
+ },
+ "potato-1": {
+  "file": "crops_c.glb",
+  "node": "potato-1",
+  "size": [
+   1,
+   1,
+   0.13
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 144,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.6
+ },
+ "potato-2": {
+  "file": "crops_c.glb",
+  "node": "potato-2",
+  "size": [
+   1,
+   1,
+   0.24
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 255,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.7
+ },
+ "potato-3": {
+  "file": "crops_c.glb",
+  "node": "potato-3",
+  "size": [
+   1,
+   1,
+   0.34
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 413,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 7.6
+ },
+ "potato-4": {
+  "file": "crops_c.glb",
+  "node": "potato-4",
+  "size": [
+   1,
+   1,
+   0.39
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 521,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 9.6
+ },
+ "prep-table": {
+  "file": "pack_kitchen.glb",
+  "node": "prep-table",
+  "size": [
+   2,
+   1,
+   0.96
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1480,
+  "cat": "kitchen",
+  "th": "โต๊ะเตรียมอาหาร",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 18.2
+ },
+ "produce-stand": {
+  "file": "pack_kitchen.glb",
+  "node": "produce-stand",
+  "size": [
+   2,
+   1,
+   1.79
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "kitchen",
+  "th": "แผงผักผลไม้",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 18.4
+ },
+ "pumpkin-1": {
+  "file": "crops_e.glb",
+  "node": "pumpkin-1",
+  "size": [
+   1,
+   1,
+   0.14
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 72,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 1.2
+ },
+ "pumpkin-2": {
+  "file": "crops_e.glb",
+  "node": "pumpkin-2",
+  "size": [
+   1,
+   1,
+   0.21
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 188,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.3
+ },
+ "pumpkin-3": {
+  "file": "crops_e.glb",
+  "node": "pumpkin-3",
+  "size": [
+   1,
+   1,
+   0.25
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 488,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 8.4
+ },
+ "pumpkin-4": {
+  "file": "crops_e.glb",
+  "node": "pumpkin-4",
+  "size": [
+   1,
+   1,
+   0.44
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 468,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 8.1
+ },
+ "pyeongsang": {
+  "file": "pack_furniture.glb",
+  "node": "pyeongsang",
+  "size": [
+   2,
+   2,
+   0.83
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "furniture",
+  "th": "แคร่ไม้กับแตงโม",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.4
+ },
+ "radio": {
+  "file": "pack_furniture.glb",
+  "node": "radio",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 972,
+  "cat": "furniture",
+  "th": "วิทยุปิกนิก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 10.6
+ },
+ "radish-1": {
+  "file": "crops_b.glb",
+  "node": "radish-1",
+  "size": [
+   1,
+   1,
+   0.14
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 144,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.0
+ },
+ "radish-2": {
+  "file": "crops_b.glb",
+  "node": "radish-2",
+  "size": [
+   1,
+   1,
+   0.14
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 240,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 5.0
+ },
+ "radish-3": {
+  "file": "crops_b.glb",
+  "node": "radish-3",
+  "size": [
+   1,
+   1,
+   0.27
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 516,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.9
+ },
+ "radish-4": {
+  "file": "crops_b.glb",
+  "node": "radish-4",
+  "size": [
+   1,
+   1,
+   0.41
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 576,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 12.1
+ },
+ "ramyeon": {
+  "file": "pack_food.glb",
+  "node": "ramyeon",
+  "size": [
+   1,
+   1,
+   0.21
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1481,
+  "cat": "food",
+  "th": "รามยอนหม้อเหลือง",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.8
+ },
+ "reed-patch": {
+  "file": "pack_garden.glb",
+  "node": "reed-patch",
+  "size": [
+   1,
+   1,
+   0.95
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 766,
+  "cat": "garden",
+  "th": "กกริมน้ำ",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 8.2
+ },
+ "rice-1": {
+  "file": "crops_c.glb",
+  "node": "rice-1",
+  "size": [
+   1,
+   1,
+   0.17
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 300,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 5.5
+ },
+ "rice-2": {
+  "file": "crops_c.glb",
+  "node": "rice-2",
+  "size": [
+   1,
+   1,
+   0.32
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 400,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 7.4
+ },
+ "rice-3": {
+  "file": "crops_c.glb",
+  "node": "rice-3",
+  "size": [
+   1,
+   1,
+   0.63
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 596,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 11.0
+ },
+ "rice-4": {
+  "file": "crops_c.glb",
+  "node": "rice-4",
+  "size": [
+   1,
+   1,
+   0.59
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 590,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.8
+ },
+ "rose-arch": {
+  "file": "pack_fence.glb",
+  "node": "rose-arch",
+  "size": [
+   2,
+   1,
+   2.2
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "fence",
+  "th": "ซุ้มกุหลาบ",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.6
+ },
+ "rose-bush": {
+  "file": "pack_nature.glb",
+  "node": "rose-bush",
+  "size": [
+   1,
+   1,
+   0.52
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "nature",
+  "th": "พุ่มกุหลาบแดง",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.9
+ },
+ "rowboat": {
+  "file": "pack_dock.glb",
+  "node": "rowboat",
+  "size": [
+   3,
+   2,
+   0.39
+  ],
+  "kind": "boat",
+  "parts": [],
+  "tris": 902,
+  "cat": "dock",
+  "th": "เรือพาย",
+  "calls": 1,
+  "budget": 2500,
+  "over": false,
+  "kb": 11.1
+ },
+ "sailboat": {
+  "file": "pack_dock.glb",
+  "node": "sailboat",
+  "size": [
+   3,
+   2,
+   2.71
+  ],
+  "kind": "boat",
+  "parts": [],
+  "tris": 1054,
+  "cat": "dock",
+  "th": "เรือใบลายทาง",
+  "calls": 1,
+  "budget": 2500,
+  "over": false,
+  "kb": 13.0
+ },
+ "sakura": {
+  "file": "trees.glb",
+  "node": "sakura",
+  "size": [
+   2,
+   2,
+   2.41
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 2069,
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 42.3
+ },
+ "sakura-big": {
+  "file": "trees.glb",
+  "node": "sakura-big",
+  "size": [
+   4,
+   4,
+   4.05
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 2994,
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 61.2
+ },
+ "sandwich": {
+  "file": "pack_food.glb",
+  "node": "sandwich",
+  "size": [
+   1,
+   1,
+   0.46
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 690,
+  "cat": "food",
+  "th": "แซนด์วิช",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.8
+ },
+ "seesaw": {
+  "file": "pack_toy.glb",
+  "node": "seesaw",
+  "size": [
+   3,
+   1,
+   0.98
+  ],
+  "kind": "decor",
+  "parts": [
+   "seesaw_plank~swing"
+  ],
+  "tris": 1025,
+  "cat": "toy",
+  "th": "ไม้กระดก",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.0
+ },
+ "sheep": {
+  "file": "beasts.glb",
+  "node": "sheep",
+  "size": [
+   1,
+   1,
+   1.13
+  ],
+  "kind": "animal",
+  "parts": [
+   "sheep_head~head",
+   "sheep_legFL~legA",
+   "sheep_legFR~legB",
+   "sheep_legBL~legC",
+   "sheep_legBR~legD",
+   "sheep_tail~tail"
+  ],
+  "tris": 2677,
+  "calls": 7,
+  "budget": 3500,
+  "over": false,
+  "kb": 32.0
+ },
+ "signpost": {
+  "file": "decor_b.glb",
+  "node": "signpost",
+  "size": [
+   1,
+   1,
+   1.24
+  ],
+  "kind": "decor",
+  "parts": [
+   "signpost_lantern~swing"
+  ],
+  "tris": 950,
+  "calls": 3,
+  "budget": 1600,
+  "over": false,
+  "kb": 19.0
+ },
+ "sleigh": {
+  "file": "pack_festive.glb",
+  "node": "sleigh",
+  "size": [
+   2,
+   1,
+   0.9
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1396,
+  "cat": "festive",
+  "th": "เลื่อนหิมะ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.5
+ },
+ "snowman": {
+  "file": "pack_festive.glb",
+  "node": "snowman",
+  "size": [
+   1,
+   1,
+   1.26
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1467,
+  "cat": "festive",
+  "th": "มนุษย์หิมะ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.2
+ },
+ "sofa-garden": {
+  "file": "pack_furniture.glb",
+  "node": "sofa-garden",
+  "size": [
+   2,
+   1,
+   0.73
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1138,
+  "cat": "furniture",
+  "th": "โซฟานั่งเล่น",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.4
+ },
+ "soybean-1": {
+  "file": "crops_c.glb",
+  "node": "soybean-1",
+  "size": [
+   1,
+   1,
+   0.15
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 144,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.6
+ },
+ "soybean-2": {
+  "file": "crops_c.glb",
+  "node": "soybean-2",
+  "size": [
+   1,
+   1,
+   0.26
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 225,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.1
+ },
+ "soybean-3": {
+  "file": "crops_c.glb",
+  "node": "soybean-3",
+  "size": [
+   1,
+   1,
+   0.42
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 595,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.9
+ },
+ "soybean-4": {
+  "file": "crops_c.glb",
+  "node": "soybean-4",
+  "size": [
+   1,
+   1,
+   0.5
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 599,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 11.0
+ },
+ "spring-duck": {
+  "file": "pack_toy.glb",
+  "node": "spring-duck",
+  "size": [
+   1,
+   1,
+   1.06
+  ],
+  "kind": "decor",
+  "parts": [
+   "spring-duck_duck~swing"
+  ],
+  "tris": 1063,
+  "cat": "toy",
+  "th": "เป็ดสปริงโยก",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.4
+ },
+ "springonion-1": {
+  "file": "crops_b.glb",
+  "node": "springonion-1",
+  "size": [
+   1,
+   1,
+   0.18
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 222,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 4.7
+ },
+ "springonion-2": {
+  "file": "crops_b.glb",
+  "node": "springonion-2",
+  "size": [
+   1,
+   1,
+   0.34
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 352,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 7.4
+ },
+ "springonion-3": {
+  "file": "crops_b.glb",
+  "node": "springonion-3",
+  "size": [
+   1,
+   1,
+   0.49
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 478,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.1
+ },
+ "springonion-4": {
+  "file": "crops_b.glb",
+  "node": "springonion-4",
+  "size": [
+   1,
+   1,
+   0.63
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 480,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.1
+ },
+ "stall": {
+  "file": "stall.glb",
+  "node": "stall",
+  "size": [
+   2,
+   2,
+   1.88
+  ],
+  "kind": "building",
+  "parts": [
+   "stall_lanternL~swing",
+   "stall_lanternR~swing"
+  ],
+  "tris": 5821,
+  "calls": 3,
+  "budget": 12000,
+  "over": false,
+  "kb": 77.5
+ },
+ "steamer": {
+  "file": "pack_kitchen.glb",
+  "node": "steamer",
+  "size": [
+   1,
+   1,
+   0.66
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1170,
+  "cat": "kitchen",
+  "th": "ซึ้งนึ่งมันดู",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.4
+ },
+ "steps-garden": {
+  "file": "pack_path.glb",
+  "node": "steps-garden",
+  "size": [
+   2,
+   2,
+   0.07
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1312,
+  "cat": "path",
+  "th": "ลานกรวดก้อนมน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.7
+ },
+ "steps-round": {
+  "file": "pack_path.glb",
+  "node": "steps-round",
+  "size": [
+   1,
+   1,
+   0.07
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 448,
+  "cat": "path",
+  "th": "แผ่นหินกลมเหยียบ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 4.7
+ },
+ "steps-slab": {
+  "file": "pack_path.glb",
+  "node": "steps-slab",
+  "size": [
+   1,
+   1,
+   0.05
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 484,
+  "cat": "path",
+  "th": "หินแผ่นวางสลับ",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.1
+ },
+ "stone-wall": {
+  "file": "pack_fence.glb",
+  "node": "stone-wall",
+  "size": [
+   2,
+   1,
+   0.69
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1500,
+  "cat": "fence",
+  "th": "กำแพงหินหลังคากีวา",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 14.7
+ },
+ "stool-wood": {
+  "file": "pack_furniture.glb",
+  "node": "stool-wood",
+  "size": [
+   1,
+   1,
+   0.39
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 324,
+  "cat": "furniture",
+  "th": "เก้าอี้เตี้ย",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 3.5
+ },
+ "stove-mint": {
+  "file": "pack_kitchen.glb",
+  "node": "stove-mint",
+  "size": [
+   1,
+   1,
+   0.61
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1356,
+  "cat": "kitchen",
+  "th": "เตาแก๊สสี่หัว",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 16.7
+ },
+ "stove-soup": {
+  "file": "pack_kitchen.glb",
+  "node": "stove-soup",
+  "size": [
+   1,
+   1,
+   0.91
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1479,
+  "cat": "kitchen",
+  "th": "เตาต้มซุปเดือด",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 18.2
+ },
+ "strawberry-1": {
+  "file": "crops_e.glb",
+  "node": "strawberry-1",
+  "size": [
+   1,
+   1,
+   0.08
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 114,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.0
+ },
+ "strawberry-2": {
+  "file": "crops_e.glb",
+  "node": "strawberry-2",
+  "size": [
+   1,
+   1,
+   0.18
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 289,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 5.0
+ },
+ "strawberry-3": {
+  "file": "crops_e.glb",
+  "node": "strawberry-3",
+  "size": [
+   1,
+   1,
+   0.27
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 561,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 9.7
+ },
+ "strawberry-4": {
+  "file": "crops_e.glb",
+  "node": "strawberry-4",
+  "size": [
+   1,
+   1,
+   0.3
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 582,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.1
+ },
+ "street-lamp": {
+  "file": "pack_garden.glb",
+  "node": "street-lamp",
+  "size": [
+   1,
+   1,
+   2.25
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 520,
+  "cat": "garden",
+  "th": "โคมไฟถนน",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.6
+ },
+ "string-lights": {
+  "file": "pack_festive.glb",
+  "node": "string-lights",
+  "size": [
+   3,
+   1,
+   2.2
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1498,
+  "cat": "festive",
+  "th": "เสาไฟราว",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.5
+ },
+ "sunflower-1": {
+  "file": "crops_e.glb",
+  "node": "sunflower-1",
+  "size": [
+   1,
+   1,
+   0.22
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 48,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 0.8
+ },
+ "sunflower-2": {
+  "file": "crops_e.glb",
+  "node": "sunflower-2",
+  "size": [
+   1,
+   1,
+   0.48
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 134,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.3
+ },
+ "sunflower-3": {
+  "file": "crops_e.glb",
+  "node": "sunflower-3",
+  "size": [
+   1,
+   1,
+   0.94
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 355,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 6.1
+ },
+ "sunflower-4": {
+  "file": "crops_e.glb",
+  "node": "sunflower-4",
+  "size": [
+   1,
+   1,
+   1.11
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 595,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 10.3
+ },
+ "sweetpotato-1": {
+  "file": "crops_c.glb",
+  "node": "sweetpotato-1",
+  "size": [
+   1,
+   1,
+   0.14
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 144,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 2.6
+ },
+ "sweetpotato-2": {
+  "file": "crops_c.glb",
+  "node": "sweetpotato-2",
+  "size": [
+   1,
+   1,
+   0.17
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 162,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.0
+ },
+ "sweetpotato-3": {
+  "file": "crops_c.glb",
+  "node": "sweetpotato-3",
+  "size": [
+   1,
+   1,
+   0.23
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 372,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 6.8
+ },
+ "sweetpotato-4": {
+  "file": "crops_c.glb",
+  "node": "sweetpotato-4",
+  "size": [
+   1,
+   1,
+   0.27
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 493,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 9.1
+ },
+ "swing-set": {
+  "file": "pack_toy.glb",
+  "node": "swing-set",
+  "size": [
+   2,
+   2,
+   1.93
+  ],
+  "kind": "decor",
+  "parts": [
+   "swing-set_seat~swing"
+  ],
+  "tris": 1418,
+  "cat": "toy",
+  "th": "ชิงช้าไม้",
+  "calls": 3,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.5
+ },
+ "tea-set": {
+  "file": "pack_food.glb",
+  "node": "tea-set",
+  "size": [
+   1,
+   1,
+   0.52
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1336,
+  "cat": "food",
+  "th": "ชุดน้ำชา",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 15.2
+ },
+ "teacup-ride": {
+  "file": "pack_toy.glb",
+  "node": "teacup-ride",
+  "size": [
+   3,
+   3,
+   1.2
+  ],
+  "kind": "building",
+  "parts": [
+   "teacup-ride_ride~spinY"
+  ],
+  "tris": 2382,
+  "cat": "toy",
+  "th": "ถ้วยชาหมุน",
+  "calls": 2,
+  "budget": 12000,
+  "over": false,
+  "kb": 21.0
+ },
+ "tomato-1": {
+  "file": "crops_d.glb",
+  "node": "tomato-1",
+  "size": [
+   1,
+   1,
+   0.14
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 168,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.4
+ },
+ "tomato-2": {
+  "file": "crops_d.glb",
+  "node": "tomato-2",
+  "size": [
+   1,
+   1,
+   0.48
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 166,
+  "calls": 1,
+  "budget": 600,
+  "over": false,
+  "kb": 3.4
+ },
+ "tomato-3": {
+  "file": "crops_d.glb",
+  "node": "tomato-3",
+  "size": [
+   1,
+   1,
+   0.84
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 576,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 11.8
+ },
+ "tomato-4": {
+  "file": "crops_d.glb",
+  "node": "tomato-4",
+  "size": [
+   1,
+   1,
+   0.92
+  ],
+  "kind": "crop",
+  "parts": [],
+  "tris": 588,
+  "calls": 2,
+  "budget": 600,
+  "over": false,
+  "kb": 12.1
+ },
+ "tool-basket": {
+  "file": "tools.glb",
+  "node": "tool-basket",
+  "size": [
+   1,
+   1,
+   0.52
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 1550,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 21.9
+ },
+ "tool-can": {
+  "file": "tools.glb",
+  "node": "tool-can",
+  "size": [
+   1,
+   1,
+   0.45
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 835,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.8
+ },
+ "tool-hoe": {
+  "file": "tools.glb",
+  "node": "tool-hoe",
+  "size": [
+   1,
+   1,
+   0.72
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 344,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 4.8
+ },
+ "tool-rake": {
+  "file": "tools.glb",
+  "node": "tool-rake",
+  "size": [
+   1,
+   1,
+   0.85
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 814,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.5
+ },
+ "tool-seeds": {
+  "file": "tools.glb",
+  "node": "tool-seeds",
+  "size": [
+   1,
+   1,
+   0.47
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 861,
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 12.1
+ },
+ "tool-shovel": {
+  "file": "tools.glb",
+  "node": "tool-shovel",
+  "size": [
+   1,
+   1,
+   0.83
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 384,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.4
+ },
+ "tool-sickle": {
+  "file": "tools.glb",
+  "node": "tool-sickle",
+  "size": [
+   1,
+   1,
+   0.65
+  ],
+  "kind": "tool",
+  "parts": [],
+  "tris": 357,
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 5.0
+ },
+ "topiary": {
+  "file": "pack_garden.glb",
+  "node": "topiary",
+  "size": [
+   1,
+   1,
+   1.45
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1074,
+  "cat": "garden",
+  "th": "ต้นไม้ตัดแต่งในกระถาง",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 11.5
+ },
+ "trash-bin": {
+  "file": "pack_garden.glb",
+  "node": "trash-bin",
+  "size": [
+   1,
+   1,
+   0.78
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 696,
+  "cat": "garden",
+  "th": "ถังขยะสวน",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 7.5
+ },
+ "tree-ginkgo": {
+  "file": "pack_nature.glb",
+  "node": "tree-ginkgo",
+  "size": [
+   2,
+   2,
+   3.2
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 880,
+  "cat": "nature",
+  "th": "ต้นแปะก๊วยเหลือง",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 8.8
+ },
+ "tree-orange": {
+  "file": "pack_nature.glb",
+  "node": "tree-orange",
+  "size": [
+   2,
+   2,
+   2.5
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 1360,
+  "cat": "nature",
+  "th": "ต้นส้มเชจู",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 13.5
+ },
+ "tree-peach": {
+  "file": "pack_nature.glb",
+  "node": "tree-peach",
+  "size": [
+   2,
+   2,
+   2.5
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 560,
+  "cat": "nature",
+  "th": "ต้นท้อบาน",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 5.6
+ },
+ "tree-round": {
+  "file": "pack_nature.glb",
+  "node": "tree-round",
+  "size": [
+   2,
+   2,
+   2.7
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 660,
+  "cat": "nature",
+  "th": "ต้นไม้พุ่มกลม",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 6.6
+ },
+ "tree-tall": {
+  "file": "pack_nature.glb",
+  "node": "tree-tall",
+  "size": [
+   2,
+   2,
+   3.3
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 892,
+  "cat": "nature",
+  "th": "ต้นไม้สองชั้น",
+  "calls": 2,
+  "budget": 3000,
+  "over": false,
+  "kb": 8.9
+ },
+ "tulip-bed": {
+  "file": "pack_nature.glb",
+  "node": "tulip-bed",
+  "size": [
+   2,
+   1,
+   0.66
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1392,
+  "cat": "nature",
+  "th": "แถวทิวลิป",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.8
+ },
+ "villager-panda-bow": {
+  "file": "villagers.glb",
+  "node": "panda-bow",
+  "size": [
+   1,
+   1,
+   1.52
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 2504,
+  "cat": "villager",
+  "th": "แพนด้าฮันบกชมพู",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 30.5
+ },
+ "villager-panda-chef": {
+  "file": "villagers.glb",
+  "node": "panda-chef",
+  "size": [
+   1,
+   1,
+   1.705
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 2556,
+  "cat": "villager",
+  "th": "แพนด้าเชฟ",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 31.1
+ },
+ "villager-panda-merchant": {
+  "file": "villagers.glb",
+  "node": "panda-merchant",
+  "size": [
+   1,
+   1,
+   1.56
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 2144,
+  "cat": "villager",
+  "th": "แพนด้าพ่อค้า",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 26.1
+ },
+ "villager-rabbit-bow": {
+  "file": "villagers.glb",
+  "node": "rabbit-bow",
+  "size": [
+   1,
+   1,
+   1.788
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 2022,
+  "cat": "villager",
+  "th": "กระต่ายโบว์ชมพู",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 24.6
+ },
+ "villager-rabbit-chef": {
+  "file": "villagers.glb",
+  "node": "rabbit-chef",
+  "size": [
+   1,
+   1,
+   1.788
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 1886,
+  "cat": "villager",
+  "th": "กระต่ายเชฟ",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 22.9
+ },
+ "villager-rabbit-farmer": {
+  "file": "villagers.glb",
+  "node": "rabbit-farmer",
+  "size": [
+   1,
+   1,
+   1.788
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 1950,
+  "cat": "villager",
+  "th": "กระต่ายชาวสวน",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 23.7
+ },
+ "villager-rabbit-ginger": {
+  "file": "villagers.glb",
+  "node": "rabbit-ginger",
+  "size": [
+   1,
+   1,
+   1.788
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 1822,
+  "cat": "villager",
+  "th": "กระต่ายน้ำตาลผ้าพันคอ",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 22.2
+ },
+ "villager-rabbit-grey": {
+  "file": "villagers.glb",
+  "node": "rabbit-grey",
+  "size": [
+   1,
+   1,
+   1.788
+  ],
+  "kind": "villager",
+  "parts": [],
+  "tris": 1822,
+  "cat": "villager",
+  "th": "กระต่ายเทาเสื้อเหลือง",
+  "clips": {
+   "idle": "idle",
+   "walk": "walk",
+   "run": "run",
+   "wave": "wave",
+   "cheer": "cheer",
+   "clap": "cheer",
+   "sit": "sit-eat",
+   "eat": "sit-eat",
+   "carry": "hold",
+   "carrywalk": "walk-hold",
+   "chop": "chop",
+   "cook": "stir"
+  },
+  "calls": 1,
+  "budget": 2600,
+  "over": false,
+  "kb": 22.2
+ },
+ "waffle": {
+  "file": "pack_food.glb",
+  "node": "waffle",
+  "size": [
+   1,
+   1,
+   0.48
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1144,
+  "cat": "food",
+  "th": "วาฟเฟิลครีม",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.0
+ },
+ "watermelon": {
+  "file": "pack_food.glb",
+  "node": "watermelon",
+  "size": [
+   1,
+   1,
+   0.47
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 840,
+  "cat": "food",
+  "th": "แตงโมผ่าซีก",
+  "calls": 1,
+  "budget": 1600,
+  "over": false,
+  "kb": 9.5
+ },
+ "watermill": {
+  "file": "pack_building.glb",
+  "node": "watermill",
+  "size": [
+   3,
+   3,
+   3.74
+  ],
+  "kind": "building",
+  "parts": [
+   "watermill_wheel~spinZ"
+  ],
+  "tris": 3057,
+  "cat": "building",
+  "th": "โรงสีกังหันน้ำ",
+  "calls": 2,
+  "budget": 12000,
+  "over": false,
+  "kb": 37.9
+ },
+ "well-roof": {
+  "file": "pack_building.glb",
+  "node": "well-roof",
+  "size": [
+   2,
+   2,
+   2.22
+  ],
+  "kind": "building",
+  "parts": [],
+  "tris": 1284,
+  "cat": "building",
+  "th": "บ่อน้ำมีหลังคา",
+  "calls": 2,
+  "budget": 12000,
+  "over": false,
+  "kb": 15.9
+ },
+ "wreath-arch": {
+  "file": "pack_festive.glb",
+  "node": "wreath-arch",
+  "size": [
+   2,
+   1,
+   2.06
+  ],
+  "kind": "decor",
+  "parts": [],
+  "tris": 1496,
+  "cat": "festive",
+  "th": "ซุ้มพวงมาลัยปลายปี",
+  "calls": 2,
+  "budget": 1600,
+  "over": false,
+  "kb": 13.4
+ },
+ "xmas-tree": {
+  "file": "pack_festive.glb",
+  "node": "xmas-tree",
+  "size": [
+   2,
+   2,
+   3.1
+  ],
+  "kind": "tree",
+  "parts": [],
+  "tris": 1498,
+  "cat": "festive",
+  "th": "ต้นคริสต์มาส",
+  "calls": 3,
+  "budget": 3000,
+  "over": false,
+  "kb": 13.5
+ }
 }
