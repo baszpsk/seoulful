@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.97","page":"owner","e3":"b80445e1","r3":"83cb1021","edge":true,"build":"d53369d65282"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.98","page":"owner","e3":"b80445e1","r3":"6f2123c1","edge":true,"build":"0109bb41047f"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -5573,7 +5573,9 @@ body.look .kcl-again[data-off] { display: none !important; }
   // (2.13.54 g-k10 · เจ้าของร้านตอบ "85 ok ไม่มีใครใช้คอมฉัน" 3 พ.ย. 2569) หน้าเจ้าของร้านที่ติ๊ก จำไว้ในเครื่องนี้ จำรหัส 30 วันนับจาก
   // ใส่รหัสครั้งล่าสุด (keep: ใช้แอปไม่ยืด ออกจากหน้าไม่ทำให้หมด) · ไม่ติ๊ก = ไม่เก็บในเครื่อง แบบเดิม · กดออกหรือรหัสใช้ไม่ได้ ลืมทันที
   // (logoutOwner) · เครื่องที่จำไว้ก่อนรุ่นนี้ (ไม่มี keep) หมดแบบเดิม 30 นาทีจนใส่รหัสครั้งถัดไป
-  var OWNER_KEEP_MS = 30 * 86400000;
+  // k694 (เจ้าของร้าน 17 ธ.ค. 2569 10:25 "ไม่ต้องมาใส่รหัสแบบนี้" · มือถือเจ้าของดูอย่างเดียว): เครื่องที่ติ๊กจำ จำ 1 ปีนับจากเปิดล่าสุด
+  // เปิดหรือแตะแอปเมื่อไรต่ออายุเอง (touchSession) · รหัสใช้แค่ตอนเครื่องใหม่ · กดออกหรือรหัสใช้ไม่ได้ ลืมทันทีเหมือนเดิม
+  var OWNER_KEEP_MS = 365 * 86400000;
   function ownerSession(pin, keep) {
     var now = Date.now();
     return keep ? { pin: pin, seen: now, idle: OWNER_KEEP_MS, keep: true } : { pin: pin, seen: now, idle: IDLE_MS.short };
@@ -9372,11 +9374,11 @@ body.look .kcl-again[data-off] { display: none !important; }
   //   (ห้องเปิดดู ไม่ใช่เจ้าของร้านอ่าน) และทุกคำขอแนบ from: 'work' ให้หลังบ้านจดว่าห้องทำอะไร (Api.gs ownerActNote_)
   // สลับด้วย ?work=1 / ?work=0 ครั้งเดียว จำในแท็บนั้น (k189 เดิมจำในเครื่อง) แล้วลบออกจากที่อยู่ (แบบ ?setup=) · กันกดพลาดและให้ดูง่าย ไม่ใช่ความปลอดภัย (รหัสเจ้าของเดียวกัน)
   // หน้าตัวอย่างลองเล่น (มีตัวสลับบทบาท ไม่มี SITE.page): ค่าเริ่มต้นเป็นโหมดทำงาน ให้ลองกดได้ครบ · ?work=0 ดูหน้าดูอย่างเดียว
-  var LOOK_CALLS = ['owner', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees', 'ownerHi',
+  var LOOK_CALLS = ['owner', 'roomKeyOff', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees', 'ownerHi',
     'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl'];
   // (k465 · เจ้าของร้าน 8 ธ.ค. 2569 00:57 "ช่องของแทนกันควรมีรูปด้วยนะ") od-pic แตะรูปสินค้าดูรูปใหญ่ อ่านอย่างเดียว ไม่ส่งคำสั่ง ·
   //   เดิมไม่อยู่ในรายการ รูปสินค้าทุกที่ในโหมดดู (ของที่ใช้แทนกันได้ ตัวถูกสุด แผ่นดูของทั้งหมด) จึงถูกซ่อนทั้งรูป
-  var LOOK_ACTS = ['lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'coupon-admin', 'own-hi', 'own-hi-go', 'kcl-owner', 'kcl-all', 'kcl-as'];
+  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'coupon-admin', 'own-hi', 'own-hi-go', 'kcl-owner', 'kcl-all', 'kcl-as'];
   // (k227 · เจ้าของร้าน 25 พ.ย. 2569 18:12 "ทำไมยังมีให้ฉันกดอยู่อีกดูตัวอื่นด้วยหาวิธีไม่ให้ผิดพลาดแบบนี้อีก") LOOK_ACTS เป็นรายการอนุญาตเดียวของโหมดดู: เปิดดู ปิดแผ่น เลื่อน เปลี่ยนวัน
   //   ดูภาพ เล่นเสียงวิดีโอ กระดิ่ง หน้าแบบที่น้องเห็น · นอกรายการ (รวมปุ่มใหม่ในอนาคต) ซ่อนเองทุกครั้งที่วาด (lookText lookGuard) แตะไม่ติด และ call() ไม่ส่ง
   //   push-on อยู่ได้เพราะเปิดแจ้งเตือนของมือถือเครื่องนี้ ระบบมือถือให้เจ้าของเครื่องแตะเองเท่านั้น · ปิดเรื่อง สั่งใหม่ รอต่อ ยกเลิก กดในโหมดทำงาน
@@ -12741,7 +12743,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     return html`<div class="wrap"><div class="topbar"><div class="wrap" style="padding:0"><button class="icon-btn" data-act="back-start" aria-label="กลับ">${icon('left')}</button>${brand()}<span style="width:40px"></span></div></div>
       <div class="pin-wrap">${ownerSeal('margin:0 auto;width:56px;height:56px')}<div class="hello" style="font-size:24px;margin-top:12px">เจ้าของร้าน</div><div class="muted small">ใส่รหัสเจ้าของร้าน${B.testOwnerPin ? ' · แอปทดลอง: ' + B.testOwnerPin : ''}</div>
       ${pinPad(0, S.pin, S.pinErr)}
-      <label class="remember"><input type="checkbox" id="remember-owner" ${S.keepOwner === false ? '' : 'checked'}> จำไว้ในเครื่องนี้ 30 วัน</label>
+      <label class="remember"><input type="checkbox" id="remember-owner" ${S.keepOwner === false ? '' : 'checked'}> จำไว้ในเครื่องนี้ 1 ปีนับจากเปิดล่าสุด</label>
       <div class="foot-links" style="padding:18px 0 0"><button class="link" data-act="owner-forgot">ลืมรหัส</button></div></div></div>`;
   };
   /**
@@ -13638,7 +13640,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var now = Date.now();
     if (force !== true && now - touchedAt < 15000) return;
     touchedAt = now;
-    if (S.owner && !S.owner.keep && LS.get(KEY.owner)) { S.owner.seen = now; S.owner.idle = IDLE_MS.short; LS.set(KEY.owner, S.owner); }
+    if (S.owner && LS.get(KEY.owner)) { S.owner.seen = now; S.owner.idle = S.owner.keep ? OWNER_KEEP_MS : IDLE_MS.short; LS.set(KEY.owner, S.owner); }
     if (S.staff && LS.get(KEY.staff)) { S.staff.seen = now; S.staff.idle = IDLE_MS.long; LS.set(KEY.staff, S.staff); }
   }
   document.addEventListener('visibilitychange', function () {
@@ -21794,9 +21796,20 @@ body.look .kcl-again[data-off] { display: none !important; }
           ${waitGo.length ? html`<div class="list">${waitGo.map(todayRow)}</div>` : ''}
           ${waitSay.length ? html`<details class="lk-more" data-wait="say"><summary>${waitGo.length ? 'และอีก ' : ''}${waitSay.length} เรื่องรอคุณตอบในแชต · แตะอ่าน</summary><div class="lk-notes">${waitSay.map(function (r) { return html`<p>${r[1]}</p>`; })}</div></details>` : ''}</section>` : ''}
         ${extra.trim() ? html`<details class="card flush lk-more"${foldAttr('extra')}><summary>เรื่องรอง (เสียงดัง · งานทีม · รีวิว)</summary><div class="stack" style="padding:8px 10px 12px">${raw(extra)}</div></details>` : ''}
+        ${roomOwnerCard(o)}
       </div></main>`);
     LOOK_SAY.forEach(function (w) { out = out.split(w[0]).join(w[1]); });
     return raw(out);
+  }
+  /** k694 กุญแจห้อง: สิ่งที่ห้องทำแทนเจ้าของร้าน 7 วัน (o.roomDid) และปุ่มยกเลิกกุญแจห้อง · พับเป็นบรรทัดเดียวท้ายหน้า ไม่มี data-look (ไม่ใช่ส่วนหลักของหน้า) */
+  function roomOwnerCard(o) {
+    var k = o.roomKey || {};
+    var did = o.roomDid || [];
+    if (!k.on && !did.length) return '';
+    var head = k.on ? 'ห้องทำแทนคุณด้วยกุญแจห้อง' + (k.last ? ' · ล่าสุด ' + lookWhen(k.last) : '') : 'กุญแจห้องยกเลิกแล้ว';
+    return html`<details class="card flush lk-more" data-room-key="${k.on ? 'on' : 'off'}"><summary>${icon('lock')} ${head}</summary>
+      <div class="list">${did.length ? did.map(function (r) { return lookRow('lock', r.what, lookWhen(r.at)); }) : html`<p class="small muted" style="margin:6px 16px">7 วันนี้ห้องยังไม่ได้ทำอะไรแทน</p>`}</div>
+      ${k.on ? html`<div style="padding:8px 16px 14px"><button class="btn sm" data-act="room-key-off">ยกเลิกกุญแจห้อง</button></div>` : ''}</details>`;
   }
   function overview() {
     // k109 ทีมใช้แอปยังเป็นการ์ดแรกใต้คำทักทาย (กติกา 2.13.6) การ์ดอัปเดตถัดมา (เดิมเริ่มราว 2,700 px ต้องเลื่อนลง 3 จอ) · การ์ดทีมสูงราว 630 px เต็มจอแรก
@@ -23814,6 +23827,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         edit: my.edit, low: c3LowRam(),
         onPick: function (it) { if (rm3 === my) r3Picked(it); },
         onChange: function (s) { if (rm3 === my) r3Changed(s || my.h.scene()); },
+        onSay: function (t) { if (rm3 === my) toast(t, 'tip'); },
         onReady: function () {
           if (rm3 !== my) return;
           el.classList.add('on');
@@ -38026,6 +38040,18 @@ body.look .kcl-again[data-off] { display: none !important; }
   // Actions (event delegation)
   // ======================================================================
   var ACTIONS = {
+    // k694 ยกเลิกกุญแจห้อง: แผ่นบอกว่ากุญแจทำอะไรได้ แล้วปุ่ม ยกเลิกเลย (โหมดดูกดได้: LOOK_ACTS · คำสั่ง roomKeyOff อยู่ใน LOOK_CALLS)
+    'room-key-off': function () {
+      openSheet({ title: 'ยกเลิกกุญแจห้อง', body: html`<p class="small mt0">กุญแจห้องให้ห้อง Claude บนคอมของคุณตอบเรื่องที่น้องบอก ตั้งสถานะเรื่อง และตั้งคนยืนยันเช็กลิสต์ครัวแทนคุณได้ โดยไม่ต้องใส่รหัส</p><p class="small muted">แก้เงินเดือน เงิน รหัส หรือข้อมูลส่วนตัวน้องไม่ได้ · ยกเลิกแล้วห้องใช้กุญแจนี้ไม่ได้อีก</p>`, foot: html`<button class="btn primary block" data-act="room-key-off-go">ยกเลิกเลย</button>` });
+    },
+    'room-key-off-go': function (el) {
+      run(el, call('roomKeyOff', {}, ownerAuth())).then(function (d) {
+        closeSheet();
+        if (S.ownerHome) { S.ownerHome.roomKey = d.roomKey; ownerChanged(); }
+        toast(d.notice, 'ok');
+        render();
+      }, function () {});
+    },
     'reload': function () { location.reload(); },
     'stay-old': function () { S.stay = true; start(); },
     'pick': function (el) { var seal = sealAt(el); S.pickId = el.dataset.id; S.pin = ''; S.pinErr = ''; S.pinHelp = false; S.view = 'pin'; render(); flyFrom(seal, $('.pin-wrap .av')); warmServer(); },
