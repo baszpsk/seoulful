@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.94","page":"","e3":"b80445e1","r3":"83cb1021","edge":true,"build":"42e28fa9b5c6"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.96","page":"","e3":"b80445e1","r3":"83cb1021","edge":true,"build":"6cdf710e389d"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -14185,15 +14185,16 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!m || !m.period) return '';
     var c = m.counts || { workDays: 0, lateMinor: 0, lateMajor: 0, leaveDays: 0, violations: 0 };
     var inc = m.incentive;
-    var me = S.home.me;
+    // (รุ่น 2.14.96 เจ้าของร้าน 17 ธ.ค. 2569 14:29 「ตรงนี้ไม่ควรขึ้นโชว์น้องว่าผ่านโปรเมื่อไหร่เอาตรงนี้ออกเลยเด็ดขาด」) หน้าน้องไม่มีคำว่าช่วงทดลองงาน
+    //   และวันผ่านโปร · ยังไม่มี Incentive และไม่มีแถววันที่ไม่ได้สแกนเอง = ไม่มีการ์ดนี้ (วันผ่านโปรดูได้ที่หน้าเจ้าของร้านเท่านั้น)
+    var ns = noScanLine(m.noScan);
+    if (!inc && !ns) return '';
     // 2.13.11 ตัวเลขเดือนนี้อยู่ในการ์ดเดียวกับ Incentive (เจ้าของร้านสั่ง 28 ต.ค. 2569 "พอตัดแล้วไม่รู้จะแสดงอะไร") เลขทุกช่องขนาดเท่ากัน
     // (2.14.2 ข้อ จ ห้องตัดสิน 13 พ.ย. 2569) ตัดแถวตัวเลขที่ซ้ำ: วันทำงาน OT ตรงเวลา ลา อยู่ในประวัติการทำงาน · พักร้อนเหลืออยู่แถววันลา (คำอธิบายเปิดจากหน้าวันลา)
     return html`<section class="card ${inc ? 'hero' : ''} pad-lg month-card">
       <div class="card-h"><span class="eyebrow">${m.period.month}</span><span class="small muted">${m.period.label}</span></div>
-      ${inc
-        ? monthIncentive(inc, c)
-        : html`<div class="hello" style="font-size:20px;margin:0 0 4px">ช่วงทดลองงาน</div>${me.probationEnd ? html`<p class="muted small mt0">ผ่านโปร ${thShort(me.probationEnd)}</p>` : ''}`}
-      ${noScanLine(m.noScan)}
+      ${inc ? monthIncentive(inc, c) : ''}
+      ${ns}
     </section>`;
   }
   // 2.13.11 หน้าแรกไม่มีการ์ด ไอเดียของคุณใช้ได้แล้ว (ซ้ำกับแท็บไอเดีย ซึ่งมีตัวเลขบนแท็บบอกอยู่แล้ว)
@@ -23463,16 +23464,19 @@ body.look .kcl-again[data-off] { display: none !important; }
   function r3Have(hv, pl, kit, look) {
     var p = String(hv || '').split('|').map(function (x) { return x ? x.split(',') : []; });
     var ex = p[3] || [];
-    var of = function (list) { return (list || []).filter(function (x) { return !x.t || ex.indexOf(x.id) >= 0; }).map(function (x) { return x.id; }); };
+    var of = function (list) { return (list || []).filter(function (x) { return ex.indexOf(x.id) >= 0; }).map(function (x) { return x.id; }); };
     var pet = look && look.p, pets = p[2] || [];
     if (pet && pets.indexOf(pet) >= 0) pets = [pet].concat(pets.filter(function (x) { return x !== pet; }));
     return { figs: p[0] || [], plus: r3Plus(pl), decor: p[1] || [], pets: pets, furn: of(kit.furn), walls: of(kit.walls), floors: of(kit.floors) };
   }
   /** แบบที่จัดให้คนที่ยังไม่จัดเอง: เวียนตามรหัส ห้องของทีมจึงไม่เหมือนกันหมด */
   function r3Style(id) { return (+String(id).replace(/\D/g, '') || 0) % 3; }
+  /** k692 ห้องของคนหนึ่ง: ห้องที่จัดไว้ หรือห้องโล่ง (หลังบ้านส่งห้องโล่งมาให้แล้ว · ไม่มีข้อมูลห้อง ใช้ผนังพื้นเปล่า) ไม่จัดให้เอง */
   function r3SceneOf(c, mod) {
     var s = c.room ? room3Open_(c.room) : null;
-    return s || mod.auto(r3Have(c.hv, c.pl, mod.kit(), c.look), c.id, r3Style(c.id));
+    if (s) return s;
+    var h = r3Have(c.hv, c.pl, mod.kit(), c.look);
+    return { v: 1, w: h.walls[0] || '', f: h.floors[0] || '', l: 'day', me: { x: 0.7, z: 1.4, r: 26, m: '' }, pets: [], items: [] };
   }
 
   // -- ภาพห้องบนการ์ดหน้าแรก
@@ -31736,7 +31740,8 @@ body.look .kcl-again[data-off] { display: none !important; }
   // 2.14.85 k654 (แอคชั่น 24 สายชาร์จพัง): ชิปเลือกหัวสายและเครื่องที่ใช้ได้ใน 1 แตะ
   var DL_FIX_CABLE = ['หัว Type-C', 'หัว Lightning (iPhone)', 'หัว Micro USB', 'เครื่อง POS', 'เครื่องรับออร์เดอร์', 'มือถือร้าน'];
   // k681 ข้อ 459 (น้องเล่าว่าวันนี้เปิดเพลงทั้งวันไม่ดับจนงง = ปกติดับบ่อย): แตะลำโพงแล้วเลือกอาการเพลงหรือจอ MV ได้ใน 1 แตะ เวลาที่ส่งบอกว่าดับตอนไหน
-  var DL_FIX_MUSIC = ['เพลงหยุดเองกลางคัน', 'มีเสียงแต่ไม่มีภาพ MV', 'จอดับหรือภาพค้าง', 'เสียงขาด ๆ หาย ๆ', 'ลำโพงไม่มีเสียง'];
+  // k689 ผลทดสอบต่อมือถือเข้าลำโพงตรงทั้งกะ (Tell.gs ขั้นระหว่างรอของลำโพง): ยังดับ = ลำโพงเสีย เจ้าของร้านเห็นในเรื่องของเสีย
+  var DL_FIX_MUSIC = ['เพลงหยุดเองกลางคัน', 'มีเสียงแต่ไม่มีภาพ MV', 'จอดับหรือภาพค้าง', 'เสียงขาด ๆ หาย ๆ', 'ลำโพงไม่มีเสียง', 'ต่อมือถือตรงก็ยังดับ'];
   function dlFields(key, quick) {
     var t = dlTopic(key);
     var v = (dl && dl.items[key]) || { menu: '', detail: '' };
@@ -34740,7 +34745,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var asks = f.asks || [];
     var shown = asks.length ? html`<div class="fb-asks" style="margin-top:16px"><div class="eyebrow">ถามคนแจ้งเพิ่ม</div>${asks.map(function (a) {
       var ans = a.answerAt ? [a.stillText, a.answer, a.files ? 'แนบเพิ่ม ' + a.files + ' รูป (อยู่ในรูปข้างบน)' : ''].filter(Boolean).join(' · ') : 'รอคนแจ้งตอบ';
-      return html`<div class="small" style="margin-top:6px"><b>${a.kind === 'still' ? (a.q ? 'แอปถามหลังร้านจัดการแล้ว 7 วัน' : 'แอปถามว่ายังเป็นอยู่ไหม') : 'ขอเพิ่ม: ' + a.q}</b><div class="${a.answerAt ? '' : 'muted'}">${ans}</div></div>`;
+      return html`<div class="small" style="margin-top:6px"><b>${a.kind === 'still' ? (a.q ? 'แอปถามหลังร้านจัดการแล้ว' : 'แอปถามว่ายังเป็นอยู่ไหม') : 'ขอเพิ่ม: ' + a.q}</b><div class="${a.answerAt ? '' : 'muted'}">${ans}</div></div>`;
     })}</div>` : '';
     var ask = workOn() ? html`<div class="fb-more" style="margin-top:12px"><label class="field"><span>ขอรูปหรือรายละเอียดเพิ่มจากคนแจ้ง</span><input class="input" id="fb-more-q" maxlength="300" placeholder="เช่น ขอรูปตอนที่เป็นอีกครั้ง"></label><button class="btn block" data-act="fb-more" data-id="${f.id}">ขอรูปหรือรายละเอียดเพิ่ม</button></div>` : '';
     return html`${shown}${ask}`;
@@ -35211,7 +35216,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${asks.map(function (a) {
         var pics = a.pics || [];
         var ans = a.answerAt ? [a.stillText, a.answer, a.files && !pics.length ? 'แนบเพิ่ม ' + a.files + ' รูป (อยู่ในความคิดเห็นเรื่องนี้)' : ''].filter(Boolean).join(' · ') : 'รอคนแจ้งตอบ';
-        return html`<div class="small ib-ask"><b>${a.kind === 'still' ? (a.q ? 'แอปถามหลังร้านจัดการแล้ว 7 วัน' : 'แอปถามว่ายังเป็นอยู่ไหม') : 'ขอเพิ่ม: ' + a.q}</b> <span class="${a.answerAt ? '' : 'muted'}">${ans}</span>${pics.map(function (z, i) { return html` <button class="btn ghost sm" data-act="ib-pic" data-id="${a.id}" data-i="${i}">ดูรูปที่แนบ ${i + 1}</button>`; })}</div>`;
+        return html`<div class="small ib-ask"><b>${a.kind === 'still' ? (a.q ? 'แอปถามหลังร้านจัดการแล้ว' : 'แอปถามว่ายังเป็นอยู่ไหม') : 'ขอเพิ่ม: ' + a.q}</b> <span class="${a.answerAt ? '' : 'muted'}">${ans}</span>${pics.map(function (z, i) { return html` <button class="btn ghost sm" data-act="ib-pic" data-id="${a.id}" data-i="${i}">ดูรูปที่แนบ ${i + 1}</button>`; })}</div>`;
       })}
       ${workOn() && m.rid ? html`<div class="row ib-ask-form"><input class="input grow" data-ibq="${m.rid}" maxlength="300" placeholder="เช่น ขอรูปตอนที่เป็นอีกครั้ง"><button class="btn sm" data-act="ib-ask" data-rid="${m.rid}">ขอรูปหรือรายละเอียดเพิ่ม</button></div>` : ''}</li>`;
   }
