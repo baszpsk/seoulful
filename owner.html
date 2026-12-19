@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.101","page":"owner","e3":"b80445e1","r3":"10d5db56","edge":true,"build":"f1e7f99e708f"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.102","page":"owner","e3":"b80445e1","r3":"10d5db56","edge":true,"build":"9e2f390391f0"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -1328,6 +1328,13 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .mt-rules .mt-list { font-weight: 600; }
 .mt-steer { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
 .mt-steer .mt-list { margin-top: 4px; font-size: 13.5px; }
+/* k690 การ์ด มีอะไรใหม่ในแอป: ข้อละบรรทัด ตัดบรรทัดเองในจอแคบ 360 */
+.news-card .mt-list { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+/* k690 บทนำวงของหัวหน้า: ขั้นที่จับเวลาอยู่เน้น · ข้อความตัดบรรทัดเองในจอแคบ 360 */
+.mt-guide .mg-step { margin-top: 8px; padding: 8px 10px; border-radius: var(--r-md); }
+.mt-guide .mg-step.on { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.mt-guide .mg-h { margin: 10px 0 2px; }
+.mt-guide .mt-list { font-size: 13.5px; overflow-wrap: anywhere; }
 .mt-said { color: var(--ink-2); }
 .mt-guide .mt-list { font-size: 13.5px; }
 .mt-guide .mt-list li + li { margin-top: 4px; }
@@ -5092,6 +5099,20 @@ html.i3-rm-t-wood .fr-stage.fr-th.th-t-wood::before, html.i3-rm-t-white .fr-stag
 .home-stack > .tell-hero.tight:not(.has-text):not(.open) > .tell-row { display: contents; }
 .home-stack > .tell-hero.tight:not(.has-text):not(.open) .tell-kinds, .home-stack > .tell-hero.tight:not(.has-text):not(.open) .tell-photo, .home-stack > .tell-hero.tight:not(.has-text):not(.open) .tell-fixed { display: none; }
 .tell-card:not(.open) .tell-quicks, .home-stack > .tell-hero.tight:not(.has-text):not(.open) .tell-nudge { display: none; }
+/* k695 แถวเรื่องร้านวันนี้ของทีม (แทนบรรทัดร้านแก้แล้ว สูงพอแตะ 32 จุด บรรทัดเดียว ตัดท้ายด้วยจุด) · แบบเตี้ยตอนยังไม่ลงเวลาซ่อนเหมือนบรรทัดเดิม */
+.tell-team { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 32px; margin-top: 4px; padding: 4px 10px; border: 0; border-radius: 12px; background: rgba(255, 250, 242, .14); color: inherit; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.tell-team > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tell-team .i { flex: none; width: 16px; height: 16px; }
+.tell-team.hit { background: rgba(255, 214, 120, .3); font-weight: 600; }
+.tell-card:not(.tell-hero) .tell-team { background: var(--gold-soft, #f6ead2); color: var(--ink); }
+.home-stack > .tell-hero.tight:not(.has-text):not(.open) .tell-team { display: none; }
+.tt-bar { height: 10px; border-radius: 99px; background: var(--line, #ece4d6); overflow: hidden; }
+.tt-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--gold, #c9a14a); }
+.tt-bar.hit > i { background: var(--ok, #2f9e60); }
+.tt-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tt-people li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 10px; background: var(--card2, rgba(0,0,0,.04)); font-size: 14px; }
+.tt-people li b { white-space: nowrap; }
+.tt-won { margin: 0; padding-left: 18px; line-height: 1.6; }
 .tell-quicks { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px 0; -webkit-overflow-scrolling: touch; }
 .tell-quicks::-webkit-scrollbar { display: none; }
 .tell-q { flex: none; min-height: 44px; padding: 5px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--inset); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; }
@@ -5144,7 +5165,8 @@ html.i3-rm-t-wood .fr-stage.fr-th.th-t-wood::before, html.i3-rm-t-white .fr-stag
 .hb-pet { position: absolute; left: 4px; bottom: 2px; z-index: 2; width: 26px; height: 26px; }
 .hb-pet svg { display: block; width: 100%; height: 100%; }
 /* k646 (เจ้าของร้าน 13 ธ.ค. 2569 23:38): ชื่อเล็กลงโปร่งสวยไม่บังเท้า และพื้นหลังใช้ธีมห้องที่แต่ละคนซื้อจริง (โหลดภาพ 3D เมื่อพร้อม) */
-.hb-nm { position: absolute; left: 4px; right: 4px; bottom: 4px; z-index: 2; height: 19px; padding: 0 5px; border-radius: 10px; background: rgba(255, 255, 255, .92); color: #171412; font-size: 11.5px; font-weight: 600; line-height: 19px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 1px 3px rgba(60, 40, 20, .14); pointer-events: none; }
+.hb-nm { position: absolute; left: 4px; right: 4px; bottom: 4px; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 2px; height: 19px; padding: 0 5px; border-radius: 10px; background: rgba(255, 255, 255, .92); color: #171412; font-size: 11.5px; font-weight: 600; line-height: 19px; white-space: nowrap; overflow: hidden; box-shadow: 0 1px 3px rgba(60, 40, 20, .14); pointer-events: none; }
+.hb-nm-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-bd { position: absolute; z-index: 3; top: -11px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px; max-width: calc(100% + 12px); height: 21px; padding: 0 6px; border: 1px solid #e3c27a; border-radius: 11px; background: #fff6dd; color: #5b3d0c; font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; overflow: hidden; box-shadow: 0 1px 3px rgba(60, 40, 20, .14); pointer-events: none; }
 .hb-bd svg { flex: none; width: 10px; height: 10px; }
 .hb-bd.star { border-color: #d9a52a; background: #f2c14b; color: #2a1d05; }
@@ -5178,7 +5200,7 @@ html.i3-rm-t-wood .hb-rm.hb-th.th-t-wood .hb-floor, html.i3-rm-t-white .hb-rm.hb
 .hb-shelf-i svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .14)); }
 .hb-col { position: absolute; right: 3px; bottom: 25px; z-index: 0; display: inline-flex; align-items: center; height: 13px; padding: 0 4px; border-radius: 99px; background: rgba(255, 255, 255, .9); color: #5b3d0c; font-size: 8.5px; font-weight: 700; line-height: 13px; box-shadow: 0 1px 2px rgba(60, 40, 20, .12); pointer-events: none; }
 .hb-hrt { position: absolute; right: 3px; bottom: 40px; z-index: 0; display: inline-flex; align-items: center; gap: 1px; height: 14px; padding: 0 4px; border-radius: 99px; background: rgba(255, 255, 255, .9); color: #be185d; font-size: 9px; font-weight: 700; line-height: 14px; box-shadow: 0 1px 2px rgba(60, 40, 20, .12); pointer-events: none; }
-.hb-nm .nm-badge { display: inline-flex; vertical-align: middle; margin-left: 2px; font-size: 11px; }
+.hb-nm .nm-badge { flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 11px; }
 .hb-nm .nm-badge img.b3 { width: 12px; height: 12px; }
 .hb-nm .nm-spark { width: 10px; height: 10px; margin-left: 1px; }
 .home-stack[data-fit="2"] .hb-shelf { top: 8px; height: 15px; gap: 1px; }
@@ -5380,14 +5402,22 @@ html.i3-rm-t-wood .hb-rm.hb-th.th-t-wood .hb-floor, html.i3-rm-t-white .hb-rm.hb
 .r3-wal { grid-row: 1 / -1; grid-column: span 2; display: grid; align-content: center; justify-items: start; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #fff3df, #fde3bf); color: #4b3523; font: inherit; text-align: left; }
 .r3-wal b { font-size: 21px; line-height: 1.15; }
 .r3-wal span, .r3-wal small { font-size: 11px; line-height: 1.35; color: #6b543f; }
+.r3-bxc { grid-row: 1 / -1; grid-column: span 2; display: grid; align-content: center; justify-items: center; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #7a5be0, #5a3fc0); color: #fff; font: inherit; text-align: center; box-shadow: 0 6px 14px rgba(90, 63, 192, .3); }
+.r3-bxc svg { width: 28px; height: 28px; }
+.r3-bxc b { font-size: 13px; }
+.r3-bxc span { font-size: 10.5px; opacity: .9; }
 .r3-it > .r3-pr { position: absolute; top: 3px; right: 3px; min-width: 20px; height: 17px; padding: 0 5px; border-radius: 9px; background: #d9672f; color: #fff; font-size: 10px; font-style: normal; font-weight: 700; line-height: 17px; text-align: center; }
 .r3-it.lock > img, .r3-it.lock > .r3-li { opacity: .45; }
 .r3-op .r3-lsw { display: block; width: min(104px, 100%); aspect-ratio: 1; border-radius: 16px; }
 .r3-gift.got > .r3-lbig { position: relative; display: block; width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 10px 26px rgba(60, 34, 14, .22); animation: r3-pop .6s cubic-bezier(.3, 1.6, .5, 1); }
 .r3-it.lock > .r3-pr { background: #b9a48c; }
 .r3-it.rec { box-shadow: inset 0 0 0 2px #f0b35a; }
+.r3-empty.r3-rare { grid-column: span 3; border-color: #b9a8ee; color: #5a3fc0; }
 .r3-rule { display: grid; gap: 10px; }
 .r3-rule p { margin: 0; line-height: 1.5; }
+.r3-tm { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #f9eedd; font-size: 15px; }
+.r3-tm > span:last-child { text-align: right; }
+.r3-tm i { font-style: normal; color: var(--ink-2); }
 .shop-tell-bar { height: 8px; margin: 4px 0 2px; max-width: 260px; border-radius: 99px; background: var(--line, #ece4d6); overflow: hidden; }
 .shop-tell-bar > i { display: block; height: 100%; border-radius: inherit; background: #d9672f; }
 .shop-tell-bar.hit > i { background: var(--ok, #2f9e60); }
@@ -9634,7 +9664,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   // คำสั่งเขียนที่ลองได้: {ช่องในคำตอบ: คำสั่งอ่านที่ให้ค่าของช่องนั้น} · ช่องอื่น (ระดับ การ์ดต้อนรับ บันทึกหน้างาน) มาจากหน้าแรกที่โหลดไว้
   var TRY_FAKE = {
     shopBuy: { shop: 'shop' }, shopWear: { shop: 'shop' }, shopWearKit: { shop: 'shop' }, starterPet: { shop: 'shop' },
-    room3Save: {}, room3Buy: {}, room3Note: { shelf: 'shelf' }, roomSave: { shelf: 'shelf' }, plazaPlay: { plaza: 'plaza' }, playCalm: {}, thanksSend: {},
+    room3Save: {}, room3Buy: {}, room3Box: {}, room3Note: { shelf: 'shelf' }, roomSave: { shelf: 'shelf' }, plazaPlay: { plaza: 'plaza' }, playCalm: {}, thanksSend: {},
     // ฟาร์มในโหมดลองเล่นในเครื่องอยู่แล้ว (ทุกที่ที่ส่ง farmAct ข้ามเมื่อ tryOn) · ถ้ามีทางใหม่ส่งมา ตอบว่าไม่ได้บันทึกจริง ไม่มีอะไรออกจากเครื่อง
     farmAct: {},
     orderAdd: { list: 'orderList' }, orderArrive: { list: 'orderList' }, runSave: { runs: 'runs' }, dailySend: {}, leadReport: {}, welcomeSeen: {}, notesSeen: {},
@@ -9645,7 +9675,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     shopSell: { shop: 'shop' }, lookBoxOpen: { shop: 'shop' }, boxOpen: { shelf: 'shelf' }, boxMelt: { shelf: 'shelf' }, boxPick: { shelf: 'shelf' }, figUp: { shelf: 'shelf' }, petPat: { shelf: 'shelf' }, plazaFind: { plaza: 'plaza' },
     swapOffer: { shelf: 'shelf' }, swapTake: { shelf: 'shelf' }, swapCancel: { shelf: 'shelf' }, swapAnswer: { shelf: 'shelf' },
     blockStart: { game: 'blockGame' }, blockSend: { game: 'blockGame' }, blockOff: { game: 'blockGame' },
-    meetSum: { home: 'home' }, leadTalk: { home: 'home' }, meetX: { home: 'home' }, askSave: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
+    meetSum: { home: 'home' }, leadTalk: { home: 'home' }, meetX: { home: 'home' }, askSave: { home: 'home' }, meetFreq: { home: 'home' }, selfName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
     orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderParSet: { home: 'home' }, creatorHoursSave: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
     tellDo: { home: 'home' }, teamNote: { home: 'home' }, teamNoteDone: { home: 'home' }, teamLostBack: { home: 'home' }, menuInfo: {},
     peopleAct: { home: 'home' },
@@ -9772,7 +9802,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!g || !g.w) return;
     tryTellPaid(g.w);
     g.can = !!(g.left && g.w.left >= g.w.price);
-    g.n = g.can ? 1 : 0;
+    g.n = (g.boxes || []).length + (g.can ? 1 : 0);
   }
   function tryHave(s) { (s.kits || []).forEach(function (k) { k.got = k.items.filter(function (id) { return (tryOne(s.items, id) || {}).have; }).length; }); }
   function tryWear(out, ids, on) {
@@ -10081,6 +10111,22 @@ body.look .kcl-again[data-off] { display: none !important; }
       tryLevel(out, function (l) { tryTellPaid(l.tell); });
       trySet('shop', null, tryTellShop);
     },
+    // k695-2 เปิดกล่องประจำสัปดาห์ในโหมดลอง: กล่องหายจากหน้า ไม่ได้ของจริง (หลังบ้านจริง Room3.gs apiRoom3Box_)
+    room3Box: function (out, data) {
+      var put = function (h) {
+        var g = h.room3;
+        if (!g) return;
+        g.boxes = (g.boxes || []).filter(function (b) { return b[0] !== data.wk; });
+        g.n = g.boxes.length + (g.can ? 1 : 0);
+      };
+      var now = { room3: tryCopy((S.home && S.home.room3) || null) };
+      var b = ((now.room3 && now.room3.boxes) || []).filter(function (x) { return x[0] === data.wk; })[0];
+      if (!b) throw trySay('ไม่มีกล่องของสัปดาห์นี้แล้ว');
+      put(now);
+      out.room3 = now.room3;
+      out.box = [b[0], b[1], b[2], b[3], [], 0];
+      trySet('home', null, put);
+    },
     room3Note: function (out, data) {
       var at = tryNow().toISOString(), id = 'TRY' + Date.now();
       trySet('shelf', out.shelf, function (d) {
@@ -10155,6 +10201,12 @@ body.look .kcl-again[data-off] { display: none !important; }
     askSave: function (out) {
       tryHome(out, function (h) { var a = (h.daily || {}).ask; if (a) a.done = true; });
       out.ask = (out.home.daily || {}).ask;
+    },
+    meetFreq: function (out, data) {
+      // k690 ลองตอบความถี่วงคุย: การ์ดหายเหมือนจริง ไม่บันทึก
+      data = data || {};
+      tryHome(out, function (h) { var f = (h.daily || {}).freq; if (f) { f.pick = data.pick || ''; f.note = data.note || ''; } });
+      out.freq = (out.home.daily || {}).freq;
     },
     leadTalk: function (out, data) {
       tryHome(out, function (h) { var t = (h.daily || {}).talk; if (!t || !t.team) return; t.team.forEach(function (p) { if (p.id === data.empId) p.done = !!data.done; }); t.done = t.team.filter(function (p) { return p.done; }).length; });
@@ -14500,6 +14552,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${clockCard()}
       ${dueRow()}
       ${dlFixedBanner(h.daily)}
+      ${newsCard()}
       ${due('gift', 'ซื้อของแต่งห้อง', typeof giftCard === 'function' ? giftCard() : '', (h.room3 && h.room3.n) || 0)}
       ${due('say', 'ประกาศร้าน', sayCards(h.says))}
       ${due('lead-todo', 'งานหัวหน้า', leadTodoCard(h.daily, h.check))}
@@ -14510,6 +14563,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${due('lead', 'ประชุมหัวหน้า', leadDue(h.daily) ? leadCard(h.daily) : '')}
       ${due('ask', 'ถาม 1 ข้อ', askRow(h.daily))}
       ${due('review', 'รีวิว', rvLeadCard(h.reviews))}
+      ${due('mfreq', 'ความถี่วงคุย', freqRow(h.daily))}
       ${due('check', 'เช็กมาตรฐาน', leadTodoOn(h.daily) ? '' : checkDue(h.check))}
       ${due('kit', 'ครัววันนี้', kitCard(h.teamWork && h.teamWork.kit), ((h.teamWork && h.teamWork.kit && h.teamWork.kit.due) || []).length)}
       ${due('noise', 'เรื่องเสียงดัง', html`${noiseAskCard(h.daily)}${noiseDue(h.noise)}`)}
@@ -14614,7 +14668,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var hrtHtml = html`${colHtml}${sc.h > 0 ? html`<span class="hb-hrt" aria-hidden="true">♥${sc.h}</span>` : ''}`;
     var bHtml = look && look.b && typeof LOOK_ART === 'object' && LOOK_ART[look.b] && typeof badgeArt === 'function'
       ? html`<i class="nm-badge" aria-hidden="true">${badgeArt(look.b)}</i>` : '';
-    return html`<button class="hb-rm t${toneOf(e)}${me ? ' me' : ''}${star ? ' star' : ''}${theme ? ' hb-th th-' + theme : ''}${typeof R3 === 'object' && R3 && R3.up[e.id] ? ' r3-ok r3-now' : ''}" data-act="fr-room" data-id="${e.id}" aria-label="${me ? 'ห้องของฉัน' : 'ห้องของ' + name}${star ? ' ชุดเด่นวันนี้' : ''}"><span class="hb-clip"><i class="hb-wall"></i><i class="hb-floor"></i>${shelfHtml}${hrtHtml}</span><span class="hb-ch${me ? ' me-duo' : ''}"><span class="hb-fig${me ? ' me-fig' : ''}${upCls(e.id)}" data-mv="${mvfPick(look, mvfThings(e.id))}">${raw(upFx(e.id) + charOf(look))}${chFx(look)}</span>${look.p ? html`<span class="hb-pet">${raw(PET_ART(look.p, look))}</span>` : ''}</span><span class="hb-nm">${name}${bHtml}</span>${boardBadge(cast, e, lv)}</button>`;
+    return html`<button class="hb-rm t${toneOf(e)}${me ? ' me' : ''}${star ? ' star' : ''}${theme ? ' hb-th th-' + theme : ''}${typeof R3 === 'object' && R3 && R3.up[e.id] ? ' r3-ok r3-now' : ''}" data-act="fr-room" data-id="${e.id}" aria-label="${me ? 'ห้องของฉัน' : 'ห้องของ' + name}${star ? ' ชุดเด่นวันนี้' : ''}"><span class="hb-clip"><i class="hb-wall"></i><i class="hb-floor"></i>${shelfHtml}${hrtHtml}</span><span class="hb-ch${me ? ' me-duo' : ''}"><span class="hb-fig${me ? ' me-fig' : ''}${upCls(e.id)}" data-mv="${mvfPick(look, mvfThings(e.id))}">${raw(upFx(e.id) + charOf(look))}${chFx(look)}</span>${look.p ? html`<span class="hb-pet">${raw(PET_ART(look.p, look))}</span>` : ''}</span><span class="hb-nm"><span class="hb-nm-t">${name}</span>${bHtml}</span>${boardBadge(cast, e, lv)}</button>`;
   }
   // ---- k551c แถว ต้องทำวันนี้ ใต้ลงเวลา: ปุ่มลัดของการ์ดที่ต้องทำวันนั้น แตะแล้วเลื่อนไปการ์ดเดิม (การ์ดเดิมอยู่ใต้แถวนี้ ลำดับเดิม ไม่ตัดฟังก์ชัน) ----
   //   การ์ดที่ต้องทำหลายใบ (ประกาศ ใบงาน แบบที่ร้านใช้) เคยอยู่เหนือลงเวลา ดันแผงทีมกับปุ่มตกจอ จึงย้ายลงใต้แถวนี้ เห็นเป็นปุ่มในจอแรกแทน
@@ -14838,8 +14892,80 @@ body.look .kcl-again[data-off] { display: none !important; }
     //   ช่องพิมพ์ไอเดียกดส่ง 84 ครั้ง): การ์ดเป็นช่องพิมพ์ตัวเดียวกับหน้าไอเดีย (tellCard) แตะแล้วพิมพ์ได้เลย ส่งทางเดียวกัน ข้อมูลเท่ากัน
     //   หัวการ์ดคงบรรทัด บอกแล้ว N เรื่อง กับแต้ม · แผ่นบอกเรื่อง (openTellSheet) คงไว้ให้แจ้งเตือนชวนบันทึกตอนเลิกกะ
     // แบบเตี้ย (tight) ตอนยังไม่ลงเวลา: การ์ดลงเวลาอยู่ใต้การ์ดนี้และต้องอยู่จอแรก (ด่าน dev/homeday.js) · ช่องบรรทัดเดียวคู่ปุ่มส่ง แตะแล้วกางเต็ม · เลือกเรื่องหรือแนบรูปไว้แล้ว (หน้าวาดใหม่) กางเต็มเลย
+    // k695 แถวเรื่องร้านวันนี้ของทีมแทนบรรทัดร้านแก้แล้ว (ย้ายไปในแผ่นของแถวนี้) ความสูงการ์ดเท่าเดิม
+    if (typeof ttCheer === 'function') ttCheer(d);
     var st = h.status || {};
-    return tellCard(d, html`<span class="tell-sub">${mine ? 'บอกแล้ว ' + mine + ' เรื่อง บอกเพิ่มได้' : 'ถ่ายรูป พูด หรือพิมพ์'} · <em class="nb">เรื่องละ +${r.note} แต้ม</em>${nudge ? html`<span class="tell-nudge">${nudge}</span>` : ''}</span>${fixed >= 1 ? html`<span class="tell-fixed">เดือนนี้ร้านแก้แล้ว ${fixed} เรื่องที่น้องบอก</span>` : ''}`, !(st.checkedIn && st.today));
+    return tellCard(d, html`<span class="tell-sub">${mine ? 'บอกแล้ว ' + mine + ' เรื่อง บอกเพิ่มได้' : 'ถ่ายรูป พูด หรือพิมพ์'} · <em class="nb">เรื่องละ +${r.note} แต้ม</em>${nudge ? html`<span class="tell-nudge">${nudge}</span>` : ''}</span>${d.goal ? ttLine(d.goal) : fixed >= 1 ? html`<span class="tell-fixed">เดือนนี้ร้านแก้แล้ว ${fixed} เรื่องที่น้องบอก</span>` : ''}`, !(st.checkedIn && st.today));
+  }
+  // ---- k695 เรื่องร้านวันนี้ของทีม (เจ้าของร้าน 17 ธ.ค. 2569 อยากให้ทุกคนบอกเรื่องเยอะ ๆ และเห็นจำนวนของแต่ละคน · Daily.gs teamTellHome_) ----
+  //   ยอดทีม n/of (บอกรวมเท่าจำนวนคนในกะ = ถึงเป้า) จำนวนเรื่องวันนี้ของคนที่บอกแล้ว เรียงมากไปน้อย ไม่มีชื่อคนที่ยังไม่บอก
+  //   ถึงเป้า: คนที่บอกแล้วได้กล่องสุ่มคนละ 1 กล่อง (กล่องฟรีในตู้ของสะสม) · แผ่นมีเรื่องที่ร้านแก้แล้วเพราะทีมบอก 7 วัน (หัวข้อกับชื่อของ ไม่มีชื่อคน)
+  /** ชื่อที่ใช้เทียบว่าซ้ำ: ตัดตัวการันต์ วรรณยุกต์ และช่องว่าง (ชื่อที่ต่างกันแค่วรรณยุกต์หรือการันต์นับเป็นชื่อเดียวกัน) */
+  function ttLoose(s) {
+    return String(s || '').replace(/[\u0E01-\u0E2E]\u0E4C/g, '').replace(/[\u0E48-\u0E4C\s]/g, '').toLowerCase();
+  }
+  /** คนที่บอกแล้ววันนี้ [{name, n}] ตามลำดับที่หลังบ้านส่ง · ชื่อแบบรายชื่อที่ทุกคนเห็น (name: ชื่อซ้ำตรงตัวหลังบ้านแยกไว้แล้ว
+   *  Payroll.gs tellTwinsApart_ เช่น นิดครัว นิดหน้าร้าน) · ชื่อคล้ายกับเพื่อน (ต่างแค่วรรณยุกต์หรือการันต์) เติมแผนกเพิ่ม เช่น นิ้ดหน้าร้าน
+   *  (เจ้าของร้าน 17 ธ.ค. 2569 ให้บอกฝ่ายติดชื่อที่ซ้ำหรือคล้ายทุกครั้ง) */
+  function ttPeople(g) {
+    var by = {}, many = {};
+    (B.employees || []).forEach(function (e) { by[e.id] = e; var k = ttLoose(ownName(e)); many[k] = (many[k] || 0) + 1; });
+    return ((g && g.people) || []).map(function (p) {
+      var e = by[p.id], own = ownName(e), nm = (e && e.name) || own;
+      if (nm === own && own && e.dept && many[ttLoose(own)] > 1) nm += e.dept;
+      return { name: nm, n: +p.n || 0 };
+    }).filter(function (p) { return p.name && p.n > 0; });
+  }
+  /** แถวบนการ์ดบอกเรื่อง: ทีมวันนี้ n/of และ 3 คนแรกพร้อมจำนวน · ถึงเป้าแล้วชวนคนที่ยังไม่บอกรับกล่อง · แตะเปิดแผ่น */
+  function ttLine(g) {
+    var ps = ttPeople(g);
+    var shown = ps.slice(0, 3).map(function (p) { return p.name + ' ' + p.n; }).join(' · ') + (ps.length > 3 ? ' +' + (ps.length - 3) + ' คน' : '');
+    var say = g.hit && g.box && !g.me
+      ? 'ทีมถึงเป้าแล้ว ' + g.n + '/' + g.of + ' · บอก 1 เรื่อง รับกล่องด้วย'
+      : (g.hit ? 'ทีมถึงเป้าแล้ว ' : 'ทีมวันนี้ ') + g.n + '/' + g.of + ' เรื่อง · ' + (ps.length ? shown : 'มาเริ่มเรื่องแรกกัน');
+    return html`<button type="button" class="tell-team${g.hit ? ' hit' : ''}" data-act="tt-open">${icon(g.hit ? 'spark' : 'check')}<span>${say}</span>${icon('right')}</button>`;
+  }
+  /** ถึงเป้าแล้วและตัวเองบอกแล้ว: บอกครั้งเดียวต่อวันต่อเครื่อง (โหมดดูของเจ้าของร้านไม่ขึ้น) */
+  function ttCheer(d) {
+    var g = d && d.goal;
+    if (!g || !g.hit || !g.me || !g.box || peekRO() || !S.staff) return;
+    var k = 'seoulful.tt.' + S.staff.empId;
+    if (LS.get(k) === d.today) return;
+    LS.set(k, d.today);
+    // ฉลองทันทีที่เห็นว่าทีมถึงเป้า: ข้อความกับพลุเบา (confetti ไม่รับการแตะ เครื่องที่ตั้งลดการเคลื่อนไหวไม่เล่น)
+    setTimeout(function () { toast('ทีมถึงเป้าเรื่องร้านวันนี้แล้ว ได้กล่องสุ่ม 1 กล่อง ขอบคุณที่ช่วยกันนะ'); if (typeof confetti === 'function') confetti(60); }, 700);
+  }
+  /** สตรีคบอกเรื่องของตัวเอง: ติดกันกี่วัน อีกกี่วันได้แต้มเพิ่มเท่าไร (Levels.gs levelNoteStreak_) */
+  function ttStreak() {
+    var ns = S.home && S.home.level && S.home.level.noteStreak;
+    if (!ns || !(ns.left > 0)) return '';
+    var bonus = ns.nextAt % 5 === 0 ? ns.streak5Pts : ns.streak3Pts;
+    return (ns.run >= 1 ? 'คุณบอกเรื่องติดกัน ' + ns.run + ' วัน · ' : '') + 'อีก ' + ns.left + ' วันได้ +' + bonus + ' แต้มเพิ่ม';
+  }
+  /** แผ่นเรื่องร้านวันนี้: ยอดทีม หลอด จำนวนเรื่องของทุกคนที่บอกแล้ว กติกาสั้น สตรีค และเรื่องที่ร้านแก้แล้วเพราะทีมบอก 7 วัน */
+  function openTeamTell() {
+    var d = S.home && S.home.daily, g = d && d.goal;
+    if (!g) return;
+    var ps = ttPeople(g);
+    var pct = Math.min(100, Math.round((100 * g.n) / Math.max(1, g.of)));
+    var fixed = (d.team && d.team.fixed) || 0;
+    var won = g.won || [];
+    var r = (S.home.level && S.home.level.rules) || { note: 2 };
+    var streak = ttStreak();
+    var say = g.hit
+      ? 'ขอบคุณทุกคนที่ช่วยกันบอก' + (g.box ? (g.me ? ' · คุณได้กล่องสุ่ม 1 กล่อง เปิดได้ที่ตู้ของสะสม' : ' · บอก 1 เรื่อง รับกล่องสุ่มด้วยกัน') : '')
+      : 'อีก ' + Math.max(0, g.of - g.n) + ' เรื่อง ทีมถึงเป้า' + (g.box ? ' · ทุกคนที่บอกแล้ววันนี้ได้กล่องสุ่มคนละ 1 กล่อง' : '');
+    openSheet({ title: 'เรื่องร้านวันนี้', body: html`<div class="stack tt-sheet">
+        <p class="mt0"><b>${g.hit ? 'ทีมถึงเป้าแล้ว · ' : ''}ทีมวันนี้ ${g.n}/${g.of} เรื่อง</b></p>
+        <div class="tt-bar${g.hit ? ' hit' : ''}" role="progressbar" aria-label="ยอดทีมวันนี้" aria-valuemin="0" aria-valuemax="${g.of}" aria-valuenow="${Math.min(g.n, g.of)}"><i style="width:${pct}%"></i></div>
+        <p class="small mt0">${say}</p>
+        ${ps.length ? html`<ol class="tt-people">${ps.map(function (p) { return html`<li><span>${p.name}</span><b>${p.n} เรื่อง</b></li>`; })}</ol>` : html`<p class="small muted mt0">ยังไม่มีเรื่องวันนี้ บอกเรื่องแรกได้เลย</p>`}
+        <p class="small muted mt0">ทุกเรื่องได้ +${r.note} แต้มทันที เจออะไรบอกได้เลย · เพื่อนเห็นเรื่องเดียวกันก็บอกได้ ได้แต้มทุกคน · เรื่องเดียวกันที่ส่งซ้ำวันเดียวกันนับครั้งเดียว · เป้าคือทีมบอกรวมเท่าจำนวนคนในกะ · เรื่องแอปและคำชมเจ้าของร้านเห็นคนเดียว ไม่อยู่ในยอดนี้</p>
+        ${streak ? html`<p class="small mt0">${icon('spark')} ${streak}</p>` : ''}
+        <h3 class="h3">แก้แล้วเพราะทีมบอก · 7 วัน</h3>
+        ${won.length ? html`<ul class="small tt-won">${won.map(function (w) { return html`<li><b>${DL_SHORT[w.topic] || 'เรื่องร้าน'}</b>${w.name ? ' · ' + w.name : ''} <span class="muted">${thShort(w.on)}</span></li>`; })}</ul>` : html`<p class="small muted mt0">ยังไม่มีใน 7 วันนี้ · เรื่องที่บอกวันนี้ ร้านรับไปแก้ต่อ</p>`}
+        ${fixed >= 1 ? html`<p class="small muted mt0">เดือนนี้ร้านแก้แล้ว ${fixed} เรื่องที่น้องบอก</p>` : ''}
+      </div>`, foot: html`<button class="btn" data-act="sheet-close">ปิด</button>${peekRO() ? '' : html`<button class="btn primary" data-act="tt-tell">${icon('send')} บอกเรื่อง</button>`}` });
   }
   /** k661 การ์ด/ป้ายแจ้งเตือนบนหน้าแรกเฉพาะตอนเรื่องที่น้องบอกถูกแก้จริง (ไม่ขอบคุณรัวทุกวัน) */
   function dlFixedBanner(d) {
@@ -15449,6 +15575,9 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!y || !y.date || S.peek) return false;
     var k = 'seoulful.yday.' + staffId();
     if (LS.get(k) === y.date) return false;
+    // k690 (ข้อ 498) แผ่นสรุปท้ายกะเพิ่งชวนเรื่องเมื่อวานไปในการสแกนนี้ ไม่ชวนซ้ำอีกแผ่น · ข้อมูลหน้าแรกเก่า (อาจบอกจากเครื่องอื่นแล้ว) ไม่ชวน
+    if (LR_SCAN_SEEN[y.date]) { LS.set(k, y.date); return false; }
+    if (Date.now() - (S.homeAt || 0) > LR_STALE_MS) return false;
     LS.set(k, y.date);
     openSheet({ title: 'เมื่อวานมีอะไรอยากบอกไหม', body: html`<p class="small muted mt0">เมื่อวานยังไม่ได้บอกเรื่องไหน พิมพ์สั้น ๆ ได้เลย ได้แต้มเหมือนบอกในวัน</p><textarea class="input tl-text" id="yd-text" maxlength="500" rows="3" aria-label="เรื่องของเมื่อวาน" placeholder="เช่น ซอสหวานเหลือหลายจาน · หลอดไฟโต๊ะ 7 ดับ"></textarea>`,
       foot: html`<button class="btn" data-act="lr-scan-go">สแกนเข้างานต่อ</button><button class="btn primary" data-act="yd-send" data-date="${y.date}">${icon('send')} ส่งเรื่องเมื่อวาน</button>` });
@@ -18117,27 +18246,34 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="sub-yn"><button type="button" class="btn ${no ? '' : 'primary'}" data-act="sub-send" data-ans="ok">${icon('check')} ใช้ได้</button><button type="button" class="btn" data-act="sub-pick" data-ans="no" aria-pressed="${no ? 'true' : 'false'}">ใช้ไม่ได้</button><button type="button" class="btn" data-act="sub-send" data-ans="later">ยังไม่ได้ลอง</button></div>
       ${no ? html`<p class="small" style="margin:12px 0 0">ใช้ไม่ได้เพราะอะไร พิมพ์สั้น ๆ แตะคำข้างล่างช่วยเติมได้</p>
         <div class="sub-other"><input class="input" id="sub-why" maxlength="200" value="${st.why}" autocomplete="off" placeholder="เช่น เหนียวกว่าเดิม" aria-label="ใช้ไม่ได้เพราะอะไร"><button type="button" class="btn primary" data-act="sub-send" data-ans="no">ส่ง</button></div>
-        <div class="sub-why">${SUB_WHY.map(function (w) { return html`<button type="button" class="btn sm" data-act="sub-why" data-why="${w}">${w}</button>`; })}</div>` : html`<p class="small muted" style="margin:10px 0 0">ยังไม่ได้ลอง พรุ่งนี้ถามใหม่</p>`}</div>`;
+        <div class="sub-why">${SUB_WHY.map(function (w) { return html`<button type="button" class="btn sm" data-act="sub-why" data-why="${w}">${w}</button>`; })}</div>` : html`<p class="small muted" style="margin:10px 0 0">ยังไม่ได้ลอง พรุ่งนี้ถามใหม่</p>`}
+      <button type="button" class="btn ghost block sub-close" data-act="sheet-close">ไว้ตอบทีหลัง ตอบได้ที่การ์ดหน้าแรก</button></div>`;
   }
   /** เปิดหรือเปลี่ยนแผ่นเป็นชิ้นแรกที่ยังไม่ตอบ · ไม่เหลือ: ปิดแผ่น */
   function subMustOpen() {
     var list = (S.home && S.home.order && S.home.order.subAsk) || [];
-    if (!list.length) { S.subAns = null; if (sheetState && sheetState.must) closeSheet(true); return; }
-    openSheet({ title: 'ของใหม่ ใช้ได้ไหม', must: true, body: subSheetBody(list[0], list.length) });
+    if (!list.length) { S.subAns = null; if (sheetState && $('#sub-ask-sheet')) closeSheet(true); return; }
+    // k690 (ข้อ 502 น้องบอก 14 ธ.ค. 2569 ถูกบังคับกดว่าของใช้ได้ไหมก่อนเปลี่ยนหน้า): แผ่นปิดได้เหมือนแผ่นอื่น ปุ่ม ไว้ตอบทีหลัง
+    //  การ์ดของใหม่บนหน้าแรกยังอยู่จนตอบ · แผ่นเปิดเองวันละครั้ง (subMustCheck) · ยังไม่ได้ลอง ถามใหม่วันทำงานถัดไปเหมือนเดิม (k699)
+    openSheet({ title: 'ของใหม่ ใช้ได้ไหม', body: subSheetBody(list[0], list.length) });
   }
   /** หลังโหลดหน้าแรกหรือแผ่นอื่นปิด: ลงเวลาแล้ว มีของลองใหม่ที่ยังไม่ตอบ ไม่มีแผ่นอื่นเปิดอยู่ → แผ่นบังคับ · มีแผ่นอื่น: รอแผ่นนั้นปิด */
   function subMustCheck() {
     var h = S.home;
     if (S.view !== 'staff' || S.peek || !S.staff || !h || !(h.status || {}).checkedIn) return;
     var list = (h.order && h.order.subAsk) || [];
-    if (sheetState && sheetState.must) {
+    if (sheetState && $('#sub-ask-sheet')) {
       if (!list.some(function (q) { return S.subAns && q.key === S.subAns.key; })) subMustOpen();
       return;
     }
     if (!list.length) { S.subPending = false; return; }
+    // k690 เปิดเองวันละครั้งต่อคน (ปิดแล้วไม่เด้งซ้ำทุกครั้งที่แผ่นอื่นปิด) · ตอบต่อได้ที่การ์ดหน้าแรก
+    var k = 'seoulful.subask.' + staffId();
+    if (LS.get(k) === workDate()) { S.subPending = false; return; }
     if (sheetState || S.lvPending || S.rvPending) { S.subPending = true; return; }
     if (handBusy()) { setTimeout(subMustCheck, 400); return; }
     S.subPending = false;
+    LS.set(k, workDate());
     subMustOpen();
   }
   function subSend(el, ans, why) {
@@ -23407,7 +23543,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <h3 class="h3">ได้แต้มจาก</h3>
       <p class="small muted lv-money" style="margin:0 0 8px">แต้มใช้ขึ้นระดับ แต่งตัว และเปิดกล่อง</p>
       <section class="card"><ul class="lv-rules">
-        <li>${icon('note')}<span>บันทึกหน้างาน 1 เรื่อง<small>บันทึกได้ไม่จำกัด · เรื่องเดียวกันเพื่อนบันทึกด้วยได้ ได้แต้มเท่ากันทุกคน · ไม่ต้องรีบ ทำงานก่อน บันทึกหลังเลิกงานได้แต้มเท่ากัน · คนเดิมบันทึกเรื่องเดิมซ้ำในวันเดียวกันนับครั้งเดียว</small></span><b>+${r.note}</b></li>
+        <li>${icon('note')}<span>บันทึกหน้างาน 1 เรื่อง<small>บันทึกได้ไม่จำกัด · เรื่องเดียวกันเพื่อนบันทึกด้วยได้ ได้แต้มเท่ากันทุกคน · ไม่ต้องรีบ ทำงานก่อน บันทึกหลังเลิกงานได้แต้มเท่ากัน · คนเดิมส่งเรื่องเดิมซ้ำวันเดียวกันได้แต้มก่อน จบวันรวมเป็นเรื่องเดียว</small></span><b>+${r.note}</b></li>
         ${r.firstOfDay ? html`<li>${icon('star')}<span>เรื่องแรกของวันทำงาน<small>แต้มเพิ่มเท่ากันทุกคนเมื่อบันทึกหน้างานเรื่องแรกของวัน</small></span><b>+${r.firstOfDay}</b></li>` : ''}
         ${r.streak3 || r.streak5 ? html`<li>${icon('spark')}<span>บอกเรื่องติดกัน 3 วัน / 5 วันทำงาน<small>วันหยุดและวันลาไม่ตัดความต่อเนื่อง · ครบ 3 วันได้ +${r.streak3 || 2} · ครบ 5 วันได้ +${r.streak5 || 3}</small></span><b>+${r.streak3 || 2} / +${r.streak5 || 3}</b></li>` : ''}
         <li>${icon('tool')}<span>เรื่องที่ร้านกำลังแก้ แล้ววันนี้เจออีก<small>กด "วันนี้เจออีก" ในการ์ดบันทึกหน้างาน วันละครั้ง ไม่ต้องพิมพ์ใหม่ · ช่วยให้ร้านรู้ว่าวิธีแก้ได้ผลหรือยัง</small></span><b>+${r.again || 1}</b></li>
@@ -24550,7 +24686,7 @@ body.look .kcl-again[data-off] { display: none !important; }
           if (!my.edit && my.h && my.h.wave) my.h.wave();
           var o = my.want || {};
           my.want = null;
-          if (o.edit && mine && !peekRO()) { r3Edit(true); if (o.add) r3Place(o.add); else if (o.light && r3LightOwn(o.light)) { rm3.cat = 'l'; r3SetPart('l', o.light); r3Draw('panel'); } }
+          if (o.edit && mine && !peekRO()) { r3Edit(true); if (o.add) r3Place(o.add); else if (o.light && r3LightOwn(o.light)) { rm3.cat = 'l'; r3SetPart('l', o.light); r3Draw('panel'); } else if (o.cat) { rm3.cat = o.cat; r3Draw('panel'); } }
         },
         onFail: function () { if (rm3 === my && sheetState && sheetState.r3) openShelf({ who: who, tab: 'room' }); },
       });
@@ -24729,9 +24865,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     r3Save();
   }
 
-  // -- k702 ของแต่งห้องได้จากการซื้อด้วยแต้มบอกเรื่องเท่านั้น (เจ้าของร้าน 17 ธ.ค. 2569 12:20 "ของทุกอย่างก็ต้องซื้อไม่มีไม่มีฟรีจะได้รายงานดีไหม" · 18 ธ.ค. 16:33 แสงเช้าฟรีแบบเดียว ที่เหลือซื้อ):
-  //   ซื้อเฟอร์นิเจอร์ ผนัง พื้น และแสง ด้วยแต้มบอกเรื่อง ราคาไล่ขั้น (หลังบ้าน Room3.gs apiRoom3Buy_) · ชิ้นทองได้เมื่อร้านแก้เรื่องที่บอก
-  //   หน้าแรกส่ง room3 {w กระเป๋า, opts ชิ้นแนะนำ 3 ชิ้น, lt แสงที่มี, can ซื้อชิ้นต่อไปได้, left ของที่ยังซื้อได้, n สิ่งที่รอทำ} · เดิม (k672) เลือกฟรี 1 จาก 3 วันละครั้ง
+  // -- k702 + k695-2 ของแต่งห้องได้จากการบอกเรื่องร้านเท่านั้น: ซื้อเฟอร์นิเจอร์ ผนัง พื้น (ชั้น 0 1) และแสงด้วยแต้มบอกเรื่อง · ของหายากชั้น 2 ได้จากกล่องประจำสัปดาห์และทีมที่ชนะ · ชิ้นทองได้เมื่อร้านแก้เรื่องที่บอก
+  var R3_BOX = ['กล่องไม้', 'กล่องเงิน', 'กล่องทอง', 'กล่องเพชร']; // ตรงกับ Room3.gs TELL_BOX_NAMES_
   function r3Gift() { return (r3Can() && S.home && S.home.room3 && S.home.room3.opts) ? S.home.room3 : null; }
   function r3Opt(o, act, on) { return html`<button class="r3-op t${o[2]} ${on ? 'on' : ''}" data-act="${act}" data-id="${o[0]}">${r3Img(o[0])}<b>${o[1]}</b>${o[2] > 1 ? html`<i>หายาก</i>` : ''}</button>`; }
   /** ลำดับของแสงในรายการแสง (-1 = ไม่ใช่แสง) */
@@ -24753,29 +24888,36 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!w) return 'บอกเรื่องร้านได้แต้มบอกเรื่อง ใช้ซื้อของแต่งห้อง';
     return 'มี ' + w.left + ' แต้ม · ชิ้นต่อไป ' + w.price + ' แต้ม' + (w.left < w.price ? ' · บอกเรื่องอีกราว ' + w.stories + ' เรื่อง' : '');
   }
-  /** แท็บซื้อของในโหมดแต่งห้อง: กระเป๋า (แตะดูวิธีได้ของ) · ทุกชิ้นที่ซื้อได้ (ชิ้นแนะนำก่อน) และแสงที่ยังไม่มี พร้อมราคา */
+  /** สัปดาห์นี้บรรทัดเดียว: จำนวนเรื่อง กล่องที่ได้ตอนนี้ และอีกกี่เรื่องได้กล่องขั้นถัดไป */
+  function r3WeekText(g) {
+    var wk = g.week || [], lv = wk[2] || 0;
+    return 'สัปดาห์นี้ ' + (wk[1] || 0) + ' เรื่อง' + (lv ? ' ได้' + R3_BOX[lv - 1] : '') + (wk[3] ? ' · อีก ' + wk[3] + ' เรื่องได้' + R3_BOX[lv] : lv ? ' ขั้นสุดแล้ว' : '');
+  }
+  /** แท็บซื้อของในโหมดแต่งห้อง: กระเป๋าและสัปดาห์นี้ (แตะดูกติกาและทีม) · กล่องรอเปิด · ทุกชิ้นที่ซื้อได้และแสงที่ยังไม่มี · ของหายากซื้อไม่ได้ */
   function r3New() {
     var g = r3Gift(), kit = rm3.kit, h = rm3.have;
     if (!g) return html`<span class="small muted">เปิดหน้าแรกใหม่อีกครั้งนะ</span>`;
     var w = g.w, lock = !w || w.left < w.price, mine = h.furn.concat(h.walls, h.floors), rec = g.opts.map(function (o) { return o[0]; }), list = [];
-    ['furn', 'walls', 'floors'].forEach(function (k) { kit[k].forEach(function (x) { if (x.t <= 2 && mine.indexOf(x.id) < 0) list.push(x); }); });
+    ['furn', 'walls', 'floors'].forEach(function (k) { kit[k].forEach(function (x) { if (x.t <= 1 && mine.indexOf(x.id) < 0) list.push(x); }); });
     var at = function (x) { var i = rec.indexOf(x.id); return i < 0 ? 9 : i; };
-    list.sort(function (a, b) { return at(a) - at(b) || a.t - b.t; });
+    list.sort(function (a, b) { return at(a) - at(b) || b.t - a.t || (a.c < b.c ? -1 : a.c > b.c ? 1 : 0); });
     var lights = r3Lights().filter(function (x) { return !r3LightOwn(x.id); });
     var pr = w ? html`<em class="r3-pr">${w.price}</em>` : '';
-    return html`<button class="r3-wal" data-act="r3-rule"><b>${w ? w.left : 0} แต้ม</b><span>${w ? 'ชิ้นต่อไป ' + w.price + ' แต้ม' + (lock ? ' · อีกราว ' + w.stories + ' เรื่อง' : '') : 'บอกเรื่องร้านได้แต้ม'}</span><small>แตะดูวิธีได้ของแต่งห้อง</small></button>
+    return html`<button class="r3-wal" data-act="r3-team"><b>${w ? w.left : 0} แต้ม</b><span>${w ? 'ชิ้นต่อไป ' + w.price + ' แต้ม' + (lock ? ' · อีกราว ' + w.stories + ' เรื่อง' : '') : 'บอกเรื่องร้านได้แต้ม'}</span><small>${r3WeekText(g)}</small>${g.team ? html`<small>${g.team[0]} ${g.team[1]} : ${g.team[3]} ${g.team[2]}</small>` : ''}</button>
+      ${(g.boxes || []).map(function (b) { return html`<button class="r3-bxc" data-act="r3-box" data-id="${b[0]}">${icon('gift')}<b>เปิด${R3_BOX[b[1] - 1]}</b><span>${b[2]} เรื่อง${b[3] ? ' · ทีม' + (b[3] === 'tie' ? 'เสมอ' : 'ชนะ') : ''}</span></button>`; })}
       ${list.map(function (x) { return html`<button class="r3-it ${lock ? 'lock' : ''} ${at(x) < 9 ? 'rec' : ''}" data-act="r3-gift" data-id="${x.id}" aria-label="${x.n}${w ? ' ' + w.price + ' แต้ม' : ''}">${r3Img(x.id)}<span>${x.n}</span>${pr}</button>`; })}
       ${lights.map(function (x) { return html`<button class="r3-it ${lock ? 'lock' : ''}" data-act="r3-gift" data-id="${x.id}" aria-label="แสง${x.n}${w ? ' ' + w.price + ' แต้ม' : ''}"><i class="r3-li l${r3LightAt(x.id)}"></i><span>แสง${x.n}</span>${pr}</button>`; })}
-      ${list.length || lights.length ? '' : html`<div class="r3-empty"><b>ซื้อของแต่งห้องครบทุกชิ้นแล้ว เก่งมาก</b></div>`}`;
+      ${list.length || lights.length ? '' : html`<div class="r3-empty"><b>ซื้อของแต่งห้องครบทุกชิ้นแล้ว เก่งมาก</b></div>`}
+      ${g.rare ? html`<div class="r3-empty r3-rare"><b>ของหายาก ${g.rare} ชิ้น</b><span>ซื้อไม่ได้ ได้จากกล่องประจำสัปดาห์และทีมที่ชนะ</span></div>` : ''}`;
   }
-  var gift3 = null; // แผ่นซื้อของ: { id ชิ้นที่แตะไว้, got [รหัส, ชื่อ, ชั้น] ชิ้นที่ซื้อแล้ว, back เปิดจากห้อง }
+  var gift3 = null; // แผ่นซื้อของ: { id ชิ้นที่แตะไว้, got [รหัส, ชื่อ, ชั้น] ชิ้นที่ซื้อแล้ว, box ผลเปิดกล่อง, back เปิดจากห้อง }
   function openGift(id) {
     var g = r3Gift();
     if (!g || peekRO()) return;
     var lit = r3Lights().filter(function (x) { return !r3LightOwn(x.id); })[0];
     id = id || (g.opts[0] || [])[0] || (lit && lit.id) || '';
     if (!id) { toast('ซื้อของแต่งห้องครบทุกชิ้นแล้ว', 'ok'); return; }
-    gift3 = { id: id, got: null, back: !!rm3 };
+    gift3 = { id: id, got: null, box: null, back: !!rm3 };
     r3CheerOff();
     openSheet({ title: 'ซื้อของแต่งห้อง', use: 'ห้อง · ซื้อของแต่งห้อง', body: r3GiftBody(), foot: r3GiftFoot() });
   }
@@ -24786,13 +24928,15 @@ body.look .kcl-again[data-off] { display: none !important; }
     return o;
   }
   function r3GiftBody() {
+    if (gift3.box) return r3BoxBody();
     var g = r3Gift(), x = r3KitOf((gift3.got && gift3.got[0]) || gift3.id), lit = !!x && x.l >= 0;
     if (gift3.got) return html`<div id="r3-gift" class="r3-gift got"><span class="r3-ray"></span>${lit ? html`<i class="r3-li l${x.l} r3-lbig"></i>` : r3Img(gift3.got[0])}<b>ได้${gift3.got[1]}แล้ว</b><p>${lit ? 'เปลี่ยนแสงในห้องได้เลย' : 'เอาไปวางในห้อง เพื่อนเห็นบนหน้าแรกทันที'}${g && g.w ? ' · เหลือ ' + g.w.left + ' แต้ม' : ''}</p></div>`;
     if (!g) return html`<div id="r3-gift" class="r3-gift"><p>เปิดหน้าแรกใหม่อีกครั้งนะ</p></div>`;
     if (lit) return html`<div id="r3-gift" class="r3-gift"><p>${r3WalText(g.w)}</p><div class="r3-ops big"><button class="r3-op on" data-act="r3-choose" data-id="${x.id}"><i class="r3-li l${x.l} r3-lsw"></i><b>${x.n}</b></button></div><p class="small">แสงเช้าใช้ได้ทุกคน แสงเย็น กลางคืน ปาร์ตี้ ซื้อด้วยแต้มบอกเรื่องเหมือนของแต่งห้อง</p></div>`;
-    return html`<div id="r3-gift" class="r3-gift"><p>${r3WalText(g.w)}</p><div class="r3-ops big">${r3GiftOpts(g).map(function (o) { return r3Opt(o, 'r3-choose', gift3.id === o[0]); })}</div></div>`;
+    return html`<div id="r3-gift" class="r3-gift"><p>${r3WalText(g.w)}</p><div class="r3-ops big">${r3GiftOpts(g).map(function (o) { return r3Opt(o, 'r3-choose', gift3.id === o[0]); })}</div>${g.left > 3 && !gift3.back ? html`<button class="btn sm" data-act="r3-all">ดูของที่ซื้อได้ทั้งหมด ${g.left} ชิ้น</button>` : ''}</div>`;
   }
   function r3GiftFoot() {
+    if (gift3.box) return r3BoxFoot();
     var g = r3Gift(), w = g && g.w, x = gift3.got && r3KitOf(gift3.got[0]);
     if (gift3.got) return html`${g && g.can ? html`<button class="btn" data-act="r3-gift">ซื้อชิ้นต่อไป</button>` : html`<button class="btn" data-act="sheet-close">ไว้ทีหลัง</button>`}${x && x.l >= 0 ? html`<button class="btn primary" data-act="r3-light" data-id="${x.id}">${icon('home')} ใช้แสงนี้เลย</button>` : html`<button class="btn primary" data-act="r3-place" data-id="${gift3.got[0]}">${icon('home')} วางในห้องเลย</button>`}`;
     if (!w || w.left < w.price) return html`<button class="btn" data-act="sheet-close">ไว้ทีหลัง</button><button class="btn primary" data-act="r3-tell">${icon('send')} ${w ? 'บอกเรื่องอีกราว ' + w.stories + ' เรื่อง' : 'บอกเรื่องร้าน'}</button>`;
@@ -24806,9 +24950,9 @@ body.look .kcl-again[data-off] { display: none !important; }
     [S.home.level && S.home.level.tell, g && g.w].forEach(function (x) {
       if (x && x !== w) ['left', 'price', 'next', 'need', 'stories', 'bought'].forEach(function (k) { if (w[k] != null) x[k] = w[k]; });
     });
-    if (g && g.w) { g.can = !!(g.left && g.w.left >= g.w.price); g.n = g.can ? 1 : 0; }
+    if (g && g.w) { g.can = !!(g.left && g.w.left >= g.w.price); g.n = (g.boxes || []).length + (g.can ? 1 : 0); }
   }
-  /** หน้าแรกได้ของแต่งห้องชุดใหม่จากหลังบ้าน (ซื้อแล้ว): การ์ดห้องของตัวเองและแผงแต่งห้องเห็นของใหม่ทันที */
+  /** หน้าแรกได้ของแต่งห้องชุดใหม่จากหลังบ้าน (ซื้อ เปิดกล่อง): การ์ดห้องของตัวเองและแผงแต่งห้องเห็นของใหม่ทันที */
   function r3Mine3(g) {
     if (!g) return;
     if (S.home) S.home.room3 = g;
@@ -24830,24 +24974,58 @@ body.look .kcl-again[data-off] { display: none !important; }
       softRender();
     }, function () {});
   }
-  /** วิธีได้ของแต่งห้อง: สั้น ชัด แตะจากกระเป๋าในแท็บซื้อของ */
-  function openR3Rule() {
-    var g = r3Gift(), w = g && g.w;
-    openSheet({ title: 'ของแต่งห้องได้จากการบอกเรื่องร้าน', use: 'ห้อง · วิธีได้ของแต่งห้อง', body: html`<div class="r3-rule">
-      <p><b>${r3WalText(w)}</b></p>
-      <p>บอกเรื่องร้านได้แต้มบอกเรื่อง ใช้ซื้อเฟอร์นิเจอร์ ผนัง พื้น แสง ธีม และของแต่งตู้ ชิ้นแรกบอก 1 เรื่องก็ซื้อได้ ชิ้นต่อไปใช้แต้มมากขึ้นทีละขั้น</p>
-      <p>เรื่องแรกของวันและบอกติดกันหลายวันได้แต้มเพิ่ม · ชิ้นทองได้เมื่อร้านแก้เรื่องที่คุณบอก · แสงเช้าใช้ได้ทุกคน</p>
-      <p>ของที่มีอยู่แล้วเป็นของคุณตลอด</p></div>`,
+  /** เปิดกล่องประจำสัปดาห์ (wk วันจันทร์ของสัปดาห์นั้น): ได้ของตามกล่องและทีมที่ชนะ ขึ้นแผ่นฉลอง */
+  function r3OpenBox(btn, wk) {
+    var g = r3Gift();
+    if (!g || !wk || peekRO() || !(g.boxes || []).some(function (b) { return b[0] === wk; })) return;
+    run(btn, sendAgainOnLoss(function () { return call('room3Box', { wk: wk }, staffAuth()); })).then(function (r) {
+      r3Mine3(r.room3);
+      gift3 = { id: '', got: null, box: r.box, back: !!rm3 };
+      r3CheerOff();
+      if ($('#r3-gift')) r3GiftDraw();
+      else openSheet({ title: 'กล่องประจำสัปดาห์', use: 'ห้อง · เปิดกล่องประจำสัปดาห์', body: r3GiftBody(), foot: r3GiftFoot() });
+      sfx('rare');
+      confetti();
+      softRender();
+    }, function () {});
+  }
+  function r3BoxBody() {
+    var b = gift3.box, items = b[4] || [], lv = b[1] || 1;
+    return html`<div id="r3-gift" class="r3-gift got"><span class="r3-ray"></span><b>เปิด${R3_BOX[lv - 1]}แล้ว</b><p>สัปดาห์นั้นบอกเรื่องร้าน ${b[2]} เรื่อง${b[3] ? ' · ทีม' + (b[3] === 'tie' ? 'เสมอ' : 'ชนะ') + ' ได้ของหายากเพิ่ม 1 ชิ้น' : ''}</p>
+      ${items.length ? html`<div class="r3-ops big">${items.map(function (o) { return r3Opt(o, 'r3-place', false); })}</div>` : ''}${b[5] ? html`<p>ของในรายการหมดแล้ว ได้แต้มบอกเรื่อง +${b[5]} แทน</p>` : ''}${!items.length && !b[5] && tryOn() ? html`<p>ลองแล้ว · ไม่ได้บันทึกจริง</p>` : ''}</div>`;
+  }
+  function r3BoxFoot() {
+    var g = r3Gift(), next = g && (g.boxes || [])[0], first = (gift3.box[4] || [])[0];
+    return html`${next ? html`<button class="btn" data-act="r3-box" data-id="${next[0]}">เปิด${R3_BOX[next[1] - 1]}ต่อ</button>` : html`<button class="btn" data-act="sheet-close">ไว้ทีหลัง</button>`}${first ? html`<button class="btn primary" data-act="r3-place" data-id="${first[0]}">${icon('home')} วางในห้องเลย</button>` : ''}`;
+  }
+  /** วิธีได้ของแต่งห้องและทีมสัปดาห์นี้: กระเป๋าแต้มบอกเรื่อง แสง กล่องประจำสัปดาห์ คนในทีม คะแนนสองทีม */
+  function openR3Team() {
+    var g = r3Gift();
+    if (!g) return;
+    var t = g.team, at = g.at || [];
+    openSheet({ title: 'ของแต่งห้องได้จากการบอกเรื่องร้าน', use: 'ห้อง · กติกาของแต่งห้อง', body: html`<div class="r3-rule">
+      <p><b>${r3WalText(g.w)}</b><br>บอกเรื่องร้านได้แต้มบอกเรื่อง ใช้ซื้อเฟอร์นิเจอร์ ผนัง พื้น แสง ธีม และของแต่งตู้ ชิ้นแรกบอก 1 เรื่องก็ซื้อได้ ชิ้นต่อไปใช้แต้มมากขึ้นทีละขั้น · ชิ้นทองได้เมื่อร้านแก้เรื่องที่คุณบอก · แสงเช้าใช้ได้ทุกคน</p>
+      <p><b>${r3WeekText(g)}</b><br>จบสัปดาห์ (จันทร์ถึงอาทิตย์) ได้กล่อง ${at.map(function (x, i) { return x + ' เรื่อง' + R3_BOX[i]; }).join(' · ')} ยิ่งบอกเยอะกล่องยิ่งดี มีของหายากที่ซื้อไม่ได้</p>
+      ${t ? html`<div class="r3-tm"><span><b>${t[0]}</b> ${t[1]}</span><i>:</i><span>${t[3]} <b>${t[2]}</b></span></div><p>ทีมของคุณ: ${t[4].map(function (id) { return r3NameOf(id); }).filter(Boolean).join(' · ')}<br>ทีมสุ่มใหม่ทุกวันจันทร์ หน้าร้านกับครัวอยู่ทีมเดียวกัน คะแนนทีมนับคนละวันละ ${t[5] || 1} เรื่อง สัปดาห์ละไม่เกิน ${t[6] || 3} วัน แล้วเฉลี่ยต่อคน ทีมจะชนะต้องช่วยกันบอกหลายคน · ทีมชนะได้ของหายากคนละ 1 ชิ้น (คนที่บอกอย่างน้อย 1 เรื่องในสัปดาห์)</p>` : html`<p>ทีมสุ่มรายสัปดาห์เริ่มวันจันทร์หน้า</p>`}</div>`,
       foot: html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="r3-tell">${icon('send')} บอกเรื่องร้าน</button>` });
   }
+  function openR3Rule() { openR3Team(); }
   /**
-   * ส่งเรื่องร้านผ่านแล้วได้แต้ม: กระเป๋าจากคำตอบของการส่ง (level.tell หลังบ้านคิดแล้ว) · แถบเหนือแถบล่าง ไม่ดันหน้าแรก
-   * แต้มพอซื้อแล้วแตะชิ้นที่ชอบได้ทันที · ยังไม่พอบอกว่าอีกกี่เรื่อง
+   * ส่งเรื่องร้านผ่านแล้วได้แต้ม: กระเป๋าจากคำตอบของการส่ง (level.tell หลังบ้านคิดแล้ว) · เรื่องสัปดาห์นี้จากยอดวันนี้ของตัวเอง (daily.goal.me)
+   * แถบเหนือแถบล่าง ไม่ดันหน้าแรก · แต้มพอซื้อแล้วแตะชิ้นที่ชอบได้ทันที · ยังไม่พอบอกว่าอีกกี่เรื่องและกล่องสัปดาห์นี้
    */
   function r3Told(pts) {
-    var g = r3Gift();
+    var g = r3Gift(), goal = S.home && S.home.daily && S.home.daily.goal;
     if (!g || !(pts > 0)) return;
     g.told = true;
+    if (goal && g.week && goal.me > (g.td || 0)) {
+      var at = g.at || [], k = 0;
+      g.week[1] += goal.me - (g.td || 0);
+      g.td = goal.me;
+      at.forEach(function (x, i) { if (g.week[1] >= x) k = i + 1; });
+      g.week[2] = k;
+      g.week[3] = k < at.length ? at[k] - g.week[1] : 0;
+    }
     tellSync(S.home.level && S.home.level.tell);
     softRender();
     setTimeout(r3Cheer, 900);
@@ -24855,22 +25033,23 @@ body.look .kcl-again[data-off] { display: none !important; }
   function r3Cheer() {
     var g = r3Gift();
     r3CheerOff();
-    if (!g || !g.left || sheetState || S.view !== 'staff' || peekRO()) return;
+    if (!g || sheetState || S.view !== 'staff' || peekRO()) return;
     var w = g.w, lit = r3Lights().filter(function (x) { return !r3LightOwn(x.id); })[0], el = document.createElement('div');
     el.id = 'r3-cheer';
     el.className = 'r3-cheer';
     el.setAttribute('role', 'status');
     el.innerHTML = String(g.can && (g.opts.length || lit)
       ? html`<div class="r3-ch-h"><b>แต้มบอกเรื่องพอซื้อของแต่งห้องแล้ว</b><button data-act="r3-cheer-x" aria-label="ไว้ทีหลัง">${icon('x')}</button></div>${g.opts.length ? html`<div class="r3-ops">${g.opts.map(function (o) { return r3Opt(o, 'r3-gift', false); })}</div>` : html`<button class="btn" data-act="r3-gift" data-id="${lit.id}">ซื้อแสง${lit.n}</button>`}`
-      : html`<div class="r3-ch-h"><b>${w && w.stories ? 'มี ' + w.left + ' แต้ม · อีกราว ' + w.stories + ' เรื่องซื้อของแต่งห้องได้' : 'ขอบคุณที่บอกเรื่องร้าน'}</b><button data-act="r3-cheer-x" aria-label="ปิด">${icon('x')}</button></div>`);
+      : html`<div class="r3-ch-h"><b>${w && g.left && w.stories ? 'มี ' + w.left + ' แต้ม · อีกราว ' + w.stories + ' เรื่องซื้อของแต่งห้องได้' : 'ขอบคุณที่บอกเรื่องร้าน'}</b><button data-act="r3-cheer-x" aria-label="ปิด">${icon('x')}</button></div><span class="small">${r3WeekText(g)}</span>`);
     document.body.appendChild(el);
     r3Cheer.t = setTimeout(r3CheerOff, g.can ? 15000 : 6000);
   }
   function r3CheerOff() { clearTimeout(r3Cheer.t); var el = $('#r3-cheer'); if (el) el.remove(); }
-  /** การ์ดในหน้าแรกเมื่อแต้มบอกเรื่องพอซื้อชิ้นต่อไป (ปุ่มลัดอยู่ในแถว ต้องทำวันนี้) · ดูอย่างเดียวไม่ขึ้น */
+  /** การ์ดในหน้าแรก (ปุ่มลัดอยู่ในแถว ต้องทำวันนี้): กล่องประจำสัปดาห์รอเปิด หรือแต้มบอกเรื่องพอซื้อชิ้นต่อไป · ดูอย่างเดียวไม่ขึ้น */
   function giftCard() {
-    var g = r3Gift();
+    var g = r3Gift(), b = g && (g.boxes || [])[0];
     if (!g || !g.n || peekRO()) return '';
+    if (b) return html`<section class="card r3-card"><b>เปิด${R3_BOX[b[1] - 1]}ได้แล้ว</b><span class="small muted">รางวัลสัปดาห์ที่บอกเรื่องร้าน ${b[2]} เรื่อง${b[3] ? ' · ทีม' + (b[3] === 'tie' ? 'เสมอ' : 'ชนะ') + ' ได้ของหายากเพิ่ม 1 ชิ้น' : ''}</span><button class="btn primary" data-act="r3-box" data-id="${b[0]}">${icon('gift')} เปิดกล่อง</button></section>`;
     var lit = r3Lights().filter(function (x) { return !r3LightOwn(x.id); })[0];
     return html`<section class="card r3-card"><b>แต้มบอกเรื่องพอซื้อของแต่งห้องแล้ว</b><span class="small muted">${r3WalText(g.w)}</span>${g.opts.length ? html`<div class="r3-ops">${g.opts.map(function (o) { return r3Opt(o, 'r3-gift', false); })}</div>` : lit ? html`<button class="btn" data-act="r3-gift" data-id="${lit.id}">ซื้อแสง${lit.n}</button>` : ''}</section>`;
   }
@@ -32807,11 +32986,19 @@ body.look .kcl-again[data-off] { display: none !important; }
     var rd = lrDay(y);
     return rd && !rd.sent && (d.missing || []).indexOf(y) >= 0 ? rd : null;
   }
+  // k690 (ข้อ 498 น้องบอก 15 ธ.ค. 2569 รายงานแล้วแต่แอปยังชวนให้รายงานก่อนเข้างาน): เดิมจำว่าชวนแล้วในหน่วยความจำ เปิดแอปใหม่ก็ชวนซ้ำ
+  //  และข้อมูลหน้าแรกที่เก็บในเครื่องอาจเก่ากว่าตอนส่งจากเครื่องอื่น · ตอนนี้ชวนครั้งเดียวต่อวันที่ค้าง (จำในเครื่องต่อคน) ข้อมูลเก่ากว่า
+  //  LR_STALE_MS ไม่ชวน (การ์ดหน้าแรกยังบอกอยู่) · บอกตรงว่าที่ขาดคือสรุปท้ายกะ 4 ข้อ และเรื่องที่บอกไว้เมื่อวานถึงร้านแล้วกี่เรื่อง
+  var LR_STALE_MS = 30 * 60000;
+  function lrScanKey() { return 'seoulful.lrscan.' + staffId(); }
   function lrScanAsk() {
     var rd = lrScanDue();
-    if (!rd || LR_SCAN_SEEN[rd.date]) return false;
+    if (!rd || LR_SCAN_SEEN[rd.date] || LS.get(lrScanKey()) === rd.date) return false;
+    if (Date.now() - (S.homeAt || 0) > LR_STALE_MS) return false;
     LR_SCAN_SEEN[rd.date] = true;
-    openSheet({ title: 'รายงานเมื่อวาน', full: true, body: html`<div class="lr-scan">${icon('note')}<h3>ส่งรายงานเมื่อวานก่อนเข้างานนะ</h3><p>เมื่อวานยังไม่ได้ส่งสรุปท้ายกะ ส่งได้ทั้งวันนี้ · ตอบให้ครบ 4 ข้อ ใช้เวลาไม่นาน</p></div>`,
+    LS.set(lrScanKey(), rd.date);
+    var told = ((dlHome() || {}).mine || []).filter(function (x) { return x.date === rd.date; }).length;
+    openSheet({ title: 'รายงานเมื่อวาน', full: true, body: html`<div class="lr-scan">${icon('note')}<h3>สรุปท้ายกะของเมื่อวานยังไม่ถึงร้าน</h3><p>${told ? 'เรื่องที่คุณบอกไว้เมื่อวาน ' + told + ' เรื่องถึงร้านแล้ว ขอบคุณนะ · ' : ''}ที่ยังขาดคือสรุปท้ายกะของหัวหน้า 4 ข้อ ส่งได้ทั้งวันนี้ ใช้เวลาไม่นาน</p></div>`,
       foot: html`<button class="btn" data-act="lr-scan-go">สแกนเข้างานต่อ</button><button class="btn primary" data-act="dl-form" data-date="${rd.date}">${icon('note')} ส่งรายงานเมื่อวาน</button>` });
     return true;
   }
@@ -34980,7 +35167,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="row" style="margin-top:8px"><button class="btn grow" data-act="tm-send" data-kind="lost">จดของลูกค้า</button></div>
       <div class="eyebrow" style="margin-top:14px">เรื่องการสื่อสารในทีม (ไม่ระบุชื่อ)</div>
       <textarea class="input" id="tm-comm" maxlength="300" rows="2" placeholder="อยากให้ทีมคุยหรือบอกกันแบบไหน"></textarea>
-      <p class="small muted" style="margin:4px 2px 0">ไม่มีชื่อคุณติดไป เจ้าของร้านเห็นเป็นรหัส</p>
+      <p class="small muted" style="margin:4px 2px 0">ไม่มีชื่อคุณติดไป ไม่ขึ้นในยอดเรื่องร้านของใคร เจ้าของร้านเห็นเป็นรหัส</p>
       <div class="row" style="margin-top:8px"><button class="btn grow" data-act="tm-send" data-kind="comm">ส่งแบบไม่ระบุชื่อ</button></div>
       <div class="row" style="margin-top:14px"><button class="btn grow" data-act="tm-menu">ค้นส่วนผสมเมนูและคำตอบลูกค้า</button></div>`;
   }
@@ -36992,9 +37179,29 @@ body.look .kcl-again[data-off] { display: none !important; }
       <p class="small" style="margin:6px 0 0">${mrBits(bits)}</p>
       ${(d.top || []).length ? html`<p class="small" style="margin:6px 0 0"><b>น้องบอกมากสุด:</b> ${d.top.map(function (x) { return x.label + (x.name ? ' · ' + x.name : '') + (x.n > 1 ? ' ×' + x.n : ''); }).join(' / ')}</p>` : ''}
       ${d.missing.length ? html`<p class="small muted" style="margin:6px 0 0">ยังไม่ส่งสรุปหน้างาน: ${d.missing.join(', ')}</p>` : ''}`}
+      ${mrTellLine(m)}
       ${m.stale.length ? html`<p class="small" style="margin:8px 0 0"><b>งานหัวหน้าค้างเกิน 1 วัน:</b> ${mrBits(m.stale.map(function (x) { return x.who + ' ' + x.say; }))}</p>` : ''}
       <p class="small muted" style="margin:8px 0 0">แตะดูรายคน · แจ้งในแอปทุกเช้า ${m.at} น.</p>
     </button>`;
+  }
+  // ---- k695 เรื่องร้านรายคนรายวัน (เจ้าของร้านดูอย่างเดียว · Daily.gs teamTellOwner_ มากับรายงานเมื่อวาน) ----
+  //   นับ = จำนวนเรื่องที่น้องทุกคนเห็นบนการ์ดหน้าแรก · ส่ง = บันทึกทั้งหมดที่ส่ง (รวมส่งซ้ำวันเดียวกันและแตะอย่างเดียว) ขึ้นเมื่อไม่เท่ากัน
+  function mrTellPeople(x) {
+    return (x.people || []).map(function (p) { return p.name + ' ' + p.n + (p.sent !== p.n ? ' (ส่ง ' + p.sent + ')' : ''); });
+  }
+  /** บรรทัดในการ์ดรายงานเมื่อวาน: ยอดทีมของวันที่รายงานกับรายคน */
+  function mrTellLine(m) {
+    var x = (m.tell || []).filter(function (t) { return t.date === m.date; })[0];
+    if (!x) return '';
+    return html`<p class="small" style="margin:6px 0 0"><b>เรื่องร้าน ทีม ${x.n}/${x.of}${x.hit ? ' ถึงเป้า' : ''}:</b> ${x.people.length ? mrBits(mrTellPeople(x)) : 'ไม่มีคนบอก'}</p>`;
+  }
+  /** หัวข้อในแผ่นรายงานเมื่อวาน: 7 วันถึงวันนี้ ใหม่สุดก่อน */
+  function mrTellBody(m) {
+    var t = m.tell || [];
+    if (!t.length) return '';
+    return html`<h3 class="h3">เรื่องร้านรายคน · 7 วัน</h3>
+      <p class="small muted mt0">ตัวเลขรายคนวันนี้น้องทุกคนเห็นบนการ์ดหน้าแรก · ย้อนหลัง 7 วันเห็นเฉพาะคุณ · (ส่ง N) = ส่งทั้งหมดรวมส่งซ้ำวันเดียวกัน ระบบรวมเป็นเรื่องเดียว</p>
+      <ul class="small" style="margin:0;padding-left:18px;line-height:1.6">${t.map(function (x) { return html`<li><b>${thShort(x.date)} · ทีม ${x.n}/${x.of}${x.hit ? ' ถึงเป้า' : ''}</b>${x.people.length ? html`<br>${mrBits(mrTellPeople(x))}` : ' · ไม่มีคนบอก'}</li>`; })}</ul>`;
   }
   var MR_LAST = null; // การ์ดล่าสุด แผ่นรายละเอียดใช้ข้อมูลชุดเดียวกัน ไม่โหลดเพิ่ม
   var MR_STATE = { leave: 'ลา', absent: 'ขาดงาน', none: 'ไม่ได้ลงเวลา', dayoff: 'หยุดประจำ', rest: 'หยุด', wait: 'รออนุมัติ', off: 'ร้านปิด' };
@@ -37020,6 +37227,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <p class="mt0">${d.total ? mrBits([d.total + ' เรื่อง'].concat(d.topics.map(function (x) { return x.label + ' ' + x.n; }))) : 'ไม่มีเรื่อง'}</p>
       ${(d.top || []).length ? html`<ul class="small mr-top" style="margin:0;padding-left:18px;line-height:1.6">${d.top.map(function (x) { return html`<li><b>${x.label}${x.name ? ' · ' + x.name : ''}${x.n > 1 ? ' ×' + x.n : ''}</b>${x.say ? ' “' + x.say + '”' : ''}<br>${x.fix ? 'วิธีแก้: ' + x.fix : html`<span class="muted">รอ Claude สรุป</span>`}</li>`; })}</ul>` : ''}
       ${d.missing.length ? html`<p class="small muted mt0">ยังไม่ส่งสรุป: ${d.missing.join(', ')} · แอปเตือนให้แล้ว</p>` : ''}
+      ${mrTellBody(m)}
       <h3 class="h3">เช็กมาตรฐาน</h3>
       <p class="mt0">${c ? 'เช็กแล้ว ' + c.done + '/' + c.due + ' ฝั่ง' : 'ไม่มีฝั่งที่ต้องเช็ก'}</p>
       ${c && c.lines.length ? html`<ul class="small" style="margin:0;padding-left:18px;line-height:1.6">${c.lines.map(function (x) { return html`<li>${x}</li>`; })}</ul>` : ''}
@@ -37062,6 +37270,25 @@ body.look .kcl-again[data-off] { display: none !important; }
     ['มีคนพูดนาน', 'ขอให้เพื่อนอีกคนได้พูดก่อน แล้วค่อยกลับมาเรื่องนี้'],
     ['เรื่องซ้ำกับที่ร้านกำลังแก้', 'เรื่องนี้ร้านกำลังแก้อยู่ ขอเก็บแค่ว่าเจออีกตอนไหน'],
     ['ไม่มีใครพูด', 'เล่าเรื่องที่คุณพลาดสัปดาห์นี้ก่อน 1 เรื่อง', true],
+  ];
+  // k690 บทนำวงของหัวหน้า (หัวหน้าที่นำวงบอก 16 ธ.ค. 2569 ข้อ 491–494 515–517 ไม่รู้จะนำยังไง อยากได้ตัวอย่างและคนช่วย · ห้อง 📱 ตัดสิน 17 ธ.ค. 09:04
+  //  คงสัปดาห์ละ 10 นาที ลอง 4 สัปดาห์ แล้วแอปมีบทนำพร้อมตัวอย่าง): ทีละขั้นตามวาระ ประโยคที่พูดได้เลยทุกขั้นกับสิ่งที่ทำ
+  //  · ตัวอย่างคำตอบ 3 ข้อจากงานจริงของแต่ละวง · ตอนไม่มีใครพูด ตอนเถียงกัน และตอนหมดเวลา · กางดูในแผ่นประชุมระหว่างคุย จับเวลาเดินต่อ
+  //  · น้องในวงเห็นเฉพาะตัวอย่างคำตอบ ไว้คิดก่อนถึงตาตัวเอง · ไม่มีชื่อคน ไม่มีคำตำหนิ
+  var MEET_GUIDE = [
+    { say: ['เริ่มกันเลยนะ วันนี้คุยกันแค่ 10 นาที เรื่องงาน ไม่พูดถึงตัวคน', 'สัปดาห์นี้ลูกค้าชมว่า … ขอบคุณทุกคนนะ', 'เรื่องที่ตกลงไว้ครั้งก่อน ได้ตามที่ตั้งใจไหม ติดตรงไหน'], tip: 'ไม่มีเรื่องที่ตกลงไว้ ข้ามไปขั้น 2 ได้เลย' },
+    { say: ['เริ่มจากฉันก่อนนะ แล้ววนไปทีละคน คนละ 3 ข้อสั้น ๆ', 'อะไรดี อะไรติดพร้อมทางแก้ที่อยากลอง 1 อย่าง และอยากขออีกฝั่งช่วยอะไร 1 อย่าง', 'ขอบคุณนะ คนต่อไปเลย'], tip: 'หัวหน้าตอบก่อนเป็นตัวอย่าง คนละราว 1 นาที แตะชื่อเมื่อพูดแล้ว' },
+    { say: ['เรื่องนี้ใครดูแล เสร็จวันไหนดี', 'เรื่องนี้ขอส่งให้อีกฝั่งช่วยนะ', 'เรื่องนี้ต้องใช้เงิน ขอให้เจ้าของร้านตัดสิน', 'ขอบคุณทุกคน เจอกันสัปดาห์หน้านะ'], tip: 'แตะ ตกลง ส่งอีกฝั่ง หรือ รอเจ้าของร้านตัดสิน แล้วกดส่งสรุป' },
+  ];
+  // ตัวอย่างคำตอบ [ดี, ติดพร้อมทางแก้, ขออีกฝั่ง] ของวงหน้าร้านและวงครัว (งานจริงในร้าน)
+  var MEET_EG = {
+    front: ['ดี: วันศุกร์ลูกค้าเต็มร้าน ทุกคนช่วยกันเก็บโต๊ะทัน ขอบคุณเพื่อน ๆ', 'ติด: ลูกค้ารอหน้าร้าน ทั้งที่มีโต๊ะว่างแต่ยังไม่ได้เก็บ · ลองแก้: คนที่ว่างเก็บโต๊ะทันทีที่ลูกค้าลุก', 'ขอครัว: เมนูไหนใกล้หมด บอกหน้าร้านก่อน จะได้บอกลูกค้าก่อนสั่ง'],
+    kitchen: ['ดี: คืนวันเสาร์ออเดอร์เยอะ แต่ไม่มีจานต้องทำใหม่เลย', 'ติด: ข้าวหมดหม้อตอนคนเยอะ ลูกค้ารอ · ลองแก้: เหลือครึ่งหม้อเริ่มหุงหม้อใหม่', 'ขอหน้าร้าน: ลูกค้าขอไม่เผ็ดหรือไม่ใส่ผัก เขียนบนบิลให้ชัด'],
+  };
+  var MEET_HELP = [
+    ['ไม่มีใครพูด', ['หัวหน้าเล่าก่อน 1 เรื่องที่ตัวเองพลาดสัปดาห์นี้', 'ถามทีละคนตรง ๆ: วันที่คนเยอะ ตรงไหนเหนื่อยที่สุด', 'ยังไม่มีเรื่องติดก็ได้ บอกเรื่องดีมา 1 อย่าง', 'อ่านเรื่องจากบันทึกหน้างานในวาระ 1 เรื่อง แล้วถามว่าเจอบ้างไหม']],
+    ['เถียงกัน', ['“ขอพักตรงนี้ก่อนนะ ทั้งสองคนอยากให้งานออกมาดีเหมือนกัน”', 'ให้เล่าทีละคน คนละ 1 นาที อีกคนฟังก่อนยังไม่ตอบ', 'ยังตกลงกันไม่ได้ แตะ รอเจ้าของร้านตัดสิน แล้วไปเรื่องต่อไป', 'เรื่องตัวคน คุยตัวต่อตัวหลังวง']],
+    ['หมดเวลาแต่ยังพูดไม่ครบ', ['คนที่ยังไม่ได้พูด เขียนในบันทึกหน้างานได้เลย ครั้งหน้าเริ่มจากคนนั้นก่อน']],
   ];
   var MT = { step: 0, left: MEET_STEPS[0][0] * 60, run: false, at: 0, timer: 0 };
   var MEET_LAST = null; // การ์ดล่าสุดของเจ้าของร้าน แผ่นประชุมใช้ข้อมูลชุดเดียวกัน ไม่โหลดเพิ่ม
@@ -37146,6 +37373,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <p style="margin:4px 0 0"><b>${m.started ? 'คุณไม่ต้องเข้า รับแค่สรุป' : 'เริ่มเองเมื่อน้องเริ่มใช้แอป'}</b></p>
       ${m.started ? (m.sides || []).map(function (v) { return meetSideLine(v); }) : ''}
       ${mxOwnLine(m)}
+      ${freqPart(m.freq)}
       ${own ? html`<p class="small" style="margin:6px 0 0">ถึงคุณคนเดียว ${own} เรื่อง (เขียนถึงตัวคน หัวหน้าไม่เห็น)</p>` : ''}
       <p class="small muted" style="margin:8px 0 0">${m.started ? 'แตะดูสรุปและหัวข้อครั้งถัดไป' : 'ตอนนี้ยังไม่แจ้งใคร · แตะดูหัวข้อตัวอย่างจากบันทึกสัปดาห์นี้'}</p>
     </button>${talkPart(t)}</section>`;
@@ -37238,14 +37466,14 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${o.sent ? html`<p class="small" style="margin:6px 0 0">${icon('check')} ส่งสรุปแล้ว</p>` : ''}
       ${bits.length ? html`<p class="small" style="margin:6px 0 0">${mrBits(bits)}</p>` : ''}
       ${o.soon && !o.mine ? html`<p class="small" style="margin:6px 0 0">ถ้า${o.lead || 'คนนำ'}ไม่อยู่ คุณนำแทนได้</p>` : ''}
-      <p class="small muted" style="margin:8px 0 0">แตะดูวาระ 4 ขั้นและคำถามนำ</p>
+      <p class="small muted" style="margin:8px 0 0">แตะดูวาระ ${MEET_STEPS.length} ขั้น บทนำพร้อมตัวอย่าง</p>
     </button>`;
     var meet = !m ? '' : m.sent ? html`<button class="mt-open mt-one" data-act="meet-open">${icon('check')}<span>ประชุม ${thShort(m.on)} · <b>ส่งสรุปแล้ว${m.until ? ' · แก้ได้ถึง ' + dlDay(m.until) : ''}</b></span>${icon('right')}</button>` : html`<button class="mt-open" data-act="meet-open">
       <div class="card-h"><span class="eyebrow">คุณนำประชุมทีม · ${meetWhen(m)}</span></div>
       <p style="margin:4px 0 0"><b>${m.canSend && m.flex && m.today ? 'ช่วง ' + m.at + '–' + m.end + ' · เรียกทีมเมื่อคนครบและร้านเงียบ · คุยเสร็จแตะส่งสรุป' : m.canSend ? 'จบประชุมแล้ว แตะส่งสรุปถึงเจ้าของร้าน' : meetWhen(m, 1) + ' · ทั้งทีม ' + m.people.length + ' คน'}</b></p>
       ${bits.length ? html`<p class="small" style="margin:6px 0 0">${mrBits(bits)}</p>` : ''}
       ${m.flex && m.hint ? html`<p class="small muted" style="margin:6px 0 0">${m.hint}</p>` : ''}
-      <p class="small muted" style="margin:8px 0 0">แตะดูวาระ 4 ขั้น คำถามนำ และจับเวลา</p>
+      <p class="small muted" style="margin:8px 0 0">แตะดูวาระ ${MEET_STEPS.length} ขั้น บทนำพร้อมตัวอย่าง และจับเวลา</p>
     </button>`;
     var body = !t ? '' : html`<div class="row" style="justify-content:space-between;align-items:baseline;gap:8px"><span class="eyebrow">คุยตัวต่อตัวกับทีม · ${monthName(t.month)}</span><b class="small">คุยแล้ว ${t.done}/${t.of} คน</b></div>
       ${t.of ? html`<div class="chips" role="group" aria-label="คุยตัวต่อตัวกับทีม">${t.team.map(function (p) { return talkChip('lead-talk', p); })}</div>` : ''}
@@ -37345,6 +37573,18 @@ body.look .kcl-again[data-off] { display: none !important; }
   function meetSteer() {
     return html`<div class="mt-steer"><b class="small">ถ้าเจอแบบนี้ ลองพูดว่า</b><ul class="mt-list">${MEET_STEER.map(function (s) { return html`<li><b>${s[0]}</b> · ${s[2] ? s[1] : '“' + s[1] + '”'}</li>`; })}</ul></div>`;
   }
+  /** k690 บทนำวง: หัวหน้า = ขั้นที่จับเวลาอยู่เน้น ประโยคพูดได้เลยทุกขั้น ตัวอย่างคำตอบ และตอนเงียบหรือเถียงกัน (กางตั้งแต่แรกจนส่งสรุปครั้งแรก)
+   *  · น้อง = ตัวอย่างคำตอบอย่างเดียว · วงครัวเห็นตัวอย่างของครัว วงหน้าร้านของหน้าร้าน ไม่รู้วงเห็นทั้งสอง */
+  function meetGuide(m, lead) {
+    var side = /ครัว/.test(m.side || '') ? ['kitchen'] : /หน้า/.test(m.side || '') ? ['front'] : ['front', 'kitchen'];
+    var eg = html`<p class="small mg-h"><b>ตัวอย่างคำตอบ 3 ข้อ</b></p>${side.map(function (k) { return html`${side.length > 1 ? html`<p class="small muted mg-h">วง${k === 'kitchen' ? 'ครัว' : 'หน้าร้าน'}</p>` : ''}<ul class="mt-list mg-eg">${MEET_EG[k].map(function (s) { return html`<li>${s}</li>`; })}</ul>`; })}`;
+    if (!lead) return html`<details class="card mt-guide"${foldAttr('meet-eg', false)}><summary class="card-h mt-fold"><span class="eyebrow">ตัวอย่างคำตอบ · คิดไว้ก่อนถึงตาตัวเอง</span>${icon('right')}</summary>${eg}</details>`;
+    return html`<details class="card mt-guide"${foldAttr('meet-guide', !m.sent)}><summary class="card-h mt-fold"><span class="eyebrow">บทนำวง · ประโยคพูดได้เลยทุกขั้น</span>${icon('right')}</summary>
+      ${MEET_GUIDE.map(function (g, i) { return html`<div class="mg-step${i === MT.step ? ' on' : ''}"><p class="small mg-h"><b>ขั้น ${i + 1} ${MEET_STEPS[i][1]}</b>${i === MT.step ? ' · ตอนนี้' : ''}</p><ul class="mt-list">${g.say.map(function (s) { return html`<li>“${s}”</li>`; })}</ul><p class="small muted mt0">${g.tip}</p></div>`; })}
+      ${eg}
+      ${MEET_HELP.map(function (h) { return html`<p class="small mg-h"><b>ถ้า${h[0]}</b></p><ul class="mt-list">${h[1].map(function (s) { return html`<li>${s}</li>`; })}</ul>`; })}
+    </details>`;
+  }
   /** เรื่องใหม่วันนี้ในขั้น 3 ทุกหน้า (k29): บันทึกที่เขียนวันประชุม ขึ้นครบทุกเรื่อง ไม่ตกเพราะเพดาน 5 (หน้าน้องไม่มีข้อความของเพื่อน) */
   function meetNews(a) {
     var xs = a.news || [];
@@ -37397,6 +37637,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${lead ? html`<section class="card mt-timer"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><div class="grow"><span class="eyebrow">ขั้น ${MT.step + 1}/${MEET_STEPS.length} · ${st[0]} นาที</span><b class="mt-step">${st[1]}</b></div><b class="mt-clock${left <= 0 ? ' over' : ''}" id="mt-clock">${left > 0 ? mmss(left) : 'หมดเวลา'}</b></div>
         <p class="small mt-say">${st[2]}</p>
         <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary sm" data-act="meet-go">${MT.run ? 'พัก' : MT.left < st[0] * 60 ? 'จับเวลาต่อ' : 'เริ่มจับเวลา'}</button><button class="btn sm" data-act="meet-next">${MT.step < MEET_STEPS.length - 1 ? 'ขั้นถัดไป' : 'เริ่มใหม่'}</button><button class="btn sm" data-act="dl-all" data-back="meet">${icon('note')} เรื่องนอกวาระ จดลงบันทึกหน้างาน</button></div></section>` : ''}
+      ${meetGuide(m, lead)}
       ${MEET_STEPS.map(function (s, i) {
         // k100c: วาระเป็นการ์ดพับ ข้อที่ถึงเวลากางอยู่ (คนนำ: ขั้นที่จับเวลา · ทีม: ข้อแรก) แตะข้ออื่นกางในที่เดิม · ลำดับและคำวาระเดิม
         return html`<details class="card mt-part${lead && i === MT.step ? ' on' : ''}" ${i === MT.step ? raw('open') : ''}><summary class="card-h mt-fold"><span class="eyebrow">${i + 1}. ${s[1]} · ${s[0]} นาที</span>${icon('right')}</summary>${meetAsk(i)}${parts[i]}</details>`;
@@ -37690,6 +37931,67 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (sheetState) closeSheet();
       softRender();
     }, function () { el.textContent = 'ส่งถึงเจ้าของร้าน'; });
+  }
+  // k690 ลองวงคุยครบ 4 สัปดาห์: แถวเดียวบนหน้าแรกของหัวหน้าวง แตะเปิดแผ่น แตะเลือก 1 ข้อ พิมพ์เพิ่มได้ · คำตอบขึ้นการ์ดประชุมของเจ้าของร้าน
+  var MF = { pick: '' };
+  function freqRow(d) {
+    var f = d && d.freq;
+    if (!f || f.pick) return '';
+    return html`<button class="card dl-due" data-act="mf-open">${icon('team')}<div class="grow"><b>${f.q}</b><span>แตะตอบ 1 ข้อ คำตอบถึงเจ้าของร้าน · ตอบได้ถึง ${thShort(f.to)}</span></div>${icon('right')}</button>`;
+  }
+  function freqOpen() {
+    var f = (dlHome() || {}).freq;
+    if (!f) return;
+    if (!MF.pick) MF.pick = f.pick || '';
+    openSheet({ title: 'ความถี่วงคุย', body: html`<div class="stack mt-sheet"><p class="small mt0"><b>${f.q}</b></p>
+      <div class="chips" role="group" aria-label="ความถี่วงคุย">${f.picks.map(function (p) { return html`<button class="chip" data-act="mf-pick" data-v="${p[0]}" aria-pressed="${MF.pick === p[0] ? 'true' : 'false'}">${p[1]}</button>`; })}</div>
+      <textarea class="input" id="mf-text" rows="2" maxlength="${f.max}" placeholder="อยากเล่าเพิ่ม พิมพ์ได้ เช่น วันที่คนเยอะคุยไม่ทัน" aria-label="เล่าเพิ่ม">${f.note || ''}</textarea>
+      <button class="btn primary" data-act="mf-send">ส่งถึงเจ้าของร้าน</button><p class="small muted mt0">เจ้าของร้านอ่านคำตอบของหัวหน้าทุกวงแล้วตัดสิน</p></div>` });
+  }
+  function freqPick(el) {
+    MF.pick = el.dataset.v || '';
+    var box = el.closest('.chips');
+    if (box) Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
+  }
+  function freqSend(el) {
+    if (!MF.pick) { toast('แตะเลือก 1 ข้อก่อนนะ', 'tip'); return; }
+    var box = $('#mf-text');
+    var note = box ? String(box.value || '').trim() : '';
+    el.textContent = 'กำลังบันทึก…';
+    run(el, call('meetFreq', { pick: MF.pick, note: note }, staffAuth()), 'ส่งถึงเจ้าของร้านแล้ว ขอบคุณนะ' + (tryOn() ? ' (ลอง · ไม่บันทึกจริง)' : '')).then(function (d) {
+      var h = dlHome();
+      if (h && d) h.freq = d.freq;
+      MF.pick = '';
+      if (sheetState) closeSheet();
+      softRender();
+    }, function () { el.textContent = 'ส่งถึงเจ้าของร้าน'; });
+  }
+  /** k690 บนการ์ดประชุมของเจ้าของร้าน: ลองถึงวันไหนและวันที่ถาม แล้วคำตอบของหัวหน้าแต่ละคน */
+  function freqPart(f) {
+    if (!f) return '';
+    if (!f.done) return html`<p class="small" style="margin:6px 0 0">ลองสัปดาห์ละครั้งถึง ${thShort(f.end)} · ${f.open ? 'กำลังถามหัวหน้า ' + f.of + ' คนว่าความถี่พอดีไหม' : 'แอปถามหัวหน้าว่าความถี่พอดีไหม ' + thShort(f.from)}</p>`;
+    return html`<p class="small" style="margin:6px 0 0"><b>ความถี่วงคุย · หัวหน้าตอบ ${f.done}/${f.of} คน</b></p>${f.said.map(function (x) { return html`<p class="small" style="margin:2px 0 0">${x.name} · ${x.label}${x.note ? ' · “' + x.note + '”' : ''}</p>`; })}`;
+  }
+  // k690 (ข้อ 503 น้องบอก 14 ธ.ค. 2569 แอปอัปเดตบ่อยแต่ไม่รู้ว่าเปลี่ยนอะไร): การ์ด มีอะไรใหม่ในแอป บนหน้าแรกของน้อง ขึ้นเมื่อมีชุดใหม่ที่ยังไม่เคยเห็น
+  //  ภาษาน้อง ไม่เกิน 3 ข้อ บอกสิ่งที่น้องเห็นหรือทำได้ ไม่บอกเรื่องระบบภายใน · แตะ รับทราบ หรือครบ 3 วันนับจากวันแรกที่เห็นแล้วไม่ขึ้นอีก (จำในเครื่องต่อคน)
+  //  · รุ่นถัดไปที่มีของที่น้องเห็น: เพิ่มชุดใหม่บนสุด รหัสไม่ซ้ำ
+  var STAFF_NEWS = [
+    { id: 'n-k690', lines: ['ประชุมแยกวงหน้าร้านกับครัว สัปดาห์ละ 10 นาที ลองกัน 4 สัปดาห์ แล้วแอปถามหัวหน้าว่าพอดีไหม', 'หัวหน้าที่นำวงกดดูบทนำในแผ่นประชุมได้ มีประโยคตัวอย่างพูดได้เลยทุกขั้น', 'ของลองใหม่ ยังไม่สะดวกตอบ แตะ ไว้ตอบทีหลัง แล้วตอบที่การ์ดหน้าแรกได้'] },
+  ];
+  var NEWS_DAYS = 3;
+  function newsCard() {
+    var n = STAFF_NEWS[0];
+    if (!n || S.view !== 'staff' || S.peek || !S.staff) return '';
+    var k = 'seoulful.news.' + staffId(), was = LS.get(k) || {}, today = workDate();
+    if (was.id === n.id && (was.ok || (was.first && addDays(was.first, NEWS_DAYS) <= today))) return '';
+    if (was.id !== n.id) LS.set(k, { id: n.id, first: today });
+    return html`<section class="card news-card" id="news-card"><div class="card-h"><span class="eyebrow">มีอะไรใหม่ในแอป</span></div><ul class="mt-list">${n.lines.map(function (s) { return html`<li>${s}</li>`; })}</ul><button class="btn sm" data-act="news-ok" style="margin-top:8px">${icon('check')} รับทราบ</button></section>`;
+  }
+  function newsOk() {
+    var n = STAFF_NEWS[0];
+    if (!n) return;
+    LS.set('seoulful.news.' + staffId(), { id: n.id, ok: true });
+    softRender();
   }
   function dailyOwnerCard(o) {
     if (!o) return '';
@@ -38214,7 +38516,9 @@ body.look .kcl-again[data-off] { display: none !important; }
   function fbPointsText(praise) {
     var r = (S.home && S.home.level && S.home.level.rules) || { sent: 2, praise: 1, approved: 2, done: 3 };
     // k377 คำชมไม่ใช่เรื่องที่ร้านรับไปทำหรือนำไปใช้ ได้แต้มตอนส่งอย่างเดียว (แต้มรับไปทำ/ใช้จริงเป็นของไอเดีย ปัญหา คำถาม)
-    if (praise) return 'ส่งแล้วได้ ' + (r.praise || r.sent) + ' แต้ม';
+    // k690 (ข้อ 506 น้องถาม 13 ธ.ค. 2569 ทำไมชมได้แค่ 1 แต้ม): คงคำชม 1 แต้มตามเจ้าของร้าน 25 พ.ย. 2569 (คำชมได้น้อยกว่าอย่างอื่น)
+    //  เพราะหัวใจแอปคือให้น้องบอกปัญหาเจ้าของร้าน · บอกในฟอร์มว่าเรื่องที่ร้านควรแก้ได้แต้มเท่าไร ให้เห็นทางที่ได้แต้มมากกว่า
+    if (praise) return 'คำชมได้ ' + (r.praise || r.sent) + ' แต้ม · เรื่องที่ร้านควรแก้ บันทึกหน้างานได้ ' + (r.note || 2) + ' แต้ม ร้านแก้เสร็จได้อีก ' + (r.fixed || 5) + ' แต้ม';
     return 'ส่งแล้วได้ ' + r.sent + ' แต้ม · ร้านรับไปทำหรือตอบ +' + r.approved + ' · ได้ใช้จริง +' + r.done;
   }
   function feedbackFormBody() {
@@ -39066,6 +39370,9 @@ body.look .kcl-again[data-off] { display: none !important; }
     'r3-gift': function (el) { openGift(el.dataset.id); },
     'r3-choose': function (el) { gift3.id = el.dataset.id; buzz(8); r3GiftDraw(); },
     'r3-take': function (el) { r3Take(el); },
+    'r3-box': function (el) { r3OpenBox(el, el.dataset.id); }, // k695-2 กล่องประจำสัปดาห์
+    'r3-team': function () { openR3Team(); },
+    'r3-all': function () { openRoom3({ edit: true, cat: 'new' }); },
     'r3-place': function (el) { var id = el.dataset.id; gift3 = null; openRoom3({ edit: true, add: id }); },
     'r3-light': function (el) { var id = el.dataset.id; gift3 = null; openRoom3({ edit: true, light: id }); }, // k702 แสงที่เพิ่งซื้อ
     'r3-rule': function () { openR3Rule(); },
@@ -40476,6 +40783,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     'lr-owner': function () { openLeadRepOwner(); },
     'lr-scan-go': function () { closeSheet(); var b = $('[data-act="clock-in"]'); if (b) phoneClockIn(b); },
     'dl-mine': function () { openDailyMine(); },
+    'tt-open': function () { openTeamTell(); }, // k695 เรื่องร้านวันนี้ของทีม
+    'tt-tell': function () { openTellSheet(); },
     'dl-del': function (el) {
       run(el, call('dailyDelete', { id: el.dataset.id }, staffAuth())).then(function (d) { S.home.daily = d.daily; if (d.levels) { S.levels = d.levels; if (S.home) S.home.levels = d.levels; } if (d.level) { S.home.level = d.level; lvCheck(d.level); } render(); openDailyMine(); toast('ลบแล้ว', 'ok'); }, function () {});
     },
@@ -40497,6 +40806,10 @@ body.look .kcl-again[data-off] { display: none !important; }
     'mx-fix': function (el) { mxFix(el); },
     'hq-open': function () { askOpen(); },
     'hq-send': function (el) { askSend(el); },
+    'news-ok': function () { newsOk(); }, // k690 มีอะไรใหม่ในแอป
+    'mf-open': function () { freqOpen(); }, // k690 ความถี่วงคุย
+    'mf-pick': function (el) { freqPick(el); },
+    'mf-send': function (el) { freqSend(el); },
     'lead-talk': function (el) { meetTalkTap(el); },
     'talk-open': function (el) { openTalk(el && el.dataset.k); },
     'dl-fix': function (el) { askDailyFix(el.dataset.ids); },
