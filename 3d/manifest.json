@@ -415,7 +415,7 @@
   }
  },
  "credits": {},
- "v": "40282b7d",
+ "v": "2f57f7ab",
  "props": [
   "a-balloon",
   "a-boba",
@@ -457,6 +457,7 @@
   "j-bowtie",
   "j-chain",
   "j-gold",
+  "j-amulet",
   "j-heart",
   "j-jasmine",
   "j-lei",
