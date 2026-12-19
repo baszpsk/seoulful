@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.102","page":"","e3":"b80445e1","r3":"10d5db56","edge":true,"build":"1050f931c5af"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.103","page":"","e3":"1f695685","r3":"34417a81","edge":true,"build":"0b4469c33468"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -5279,9 +5279,9 @@ html.i3-rm-t-wood .hb-rm.hb-th.th-t-wood .hb-floor, html.i3-rm-t-white .hb-rm.hb
 .hb-row > .hb-rm.r3-fx:nth-child(3) .hb-clip::after { animation-delay: -1.7s; }
 .hb-row > .hb-rm.r3-fx:nth-child(4) .hb-clip::after { animation-delay: -2.4s; }
 .hb-row + .hb-row > .hb-rm.r3-fx:nth-child(even) .hb-clip::after { animation-delay: -1.2s; }
-.hb-rm.r3-live { box-shadow: 0 0 0 2px rgba(232, 174, 72, .72), 0 4px 12px rgba(201, 125, 42, .24); }
-.hb-rm.r3-live.me { box-shadow: 0 0 0 2px rgba(232, 174, 72, .72), 0 4px 12px rgba(201, 125, 42, .24); }
-.hb-rm.r3-live.star { box-shadow: 0 0 0 2.5px #e2b23a, 0 4px 16px rgba(226, 178, 58, .55); }
+.hb-rm.r3-card-live { box-shadow: 0 0 0 2px rgba(232, 174, 72, .72), 0 4px 12px rgba(201, 125, 42, .24); }
+.hb-rm.r3-card-live.me { box-shadow: 0 0 0 2px rgba(232, 174, 72, .72), 0 4px 12px rgba(201, 125, 42, .24); }
+.hb-rm.r3-card-live.star { box-shadow: 0 0 0 2.5px #e2b23a, 0 4px 16px rgba(226, 178, 58, .55); }
 @keyframes r3-sheen { 0%, 62% { transform: translate3d(-120%, 0, 0); opacity: 0; } 74% { opacity: .9; } 88% { opacity: .85; } 100% { transform: translate3d(120%, 0, 0); opacity: 0; } }
 @keyframes r3-spark { 0%, 100% { opacity: .12; transform: scale(.88); } 48% { opacity: .92; transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .hb-rm.r3-fx .hb-clip::before, .hb-rm.r3-fx .hb-clip::after { animation: none; opacity: 0; } }
@@ -5326,8 +5326,9 @@ html.i3-rm-t-wood .hb-rm.hb-th.th-t-wood .hb-floor, html.i3-rm-t-white .hb-rm.hb
 .r3-side .heart svg { color: #d8456f; }
 .r3-side .heart.on svg { fill: #d8456f; }
 .r3-dot { position: absolute; top: -4px; right: -2px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: #d8343f; color: #fff; font-size: 11.5px; font-style: normal; font-weight: 700; line-height: 19px; text-align: center; }
-.r3-info { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 150px); display: grid; place-items: center; pointer-events: none; }
+.r3-info { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 150px); display: grid; place-items: center; padding: 0 14px; pointer-events: none; }
 .r3-tag { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 8px 4px 14px; border-radius: 99px; background: #fff; box-shadow: 0 4px 14px rgba(80, 45, 20, .2); font-size: 14px; pointer-events: auto; animation: r3-in .2s; }
+.r3-tag.r3-blank { max-width: 100%; min-height: 0; padding: 7px 14px; border-radius: 16px; background: rgba(255, 252, 246, .94); color: var(--ink-2); font-size: 12.5px; line-height: 1.35; text-align: center; pointer-events: none; }
 .r3-tag i { font-style: normal; font-weight: 700; color: #b4541c; }
 .r3-tag button { height: 34px; padding: 0 12px; border: 0; border-radius: 99px; background: #ffe7d2; color: #8a3f12; font: inherit; font-size: 13px; font-weight: 700; }
 /* โน้ตบนผนัง: กระดาษติดมุมขวาบนของห้อง */
@@ -19172,12 +19173,54 @@ body.look .kcl-again[data-off] { display: none !important; }
     odo.extra = { x: x, q: x.qty };
     openSheet({ title: x.name, body: odoExtraBody(), foot: html`<button class="btn" data-act="odo-back">กลับ</button><button class="btn primary" data-act="odo-extra-save">${icon('check')} บันทึกสั่งแล้ว</button>` });
   }
+  /** k708 คำถาม/คำตอบและรูปที่น้องส่งกลับมาของรายการสั่งของนอกรายการ (fbAsks + feedbackFile เดิม) */
+  function odoExtraAsks(x) {
+    var asks = x.asks || [];
+    if (!asks.length) return '';
+    return html`<div class="od-extra-asks" style="margin:6px 0 8px">${asks.map(function (a) {
+      var pics = a.pics || [];
+      var ans = a.answerAt ? [a.answer, a.files && !pics.length ? 'แนบเพิ่ม ' + a.files + ' รูป' : ''].filter(Boolean).join(' · ') : 'รอน้องตอบ';
+      return html`<div class="small" style="margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--inset)"><b>ถามน้อง: ${a.q}</b><div class="${a.answerAt ? '' : 'muted'}">${ans}</div>${pics.length ? html`<div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">${pics.map(function (z, i) { return html`<button type="button" class="btn ghost sm" data-act="odo-extra-pic" data-id="${a.id}" data-i="${i}">ดูรูปที่แนบ ${i + 1}</button>`; })}</div>` : ''}</div>`;
+    })}</div>`;
+  }
+  /** k708 แผ่นถามน้อง/ขอรูปสำหรับรายการสั่งของนอกรายการ: ตั้งคำถามตั้งต้นขอรูปและขนาด ส่งผ่าน orderExtraAsk */
+  function odoExtraAskOpen(id) {
+    var x = ((odo.v && odo.v.extras) || []).filter(function (y) { return y.id === id; })[0];
+    if (!x) return;
+    odo.extraAsk = x;
+    var def = 'ขอรูปถ่าย ' + x.name + ' ที่ร้านใช้อยู่ พร้อมขนาดหรือยี่ห้อหน่อยนะ จะได้สั่งถูกตัว';
+    openSheet({
+      title: 'ถามน้อง · ' + x.name,
+      body: html`<div class="stack" id="odo-xa"><p class="small muted mt0">${x.by}ขอ ${odNum(x.qty)} ${x.unit}${x.menu ? ' · ' + (x.shop ? '' : 'ทำ') + x.menu : ''}</p>
+        ${odoExtraAsks(x)}
+        <label class="field"><span>คำถามถึง${x.by || 'น้อง'} (ขอรูปถ่าย/ขนาด/ยี่ห้อได้)</span><textarea class="input" id="odo-xa-q" rows="3" maxlength="240">${def}</textarea></label>
+        <p class="small muted mt0">น้องจะเห็นการ์ดคำถามบนหน้าแรกของแอป และถ่ายรูปหรือตอบกลับมาได้ทันที</p></div>`,
+      foot: html`<button class="btn" data-act="odo-back">กลับ</button><button class="btn primary" data-act="odo-extra-ask-send" data-id="${x.id}">${icon('send')} ส่งคำถาม</button>`,
+    });
+  }
+  /** k708 รูปที่น้องแนบตอบคำถามของนอกรายการ: ดึงชิ้นทาง feedbackFile รหัสคำถาม (FA-...) แล้วแสดงแทนปุ่ม */
+  function odoExtraPic(btn) {
+    if (!odo || !odo.v || btn.disabled) return;
+    var a = null;
+    (odo.v.extras || []).forEach(function (x) {
+      (x.asks || []).forEach(function (k) { if (k.id === btn.dataset.id) a = k; });
+    });
+    var i = +btn.dataset.i;
+    var p = a && a.pics ? a.pics[i] : null;
+    if (!p) return;
+    btn.disabled = true;
+    partsFetch(p.parts, function (k) { return call('feedbackFile', { id: a.id, file: i, part: k }, ownerAuth()); }).then(function (r) {
+      var url = URL.createObjectURL(new Blob(r.chunks, { type: p.type }));
+      btn.outerHTML = String(p.t === 'video' ? html`<video src="${url}" controls playsinline style="max-width:100%"></video>` : html`<img src="${url}" alt="รูปที่น้องแนบ" style="max-width:100%;border-radius:8px">`);
+    }, function (e) { btn.disabled = false; toast(e.message, 'bad'); });
+  }
   /** The staff's food not on the list: what, how much, the dish and the people; to find at a store, then bought or not. */
   function odoExtras(list) {
     return html`<section class="card od-q od-extras-o"><div class="card-h"><span class="eyebrow">${list.some(function (x) { return x.shop; }) ? 'ของนอกรายการ' : 'ของกินพนักงานนอกรายการ'} · ${list.length} อย่าง</span></div>${list.map(function (x) {
       return html`<div class="od-q-row"><b>${x.name} · ${odNum(x.qty)} ${x.unit}</b>${x.shop ? html` <span class="pill">ของร้าน</span>` : ''}${x.over ? html` <span class="pill warn">${icon('alert')} เยอะกว่าที่เมนูใช้</span>` : ''}${x.rest ? html` <span class="pill">ที่เหลือ · ${x.rest}</span>` : ''}
         ${x.shop ? html`<p class="small" style="margin:4px 0 8px">${x.menu ? x.menu + ' · ' : ''}${x.by}</p>` : html`<p class="small" style="margin:4px 0 8px">ทำ${x.menu} ${x.people || '-'} คน${x.enough != null ? ' · แอปคิดว่าพอ ' + odNum(x.enough) + ' ' + x.unit : ''} · ${x.by}</p>`}
-        <div class="od-yn three"><a class="btn sm" href="${x.makro}" target="_blank" rel="noopener">${icon('search')} หาใน Makro</a><button class="btn sm ghost" data-act="odo-extra-drop" data-id="${x.id}">ไม่สั่ง</button><button class="btn sm primary" data-act="odo-extra-done" data-id="${x.id}">${icon('check')} สั่งแล้ว</button></div></div>`;
+        ${odoExtraAsks(x)}
+        <div class="od-yn three"><a class="btn sm" href="${x.makro}" target="_blank" rel="noopener">${icon('search')} หาใน Makro</a>${x.empId && x.empId !== 'OWNER' ? html`<button class="btn sm" data-act="odo-extra-ask" data-id="${x.id}">${icon('chat')} ถามน้อง/ขอรูป</button>` : ''}<button class="btn sm ghost" data-act="odo-extra-drop" data-id="${x.id}">ไม่สั่ง</button><button class="btn sm primary" data-act="odo-extra-done" data-id="${x.id}">${icon('check')} สั่งแล้ว</button></div></div>`;
     })}<p class="small muted" style="margin:10px 0 0">แอปยังไม่รู้ราคาของพวกนี้ · สั่งเองในเว็บ หรือตอนบอก Claude บนคอมว่า "สั่งของ" Claude หาและใส่ตะกร้าให้ด้วย · ของที่ขอบ่อย บอก Claude ให้เพิ่มเข้ารายการได้ · กด สั่งแล้ว น้องที่ขอได้แจ้งเตือน</p></section>`;
   }
   /** 2.13.7 ของแทนที่เคยตอบใช้แทนได้ แอปถามทุกครั้ง ไม่เปลี่ยนเอง: กดใช้รอบนี้ รอบหน้าถามใหม่ */
@@ -24173,6 +24216,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (made) { shop.slot = 'm'; shop.tryKit = made.id; }
     if (d.levels) { S.levels = d.levels; if (S.home) S.home.levels = d.levels; }
     if (S.home && d.level) S.home.level = d.level;
+    if (d.room3 && typeof r3Mine3 === 'function') r3Mine3(d.room3); // k709 ซิงก์ของแต่งห้องทันทีหลังซื้อในร้าน
     if (d.shop && d.shop.tell && typeof tellSync === 'function') tellSync(d.shop.tell); // k702 กระเป๋าแต้มบอกเรื่องในห้องตรงกับร้านทันที
     shopRedraw(true);
     softRender();
@@ -24516,7 +24560,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var l = R3.life;
     R3.life = null;
     if (!l) return;
-    if (l.card && l.card.classList) l.card.classList.remove('r3-live');
+    if (l.card && l.card.classList) l.card.classList.remove('r3-card-live');
     try { if (l.h) l.h.stop(); } catch (e) { /* หยุดแล้ว */ }
     if (l.el.parentNode) l.el.parentNode.removeChild(l.el);
   }
@@ -24535,7 +24579,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var el = document.createElement('span');
     el.className = 'hb-r3-live';
     box.appendChild(el);
-    card.classList.add('r3-live');
+    card.classList.add('r3-card-live');
     var l = (R3.life = { el: el, h: null, card: card });
     try {
       l.h = R3.mod.live(el, { scene: r3SceneOf(c, R3.mod), look: c.look, plus: r3Plus(c.pl), name: '' }, { edit: false, low: true, card: true, onReady: function () {
@@ -24656,7 +24700,12 @@ body.look .kcl-again[data-off] { display: none !important; }
     return /^[a-z]-/.test(id) ? thingOf(d, id).name : figOf(d, id).name;
   }
   function r3Info() {
-    if (!rm3.item || rm3.edit) return '';
+    if (rm3.edit) return '';
+    if (!rm3.item) {
+      // k709 (ข้อ 548) ห้องเริ่มโล่ง: บอกเจ้าของห้องสั้น ๆ กันเข้าใจผิดว่าของหาย
+      if (!r3Mine() || !rm3.scene || (rm3.scene.items || []).length) return '';
+      return html`<span class="r3-tag r3-blank">ห้องเริ่มโล่ง แตะแต่งห้องวางน้องสะสมหรือซื้อของแต่งด้วยแต้มบอกเรื่องได้เลย</span>`;
+    }
     var id = rm3.item, fig = !/^[a-z]+-/.test(id), plus = fig ? r3Plus((r3Card(rm3.who) || {}).pl)[id] || 0 : 0, name = r3Thing(id);
     if (!name) return '';
     return html`<span class="r3-tag"><b>${name}</b>${plus ? html`<i>+${plus}</i>` : ''}${fig && r3Mine() && shelf && shelf.data && !peekRO() ? html`<button data-act="fig-open" data-id="${id}">ตีบวก</button>` : ''}</span>`;
@@ -24691,6 +24740,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         onFail: function () { if (rm3 === my && sheetState && sheetState.r3) openShelf({ who: who, tab: 'room' }); },
       });
       if (my.edit) r3Draw('panel');
+      else r3Draw('info');
     }).catch(function () {
       // ไฟล์ห้องโหลดไม่ขึ้น: หน้าห้องเดิมแทน ใช้งานได้ครบ
       if (rm3 === my && sheetState && sheetState.r3) openShelf({ who: who, tab: 'room' });
@@ -25563,6 +25613,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         shelf.data = r.shelf;
         shelf.fresh = id;
         if (S.home && r.level) S.home.level = r.level;
+        if (r.room3) r3Mine3(r.room3); // k709 ซิงก์น้องสะสมที่เพิ่งเลือกด้วยฝุ่นดาวเข้าแผงแต่งห้องทันที
         buzz([25, 70, 45]);
         sfx(r.set ? 'fanfare' : 'rare');
         if (r.set) confetti();
@@ -26160,6 +26211,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     shelf.fresh = r.fig.id;
     shelf.who = r.shelf.me;
     if (S.home && r.level) S.home.level = r.level;
+    if (r.room3) r3Mine3(r.room3); // k709 ซิงก์น้องสะสมที่เพิ่งเปิดกล่องเข้าแผงแต่งห้องทันที
     setTimeout(function () {
       if (!bx || bx.layer !== el) return;
       el.classList.add('open');
@@ -31446,29 +31498,12 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   function isleDropPv() { ISLE.pvGone = 0; if (document.querySelector('.isle-pv-slot')) return; if (ISLE.pv) { ISLE.pv.dispose(); ISLE.pv = null; } if (ISLE.pvEl) { ISLE.pvEl.remove(); ISLE.pvEl = null; } }
 
-  /* การ์ดฟาร์มและ Live Mini-Farm Showcase ในแท็บเพื่อน
-     k691 (ข้อน้อง 495 15 ธ.ค. 2569 「เกมปลูกผัก หายไปไหน」 · 496 「…อยากให้มีเพิ่มอีกเยอะเยอะ」 · 510 511 ขอเกมใหม่):
-     ฟาร์มหายจากหน้าน้องตั้งแต่ 2.14.87 ที่ซ่อนไว้รอเกาะสามมิติ · น้องเล่นฟาร์มเดิมต่อได้ (บันทึกในเครื่องเหมือนรุ่น 2.14.83 ของเดิมอยู่ครบ)
-     แบบเล่นคนเดียว (fmSolo) จนเกาะสามมิติเปิดจริง · เกาะยังเปิดเฉพาะโหมดลองเป็นน้องและเดโม (isleOn) · แถบฟาร์มเพื่อนยังซ่อน (ข้อมูลจำลอง) */
+  /* การ์ดฟาร์มในแท็บเพื่อน (เจ้าของร้าน 19 ธ.ค. 2569 10:24 ภาพ IMG_4297: ห้ามแสดงเกมปลูกผักเวอร์ชันเก่าให้น้องเด็ดขาด · ซ่อนจนกว่าฟาร์มสามมิติใหม่จะผ่านระดับโลก) */
   function fmSolo() { return !tryOn() && !DEMO_PAGE; }
-  // ส่วนเล่นกับเพื่อนของฟาร์มเดิมใช้ข้อมูลจำลองในเครื่อง (fmDemoCoop fmFriendState) น้องจริงจึงไม่เห็นส่วนนี้
   var FM_SOLO_OFF = ['friends', 'stall', 'reqs', 'boat', 'cheer'];
   function farmCard(l) {
     if (isleOn()) return (l && l.block && l.block.off) ? '' : isleCard();
-    var b = l && l.block;
-    if (b && b.off) return '';
-    var st = fmLoad(), lv = fmLevelOf(st.xp), plots = fmAllPlots(st), tNow = Date.now();
-    var ready = plots.filter(function (p) { return p.crop && p.at <= tNow; }).length;
-    var repAvail = Math.max(0, Math.min(3, fmRepToday()) - ((st.rep && st.rep.claimed) || 0));
-    var solo = fmSolo();
-    var pill = repAvail > 0 ? 'กล่องกำลังใจ +' + repAvail : ready ? 'พร้อมปาดเก็บ ' + ready + ' แปลง' : solo ? 'ของแต่งใหม่ ' + FM_NEW_DECO + ' ชิ้น' : 'โลก 16×16 เต็มจอ';
-    var sub = repAvail > 0 ? 'วันนี้บอกเรื่องร้านแล้ว แตะเข้าฟาร์มรับเมล็ดทองและปุ๋ยที่ตู้จดหมาย' : solo ? 'ปลูกผัก ทำอาหารเกาหลี แต่งฟาร์มของคุณ · บอกเรื่องร้านได้ของเร่งโต' : 'โลกฟาร์ม 16×16 เต็มจอ แต่งอิสระ 10 ธีม + เรือ Co-op ร่วมใจทั้งร้าน';
-    var name = solo ? 'ฟาร์มโซลฟูล์' : 'ฟาร์มโซลฟูล์ V3';
-    return html`<button class="card fr-plaza fr-farm3d" data-act="farm-open">
-      <span class="fr-fm-art"><img src="${fmImg('fm-card-hero')}" alt="${name}" loading="lazy" decoding="async">
-        <span class="fr-fm-tags"><span class="fr-fm-pill">${name} · เลเวล ${lv}</span><span class="fr-fm-pill glow">${pill}</span></span>
-      </span>
-      <span class="fr-plaza-tx"><b>${solo ? 'ฟาร์มโซลฟูล์' : 'ฟาร์มโซลฟูล์ V3 เต็มจอ'}</b><span>${sub}</span></span>${lookOn() ? '' : icon('right')}</button>`;
+    return '';
   }
   function farmShowcaseStrip(l) {
     if (!tryOn() && !DEMO_PAGE) return '';
@@ -32227,6 +32262,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     fmMiniSoon();
   }
   function openFarm(visitId) {
+    if (!tryOn() && !DEMO_PAGE) return;
     if (gameClosedMsg('ฟาร์มโซลฟูล์')) return;
     var st = fmLoad();
     FM_UI.open = true;
@@ -35619,9 +35655,10 @@ body.look .kcl-again[data-off] { display: none !important; }
   // · แอปถามเองเมื่อครบ 7 วัน ปุ่ม ยังเป็นอยู่ / หายแล้ว · อาหารพนักงาน: หัวหน้าครัวกรอกเมนู ทุกคนกด อร่อย หรือ จืด เปลี่ยนใจได้
   var SM_EDIT = false;
   function fbAskTitle(a) {
-    if (a.opts) return 'เรื่องที่คุณแจ้งวันที่ ' + thShort(a.on) + ': ' + a.q; // k676 แตะตอบ
+    var head = a.src === 'order' ? 'ของที่คุณขอสั่งวันที่ ' : 'เรื่องที่คุณแจ้งวันที่ ';
+    if (a.opts) return head + thShort(a.on) + ': ' + a.q; // k676 แตะตอบ
     // k584 ถามหลังร้านจัดการแล้ว 7 วัน (q มีค่า): บอกว่าร้านจัดการแล้ว ปุ่มเดิม
-    return a.kind === 'still' ? 'เรื่องที่แจ้งไว้วันที่ ' + thShort(a.on) + (a.q ? ' ร้านจัดการแล้ว ตอนนี้ยังเกิดอยู่ไหม' : ' ตอนนี้ยังเป็นอยู่ไหม') : 'เรื่องที่คุณแจ้งวันที่ ' + thShort(a.on) + ' ขอรูปหรือรายละเอียดเพิ่มหน่อย: ' + a.q;
+    return a.kind === 'still' ? 'เรื่องที่แจ้งไว้วันที่ ' + thShort(a.on) + (a.q ? ' ร้านจัดการแล้ว ตอนนี้ยังเกิดอยู่ไหม' : ' ตอนนี้ยังเป็นอยู่ไหม') : head + thShort(a.on) + ' ขอรูปหรือรายละเอียดเพิ่มหน่อย: ' + a.q;
   }
   /** k610 ข้อความเรื่องเดิมใต้หัวการ์ด: หลังบ้านส่งบรรทัดแรกยาวพอ (Feedback.gs FB_ASK_TEXT_MAX_) การ์ดตัดที่ 2 บรรทัดตามขอบคำด้วย .fa-text
    *  ข้อความที่ถูกตัดมาแล้ว (ลงท้าย …) ตัดใหม่ที่ท้ายคำด้วย ckShort ไม่เหลือคำขาดกลางคำ เช่น จ… · เลขติดหน่วยด้วย thGlue */
@@ -39936,6 +39973,19 @@ body.look .kcl-again[data-off] { display: none !important; }
       }).then(null, function () {});
     },
     'odo-extra-drop': function (el) { run(el, call('orderCancel', { id: el.dataset.id }, ownerAuth()), 'ไม่สั่งรายการนี้').then(odoSet, function () {}); },
+    // k708 ถามน้อง/ขอรูปในรายการสั่งของนอกรายการ และเปิดดูรูปที่น้องแนบกลับมา
+    'odo-extra-ask': function (el) { odoExtraAskOpen(el.dataset.id); },
+    'odo-extra-ask-send': function (el) {
+      var id = el.dataset.id || (odo.extraAsk && odo.extraAsk.id) || '';
+      var q = String(($('#odo-xa-q') || {}).value || '').trim();
+      if (q.length < 3) { toast('พิมพ์คำถามสั้น ๆ ก่อน', 'tip'); return; }
+      odSaving(el, call('orderExtraAsk', { id: id, q: q }, ownerAuth()), function (r) { return (r && r.notice) || 'ส่งคำถามถึงน้องแล้ว'; }, function (r) {
+        odo.extraAsk = null;
+        if (r && r.owner) odo.v = r.owner;
+        openOrderOwner();
+      }).then(null, function () {});
+    },
+    'odo-extra-pic': function (el) { odoExtraPic(el); },
     'odo-big': function (el) { var ok = el.dataset.ok === '1'; run(el, call('orderBig', { itemId: el.dataset.id, productId: el.dataset.p, q: +el.dataset.q, ok: ok }, ownerAuth()), ok ? 'เปลี่ยนแล้ว · สั่งครั้งละได้มากขึ้น' : 'ไม่เปลี่ยน · ถูกลงอีกแอปจะถามใหม่').then(odoSet, function () {}); },
     'odo-sub-all': function (el) { run(el, call('orderDecide', { all: true }, ownerAuth()), 'ตอบตามที่ Claude แนะนำแล้ว').then(odoSet, function () {}); },
     'odo-recheck': function (el) { var ok = el.dataset.ok === '1'; run(el, call('orderDecide', { recheck: el.dataset.id, ok: ok }, ownerAuth()), ok ? 'ใช้แทนต่อ · แอปเลือกให้เองเมื่อคุ้มกว่า' : 'ไม่ใช้ของนี้แล้ว').then(odoSet, function () {}); },
@@ -40654,7 +40704,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         roomBack();
       }, function () {});
     },
-    'sw-take': function (el) { run(el, call('swapTake', { id: el.dataset.id }, staffAuth())).then(function (r) { shelf.data = r.shelf; shelfRedraw(); toast(r.notice, 'ok'); }, function () {}); },
+    'sw-take': function (el) { run(el, call('swapTake', { id: el.dataset.id }, staffAuth())).then(function (r) { shelf.data = r.shelf; if (r.room3) r3Mine3(r.room3); shelfRedraw(); toast(r.notice, 'ok'); }, function () {}); },
     'sw-cancel': function (el) { run(el, call('swapCancel', { id: el.dataset.id }, staffAuth())).then(function (r) { shelf.data = r.shelf; shelfRedraw(); toast(r.notice, 'ok'); }, function () {}); },
     'ask-open': function (el) { openAsk(el.dataset.id); },
     'ask-more': function (el) { var a = shelf.ask; a.give[el.dataset.id] = (a.give[el.dataset.id] || 0) + 1; askRedraw(); },
@@ -40667,7 +40717,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         roomBack();
       }, function () {});
     },
-    'ask-yes': function (el) { run(el, call('swapAnswer', { id: el.dataset.id, yes: true }, staffAuth())).then(function (r) { shelf.data = r.shelf; shelfRedraw(); toast(r.notice, 'ok'); softRender(); }, function () {}); },
+    'ask-yes': function (el) { run(el, call('swapAnswer', { id: el.dataset.id, yes: true }, staffAuth())).then(function (r) { shelf.data = r.shelf; if (r.room3) r3Mine3(r.room3); shelfRedraw(); toast(r.notice, 'ok'); softRender(); }, function () {}); },
     'ask-no': function (el) { run(el, call('swapAnswer', { id: el.dataset.id, yes: false }, staffAuth())).then(function (r) { shelf.data = r.shelf; shelfRedraw(); toast(r.notice, 'ok'); softRender(); }, function () {}); },
     'shelves-owner': function () { openShelvesOwner(); },
     'bx-open': function (el) { openBox(el.dataset.series); },
