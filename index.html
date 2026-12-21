@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.106","page":"","e3":"9df1b528","r3":"34417a81","edge":true,"build":"add102229786"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.107","page":"","e3":"9df1b528","r3":"8152d96b","edge":true,"build":"40e3564b4ce6"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -155,7 +155,7 @@
   --spring: cubic-bezier(.3, 1.3, .5, 1);
   --spring-soft: cubic-bezier(.22, 1, .36, 1);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --font: "Anuphan", "Noto Sans Thai", "Sarabun", "Leelawadee UI", Tahoma, system-ui, sans-serif;
+  --font: "Anuphan", "Noto Sans Thai", "IBM Plex Sans Thai", system-ui, sans-serif;
   --serif: "Playfair Display", "Noto Serif", Georgia, serif;
   --ko: "Noto Serif KR", serif;
   --wrap: 560px;
@@ -351,6 +351,7 @@ body.look [data-off] .ic-go { display: none !important; }
 .try-bar .peek-say small { display: block; color: rgba(253, 244, 230, .9); font-size: 11px; line-height: 1.3; margin-top: 1px; white-space: normal; overflow: visible; text-overflow: clip; }
 .try-bar .bell-btn { flex: none; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 248, 236, .12); color: #fff7eb; border: 1px solid rgba(219, 184, 120, .32); }
 .try-bar .top-r { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; width: 100%; }
+.try-bar.kcl-sample-bar .top-r { grid-template-columns: 1fr 1fr; }
 .try-bar .btn.sm { padding: 7px 10px; font-size: 11.5px; min-height: 38px; border-radius: 11px; background: rgba(255, 248, 236, .13); color: #fff7eb; border: 1px solid rgba(219, 184, 120, .34); white-space: nowrap; justify-content: center; }
 .try-bar .btn.sm.try-exit { background: linear-gradient(135deg, #e0ba72, #be8f40); color: #1a140e; border-color: transparent; font-weight: 700; }
 .toast.try-preview { display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(135deg, #211a14 0%, #34281e 100%); color: #fdf8f0; border: 1px solid rgba(219, 184, 120, .42); box-shadow: 0 12px 28px rgba(31, 25, 20, .34); padding: 11px 14px; border-radius: 16px; text-align: left; }
@@ -363,6 +364,8 @@ body.look [data-off] .ic-go { display: none !important; }
 .peek-grid .peek-chip .av { width: 34px; height: 34px; font-size: 13px; flex: none; }
 .peek-grid .peek-chip.on { border-color: var(--accent); background: var(--inset); font-weight: 700; }
 body.try-on main.page { padding-bottom: calc(146px + env(safe-area-inset-bottom)); }
+body.try-on main.page.kcl-sample-page, main.page.kcl-sample-page { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+body:has(.kcl-sample-page) #toasts { bottom: calc(20px + env(safe-area-inset-bottom)); }
 @media (max-width: 390px) {
   body.try-on .board-row { gap: 8px; padding: 20px 12px 10px; }
   body.try-on .board-row > .grow { flex: 1 1 112px; min-width: 104px; }
@@ -460,6 +463,7 @@ body.look [data-off] [data-act] { pointer-events: auto; }
 .own-staff-st.in { color: #15803d; }
 .own-staff-st.leave { color: #b45309; }
 .own-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.own-tools-grid > .own-tool:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 64px; }
 .own-tool { position: relative; appearance: none; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 12px 11px; border-radius: 18px; background: #fffdf9; border: 1px solid rgba(186, 154, 108, .24); color: #231b14; font: inherit; cursor: pointer; min-height: 92px; box-shadow: 0 10px 22px -14px rgba(48, 35, 22, .24), inset 0 1px 0 rgba(255, 255, 255, .9); transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .18s; }
 .own-tool:active { transform: scale(.965); border-color: rgba(182, 134, 66, .55); }
 .own-tool-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -468,7 +472,6 @@ body.look [data-off] [data-act] { pointer-events: auto; }
 .own-tool-ic.t-order { background: linear-gradient(135deg, #f9efe0, #efe0c4); color: #8c5a18; }
 .own-tool-ic.t-issue { background: linear-gradient(135deg, #fbece9, #f5d6cf); color: #9c3824; }
 .own-tool-ic.t-hi { background: linear-gradient(135deg, #fef5dc, #fae3a8); color: #9a6510; }
-.own-tool-ic.t-member { background: linear-gradient(135deg, #e7f4ee, #cee8db); color: #1f6b4a; }
 .own-tool-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--bad, #b91c1c); color: #fff; font-variant-numeric: tabular-nums; line-height: 1.3; }
 .own-tool-badge.warn { background: #b45309; }
 .own-tool-t { font-size: 13.5px; font-weight: 700; line-height: 1.25; color: #211912; }
@@ -515,7 +518,6 @@ body.look [data-off] [data-act] { pointer-events: auto; }
   :root:not([data-theme="light"]) .own-tool-ic.t-order { background: rgba(210, 172, 107, .22); color: #f3d28e; }
   :root:not([data-theme="light"]) .own-tool-ic.t-issue { background: rgba(239, 108, 87, .22); color: #fca5a5; }
   :root:not([data-theme="light"]) .own-tool-ic.t-hi { background: rgba(245, 190, 80, .22); color: #fde68a; }
-  :root:not([data-theme="light"]) .own-tool-ic.t-member { background: rgba(74, 222, 128, .2); color: #86efac; }
   :root:not([data-theme="light"]) .own-other { background: rgba(34, 29, 25, .92); border-color: rgba(219, 184, 120, .2); }
   :root:not([data-theme="light"]) .own-other > summary { color: #f4ece1; }
   :root:not([data-theme="light"]) .own-other > summary > span.own-other-sub { color: #c4b7a6; }
@@ -552,7 +554,6 @@ body.look [data-off] [data-act] { pointer-events: auto; }
 :root[data-theme="dark"] .own-tool-ic.t-order { background: rgba(210, 172, 107, .22); color: #f3d28e; }
 :root[data-theme="dark"] .own-tool-ic.t-issue { background: rgba(239, 108, 87, .22); color: #fca5a5; }
 :root[data-theme="dark"] .own-tool-ic.t-hi { background: rgba(245, 190, 80, .22); color: #fde68a; }
-:root[data-theme="dark"] .own-tool-ic.t-member { background: rgba(74, 222, 128, .2); color: #86efac; }
 :root[data-theme="dark"] .own-other { background: rgba(34, 29, 25, .92); border-color: rgba(219, 184, 120, .2); }
 :root[data-theme="dark"] .own-other > summary { color: #f4ece1; }
 :root[data-theme="dark"] .own-other > summary > span.own-other-sub { color: #c4b7a6; }
@@ -4630,18 +4631,48 @@ select.input { background-image: linear-gradient(45deg, transparent 50%, var(--m
 .stack.fr > .fr-farm3d > .fr-plaza-tx { padding: 12px 4px 14px 16px; }
 .stack.fr > .fr-farm3d > svg { align-self: center; margin-right: 14px; }
 
-/* เกาะโซลฟูล์ (k682): การ์ดพรีวิวหมู่เกาะเพื่อนที่ขยับจริง และหน้าเกมเต็มจอ */
-.isle-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.isle-pv-slot { position: relative; height: 216px; background: linear-gradient(180deg, #8fd3ff, #4fb6e8); cursor: pointer; touch-action: pan-y; }
+/* เกาะโซลฟูล์ (k682 · รุ่น 2.14.108): การ์ดพรีวิวเกาะของตัวเอง 3 มิติสด ล่อตาล่อใจ เข้าเกาะตัวเอง 100% + แถบแวะเพื่อนแยกชัด */
+.isle-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; border: 1.5px solid rgba(217, 159, 98, .55); box-shadow: 0 8px 24px rgba(32, 68, 92, .16), 0 2px 6px rgba(90, 52, 16, .08); background: linear-gradient(180deg, #fffdf7, #fff6e4); }
+.isle-pv-slot { position: relative; height: 224px; background: linear-gradient(180deg, #7ed0ff 0%, #4bb3e8 60%, #7cd36a 100%); cursor: pointer; touch-action: pan-y; overflow: hidden; }
 .isle-pv { position: absolute; inset: 0; }
-.isle-pv-hint { position: absolute; left: 10px; bottom: 10px; z-index: 2; padding: 5px 10px; border-radius: 999px; background: rgba(20, 52, 74, .62); color: #fff; font-size: 13px; font-weight: 600; pointer-events: none; }
-.isle-go { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 14px; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
-.isle-go b { font-size: 17px; white-space: nowrap; }
-.isle-go span { flex: 1; min-width: 0; font-size: 13px; opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.isle-pv-slot::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(180deg, rgba(16, 46, 72, .38) 0%, rgba(16, 46, 72, 0) 34%, rgba(18, 42, 24, 0) 56%, rgba(18, 36, 18, .72) 100%); }
+.isle-pv-top { position: absolute; left: 10px; right: 10px; top: 10px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; }
+.isle-pv-me { display: inline-flex; align-items: center; gap: 5px; max-width: 58%; padding: 4px 10px; border-radius: 999px; background: rgba(24, 48, 68, .84); color: #fff; font-size: 12px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 2px 8px rgba(0, 0, 0, .2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isle-pv-me i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; flex: none; }
+.isle-pv-rain { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: linear-gradient(135deg, #ffe26a, #f59e0b); color: #472100; font-size: 11.5px; font-weight: 800; box-shadow: 0 2px 10px rgba(245, 158, 11, .5), inset 0 1px 0 rgba(255, 255, 255, .75); white-space: nowrap; animation: isleGlow 2.4s ease-in-out infinite; }
+@keyframes isleGlow { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.04); filter: brightness(1.06); } }
+.isle-pv-pills { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; overflow: hidden; pointer-events: none; }
+.isle-pill { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(22, 42, 26, .84); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.3; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isle-pill.party { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 2px 6px rgba(139, 92, 246, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.isle-pill.online { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 2px 6px rgba(21, 128, 61, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.isle-pill.ripe { background: linear-gradient(135deg, #52c434, #2f9619); box-shadow: 0 2px 6px rgba(32, 110, 14, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.isle-pill.gift { background: linear-gradient(135deg, #ff6b9d, #e12b6e); box-shadow: 0 2px 6px rgba(170, 20, 74, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.isle-pill.boat { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: 0 2px 6px rgba(2, 100, 160, .4), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.isle-go { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 64px; padding: 10px 12px; border: 0; background: linear-gradient(180deg, #fffdf8, #ffefd2); text-align: left; color: #4d2f1a; font: inherit; cursor: pointer; }
+.isle-go-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.isle-go b { font-size: 16.5px; font-weight: 800; line-height: 1.2; color: #4d2f1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isle-go .isle-go-tx span { font-size: 11.8px; letter-spacing: -.15px; line-height: 1.3; color: #7a5535; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.isle-go .isle-cta { position: relative; flex: none; display: inline-flex; align-items: center; gap: 3px; height: 40px; padding: 0 13px; border-radius: 14px; background: linear-gradient(180deg, #9ce857 0%, #58c22f 54%, #45ab21 100%); color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 4px 0 #2b7b13, 0 6px 14px rgba(45, 130, 18, .35), inset 0 2px 0 rgba(255, 255, 255, .6); text-shadow: 0 1.5px 0 #1f6410; white-space: nowrap; overflow: hidden; }
+.isle-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); background-size: 260% 100%; animation: isleShine 3s ease-in-out infinite; pointer-events: none; }
+@keyframes isleShine { 0%, 40% { background-position: 140% 0; } 80%, 100% { background-position: -60% 0; } }
+.isle-cta svg { width: 16px; height: 16px; stroke: currentColor; }
+.isle-go:active .isle-cta { transform: translateY(2px) scale(.97); box-shadow: 0 2px 0 #2b7b13; }
+.isle-fr-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px 10px; border-top: 1px dashed rgba(185, 131, 69, .32); background: #fff8eb; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.isle-fr-bar::-webkit-scrollbar { width: 0; height: 0; }
+.isle-fr-bar:empty { padding: 0; border-top: 0; height: 0; overflow: hidden; }
+.isle-fr-lb { flex: none; font-size: 11.5px; font-weight: 700; color: #8d5529; white-space: nowrap; padding-right: 2px; }
+.isle-fr-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px 0 8px; border: 1px solid rgba(185, 131, 69, .35); border-radius: 999px; background: #fff; color: #4d2f1a; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 rgba(185, 131, 69, .22); white-space: nowrap; }
+.isle-fr-chip:active { transform: translateY(1px) scale(.97); }
+.isle-fr-chip small { font-size: 11px; font-weight: 600; color: #7a5535; }
+.isle-fr-chip .on-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px rgba(34, 197, 94, .28); flex: none; }
+.isle-fr-chip .ask-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; flex: none; }
 .isle-full { position: fixed; inset: 0; z-index: 9000; background: #8fd3ff; overscroll-behavior: contain; touch-action: none; }
 .isle-full > .sf { position: absolute; inset: 0; }
 html.isle-open, html.isle-open body { overflow: hidden; }
-html.isle-open #sheet-root.open { z-index: 9500; }
+html.isle-open #sheet-root.open { position: relative; z-index: 9500; }
+html.isle-open #sheet-root .scrim { z-index: 9500; }
+html.isle-open #sheet-root .sheet { z-index: 9501; }
+html.isle-open #toasts { z-index: 9600; }
 /* Live Mini-Farm Showcase ในแท็บเพื่อน (Hybrid 2D Canvas + CSS Lightweight < 5MB) */
 .fm-strip-box { display: flex; flex-direction: column; gap: 8px; }
 .fm-strip-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
@@ -4670,8 +4701,8 @@ html.isle-open #sheet-root.open { z-index: 9500; }
 .fm-mini-foot small { display: block; font-size: 10px; opacity: .9; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* เต็มจอ 100dvh ไร้ขอบแผ่นและไร้ถาดขาวสำหรับฟาร์มโซลฟูล์ V3 */
-#sheet-root .sheet.immersive { position: fixed; inset: 0; width: 100%; max-width: 100%; height: var(--app-h, 100dvh); max-height: none; border-radius: 0; margin: 0; padding: 0; background: #1c3622; box-shadow: none; overflow: clip; }
-#sheet-root .sheet.immersive .sheet-b { padding: 0; overflow: clip; display: flex; flex-direction: column; height: 100%; min-height: 0; }
+#sheet-root .sheet.immersive { position: fixed; inset: 0; width: 100%; max-width: 100%; height: var(--app-h, 100dvh); max-height: none; border-radius: 0; margin: 0; padding: 0; background: #1c3622; box-shadow: none; overflow: hidden; overflow: clip; }
+#sheet-root .sheet.immersive .sheet-b { padding: 0; overflow: hidden; overflow: clip; display: flex; flex-direction: column; height: 100%; min-height: 0; }
 
 /* Full-Canvas World 100% ของจอ (ไร้ถาดขาวด้านล่าง!) */
 .fm3-viewport { position: relative; width: 100%; height: 100%; overflow: clip; user-select: none; touch-action: none; background: linear-gradient(180deg, #74c2ff 0%, #c6ecff 45%, #84c56a 78%, #3c6e38 100%); color: var(--ink); }
@@ -5505,7 +5536,7 @@ body.try-on .home-stack[data-fit="2"] .hb-nm { font-size: 11px; padding: 0 4px; 
 .r3-nm b { display: block; font-size: 18px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .r3-nm span { display: flex; align-items: center; gap: 3px; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .r3-nm svg { width: 12px; height: 12px; color: #d8456f; }
-.r3-team { flex: 1 0 100%; display: flex; gap: 6px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+.r3-team { flex: 1 0 100%; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; padding: 2px; scrollbar-width: none; }
 .r3-team::-webkit-scrollbar, .r3-cats::-webkit-scrollbar, .r3-items::-webkit-scrollbar { display: none; }
 .r3-team button { flex: none; position: relative; width: 40px; height: 40px; padding: 2px; border: 2px solid transparent; border-radius: 50%; background: none; opacity: .78; }
 .r3-team button.on { border-color: #d9713a; opacity: 1; }
@@ -5541,7 +5572,7 @@ body.try-on .home-stack[data-fit="2"] .hb-nm { font-size: 11px; padding: 0 4px; 
 .r3-nt small { font-size: 10px; opacity: .75; }
 .r3-nts > i { position: absolute; right: -4px; top: -6px; padding: 1px 6px; border-radius: 9px; background: #d9713a; color: #fff; font-size: 11px; font-style: normal; font-weight: 700; }
 /* แผงแต่งห้อง */
-.r3-panel { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 38%; display: none; flex-direction: column; gap: 7px; padding: 9px 0 calc(env(safe-area-inset-bottom) + 6px); border-radius: 20px 20px 0 0; background: #fffaf2; box-shadow: 0 -6px 20px rgba(80, 45, 20, .16); }
+.r3-panel { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 38%; display: none; flex-direction: column; gap: 7px; padding: 9px 0 calc(env(safe-area-inset-bottom) + 6px); border-radius: 20px 20px 0 0; background: #fffaf2; box-shadow: 0 -6px 20px rgba(80, 45, 20, .16); touch-action: pan-x; overscroll-behavior: contain; contain: layout style; }
 .r3p.edit .r3-panel { display: flex; }
 .r3-tools { flex: none; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
 .r3-tools .btn.sm { height: 40px; }
@@ -5554,10 +5585,11 @@ body.try-on .home-stack[data-fit="2"] .hb-nm { font-size: 11px; padding: 0 4px; 
 .r3-st.s0 { background: linear-gradient(135deg, #ffe9c9, #ffcf9c); }
 .r3-st.s1 { background: linear-gradient(135deg, #e7efe0, #c4d9bd); }
 .r3-st.s2 { background: linear-gradient(135deg, #f6d7f3, #c9c3ff); }
-.r3-cats { flex: none; display: flex; gap: 6px; padding: 2px 12px; overflow-x: auto; scrollbar-width: none; }
-.r3-cats button { position: relative; flex: none; height: 34px; padding: 0 13px; border: 0; border-radius: 99px; background: #f7ead7; color: #6b543f; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.r3-cats { flex: none; display: flex; gap: 6px; padding: 2px 12px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; scrollbar-width: none; }
+.r3-cats button { position: relative; flex: none; height: 34px; padding: 0 13px; border: 0; border-radius: 99px; background: #f7ead7; color: #6b543f; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; touch-action: pan-x; }
 .r3-cats button.on { background: #37271a; color: #fff; }
-.r3-items { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 72px; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 2px 12px 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.r3-items { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 72px; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 2px 12px 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; contain: layout style; scrollbar-width: none; }
+.r3-items > * { touch-action: pan-x; }
 .r3-it { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 1px; min-height: 0; padding: 4px 3px 4px; border: 0; border-radius: 13px; background: #f9eedd; color: #4b3523; font: inherit; transition: transform .12s; }
 .r3-it > svg, .r3-it > img, .r3-it > i:not(.r3-n) { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .r3-it > span:not([class]) { max-width: 100%; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -5602,6 +5634,7 @@ body.try-on .home-stack[data-fit="2"] .hb-nm { font-size: 11px; padding: 0 4px; 
 .r3-wal { grid-row: 1 / -1; grid-column: span 2; display: grid; align-content: center; justify-items: start; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #fff3df, #fde3bf); color: #4b3523; font: inherit; text-align: left; }
 .r3-wal b { font-size: 21px; line-height: 1.15; }
 .r3-wal span, .r3-wal small { font-size: 11px; line-height: 1.35; color: #6b543f; }
+.r3-wal .nw { display: inline-block; white-space: nowrap; }
 .r3-bxc { grid-row: 1 / -1; grid-column: span 2; display: grid; align-content: center; justify-items: center; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #7a5be0, #5a3fc0); color: #fff; font: inherit; text-align: center; box-shadow: 0 6px 14px rgba(90, 63, 192, .3); }
 .r3-bxc svg { width: 28px; height: 28px; }
 .r3-bxc b { font-size: 13px; }
@@ -5685,9 +5718,11 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
 .kcl-find input { display: block; width: 100%; box-sizing: border-box; height: 44px; padding: 0 44px 0 38px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); font: inherit; font-size: 16px; color: var(--ink); -webkit-appearance: none; appearance: none; }
 .kcl-qclear { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .kcl-qclear[hidden] { display: none; }
+#kcl-q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .kcl-find input::placeholder { color: var(--muted); }
 .kcl-hd { padding: 2px 2px 0; }
-.kcl-t { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.3; }
+.kcl-t { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.3; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.kcl-t .kcl-sample-b { margin-left: 0; }
 .kcl-sub { font-size: 12.5px; color: var(--muted); }
 .card.kcl-card { padding: 12px 14px; }
 .kcl-pl { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; }
@@ -5776,6 +5811,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
 .kcl-pill.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .kcl-pill.quick.on { background: #d2ac6b; color: #171412; border-color: #d2ac6b; }
 .kcl-who-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.kcl-sample-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .kcl-warn { background: #fff1f0; color: #9b1c1c; border: 1px solid #f5c2c0; border-radius: 10px; padding: 8px 10px; font-size: 13px; font-weight: 600; margin-top: 8px; line-height: 1.5; }
 .kcl-pace { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
 .kcl-quiet-b { display: inline-block; background: #fff1d6; color: #8a5a00; border: 1px solid #e3bb6c; border-radius: 6px; font-size: 12px; padding: 0 6px; margin-left: 6px; font-weight: 800; line-height: 1.5; }
@@ -5849,6 +5885,41 @@ body.look .kcl-again[data-off] { display: none !important; }
 .infl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .infl-item { padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .infl-item.done { border-color: rgba(46, 125, 82, .32); background: var(--ok-soft); }
+.infl-item.late { border-color: rgba(217, 119, 6, .62); background: rgba(254, 243, 199, .72); }
+.infl-late-badge { display: flex; align-items: flex-start; gap: 6px; padding: 8px 10px; border-radius: 12px; background: linear-gradient(90deg, #fef3c7, #fde68a); border: 1px solid rgba(217, 119, 6, .52); color: #92400e; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.infl-guide { border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.infl-guide > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; min-height: 44px; font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.infl-guide > summary::-webkit-details-marker { display: none; }
+.infl-guide > summary::after { content: '▾'; font-size: 14px; color: var(--muted); transition: transform .18s; flex: none; }
+.infl-guide[open] > summary::after { transform: rotate(180deg); }
+.infl-guide-list { margin: 0; padding: 8px 14px 12px 28px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.48; color: var(--ink-2); }
+.infl-guide-list li strong { color: var(--ink); }
+.infl-act-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.infl-call-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: #ecfdf5; border: 1px solid rgba(22, 163, 74, .4); color: #166534; font-weight: 700; }
+.infl-rebook-btn { min-height: 44px; background: #fffbeb; border: 1px solid rgba(217, 119, 6, .45); color: #92400e; font-weight: 700; }
+.infl-rebook-form { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(254, 243, 199, .55); border: 1px solid rgba(217, 119, 6, .42); }
+.infl-rebook-form .input { min-height: 44px; font-size: 15px; }
+.infl-rb-warn { font-size: 12.5px; line-height: 1.45; color: #78350f; }
+.infl-rebook-banner { padding: 9px 11px; border-radius: 12px; font-size: 13px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+.infl-rebook-banner.open { background: #eff6ff; border: 1px solid rgba(37, 99, 235, .35); color: #1e40af; }
+.infl-rebook-banner.used { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); }
+.infl-rb-confirm { margin-top: 4px; padding-top: 6px; border-top: 1px dashed rgba(37, 99, 235, .3); display: flex; flex-direction: column; gap: 6px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .infl-item.late { background: rgba(120, 53, 15, .32); border-color: rgba(251, 191, 36, .58); }
+  :root:not([data-theme="light"]) .infl-late-badge { background: rgba(180, 83, 9, .38); border-color: rgba(251, 191, 36, .6); color: #fde68a; }
+  :root:not([data-theme="light"]) .infl-call-btn { background: rgba(22, 101, 52, .3); border-color: rgba(74, 222, 128, .4); color: #bbf7d0; }
+  :root:not([data-theme="light"]) .infl-rebook-btn { background: rgba(146, 64, 14, .32); border-color: rgba(251, 191, 36, .45); color: #fde68a; }
+  :root:not([data-theme="light"]) .infl-rebook-form { background: rgba(120, 53, 15, .34); border-color: rgba(251, 191, 36, .45); }
+  :root:not([data-theme="light"]) .infl-rb-warn { color: #fef3c7; }
+  :root:not([data-theme="light"]) .infl-rebook-banner.open { background: rgba(30, 64, 175, .28); border-color: rgba(96, 165, 250, .45); color: #dbeafe; }
+}
+:root[data-theme="dark"] .infl-item.late { background: rgba(120, 53, 15, .32); border-color: rgba(251, 191, 36, .58); }
+:root[data-theme="dark"] .infl-late-badge { background: rgba(180, 83, 9, .38); border-color: rgba(251, 191, 36, .6); color: #fde68a; }
+:root[data-theme="dark"] .infl-call-btn { background: rgba(22, 101, 52, .3); border-color: rgba(74, 222, 128, .4); color: #bbf7d0; }
+:root[data-theme="dark"] .infl-rebook-btn { background: rgba(146, 64, 14, .32); border-color: rgba(251, 191, 36, .45); color: #fde68a; }
+:root[data-theme="dark"] .infl-rebook-form { background: rgba(120, 53, 15, .34); border-color: rgba(251, 191, 36, .45); }
+:root[data-theme="dark"] .infl-rb-warn { color: #fef3c7; }
+:root[data-theme="dark"] .infl-rebook-banner.open { background: rgba(30, 64, 175, .28); border-color: rgba(96, 165, 250, .45); color: #dbeafe; }
 .infl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .infl-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
 .infl-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); font-size: 12px; color: var(--ink-2); font-weight: 600; }
@@ -6045,7 +6116,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     loadErr: {}, partStale: {},
     staff: liveSession(KEY.staff), home: null, tab: 'home', sub: null, shift: null,
     month: null, monthKey: null, slips: null,
-    team: null, entries: null, leaves: null, exceptions: null,
+    team: null, entries: null, leaves: null, exceptions: null, tmMoreOpen: false,
     pay: null, payKey: null,
     owner: liveSession(KEY.owner), ownerHome: null, ownerTab: 'overview', employees: null,
     kiosk: LS.get(KEY.kiosk),
@@ -9844,11 +9915,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (LONG_WRITES.indexOf(action) >= 0) return 180000;
     try { return JSON.stringify(data || {}).length > BIG_BODY ? 90000 : WRITE_MAX; } catch (e) { return 90000; }
   }
-  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'kcl', 'influSchedule'];
+  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'farmParty', 'kcl', 'influSchedule'];
   // Reads not sent twice when slow (sendHedged): the shop screen's check-in every 45 seconds, which nobody
   // waits on; pictures and files, slow to come by their size, not by Google; and those slow by their nature
   // (GitHub, the week's use); the shop's tables as a file, slow by its size.
-  var NO_HEDGE = ['kioskPing', 'photo', 'photos', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderCatalog', 'pushKey', 'usageReport', 'exportTables', 'influSchedule'];
+  var NO_HEDGE = ['kioskPing', 'farmParty', 'photo', 'photos', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderCatalog', 'pushKey', 'usageReport', 'exportTables', 'influSchedule'];
   // ---- 2.14.32 (k186 ส่วน 2 · เจ้าของร้านตกลง 20 พ.ย. 2569 "ในแอปคือฉันดูอย่างเดียว") โหมดดู / โหมดทำงาน ของหน้าเจ้าของร้าน ----
   // โหมดดู (ค่าเริ่มต้นของหน้าเจ้าของร้าน): หน้าเดียว ไม่มีแถบแท็บ ไม่มีปุ่มสั่งงาน · ส่งหลังบ้านได้แค่คำสั่งใน LOOK_CALLS
   //   กดได้แค่ปุ่มใน LOOK_ACTS (เปิดดูเรื่อง ปิดแผ่น เปิดแจ้งเตือนของมือถือเครื่องนี้ ซึ่งต้องกดบนเครื่องเอง) · ช่องกรอกไม่ทำงาน
@@ -9860,7 +9931,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl', 'influSchedule'];
   // (k465 · เจ้าของร้าน 8 ธ.ค. 2569 00:57 "ช่องของแทนกันควรมีรูปด้วยนะ") od-pic แตะรูปสินค้าดูรูปใหญ่ อ่านอย่างเดียว ไม่ส่งคำสั่ง ·
   //   เดิมไม่อยู่ในรายการ รูปสินค้าทุกที่ในโหมดดู (ของที่ใช้แทนกันได้ ตัวถูกสุด แผ่นดูของทั้งหมด) จึงถูกซ่อนทั้งรูป
-  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'coupon-admin', 'own-hi', 'own-hi-go', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-past', 'kcl-sample', 'own-refresh', 'own-shift-open'];
+  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-open', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'own-hi', 'own-hi-go', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-sample', 'own-refresh', 'own-shift-open'];
   // (k227 · เจ้าของร้าน 25 พ.ย. 2569 18:12 "ทำไมยังมีให้ฉันกดอยู่อีกดูตัวอื่นด้วยหาวิธีไม่ให้ผิดพลาดแบบนี้อีก") LOOK_ACTS เป็นรายการอนุญาตเดียวของโหมดดู: เปิดดู ปิดแผ่น เลื่อน เปลี่ยนวัน
   //   ดูภาพ เล่นเสียงวิดีโอ กระดิ่ง หน้าแบบที่น้องเห็น · นอกรายการ (รวมปุ่มใหม่ในอนาคต) ซ่อนเองทุกครั้งที่วาด (lookText lookGuard) แตะไม่ติด และ call() ไม่ส่ง
   //   push-on อยู่ได้เพราะเปิดแจ้งเตือนของมือถือเครื่องนี้ ระบบมือถือให้เจ้าของเครื่องแตะเองเท่านั้น · ปิดเรื่อง สั่งใหม่ รอต่อ ยกเลิก กดในโหมดทำงาน
@@ -9935,6 +10006,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     room3Save: {}, room3Buy: {}, room3Box: {}, room3Note: { shelf: 'shelf' }, roomSave: { shelf: 'shelf' }, plazaPlay: { plaza: 'plaza' }, playCalm: {}, thanksSend: {},
     // ฟาร์มในโหมดลองเล่นในเครื่องอยู่แล้ว (ทุกที่ที่ส่ง farmAct ข้ามเมื่อ tryOn) · ถ้ามีทางใหม่ส่งมา ตอบว่าไม่ได้บันทึกจริง ไม่มีอะไรออกจากเครื่อง
     farmAct: {},
+    farmParty: {},
     orderAdd: { list: 'orderList' }, orderArrive: { list: 'orderList' }, runSave: { runs: 'runs' }, dailySend: {}, leadReport: {}, welcomeSeen: {}, notesSeen: {},
     orderEdit: { list: 'orderList' }, orderTrim: { list: 'orderList' }, orderGot: { list: 'orderList' }, orderFix: { list: 'orderList' }, orderUrgent: {}, orderFridgeFull: { list: 'orderList' }, orderItemStaff: {},
     dailyEdit: {}, dailyDelete: {}, feedbackSend: { mine: 'feedbackMine' }, swapAsk: { shelf: 'shelf' }, boxHeart: { shelf: 'shelf' },
@@ -9955,8 +10027,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     kclTick: { kcl: 'kcl' }, kclUndo: { kcl: 'kcl' },
     // k699 ฝึกเมนูนี้อีกครั้งและยกเลิกบนแถบ (พี่ครัวหรือน้องใหม่): ลองได้ หน้าเปลี่ยนตามจริง ไม่ออกจากเครื่อง
     kclAgain: { kcl: 'kcl' }, kclAgainUndo: { kcl: 'kcl' },
-    // k713 เช็กอินคิวอินฟลูในโหมดลอง: จำลองบนเครื่อง ไม่ส่งออก
-    influCheckin: {},
+    // k713 เช็กอินและเปิดสิทธิ์นัดใหม่คิวอินฟลูในโหมดลอง: จำลองบนเครื่อง ไม่ส่งออก
+    influCheckin: {}, influRebook: {},
     // k712 Live-Clone Sandbox 100%: ปลดล็อกทุกปุ่มรวมแจ้งเตือนและแท็บทีมของผู้อนุมัติ กักไว้ในหน่วยความจำทั้งหมด ไม่เขียนฐานข้อมูลจริง ไม่ยิง Push/LINE จริง
     pushKey: {}, pushOn: {}, pushOff: {}, pushCant: {}, pushTest: {},
     team: {}, entries: {}, entrySave: {}, entryDelete: {}, otDay: {}, otDaySave: {},
@@ -10833,6 +10905,26 @@ body.look .kcl-again[data-off] { display: none !important; }
       }
       out.id = id; out.note = note; out.checkedInAt = at; out.by = by; out.mock = true;
       tryNotifyPreview('เช็กอินคิวอินฟลู', 'จำลอง: แสดงผลการเช็กอินในโหมดตรวจจอน้องเท่านั้น (ไม่บันทึกจริง)');
+    },
+    influRebook: function (out, data) {
+      data = data || {};
+      var id = String(data.id || '').trim();
+      var cancel = data.cancelRebook === true;
+      var reason = cancel ? '' : (String(data.reason || '').trim().slice(0, 140) || 'หน้าร้านโทรแจ้งขออนุญาตนัดวันใหม่');
+      var at = cancel ? '' : new Date().toISOString();
+      var st = cancel ? '' : 'open';
+      if (S.influ) {
+        var mark = function (arr) {
+          (arr || []).forEach(function (b) {
+            if (b && String(b.id) === id) {
+              b.rebookStatus = st; b.rebookReason = reason; b.rebookRequestedAt = at;
+            }
+          });
+        };
+        mark(S.influ.todayBookings); mark(S.influ.upcomingBookings); mark(S.influ.allBookings);
+      }
+      out.id = id; out.undone = cancel; out.status = st; out.reason = reason; out.requestedAt = at; out.mock = true;
+      tryNotifyPreview('สิทธิ์นัดใหม่คิวอินฟลู', cancel ? 'จำลอง: ยกเลิกสิทธิ์นัดใหม่ (ไม่บันทึกจริง)' : 'จำลอง: เปิดสิทธิ์นัดใหม่ในโหมดตรวจจอน้องเท่านั้น (ไม่บันทึกจริง)');
     },
     exceptions: function (out) { out.exceptions = tryCopy(tryTeamState().exceptions); },
     exceptionSave: function (out, data) {
@@ -12176,14 +12268,14 @@ body.look .kcl-again[data-off] { display: none !important; }
     var drag = null;
     root.addEventListener('pointerdown', function (ev) {
       var sheet = ev.target.closest('.sheet');
-      if (sheetState && sheetState.must) return; // k554 แผ่นบังคับ
-      if (!sheet || ev.target.closest('button, a, input, select, textarea, label')) return;
+      if (sheetState && (sheetState.must || sheetState.immersive || sheetState.r3)) return; // k554 แผ่นบังคับ · แผ่นเต็มจอ (ห้องสามมิติ ฟาร์ม) มีปุ่มปิดและลากของเอง ไม่แย่งนิ้ว
+      if (!sheet || sheet.classList.contains('immersive') || ev.target.closest('button, a, input, select, textarea, label, .r3-panel, .r3-items, .r3-cats, .r3-team, [data-strip]')) return;
       var onTop = !!ev.target.closest('.grab, .sheet-h');
       var body = sheet.querySelector('.sheet-b');
       var atBodyTop = !onTop && !!ev.target.closest('.sheet-b') && body && body.scrollTop <= 0;
       if (!onTop && !atBodyTop) return;
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-      drag = { sheet: sheet, scrim: root.querySelector('.scrim'), id: ev.pointerId, y0: ev.clientY, y: ev.clientY, t: performance.now(), v: 0, armed: onTop, captured: false };
+      drag = { sheet: sheet, scrim: root.querySelector('.scrim'), id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, y: ev.clientY, t: performance.now(), v: 0, armed: onTop, captured: false };
       if (onTop) {
         try { sheet.setPointerCapture(ev.pointerId); drag.captured = true; } catch (e) { /* the pointer is gone already */ }
         sheet.style.transition = 'none';
@@ -12194,6 +12286,8 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (!drag || ev.pointerId !== drag.id) return;
       var dy = ev.clientY - drag.y0;
       if (!drag.armed) {
+        var dx = Math.abs(ev.clientX - drag.x0);
+        if (dx > 6 && dx >= Math.abs(dy)) { drag = null; return; } // เลื่อนแนวนอน ไม่แย่งนิ้วไปดึงแผ่นลง
         if (dy < -6) { drag = null; return; }
         if (dy < 10) return;
         drag.armed = true;
@@ -14534,7 +14628,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     S.newsShown = '';
     // (k713) ตารางคิวอินฟลูและสถานะโหลดเป็นของรอบการใช้งานคนปัจจุบัน: ออกจากระบบแล้วล้างครบไม่ค้างไปคนถัดไป
     S.influ = null;
-    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.noteId = ''; INFL.busy = false; INFL.p = null; }
+    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.busy = false; INFL.p = null; }
   }
   function logoutStaff(msg) {
     // (k187) ดูหน้าจอน้องแล้วหลังบ้านไม่ยอม: กลับหน้าเจ้าของร้าน ไม่แตะของในเครื่อง
@@ -14629,6 +14723,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     var n = bellNum(bell);
     // (k187) ดูหน้าจอน้อง: แถบบนบอกว่ากำลังดูของใคร ดูอย่างเดียว และปุ่มกลับ · กระดิ่งของน้องเปิดดูได้ (ไม่นับว่าอ่านแล้ว)
     // k712 แถบตรวจจอน้องเรียบหรูบางกะทัดรัด (ไม่บังจอเกะกะ · แสดงจุดสด + กดได้ทุกปุ่ม · ไม่บันทึกจริง)
+    // k718 แถบบนเฉพาะโหมดตรวจเช็กลิสต์ครัวก่อนอนุมัติ: ตัดปุ่มสลับคน (กันหลุดจอน้องจริง) เหลือรีเซ็ตตัวอย่าง+กลับหน้าเจ้าของ และป้ายสถานะ 1 บรรทัดไม่ซ้อน .kcl-lock
+    if (S.peek && S.peek.kclSample) return html`<header class="topbar peek-bar try-bar kcl-sample-bar"><div class="wrap"><div class="try-bar-top"><span class="peek-say"><span class="try-who"><i class="try-live-dot" aria-hidden="true"></i><b>${S.peek.name}</b></span><small>โหมดตัวอย่างก่อนอนุมัติ · ไม่บันทึกจริง · น้องยังไม่เห็น</small></span></div><div class="top-r"><button class="btn sm" data-act="peek-try-reset">รีเซ็ตตัวอย่าง</button><button class="btn sm try-exit" data-act="peek-try-off">กลับหน้าเจ้าของ</button></div></div></header>`;
     if (S.peek && S.peek.try) return html`<header class="topbar peek-bar try-bar"><div class="wrap"><div class="try-bar-top"><span class="peek-say"><span class="try-who"><i class="try-live-dot" aria-hidden="true"></i><b>${S.peek.name}</b></span><small>โหมดตรวจจอน้อง (กดได้ทุกปุ่ม · ไม่บันทึกจริง)</small></span>${bell ? html`<button class="icon-btn bell-btn" data-act="bell-open" aria-label="แจ้งเตือนของน้อง">${icon('bell')}${n ? html`<i class="bell-n">${n > 9 ? '9+' : n}</i>` : ''}</button>` : ''}</div><div class="top-r"><button class="btn sm" data-act="peek-try-pick">สลับคน</button><button class="btn sm" data-act="peek-try-reset">รีเซ็ตเป็นของจริง</button><button class="btn sm try-exit" data-act="peek-try-off">กลับหน้าเจ้าของ</button></div></div></header>`;
     if (S.peek) return html`<header class="topbar peek-bar"><div class="wrap"><span class="peek-say">หน้าแบบที่ <b>${S.peek.name}</b> เห็น<small>ดูอย่างเดียว${peekTryLink() ? html` · ${peekTryLink()}` : ''}</small></span><div class="top-r">${bell ? html`<button class="icon-btn bell-btn" data-act="bell-open" aria-label="แจ้งเตือนของน้อง">${icon('bell')}${n ? html`<i class="bell-n">${n > 9 ? '9+' : n}</i>` : ''}</button>` : ''}<button class="btn sm" data-act="peek-back">กลับ</button></div></div></header>`;
     var me = html`<span class="meta"><b>${who.name}</b>${who.sub ? html`<span>${who.sub}</span>` : ''}</span>${who.av}`;
@@ -14736,7 +14832,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var tab = S.sub || S.tab;
     var body = tab === 'kcl' ? kclView() : tab === 'history' ? historyView() : tab === 'order' ? orderView() : tab === 'leave' ? leaveView() : tab === 'slips' ? slipsView() : tab === 'team' ? (isApprover() ? teamApproveView() : teamView()) : tab === 'approve' ? approveView() : tab === 'friends' ? friendsView() : tab === 'ideas' ? ideasView() : tab === 'me' ? meView() : tab === 'settings' ? staffSettingsView() : homeView();
     return html`${topbar({ name: nameTag(me, ownName(me)), sub: clockedSub(h), av: avatar(me) }, 'staff-menu', S.home && S.home.bell)}
-      <main class="wrap page">${body}</main>${S.peek && S.peek.kclSample ? '' : tabBar(staffTabs(), S.tab, 'tab')}`;
+      <main class="wrap page${S.peek && S.peek.kclSample ? ' kcl-sample-page' : ''}">${body}</main>${S.peek && S.peek.kclSample ? '' : tabBar(staffTabs(), S.tab, 'tab')}`;
   };
 
   /**
@@ -16543,6 +16639,8 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (!yes) return;
       run(btn, call('playCalm', { on: on }, staffAuth())).then(function (d) {
         if (S.home && d.level) S.home.level = d.level;
+        S.homeSeq = (S.homeSeq || 0) + 1;
+        if (S.home && S.staff) remember('home', S.home, homeTag(S.staff.empId, S.home));
         // The plaza as it is now, when next opened.
         if (plaza && plaza.timers) plazaStop();
         plaza = null;
@@ -16868,8 +16966,9 @@ body.look .kcl-again[data-off] { display: none !important; }
   var kclBusy = '';
   var kclSnackEl = null;
   var kclAll = { on: false, who: '', d: null, err: '' }; // แผ่นเจ้าของร้าน: เปิดประวัติทุกข้อของใครอยู่ ข้อมูลที่อ่านมา ข้อความเมื่ออ่านไม่สำเร็จ
-  var kclPast = { id: '', d: null, err: '' }; // แผ่นเจ้าของร้านโหมดดู: ประวัติน้องคนก่อนที่ลาออกแล้ว (สเปก 5.8 รอบ 6)
-  var kclSampleMode = ''; // โหมดตรวจก่อนอนุมัติเมื่อ kclOpen ปิดและ kclNew ว่าง: '' | 'give' | 'new' | 'sheet'
+  var kclSampleMode = ''; // โหมดตรวจก่อนอนุมัติเมื่อ kclOpen ปิดและ kclNew ว่าง: '' | 'give' | 'new'
+  /** ชื่อแสดงผลของน้องตัวอย่าง (ตัด "(ตัวอย่าง)" ท้ายชื่อออกกันซ้ำกับป้ายฟ้า [ตัวอย่าง] · สเปกข้อ 9 ค) */
+  function kclSampleDisp(name) { return String(name || '').replace(/\s*\(ตัวอย่าง\)\s*/g, '').trim() || 'น้องครัวใหม่'; }
   /** จุดระวังพลาดจริงหน้าเตา 1 บรรทัดบนแผ่นยืนยัน (สเปก 7.3 รอบ 6 · จาก Kitchen.gs:42-53 ไม่มีสูตรลับ ไม่มีคำต้องห้าม) */
   function kclTip(it) {
     if (!it || !it.id) return '';
@@ -17029,18 +17128,19 @@ body.look .kcl-again[data-off] { display: none !important; }
     var k = S.kcl && S.kcl.for === me ? S.kcl : null;
     var d = k && k.d;
     var ok = !!d && (d.mode === 'give' || d.mode === 'new');
-    var top = html`<div class="kcl-top"><button class="btn ghost sm" data-act="close-sub">${icon('left')} กลับ</button>${ok ? html`<label class="kcl-find">${icon('search')}<input id="kcl-q" type="search" placeholder="พิมพ์ค้นหาทุกหมวด เช่น โคชู" aria-label="ค้นหาทุกหมวด" autocomplete="off" enterkeyhint="search"><button type="button" id="kcl-qclear" class="kcl-qclear" data-act="kcl-qclear" aria-label="ล้างคำค้น"${S.kclQ ? '' : raw(' hidden')}>×</button></label>` : ''}</div>`;
+    var isSample = !!(S.peek && S.peek.kclSample);
+    var top = html`<div class="kcl-top">${isSample ? '' : html`<button class="btn ghost sm" data-act="close-sub">${icon('left')} กลับ</button>`}${ok ? html`<label class="kcl-find">${icon('search')}<input id="kcl-q" type="search" placeholder="ค้นหาทุกหมวด เช่น โคชู" aria-label="ค้นหาทุกหมวด" autocomplete="off" enterkeyhint="search"><button type="button" id="kcl-qclear" class="kcl-qclear" data-act="kcl-qclear" aria-label="ล้างคำค้น"${S.kclQ ? '' : raw(' hidden')}>×</button></label>` : ''}</div>`;
     if (!d) return html`<div class="stack kcl-page">${top}${k && k.err ? html`<section class="card pad-lg center"><p class="muted mt0">${k.err}</p><button class="btn" data-act="kcl-open">${icon('refresh')} ลองอีกครั้ง</button></section>` : html`<div class="skel" style="height:110px"></div><div class="skel" style="height:360px"></div>`}</div>`;
     if (!ok) return html`<div class="stack kcl-page">${top}<section class="card pad-lg center"><p class="muted mt0">หน้านี้สำหรับพี่ครัวและน้องใหม่ครัว</p></section></div>`;
     var give = d.mode === 'give';
     var parts = kclParts(d);
     var n = parts.reduce(function (a, p) { return a + p.done; }, 0), of = parts.reduce(function (a, p) { return a + p.total; }, 0);
     var whoTabs = give && d.whoList && d.whoList.length >= 2 ? html`<div class="kcl-who-tabs">${d.whoList.map(function (w) { var on = d.who && w.id === d.who.id; return html`<button class="kcl-pill${on ? ' on' : ''}" data-act="kcl-who" data-id="${w.id}" aria-pressed="${on ? 'true' : 'false'}">${w.name} ${w.done}/${w.total}${w.again ? ' · ฝึกซ้ำ ' + w.again : ''}</button>`; })}</div>` : '';
-    var isSample = !!(S.peek && S.peek.kclSample);
-    var sampleBar = isSample ? html`<div class="kcl-lock">โหมดตัวอย่างก่อนอนุมัติ · ลองใช้ได้ทุกปุ่ม ไม่บันทึกจริง · น้องยังไม่เห็น</div><div class="kcl-who-tabs"><button class="kcl-pill${give ? ' on' : ''}" data-act="kcl-sample" data-view="give" aria-pressed="${give ? 'true' : 'false'}">แบบพี่ครัว</button><button class="kcl-pill${!give ? ' on' : ''}" data-act="kcl-sample" data-view="new" aria-pressed="${!give ? 'true' : 'false'}">แบบน้องใหม่</button></div>` : '';
+    var sampleBar = isSample ? html`<div class="kcl-who-tabs kcl-sample-sw"><button class="kcl-pill${give ? ' on' : ''}" data-act="kcl-sample" data-view="give" aria-pressed="${give ? 'true' : 'false'}">แบบพี่ครัว</button><button class="kcl-pill${!give ? ' on' : ''}" data-act="kcl-sample" data-view="new" aria-pressed="${!give ? 'true' : 'false'}">แบบน้องใหม่</button></div>` : '';
     var quickOn = !!S.kclQuick;
+    var heading = isSample ? 'เมนูที่ ' + kclSampleDisp(d.who.name) + ' ทำเป็นแล้ว' : 'เมนูที่' + d.who.name + 'ทำเป็นแล้ว';
     return html`<div class="stack kcl-page">${top}${sampleBar}${whoTabs}
-      <div class="kcl-hd"><h2 class="kcl-t">เมนูที่${d.who.name}ทำเป็นแล้ว${isSample ? html`<span class="kcl-sample-b">ตัวอย่าง</span>` : ''}</h2></div>
+      <div class="kcl-hd"><h2 class="kcl-t">${heading}${isSample ? html`<span class="kcl-sample-b">ตัวอย่าง</span>` : ''}</h2></div>
       <section class="card kcl-card">${kclBar('ทำเป็นแล้ว ' + n + '/' + of, n, of)}${give ? '' : html`<div class="kcl-who2">พี่ครัวเป็นคนกดยืนยันในเครื่องของพี่</div>`}</section>
       ${give ? '' : html`<section class="card kcl-card kcl-cheer">${(d.cheer || []).map(function (l) { return html`<p>${kclSegs(l)}</p>`; })}</section>`}
       <div class="kcl-tabs"><button class="kcl-pill quick${quickOn ? ' on' : ''}" data-act="kcl-quick" aria-pressed="${quickOn ? 'true' : 'false'}">เริ่มก่อน</button>${parts.map(function (p) { var on = !quickOn && p.k === (S.kclPart || 'f'); return html`<button class="kcl-tab${on ? ' on' : ''}" data-act="kcl-tab" data-k="${p.k}" aria-pressed="${on ? 'true' : 'false'}">${p.label} ${p.done}/${p.total}</button>`; })}</div>
@@ -17126,8 +17226,9 @@ body.look .kcl-again[data-off] { display: none !important; }
     var selToday = !selYest && !selPick;
     var selDate = selPick && back.indexOf(remembered) < 0 ? remembered : '';
     var tip = kclTip(it);
+    var isSampleSheet = !!sampleD || !!(S.peek && S.peek.kclSample);
     openSheet({
-      title: d.who.name + 'ทำเป็นแล้ว?' + (sampleD ? ' (ตัวอย่าง)' : ''),
+      title: isSampleSheet ? kclSampleDisp(d.who.name) + ' ทำเป็นแล้ว? (ตัวอย่าง)' : d.who.name + 'ทำเป็นแล้ว?',
       body: html`<div class="kcl-sheet" id="kcl-tick" data-id="${it.id}" data-who="${(d.who && d.who.id) || ''}">
         <div class="kcl-big${it.name.length > 40 ? ' long' : ''}">${it.name}</div>${it.size ? kclSize(it.size, true) : ''}${tip ? html`<div class="kcl-tip">${tip}</div>` : ''}
         <div class="kcl-lbl">วันที่น้องทำ <span class="kcl-back kcl-back2">ลงย้อน</span></div>
@@ -17214,7 +17315,8 @@ body.look .kcl-again[data-off] { display: none !important; }
   /** กล่องข้อกฎหมายหน้าเจ้าของเท่านั้น (สเปก 9.2 · 9.3 · รอบ 6 เพิ่มหมายเหตุโอนก่อนวันจ่าย + ป้ายเลยวันนี้แล้ว) */
   function kclLawCard(whoName, law, isSample) {
     if (!law) return '';
-    return html`<section class="card kcl-card kcl-law"><div class="kcl-lbl">ข้อกฎหมาย · เจ้าของเห็นคนเดียว${isSample ? html`<span class="kcl-sample-b">ตัวอย่าง</span>` : ''}</div><ol class="kcl-lg"><li>ถ้าจะเลิกจ้างก่อนครบ 120 วัน ต้องแจ้ง${whoName}เป็นหนังสือล่วงหน้า 1 งวดเงินเดือน ภายในวันจ่าย <span class="kcl-nw">${kclDateY(law.notice)}</span>${law.over ? html`<span class="kcl-over-b">เลยวันนี้แล้ว</span>` : ''} (มีผล <span class="kcl-nw">${kclDateY(law.end)}</span> · หากโอนเงินเดือนก่อนวันที่จ่าย ให้แจ้งก่อนวันโอน) · ม.17 ใช้กับทดลองงานด้วย</li><li>ทำงานครบ 120 วัน <span class="kcl-nw">${kclDateY(law.d120)}</span> แล้วเลิกจ้าง ต้องจ่ายค่าชดเชย 30 วัน · ม.118</li></ol></section>`;
+    var whoLaw = isSample ? ' ' + kclSampleDisp(whoName) + ' ' : whoName;
+    return html`<section class="card kcl-card kcl-law"><div class="kcl-lbl">ข้อกฎหมาย · เจ้าของเห็นคนเดียว${isSample ? html`<span class="kcl-sample-b">ตัวอย่าง</span>` : ''}</div><ol class="kcl-lg"><li>ถ้าจะเลิกจ้างก่อนครบ 120 วัน ต้องแจ้ง${whoLaw}เป็นหนังสือล่วงหน้า 1 งวดเงินเดือน ภายในวันจ่าย <span class="kcl-nw">${kclDateY(law.notice)}</span>${law.over ? html`<span class="kcl-over-b">เลยวันนี้แล้ว</span>` : ''} (มีผล <span class="kcl-nw">${kclDateY(law.end)}</span> · หากโอนเงินเดือนก่อนวันที่จ่าย ให้แจ้งก่อนวันโอน) · ม.17 ใช้กับทดลองงานด้วย</li><li>ทำงานครบ 120 วัน <span class="kcl-nw">${kclDateY(law.d120)}</span> แล้วเลิกจ้าง ต้องจ่ายค่าชดเชย 30 วัน · ม.118</li></ol></section>`;
   }
   /** บรรทัดจังหวะเวลาหน้าเจ้าของ (สเปก 5.3 รอบ 5) */
   function kclPaceLine(pace) {
@@ -17253,13 +17355,13 @@ body.look .kcl-again[data-off] { display: none !important; }
       </section>
       ${hist}
       <section class="card kcl-card"><div class="kcl-lbl">ลองดูหน้าแบบที่พนักงานเห็น</div><p class="small muted mt0">ลองใช้ได้ · ไม่บันทึกจริง · น้องไม่เห็น</p>
-        <div class="kcl-as">${givers.map(function (g) { return html`<button class="btn sm" data-act="kcl-as" data-id="${g.id}">แบบพี่ครัว ${g.name}</button>`; })}<button class="btn sm" data-act="kcl-as" data-id="${whoId}">แบบน้องใหม่ ${c.who.name}</button></div></section>`;
+        <div class="kcl-as">${givers.filter(function (g) { return g.canGive !== false; }).map(function (g) { return html`<button class="btn sm" data-act="kcl-as" data-id="${g.id}">แบบพี่ครัว ${g.name}</button>`; })}<button class="btn sm" data-act="kcl-as" data-id="${whoId}">แบบน้องใหม่ ${c.who.name}</button></div></section>`;
   }
   /** โหมดตรวจก่อนอนุมัติเมื่อ kclOpen ปิดและ kclNew ว่าง (k718 · สเปก 1.7 · 2.2 · 13.11 · สลับเข้าหน้าจริงเต็มจอครบทุกปุ่ม ไม่บันทึกจริง) */
   function kclSampleBody(s) {
     return html`<div class="kcl-lock">ยังไม่เปิดให้พนักงานเห็น · โหมดตัวอย่าง</div>
       <section class="card kcl-card">
-        <div class="kcl-big2">${s.who.name} <span class="kcl-sample-b">ตัวอย่าง</span></div>
+        <div class="kcl-big2">${kclSampleDisp(s.who.name)} <span class="kcl-sample-b">ตัวอย่าง</span></div>
         <div class="kcl-prog"><i style="width:0%"></i></div>
         ${s.top30 ? html`<div class="kcl-srow">${kclBar('เมนูขายดีหลัก', s.top30.done, s.top30.total, true)}</div>` : ''}
         <div class="kcl-sub">เริ่ม ${thShort(s.who.start)} · ข้อมูลตัวอย่างสำหรับตรวจก่อนอนุมัติ</div>
@@ -17272,8 +17374,6 @@ body.look .kcl-again[data-off] { display: none !important; }
           <button class="btn sm" data-act="kcl-sample" data-view="new">แบบน้องใหม่</button>
         </div></section>`;
   }
-  /** การ์ดประวัติน้องคนก่อนที่ลาออกแล้ว (k718: ไม่แสดงบนหน้าเจ้าของ เก็บไว้เฉพาะใน teamNotes หลังบ้าน · สเปก 5.8) */
-  function kclPastSection() { return ''; }
   /** แผ่นของเจ้าของร้าน: รองรับโหมดตัวอย่างเต็มจอ · น้องหลายคนแยกการ์ด+กล่องกฎหมายทีละคน (ไม่แสดงประวัติน้องลาออกตามสเปก 5.8) */
   function kclOwnerBody(k) {
     if (!k) return html`<p class="muted">ยังไม่ได้ตั้งน้องครัวใหม่</p>`;
@@ -17288,7 +17388,6 @@ body.look .kcl-again[data-off] { display: none !important; }
   function kclOwnerOpen() {
     var k = S.ownerHome && S.ownerHome.kcl;
     kclAll = { on: false, who: '', d: null, err: '' };
-    kclPast = { id: '', d: null, err: '' };
     kclSampleMode = '';
     openSheet({ title: 'เมนูที่น้องครัวทำเป็นแล้ว', body: kclOwnerBody(k) });
   }
@@ -17300,7 +17399,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     kclSampleMode = v;
     if (sheetState) closeSheet();
     if (S.peek && S.peek.kclSample && S.peek.kclData) {
-      var whoName = v === 'new' ? s.who.name : 'พี่ครัว ก';
+      var whoName = v === 'new' ? kclSampleDisp(s.who.name) : 'พี่ครัว ก';
       S.peek.kclSample = v;
       S.peek.name = whoName;
       S.peek.kclData.mode = v;
@@ -17336,7 +17435,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       cheer: s.cheer,
       alias: s.alias,
     };
-    var whoName2 = v === 'new' ? s.who.name : 'พี่ครัว ก';
+    var whoName2 = v === 'new' ? kclSampleDisp(s.who.name) : 'พี่ครัว ก';
     S.peek = { empId: 'SAMPLE', name: whoName2, kept: kept, no: [], try: true, kclSample: v, kclData: demo, tried: [], mem: {} };
     if (DEMO_PAGE) window.__SEOULFUL_PEEK__ = S.peek;
     S.staff = { empId: 'SAMPLE', name: whoName2, pin: '', peek: true };
@@ -17348,23 +17447,6 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (typeof tryListen === 'function') tryListen(true);
     (window.scrollTo(0, 0), scrollNow = 0);
     render();
-  }
-  /** ดูประวัติน้องคนก่อนที่ลาออกแล้ว (โหมดดูอย่างเดียว) */
-  function kclPastOpen(whoId) {
-    var st = sheetState;
-    if (kclPast.id === whoId) { kclPast = { id: '', d: null, err: '' }; kclOwnerRedraw(S.ownerHome && S.ownerHome.kcl); return; }
-    kclPast = { id: whoId, d: null, err: '' };
-    kclOwnerRedraw(S.ownerHome && S.ownerHome.kcl);
-    call('kcl', { whoId: whoId, past: true }, ownerAuth(), { fresh: true }).then(function (d) {
-      if (kclPast.id !== whoId) return;
-      if (d && d.card && d.card.who) kclPast.d = d;
-      else kclPast.err = 'ไม่พบประวัติของน้องคนนี้';
-      if (st && sheetState === st) kclOwnerRedraw(S.ownerHome && S.ownerHome.kcl);
-    }, function (e) {
-      if (kclPast.id !== whoId) return;
-      kclPast.err = (e && e.message) || 'เปิดไม่สำเร็จ';
-      if (st && sheetState === st) kclOwnerRedraw(S.ownerHome && S.ownerHome.kcl);
-    });
   }
   /** ประวัติทุกข้อแยกหมวด · readOnly = ดูอย่างเดียวสำหรับประวัติน้องที่ลาออกแล้ว ไม่มีปุ่มเปลี่ยนข้อมูล */
   function kclAllBody(d, readOnly) {
@@ -18941,7 +19023,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   /** หลังโหลดหน้าแรกหรือแผ่นอื่นปิด: ลงเวลาแล้ว มีของลองใหม่ที่ยังไม่ตอบ ไม่มีแผ่นอื่นเปิดอยู่ → แผ่นบังคับ · มีแผ่นอื่น: รอแผ่นนั้นปิด */
   function subMustCheck() {
     var h = S.home;
-    if (S.view !== 'staff' || peekRO() || !S.staff || !h || !(h.status || {}).checkedIn) return;
+    if (S.view !== 'staff' || S.sub === 'kcl' || peekRO() || !S.staff || !h || !(h.status || {}).checkedIn) return;
     var list = (h.order && h.order.subAsk) || [];
     if (sheetState && $('#sub-ask-sheet')) {
       if (!list.some(function (q) { return S.subAns && q.key === S.subAns.key; })) subMustOpen();
@@ -21348,7 +21430,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   function slipFont() {
     var f = '';
     try { f = getComputedStyle(document.body).fontFamily; } catch (e) { f = ''; }
-    return f || '"Anuphan", "Noto Sans Thai", Tahoma, sans-serif';
+    return f || '"Anuphan", "Noto Sans Thai", "IBM Plex Sans Thai", system-ui, sans-serif';
   }
   /** ฟอนต์ของแอปพร้อมก่อนวาด (รอไม่เกิน 2.5 วินาที ไม่พร้อมใช้ฟอนต์ไทยของเครื่อง) */
   function slipFontsReady() {
@@ -21912,7 +21994,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="stats"><div class="stat"><b>${c.in}<small class="muted" style="font-size:13px">/${c.total - c.leave - (c.off || 0)}</small></b><span>ลงเวลาแล้ว</span></div><div class="stat ${c.in - c.late ? 'ok' : ''}"><b>${c.in - c.late}</b><span>ตรงเวลา</span></div><div class="stat"><b>${c.leave + (c.off || 0)}</b><span>ลา · หยุด</span></div><div class="stat"><b>${c.absent}</b><span>ขาด</span></div></div>
       ${S.view === 'owner'
         ? html`<div class="row wrapx">${otOk() ? html`<button class="btn sm" data-act="open-otday">${icon('clock')} OT หลังเลิกกะ</button>` : ''}<button class="btn sm" data-act="open-entry"${otOk() ? '' : ' data-type="ขาดงาน"'}>${icon('plus')} OT / ขาด / เบิก</button><button class="btn sm" data-act="open-entry" data-type="อนุญาตเข้างานช้า">${icon('clock')} อนุญาตเข้าช้า</button><button class="btn sm" data-act="open-rain">${icon('rain')} ฝนตก</button><button class="btn sm" data-act="open-exceptions">${icon('cal')} เวลาพิเศษ</button><button class="btn sm" data-act="photo-wall">${icon('image')} รูปวันนี้</button></div>`
-        : html`<div class="tm-actions"><button class="btn sm" data-act="open-entry"${otOk() ? '' : ' data-type="ขาดงาน"'}>${icon('plus')} ${otOk() ? 'OT / ขาด' : 'ขาดงาน'}</button><button class="btn sm" data-act="team-fix-pick">${icon('clock')} ลงเวลาแทน</button><details class="tm-more"><summary class="btn sm">จัดการเพิ่ม ▾</summary><div class="tm-more-list">${otOk() ? html`<button class="btn sm" data-act="open-otday">${icon('clock')} OT หลังเลิกกะ</button>` : ''}<button class="btn sm" data-act="open-entry" data-type="อนุญาตเข้างานช้า">${icon('clock')} อนุญาตเข้าช้า</button><button class="btn sm" data-act="open-rain">${icon('rain')} ฝนตก</button><button class="btn sm" data-act="open-exceptions">${icon('cal')} เวลาพิเศษ</button><button class="btn sm" data-act="photo-wall">${icon('image')} รูปวันนี้</button></div></details></div>`}
+        : html`<div class="tm-actions"><button class="btn sm" data-act="open-entry"${otOk() ? '' : ' data-type="ขาดงาน"'}>${icon('plus')} ${otOk() ? 'OT / ขาด' : 'ขาดงาน'}</button><button class="btn sm" data-act="team-fix-pick">${icon('clock')} ลงเวลาแทน</button><details class="tm-more"${S.tmMoreOpen ? ' open' : ''}><summary class="btn sm">จัดการเพิ่ม ▾</summary><div class="tm-more-list">${otOk() ? html`<button class="btn sm" data-act="open-otday">${icon('clock')} OT หลังเลิกกะ</button>` : ''}<button class="btn sm" data-act="open-entry" data-type="อนุญาตเข้างานช้า">${icon('clock')} อนุญาตเข้าช้า</button><button class="btn sm" data-act="open-rain">${icon('rain')} ฝนตก</button><button class="btn sm" data-act="open-exceptions">${icon('cal')} เวลาพิเศษ</button><button class="btn sm" data-act="photo-wall">${icon('image')} รูปวันนี้</button></div></details></div>`}
       <section class="card flush">${b.rows.filter(function (r) { return !r.notYet; }).map(function (r) {
         return html`<div class="board-row">${avatar(r)}<div class="grow bd-name"><span class="t">${nameTag(r, r.name)}</span><span class="s">${r.dept}</span></div><div class="st">${boardState(r)}</div>${r.state !== 'in' && r.state !== 'leave' && r.state !== 'absent' && r.state !== 'off' && !(S.view !== 'owner' && S.home && S.home.me && S.home.me.id === r.id && !S.team.selfOk) ? html`<div class="bd-fix"><button class="btn sm" data-act="open-fix" data-id="${r.id}">ลงเวลาแทน</button></div>` : ''}<button class="icon-btn" data-act="row-menu" data-id="${r.id}" aria-label="ตัวเลือกของ ${r.name}">${icon('more')}</button></div>`;
       })}${later.length ? html`<details class="bd-notyet"><summary>ยังไม่เริ่มใช้แอป ${later.length} คน</summary>${later.map(function (r) {
@@ -22840,7 +22922,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     dropSession();
     S.owner = null; S.ownerHome = null; S.ownerErr = ''; S.pay = null; S.team = null; S.employees = null; S.leaves = null;
     S.influ = null;
-    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.noteId = ''; INFL.busy = false; INFL.p = null; }
+    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.busy = false; INFL.p = null; }
     S.pin = ''; S.pinErr = msg || '';
     S.view = B.page === 'owner' ? 'ownerLogin' : 'start';
     render();
@@ -23104,12 +23186,6 @@ body.look .kcl-again[data-off] { display: none !important; }
     var bk = o.backup || {};
     if (bk.error || bk.stale) rows.push(['shield', (bk.error ? 'สำรองข้อมูลอัตโนมัติไม่สำเร็จ' : 'ไม่ได้สำรองข้อมูลมา 3 วันแล้ว') + ' — บอกห้องในแชตได้เลย', '']);
     return rows;
-  }
-  /** (เจ้าของร้าน 14 ธ.ค. 2569 16:11 จากห้อง 🎫 สมาชิกและคูปอง): ทางลัดหลังบ้านคูปองและสมาชิก เห็นเฉพาะหน้าเจ้าของร้านคนเดียวเท่านั้น ไม่ใช้ iframe */
-  var COUPON_OWNER_URL = 'https://seoulful-member.pages.dev/owner.html';
-  function couponOwnerCard() {
-    if (!S.owner || S.peek) return '';
-    return html`<section class="card flush" data-look="coupon-admin"><button class="item" data-act="coupon-admin"><span aria-hidden="true" style="font-size:20px;line-height:1">🎫</span><div class="grow"><div class="t">หลังบ้านคูปองและสมาชิก</div><div class="s">ยอดขาย E-Voucher · เปิดเครื่องแคชเชียร์ · ย้ายแต้ม Buzzebees</div></div>${icon('right')}</button></section>`;
   }
   /** (k189 + k712): โหมดตรวจจอน้องแถวเดียวสวยหรู พร้อมจุดไฟสถานะเข้ากะสด · ตัดแถวดูอย่างเดียวซ้ำซ้อนออก 100% */
   function ownerShiftMap(o) {
@@ -23445,10 +23521,6 @@ body.look .kcl-again[data-off] { display: none !important; }
             <div class="own-tool-top"><span class="own-tool-ic t-hi">${icon('heart')}</span></div>
             <div><div class="own-tool-t">แวะทักน้อง</div><div class="own-tool-s">ส่งสติกเกอร์ขึ้นหน้าแรกทีม</div></div>
           </button>
-          <button class="own-tool" data-act="coupon-admin">
-            <div class="own-tool-top"><span class="own-tool-ic t-member">${icon('star')}</span></div>
-            <div><div class="own-tool-t">คูปองและสมาชิก</div><div class="own-tool-s">E-Voucher · แคชเชียร์ · แต้ม</div></div>
-          </button>
           <button class="own-tool" data-act="mr-open">
             <div class="own-tool-top"><span class="own-tool-ic t-order">${icon('clock')}</span></div>
             <div><div class="own-tool-t">รายงานเมื่อวาน</div><div class="own-tool-s">${mrSub}</div></div>
@@ -23506,7 +23578,6 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${teamUseCard(o.team)}
       ${peekCard()}
       ${kclOwnerRow(o.kcl)}
-      ${couponOwnerCard()}
       ${o.update ? updateCard(o.update) : ''}
       ${morningCard(o.morning)}
       ${meetCard(o.meet, o.talk)}
@@ -24703,7 +24774,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     var w = S.home && S.home.welcome;
     if (!w || w.news !== 'thx2' || !S.staff || S.newsShown === S.staff.empId) return;
     var st = (S.home && S.home.status) || {};
-    if (!st.checkedIn && !st.leaveToday && !st.closedToday && !st.dayOffToday) return;
+    // (k723 21 ธ.ค. 2569) วันหยุดประจำที่ยังไม่ได้ลงเวลา (dayOffToday && !checkedIn) ยังมีปุ่มลงเวลาอยู่บนหน้าแรก ไม่เปิดทับปุ่มลงเวลาเหมือน welcomeCheck
+    if (!st.checkedIn && !st.leaveToday && !st.closedToday) return;
     S.newsShown = S.staff.empId;
     var tries = 0;
     setTimeout(function newsLater() {
@@ -25164,6 +25236,13 @@ body.look .kcl-again[data-off] { display: none !important; }
   /** รุ่นของตัวห้องและรายการเฟอร์นิเจอร์ (dev/build.js) · ว่าง = รุ่นนี้ไม่มีไฟล์ห้อง */
   function r3V() { return (SITE && SITE.r3) || HOOKS.r3 || ''; }
   function r3Can() { return !!r3V() && C3.state >= 0 && c3Can(); }
+  /** เครื่องแรงน้อย เคยค้าง หรือ Android 10 ลงไป: เปิดโหมดเบาในห้องสามมิติให้เลื่อนและจัดของลื่นไม่ค้าง */
+  function r3LowDevice() {
+    if (c3LowRam() || fxLite() || (typeof lowPhone === 'function' && lowPhone())) return true;
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+    var m = /\bAndroid\s+(\d+)/.exec(ua);
+    return !!(m && +m[1] <= 10);
+  }
   /** หน้าแรกชุดนี้มีข้อมูลห้อง และเครื่องนี้วาดสามมิติได้ (ไม่ขึ้นกับว่าไฟล์มาหรือยัง กรอบแผงจึงไม่กระโดด) */
   function r3On() {
     var sc = (S.home && S.home.showcase) || {};
@@ -25514,7 +25593,12 @@ body.look .kcl-again[data-off] { display: none !important; }
       d.people.forEach(function (p) { if (p.r3 && sc[p.id]) { sc[p.id].room = p.r3.room; sc[p.id].pl = p.r3.pl; if (p.r3.hv != null) sc[p.id].hv = p.r3.hv; } });
       if (rm3 !== my || !$('#r3p')) return;
       r3Draw('top', 'notes', 'foot');
-      if (rm3.edit) r3Draw('panel');
+      if (rm3.edit) {
+        if (rm3.panAt && Date.now() - rm3.panAt < 700) {
+          clearTimeout(rm3.panT);
+          rm3.panT = setTimeout(function () { if (rm3 === my && rm3.edit) r3Draw('panel'); }, 450);
+        } else r3Draw('panel');
+      }
       if (r3Mine() && d.praise && praiseNew(d.praise)) { praiseSeen(d.praise); if (S.home && S.home.level) S.home.level.praise = d.praise; }
     }, function (e) { toast(e.message, 'bad'); });
   }
@@ -25532,7 +25616,64 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="r3-panel" id="r3-panel"></div>
       <div class="r3-pop" id="r3-pop"></div></div>`;
   }
-  /** วาดเฉพาะส่วนที่เปลี่ยน ไม่แตะเวทีสามมิติ */
+  /** พักการวาดเวทีสามมิติชั่วคราวขณะนิ้วกำลังเลื่อนแถบของแต่งห้อง ป้องกันเฟรมค้างบน Android */
+  function r3PanelCalm() {
+    if (!rm3) return;
+    rm3.panAt = Date.now();
+    if (rm3.h && rm3.h.calm) rm3.h.calm(240);
+  }
+  function r3WirePanel(el) {
+    if (!el || el._r3Wired) return;
+    el._r3Wired = true;
+    ['touchstart', 'touchmove', 'scroll'].forEach(function (ev) {
+      el.addEventListener(ev, r3PanelCalm, { passive: true, capture: true });
+    });
+  }
+  /** อัปเดตตัวเลขชิ้นในแผง ป้ายจำนวนที่วาง และสถานะปุ่มที่เลือกโดยไม่วาดแผงใหม่และไม่แตะ scrollLeft */
+  function r3PatchPanel() {
+    if (!rm3 || !rm3.edit) return false;
+    var list = $('#r3-items');
+    if (!list || list.getAttribute('data-cat') !== rm3.cat) return false;
+    var sc = rm3.scene || {}, cnt = r3Counts(), n = (sc.items || []).length;
+    var cntEl = $('#r3-cnt');
+    if (cntEl) cntEl.textContent = n + '/' + R3_ITEMS;
+    var cat = rm3.cat;
+    if (cat === 'fig' || cat === 'furn') {
+      Array.prototype.forEach.call(list.querySelectorAll('button.r3-it[data-id]'), function (b) {
+        var id = b.getAttribute('data-id'), k = cnt[id] || 0;
+        var badge = b.querySelector('.r3-n');
+        if (k > 0) {
+          if (!badge) { badge = document.createElement('i'); badge.className = 'r3-n'; b.appendChild(badge); }
+          if (k > 1) { if (badge.textContent !== '×' + k) badge.textContent = '×' + k; }
+          else if (!badge.querySelector('svg')) badge.innerHTML = String(icon('check'));
+        } else if (badge) badge.remove();
+      });
+      return true;
+    }
+    if (cat === 'w' || cat === 'f' || cat === 'l') {
+      var cur = sc[cat] || (cat === 'l' ? 'day' : '');
+      Array.prototype.forEach.call(list.querySelectorAll('button.r3-it[data-id]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-id') === cur);
+      });
+      return true;
+    }
+    if (cat === 'pet') {
+      var on = (sc.pets || []).map(function (p) { return p.id; });
+      Array.prototype.forEach.call(list.querySelectorAll('button.r3-it[data-id]'), function (b) {
+        b.classList.toggle('on', on.indexOf(b.getAttribute('data-id')) >= 0);
+      });
+      return true;
+    }
+    if (cat === 'move') {
+      var curM = (sc.me || {}).m || r3Look(rm3.who).m || '';
+      Array.prototype.forEach.call(list.querySelectorAll('button.r3-it[data-id]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-id') === curM);
+      });
+      return true;
+    }
+    return false;
+  }
+  /** วาดเฉพาะส่วนที่เปลี่ยน ไม่แตะเวทีสามมิติ · คืนตำแหน่งเลื่อนเฉพาะเมื่อกล่องถูกสร้างใหม่เพื่อไม่ให้สะดุดกลางนิ้ว */
   function r3Draw() {
     if (!rm3) return;
     var make = { top: r3Top, notes: r3Notes, info: r3Info, foot: r3Foot, panel: r3Panel, pop: r3Pop };
@@ -25542,9 +25683,13 @@ body.look .kcl-again[data-off] { display: none !important; }
       var row = el.querySelector('.r3-cats'), list = el.querySelector('.r3-items');
       var x = row ? row.scrollLeft : 0, y = list ? list.scrollLeft : 0, cat = list && list.getAttribute('data-cat');
       redraw(el, lookText(make[k]()));
+      if (k === 'panel') r3WirePanel(el);
       var r2 = el.querySelector('.r3-cats'), l2 = el.querySelector('.r3-items');
-      if (r2) r2.scrollLeft = x;
-      if (l2 && l2.getAttribute('data-cat') === cat) l2.scrollLeft = y;
+      if (r2 && r2 !== row) r2.scrollLeft = x;
+      if (l2) {
+        if (l2.getAttribute('data-cat') !== cat) l2.scrollLeft = 0;
+        else if (l2 !== list) l2.scrollLeft = y;
+      }
     });
     var root = $('#r3p');
     if (root) { root.classList.toggle('edit', !!rm3.edit); root.classList.toggle('popped', !!rm3.pop); }
@@ -25608,7 +25753,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       my.have = r3Have(mine && g && g.hv ? g.hv : c.hv, mine && g && g.hv ? g.pl : c.pl, my.kit, c.look);
       my.scene = mine && R3.draft ? room3Open_(R3.draft.r) : r3SceneOf(c, m);
       my.h = m.live(el, { scene: my.scene, look: c.look, plus: mine && g && g.hv ? r3Plus(g.pl) : r3Plus(c.pl), name: r3NameOf(who) }, {
-        edit: my.edit, low: c3LowRam(),
+        edit: my.edit, low: r3LowDevice(),
         onPick: function (it) { if (rm3 === my) r3Picked(it); },
         onChange: function (s) { if (rm3 === my) r3Changed(s || my.h.scene()); },
         onSay: function (t) { if (rm3 === my) toast(t, 'tip'); },
@@ -25640,6 +25785,8 @@ body.look .kcl-again[data-off] { display: none !important; }
   /** แผ่นปิด หรือมีแผ่นอื่นขึ้นแทน: เก็บงานที่ยังไม่ส่ง หยุดเวที การ์ดหน้าแรกเป็นภาพห้องใหม่ */
   function r3Close() {
     if (!rm3) return;
+    clearTimeout(rm3.panT);
+    clearTimeout(rm3.itemT);
     r3StageOff();
     rm3 = null;
     r3Flush();
@@ -25676,11 +25823,11 @@ body.look .kcl-again[data-off] { display: none !important; }
   function r3Panel() {
     if (!rm3.edit) return '';
     var g = r3Gift(), n = ((rm3.scene && rm3.scene.items) || []).length;
-    return html`<div class="r3-tools"><button class="r3-t" data-act="r3-undo" aria-label="ย้อนกลับ">${raw(R3_UNDO)}</button><button class="r3-t" data-act="r3-redo" aria-label="ทำซ้ำ">${raw(R3_REDO)}</button>
-        <button class="btn sm ${rm3.styles ? 'on' : ''}" data-act="r3-auto" aria-expanded="${!!rm3.styles}">${icon('spark')} จัดให้เลย</button><span class="r3-cnt">${n}/${R3_ITEMS}</span><button class="btn sm primary" data-act="r3-done">${icon('check')} เสร็จ</button></div>
-      ${rm3.styles ? html`<div class="r3-styles" role="group" aria-label="แบบห้อง">${R3_STYLES.map(function (s, i) { return html`<button class="r3-st s${i}" data-act="r3-style" data-s="${i}">${s}</button>`; })}</div>` : ''}
-      <div class="r3-cats" role="tablist" aria-label="หมวดของ">${R3_CATS.map(function (c) { return html`<button role="tab" aria-selected="${rm3.cat === c[0]}" class="${rm3.cat === c[0] ? 'on' : ''}" data-act="r3-cat" data-id="${c[0]}">${c[1]}${c[0] === 'new' && g && g.n ? html`<i class="r3-dot">${g.n}</i>` : ''}</button>`; })}</div>
-      <div class="r3-items ${rm3.cat}" data-cat="${rm3.cat}">${r3Items()}</div>`;
+    return html`<div class="r3-tools" id="r3-tools"><button class="r3-t" data-act="r3-undo" aria-label="ย้อนกลับ">${raw(R3_UNDO)}</button><button class="r3-t" data-act="r3-redo" aria-label="ทำซ้ำ">${raw(R3_REDO)}</button>
+        <button class="btn sm ${rm3.styles ? 'on' : ''}" data-act="r3-auto" aria-expanded="${!!rm3.styles}">${icon('spark')} จัดให้เลย</button><span class="r3-cnt" id="r3-cnt">${n}/${R3_ITEMS}</span><button class="btn sm primary" data-act="r3-done">${icon('check')} เสร็จ</button></div>
+      ${rm3.styles ? html`<div class="r3-styles" id="r3-styles" role="group" aria-label="แบบห้อง">${R3_STYLES.map(function (s, i) { return html`<button class="r3-st s${i}" data-act="r3-style" data-s="${i}">${s}</button>`; })}</div>` : ''}
+      <div class="r3-cats" id="r3-cats" role="tablist" aria-label="หมวดของ">${R3_CATS.map(function (c) { return html`<button role="tab" aria-selected="${rm3.cat === c[0]}" class="${rm3.cat === c[0] ? 'on' : ''}" data-act="r3-cat" data-id="${c[0]}">${c[1]}${c[0] === 'new' && g && g.n ? html`<i class="r3-dot">${g.n}</i>` : ''}</button>`; })}</div>
+      <div class="r3-items ${rm3.cat}" id="r3-items" data-cat="${rm3.cat}">${r3Items()}</div>`;
   }
   function r3Items() {
     var h = rm3.have, kit = rm3.kit, sc = rm3.scene || {}, cnt = r3Counts(), g = r3Gift(), cat = rm3.cat;
@@ -25751,7 +25898,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     sfx('gift');
     buzz([10, 40, 14]);
   }
-  /** มีอะไรเปลี่ยนในห้อง: จดในเครื่องทันที แล้วส่งหลังปล่อยมือ 1.5 วิ */
+  /** มีอะไรเปลี่ยนในห้อง: จดในเครื่องทันที แล้วส่งหลังปล่อยมือ 1.5 วิ · อัปเดตป้ายในแผงโดยไม่วาดทับ DOM */
   function r3Changed(s) {
     if (!rm3 || !rm3.edit || !s) return;
     rm3.scene = s;
@@ -25759,7 +25906,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!S.peek) LS.set('seoulful.room3', R3.draft);
     clearTimeout(R3.saveT);
     R3.saveT = setTimeout(r3Save, R3_SAVE_MS);
-    r3Draw('panel');
+    if (!r3PatchPanel()) r3Draw('panel');
     r3SaveSay();
   }
   function r3SaveText() { return R3.saving || R3.draft ? 'กำลังบันทึก' : 'บันทึกแล้ว'; }
@@ -25836,7 +25983,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     list.sort(function (a, b) { return at(a) - at(b) || b.t - a.t || (a.c < b.c ? -1 : a.c > b.c ? 1 : 0); });
     var lights = r3Lights().filter(function (x) { return !r3LightOwn(x.id); });
     var pr = w ? html`<em class="r3-pr">${w.price}</em>` : '';
-    return html`<button class="r3-wal" data-act="r3-team"><b>${w ? w.left : 0} แต้ม</b><span>${w ? 'ชิ้นต่อไป ' + w.price + ' แต้ม' + (lock ? ' · อีกราว ' + w.stories + ' เรื่อง' : '') : 'บอกเรื่องร้านได้แต้ม'}</span><small>${r3WeekText(g)}</small>${g.team ? html`<small>${g.team[0]} ${g.team[1]} : ${g.team[3]} ${g.team[2]}</small>` : ''}</button>
+    return html`<button class="r3-wal" data-act="r3-team"><b>${w ? w.left : 0} แต้ม</b><span>${w ? 'ชิ้นต่อไป ' + w.price + ' แต้ม' + (lock ? ' · อีกราว ' + w.stories + ' เรื่อง' : '') : 'บอกเรื่องร้านได้แต้ม'}</span><small>${r3WeekText(g)}</small>${g.team ? html`<small><span class="nw">${g.team[0]} ${g.team[1]}</span> : <span class="nw">${g.team[3]} ${g.team[2]}</span></small>` : ''}</button>
       ${(g.boxes || []).map(function (b) { return html`<button class="r3-bxc" data-act="r3-box" data-id="${b[0]}">${icon('gift')}<b>เปิด${R3_BOX[b[1] - 1]}</b><span>${b[2]} เรื่อง${b[3] ? ' · ทีม' + (b[3] === 'tie' ? 'เสมอ' : 'ชนะ') : ''}</span></button>`; })}
       ${list.map(function (x) { return html`<button class="r3-it ${lock ? 'lock' : ''} ${at(x) < 9 ? 'rec' : ''}" data-act="r3-gift" data-id="${x.id}" aria-label="${x.n}${w ? ' ' + w.price + ' แต้ม' : ''}">${r3Img(x.id)}<span>${x.n}</span>${pr}</button>`; })}
       ${lights.map(function (x) { return html`<button class="r3-it ${lock ? 'lock' : ''}" data-act="r3-gift" data-id="${x.id}" aria-label="แสง${x.n}${w ? ' ' + w.price + ' แต้ม' : ''}"><i class="r3-li l${r3LightAt(x.id)}"></i><span>แสง${x.n}</span>${pr}</button>`; })}
@@ -27303,11 +27450,31 @@ body.look .kcl-again[data-off] { display: none !important; }
     var l = c - s[0] - PZ_PAD + 1, r = c + s[1] + PZ_PAD - 1;
     return (a > 1 && l < a && r > a) || (b < W - 1 && l < b && r > b);
   }
+  /** ของซ่อนในลาน (กล่อง 38px) คร่อมขอบช่องมอง .pz-view ตอนนี้ไหม (เผื่อขอบหมุน ±4° + PZ_PAD = 27px) */
+  function pzFindCut(x) {
+    var view = $('#plaza .pz-view'), scene = $('#plaza .pz-scene');
+    if (!view || !scene || !view.clientWidth) return false;
+    var a = view.scrollLeft, b = a + view.clientWidth, W = scene.offsetWidth, c = (x / 100) * W, r = 19 + PZ_PAD;
+    return (a > 1 && c - r < a && c + r > a) || (b < W - 1 && c - r < b && c + r > b);
+  }
   /** คนที่ยืนคร่อมขอบช่องมอง: ไปที่ว่างใกล้สุดที่เห็นทั้งตัวหรือพ้นจอทั้งตัว · now (เพิ่งเปิดลาน ยังไม่มีใครเห็น) ย้ายเลย
-   *  ไม่งั้นเดินไป เฉพาะคนที่ก้าวขาได้แล้ว (pzCanWalk) · คืนจำนวนที่ยังคร่อมอยู่ */
+   *  ไม่งั้นเดินไป เฉพาะคนที่ก้าวขาได้แล้ว (pzCanWalk) · คืนจำนวนที่ยังคร่อมอยู่ · กันกล่องของขวัญ .pz-find คร่อมขอบด้วย */
   function pzEdge(now) {
     var d = plaza && plaza.data, scene = $('#plaza .pz-scene'), left = 0;
     if (!d || !scene || !scene.offsetWidth) return 0;
+    var findEl = scene.querySelector('.pz-find:not(.found)');
+    if (findEl) {
+      var fx = plaza.findX != null ? plaza.findX : parseFloat(findEl.style.left);
+      if (isFinite(fx) && pzFindCut(fx)) {
+        var view = $('#plaza .pz-view'), W = scene.offsetWidth, a = view ? view.scrollLeft : 0, b = a + (view ? view.clientWidth : W);
+        var r = 19 + PZ_PAD + 2, c = (fx / 100) * W;
+        var edge = (a > 1 && c - r < a && c + r > a) ? a : b;
+        var cand = [((edge + r) / W) * 100, ((edge - r) / W) * 100].map(function (v) { return Math.max(6, Math.min(94, Math.round(v * 10) / 10)); });
+        for (var fi = 0; fi < cand.length; fi++) {
+          if (!pzFindCut(cand[fi])) { plaza.findX = cand[fi]; findEl.style.left = cand[fi] + '%'; break; }
+        }
+      }
+    }
     var step = (12 / scene.offsetWidth) * 100;
     d.people.forEach(function (x) {
       var p = plaza.pos[x.id], el = document.getElementById('pz-' + x.id);
@@ -27398,7 +27565,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     var d = plaza && plaza.data;
     if (!d || !d.find || d.find.today) return true;
     var f = pzFindAt(d);
-    var dx = (Math.abs(f.x - x) * W) / 100, fy = (f.y * H) / 100, py = (y * H) / 100;
+    var fx = plaza && plaza.findX != null ? plaza.findX : f.x;
+    var dx = (Math.abs(fx - x) * W) / 100, fy = (f.y * H) / 100, py = (y * H) / 100;
     return dx >= 52 || fy - 38 >= py || fy <= py - 118;
   }
   /** Day, dusk or night at the shop (by the app's clock). */
@@ -27504,12 +27672,15 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   function plazaFoot() { return html`<button class="btn" data-act="shelf-open">${icon('home')} ห้องของฉัน</button><button class="btn primary" data-act="sheet-close">ปิด</button>`; }
   function plazaFootSet() { setSheetFoot(plazaFoot()); }
-  /** The season's thing today: somewhere of its own for each person each day. */
+  /** The season's thing today: somewhere of its own for each person each day.
+   *  k723 เลือก x เฉพาะ 4 ช่วงปลอดภัย ([7..14], [38..42], [58..62], [86..93]) เพื่อไม่คร่อมขอบ .pz-view บนจอ 360/390/430
+   *  เมื่อ pzCenter() จัดตัวเราไว้กลางฉาก (50%) และไม่ทับตัวเราเองในทุกวันทั้ง 365 วัน */
+  var PZ_FIND_XS = [7, 8, 9, 10, 11, 12, 13, 14, 38, 39, 40, 41, 42, 58, 59, 60, 61, 62, 86, 87, 88, 89, 90, 91, 92, 93];
   function pzFindAt(d) {
     var s = d.me + (d.find && d.find.season) + workDate();
     var h = 0;
     for (var i = 0; i < s.length; i++) h = (h * 131 + s.charCodeAt(i)) % 100003;
-    return { x: 6 + (h % 88), y: 70 + ((h >> 3) % 24) };
+    return { x: PZ_FIND_XS[h % PZ_FIND_XS.length], y: 70 + ((h >> 3) % 24) };
   }
   /** New data while the plaza is open: who is awake, the panel, and a friend's play with me shown as it arrives. */
   function plazaRefresh(before) {
@@ -32310,7 +32481,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
 
   // ---- เกาะโซลฟูล์ รุ่นสามมิติจริง (k682 · k710 ต่อสายหลังบ้านจริง Farm.gs + โอนฟาร์มเดิมไม่ให้ของหาย) ----
-  // แทนฟาร์ม V3 ทั้งหน้าเมื่อเครื่องวาด WebGL2 ได้ · เปิดในโหมดลองเป็นน้อง เดโม และคนที่มีสิทธิ์ใน S.home.farm.open (FARM_OPEN) · ไร้ WebGL2 ถอยกลับฟาร์มเดิม
+  // แทนฟาร์ม V3 ทั้งหน้าเมื่อเครื่องวาด WebGL2 ได้ · เปิดในโหมดลองเป็นน้อง เดโม และคนที่เปิดให้เล่นใน S.home.farm.open (FARM_OPEN) · ไร้ WebGL2 ถอยกลับฟาร์มเดิม
   var ISLE = { p: null, mock: null, who: '', game: null, pv: null, pvEl: null, pvBusy: false, pvGone: 0, box: null, oldSentBy: {} };
   function isleOn() { return (tryOn() || DEMO_PAGE) ? !!(c3Base() && window.WebGL2RenderingContext) : !!(S.home && S.home.farm && S.home.farm.open && c3Base() && window.WebGL2RenderingContext); }
   function isleUseMock() { return tryOn() || DEMO_PAGE; }
@@ -32335,6 +32506,10 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (r === 'farmAct') {
         if (S.peek) return Promise.resolve({ ok: false, err: 'peek', msg: 'หน้าแบบที่น้องเห็นดูได้อย่างเดียว' });
         return call('farmAct', d || {}, staffAuth());
+      }
+      if (r === 'farmParty') {
+        if (S.peek) return Promise.resolve({ ok: true, now: Date.now(), islandId: (d && d.islandId) || '', online: [], aura: { n: 1, mult: 1, pct: 0, tier: 0, label: '' }, event: null, invites: [], onlineMap: {} });
+        return call('farmParty', d || {}, staffAuth());
       }
       if (r === 'farm') {
         var body = Object.assign({}, d || {});
@@ -32376,19 +32551,67 @@ body.look .kcl-again[data-off] { display: none !important; }
         onTell: mockMode ? function (t) { ISLE.mock.tell(t); } : null });
     }).then(function (g) {
       if (!g) return; ISLE.game = g;
-      if (visitId) { var f = (g.friends || []).find(function (x) { return x.id === visitId; }); if (f) setTimeout(function () { if (ISLE.game === g) g.visit(f.slot); }, 900); }
+      if (visitId && !g.fresh) { var f = (g.friends || []).find(function (x) { return x.id === visitId; }); if (f) setTimeout(function () { if (ISLE.game === g) g.visit(f.slot); }, 900); }
     }).catch(function (e) { console.error('เกาะโซลฟูล์เปิดไม่ขึ้น', e); closeIsle(); toast('เกาะยังเปิดไม่ขึ้น ลองอีกครั้งนะ'); });
   }
   function closeIsle() {
     var box = ISLE.box, g = ISLE.game; ISLE.box = null; ISLE.game = null; document.documentElement.classList.remove('isle-open');
     Promise.resolve(g && g.close()).catch(function () {}).then(function () { if (box) box.remove(); if (ISLE.pv) ISLE.pv.world.pause(false); });
   }
-  /** การ์ดเข้าเกาะ + พรีวิวหมู่เกาะเพื่อนที่ขยับจริง (กล่องเดียวย้ายตามหน้า ไม่สร้างโลกใหม่ทุกครั้งที่หน้าเพื่อนวาดใหม่) */
+  /** อัปเดตป้ายสถานะสดและแถบแวะเพื่อนบนการ์ดเกาะโซลฟูล์ทันทีที่ได้ข้อมูลจากพรีวิว */
+  function isleSyncCard(pv) {
+    var cardEl = document.querySelector('.isle-card');
+    if (!cardEl || !pv) return;
+    var c = pv.card || {};
+    var meTag = cardEl.querySelector('.isle-pv-me');
+    if (meTag) {
+      var nm = c.isle || 'เกาะของฉัน';
+      var lvTxt = 'เลเวล ' + (c.lv || 1) + (c.star > 0 ? ' ★' + c.star : '');
+      meTag.innerHTML = '<i></i>' + esc(nm + ' · ' + lvTxt);
+    }
+    var rainTag = cardEl.querySelector('.isle-pv-rain');
+    if (rainTag) {
+      if (c.rain > 0) { rainTag.textContent = 'ฝนทองพร้อมตก ' + c.rain + ' รอบ!'; rainTag.style.display = ''; }
+      else if (c.tellLeft > 0) { rainTag.textContent = 'บอกเรื่องร้านรับฝนทอง!'; rainTag.style.display = ''; }
+      else { rainTag.style.display = 'none'; }
+    }
+    var pills = cardEl.querySelector('.isle-pv-pills');
+    if (pills) {
+      var L = [];
+      if (c.meteor > 0) L.push('<span class="isle-pill party">ฝนดาวตก!</span>');
+      else if (c.online > 0) L.push('<span class="isle-pill online">ออนไลน์ ' + c.online + ' คน</span>');
+      if (c.ripe > 0) L.push('<span class="isle-pill ripe">ผักสุก ' + c.ripe + ' แปลง</span>');
+      if (c.morning) L.push('<span class="isle-pill gift">กล่องเช้าฟรี!</span>');
+      if (c.ordReady > 0) L.push('<span class="isle-pill">ออเดอร์พร้อม ' + c.ordReady + '</span>');
+      if (c.boatLeft > 0) L.push('<span class="isle-pill boat">เรือทีม ' + c.boatFilled + '/8</span>');
+      if (c.sk > 0) L.push('<span class="isle-pill">ไฟ ' + c.sk + ' วัน</span>');
+      if (!L.length) L.push('<span class="isle-pill ripe">เกาะพร้อมเก็บผักแล้ว</span>');
+      pills.innerHTML = L.slice(0, 3).join('');
+    }
+    var frBar = cardEl.querySelector('.isle-fr-bar');
+    if (frBar) {
+      var frs = (pv.friends || []).slice().sort(function (a, b) { return (b.online ? 1 : 0) - (a.online ? 1 : 0); }).slice(0, 6);
+      if (frs.length) {
+        frBar.innerHTML = '<span class="isle-fr-lb">แวะเพื่อน</span>' + frs.map(function (f) {
+          var hasAsk = !!(f.isle && f.isle.ask);
+          var onDot = f.online ? '<i class="on-dot" aria-label="ออนไลน์"></i>' : '';
+          return '<button type="button" class="isle-fr-chip" data-act="isle-visit" data-id="' + esc(f.id) + '">' + onDot + (hasAsk ? '<i class="ask-dot"></i>' : '') + esc(f.name) + ' <small>Lv.' + (f.lv || 1) + '</small></button>';
+        }).join('');
+      } else {
+        frBar.innerHTML = '';
+      }
+    }
+  }
+  /** การ์ดเข้าเกาะของตัวเอง + พรีวิว 3 มิติสด (กดการ์ด/ปุ่มเข้าเกาะตัวเอง 100% · แถบแวะเพื่อนแยกต่างหากชัดเจน) */
   function isleCard() {
     setTimeout(isleMountPv, 0);
     return html`<section class="card isle-card" aria-label="เกาะโซลฟูล์">
-      <div class="isle-pv-slot" data-act="isle-open" role="button" aria-label="เปิดเกาะโซลฟูล์"><span class="isle-pv-hint">แตะเกาะเพื่อนเพื่อไปเยี่ยม</span></div>
-      <button type="button" class="isle-go" data-act="isle-open"><b>เกาะโซลฟูล์</b><span>ปลูกผัก ทำอาหาร แต่งเกาะ ช่วยเพื่อน</span>${icon('right')}</button>
+      <div class="isle-pv-slot" data-act="isle-open" role="button" aria-label="เข้าเกาะของฉัน">
+        <div class="isle-pv-top"><span class="isle-pv-me"><i></i>เกาะของฉัน</span><span class="isle-pv-rain">บอกเรื่องร้านรับฝนทอง!</span></div>
+        <div class="isle-pv-pills"><span class="isle-pill ripe">ผักสุกพร้อมเก็บ</span><span class="isle-pill gift">กล่องเช้าฟรี!</span></div>
+      </div>
+      <button type="button" class="isle-go" data-act="isle-open"><div class="isle-go-tx"><b>เกาะโซลฟูล์</b><span>เก็บผัก แต่งเกาะ · บอกเรื่องร้านรับฝนทอง</span></div><span class="isle-cta">เข้าเกาะ${icon('right')}</span></button>
+      <div class="isle-fr-bar" aria-label="แวะเยี่ยมเกาะเพื่อน"></div>
     </section>`;
   }
   function isleMountPv() {
@@ -32397,11 +32620,12 @@ body.look .kcl-again[data-off] { display: none !important; }
     clearTimeout(ISLE.pvGone); ISLE.pvGone = 0;
     if (!ISLE.pvEl) { ISLE.pvEl = document.createElement('div'); ISLE.pvEl.className = 'isle-pv'; }
     if (ISLE.pvEl.parentNode !== slot) slot.insertBefore(ISLE.pvEl, slot.firstChild);
-    if (ISLE.pv || ISLE.pvBusy) return;
+    if (ISLE.pv) { isleSyncCard(ISLE.pv); return; }
+    if (ISLE.pvBusy) return;
     ISLE.pvBusy = true;
     isleLoad().then(function (m) {
-      return m.preview(ISLE.pvEl, { api: isleApi(m), base: isleBase(), chars: new URL(c3Base(), location.href).href, reduced: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), onTap: function (id) { openIsle(id); } });
-    }).then(function (pv) { ISLE.pv = pv; ISLE.pvBusy = false; if (pv && !document.querySelector('.isle-pv-slot')) isleDropPv(); })
+      return m.preview(ISLE.pvEl, { api: isleApi(m), me: isleMe(), base: isleBase(), chars: new URL(c3Base(), location.href).href, reduced: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), onTap: function () { openIsle(''); } });
+    }).then(function (pv) { ISLE.pv = pv; ISLE.pvBusy = false; if (pv && !document.querySelector('.isle-pv-slot')) isleDropPv(); else if (pv) isleSyncCard(pv); })
       .catch(function (e) { ISLE.pvBusy = false; console.warn('พรีวิวเกาะ', e); });
   }
   function isleDropPv() { ISLE.pvGone = 0; if (document.querySelector('.isle-pv-slot')) return; if (ISLE.pv) { ISLE.pv.dispose(); ISLE.pv = null; } if (ISLE.pvEl) { ISLE.pvEl.remove(); ISLE.pvEl = null; } }
@@ -35985,10 +36209,30 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!c || !c.in || c.done) return '';
     return html`<button class="card row sc-row" style="width:100%;text-align:left" data-act="sc-open">${icon('clock')}<span class="grow"><b>แก้เวลาเข้างานวันนี้</b><span class="small muted" style="display:block">ลงไว้ ${c.in} น. · แก้แล้วแอปแจ้งเจ้าของร้านทันที</span></span>${icon('right')}</button>`;
   }
-  // ---- k713 ตารางคิวอินฟลูเรียลไทม์ (คำสั่งเจ้าของ 19 ธ.ค. 13:12:41 · worker.js influSchedule / influCheckin) ----
+  // ---- k713 ตารางคิวอินฟลูเรียลไทม์ (คำสั่งเจ้าของ 19 ธ.ค. 13:12:41 · อัปเกรด 21 ธ.ค. คู่มือ 6 ข้อ / ป้ายมาสาย / โทร / เปิดสิทธิ์นัดใหม่) ----
   var INFLU_TITLE = 'คิวอินฟลูวันนี้';
-  var INFL = { tab: 'today', busy: false, noteId: '', at: 0, p: null };
+  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', at: 0, p: null };
+  var INFLU_GUIDE_ITEMS = [
+    ['ดูคิววันนี้ในแอป Seoulful ทุกเช้าและตอนเปลี่ยนกะ 21:30 น.', 'เปิดตารางคิวอินฟลูดูเวลา จำนวนคน เบอร์ติดต่อ และป้ายโน้ต [แจ้งมาสาย ~HH:MM] (ระบบอัปเดตเรียลไทม์และแสดงคิวค้างหลังเที่ยงคืนจนถึง 03:00 น.)'],
+    ['เมื่ออินฟลูมาถึงร้าน', 'ดูแค่ "ข้อความยืนยันนัดในแอป LINE @seoulful จริง" (ไม่รับภาพแคปและไม่ต้องขอดูหน้าโปรไฟล์ TikTok/IG) เทียบชื่อช่องในแอป Seoulful แล้วกดปุ่ม "เช็กอิน" ทันทีก่อนสั่งอาหาร (ห้ามลืม — ป้องกันระบบทวงงานผิดคนหรือกินฟรีซ้ำ)'],
+    ['กรณีมาสายยังไม่ถึงร้าน (โทรตามได้)', 'หากเลยเวลานัด 15–20 นาทีแล้วยังไม่มา หรือแจ้งว่าจะมาสายเกินช่วงที่หน้าร้าน/ครัวสะดวก น้องกดปุ่มโทรหาจากตารางคิวในแอปได้เลย หากตกลงกันว่าจะนัดเป็นวันอื่น ให้พูดสุภาพว่า "อยากดูแลให้เต็มที่ เดี๋ยวร้านเปิดสิทธิ์เลือกวันใหม่ฟรีในแชต LINE นะคะ" แล้วกดปุ่ม "เปิดสิทธิ์นัดใหม่" ในแอป (กดผิดยกเลิกได้ใน 15 นาที · ระบบจะส่งลิงก์เลือกวันใหม่ให้เองทันทีโดยไม่หักสิทธิ์เลื่อน)'],
+    ['กรณีเดินมาถึงหน้าร้านแล้ว (แม้มาสายหรือโทรไม่รับสาย)', 'รับทานและลด 1,000 บาทให้ตามสิทธิ์เสมอไม่ต้องไล่กลับ และกดปุ่ม "เช็กอิน" ทันที (ระบบจะเพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ กันกินฟรีรอบ 2) · หากมาผิดวันให้รีบแจ้งห้องอินฟลูทันที'],
+    ['บริการและถ่ายคลิป', 'จัดจานอาหารให้สวยเรียบร้อยก่อนเสิร์ฟ และอย่าลืมเสิร์ฟมินิซุปกิมจิฟรี (เติมได้ไม่อั้น) เพราะเป็นจุดขายที่ฝากครีเอเตอร์พูดถึงในคลิป'],
+    ['คิดเงิน', 'กดลด 1,000 บาทใน Ocha แบบเดิม (หักก่อนคิด VAT ใช้ได้ทุกเมนูรวมเครื่องดื่มทุกชนิด ส่วนเกินคิดปกติ · ออกใบจอดรถได้เหมือนลูกค้าทั่วไป)'],
+  ];
   function influData() { return S.influ || null; }
+  function influTelHref(phone) {
+    var digits = String(phone || '').replace(/[^0-9+]/g, '');
+    return digits.replace(/\+/g, '').length >= 8 ? 'tel:' + digits : '';
+  }
+  function influCanCancelRebook(b) {
+    if (!b || b.checkedInAt || b.rebookStatus !== 'open') return false;
+    if (!b.rebookRequestedAt) return true;
+    var t = Date.parse(b.rebookRequestedAt);
+    if (!t) return true;
+    var cur = typeof now === 'function' ? now().getTime() : Date.now();
+    return cur - t <= 15 * 60 * 1000;
+  }
   function influLoad(force) {
     if (!S.staff && !S.owner) return Promise.resolve({ ok: false, error: 'กรุณาเข้าสู่ระบบก่อน', data: null });
     if (INFL.busy && INFL.p) return INFL.p;
@@ -36017,9 +36261,10 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!list.length) return '';
     var done = list.filter(function (x) { return !!x.checkedInAt; }).length;
     var left = list.length - done;
+    var lateN = list.filter(function (x) { return !x.checkedInAt && !!(x.lateAt || x.lateEta || x.lateText); }).length;
     var next = list.filter(function (x) { return !x.checkedInAt; })[0] || list[0];
     return html`<button class="card infl-card" data-act="influ-open">
-      <div class="fb-invite-h"><span class="fb-ico od">${icon('star')}</span><div class="grow"><span class="eyebrow">คิวอินฟลูวันนี้ · <span class="infl-live"><i></i>เรียลไทม์</span></span><b>${left ? 'รอต้อนรับ ' + left + ' คิว' + (done ? ' · เช็กอินแล้ว ' + done : '') : 'เช็กอินครบทั้ง ' + list.length + ' คิวแล้ว'}</b></div>${icon('right')}</div>
+      <div class="fb-invite-h"><span class="fb-ico od">${icon('star')}</span><div class="grow"><span class="eyebrow">คิวอินฟลูวันนี้ · <span class="infl-live"><i></i>เรียลไทม์</span>${lateN ? html` · <span style="color:#b45309;font-weight:800">แจ้งมาสาย ${lateN}</span>` : ''}</span><b>${left ? 'รอต้อนรับ ' + left + ' คิว' + (done ? ' · เช็กอินแล้ว ' + done : '') : 'เช็กอินครบทั้ง ' + list.length + ' คิวแล้ว'}</b></div>${icon('right')}</div>
       ${next ? html`<p class="small muted" style="margin:8px 0 0">${next.time ? next.time + ' · ' : ''}${next.displayName || 'ครีเอเตอร์'}${next.people ? ' (' + next.people + ' คน)' : ''}${next.channel ? ' · ' + next.channel : ''}</p>` : ''}
     </button>`;
   }
@@ -36046,30 +36291,68 @@ body.look .kcl-again[data-off] { display: none !important; }
     });
     return out;
   }
+  function influGuideBox() {
+    return html`<details class="infl-guide"><summary><span>คู่มือหน้าร้านรับอินฟลู (6 ข้อ · อ่านก่อนรับคิวแรก)</span></summary><ol class="infl-guide-list">${INFLU_GUIDE_ITEMS.map(function (it) {
+      return html`<li><strong>${it[0]}:</strong> ${it[1]}</li>`;
+    })}</ol></details>`;
+  }
   function influBookingCard(b) {
+    var sid = String(b.id == null ? '' : b.id);
     var done = !!b.checkedInAt;
     var plats = influPlatforms(b.platforms, b.channel);
-    var canCheckin = !done && (!S.peek || S.peek.try);
-    var editing = INFL.noteId === b.id;
-    return html`<div class="infl-item${done ? ' done' : ''}" data-influ-id="${b.id}">
+    var canAct = !done && (!S.peek || S.peek.try);
+    var editing = String(INFL.noteId || '') === sid && !!sid;
+    var rebooking = String(INFL.rebookId || '') === sid && !!sid;
+    var canceling = String(INFL.cancelId || '') === sid && !!sid;
+    var hasLate = !!(b.lateAt || b.lateEta || b.lateText);
+    var lateMsg = hasLate ? ('แจ้งมาสาย' + (b.lateEta ? ' ~' + b.lateEta + ' น.' : (!b.lateText && b.lateAt ? ' ' + (isoTime(b.lateAt) || b.lateAt) + ' น.' : '')) + (b.lateText ? ' · ' + b.lateText : '')) : '';
+    var telHref = !done ? influTelHref(b.phone) : '';
+    var rbStatus = String(b.rebookStatus || '');
+    var rbReason = String(b.rebookReason || '');
+    var rbOpen = rbStatus === 'open';
+    var rbUsed = rbStatus === 'used';
+    var rbRevoked = rbStatus === 'revoked_checked_in';
+    var canCancelRb = canAct && influCanCancelRebook(b);
+    return html`<div class="infl-item${done ? ' done' : hasLate ? ' late' : ''}" data-influ-id="${sid}">
       <div class="infl-top">
         <div class="grow"><b>${b.displayName || 'ครีเอเตอร์'}</b><div class="small muted">${[b.date ? thShort(b.date) : '', b.slotNo ? 'คิวที่ ' + b.slotNo : '', b.time || ''].filter(Boolean).join(' · ')}</div></div>
-        ${done ? html`<span class="pill ok">${icon('check')} เช็กอินแล้ว</span>` : html`<span class="pill gold">รอต้อนรับ</span>`}
+        ${done ? html`<span class="pill ok">${icon('check')} เช็กอินแล้ว</span>` : rbOpen ? html`<span class="pill">เปิดสิทธิ์นัดใหม่แล้ว</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">แจ้งมาสาย</span>` : html`<span class="pill gold">รอต้อนรับ</span>`}
       </div>
+      ${hasLate ? html`<div class="infl-late-badge" role="note"><span aria-hidden="true">⏰</span><span>${lateMsg}</span></div>` : ''}
       <div class="infl-meta">
         ${b.people ? html`<span class="infl-chip">${b.people} คน</span>` : ''}
         ${plats.map(function (ch) { return html`<span class="infl-chip">${ch}</span>`; })}
+        ${!done && telHref && !canAct ? html`<span class="infl-chip">📞 ${b.phone}</span>` : ''}
       </div>
-      ${done ? html`<div class="small" style="color:var(--ok)">เช็กอินเมื่อ ${isoTime(b.checkedInAt) || b.checkedInAt}${b.staffNote ? ' · ' + b.staffNote : ''}</div>`
-        : canCheckin ? (editing
-          ? html`<div class="infl-note-box"><input class="input" id="infl-note-${b.id}" maxlength="120" autocomplete="off" placeholder="หมายเหตุ เช่น โต๊ะ 4"><button type="button" class="btn primary sm" data-act="influ-checkin-go" data-id="${b.id}" style="min-height:44px">${icon('check')} ยืนยัน</button></div>`
-          : html`<div class="row" style="margin-top:4px"><button type="button" class="btn primary sm" data-act="influ-checkin-open" data-id="${b.id}" style="min-height:44px">${icon('check')} เช็กอินแล้ว</button></div>`)
+      ${!done && rbOpen ? html`<div class="infl-rebook-banner open">
+        <div><b>เปิดสิทธิ์นัดใหม่แล้ว</b>${b.rebookRequestedAt ? ' · ' + (isoTime(b.rebookRequestedAt) || '') + ' น.' : ''}</div>
+        ${rbReason ? html`<div class="small">เหตุผล: ${rbReason}</div>` : ''}
+        ${canCancelRb ? (canceling
+          ? html`<div class="infl-rb-confirm"><div class="small">ยืนยันยกเลิกสิทธิ์นัดใหม่ของคิวนี้ใช่ไหม?</div><div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-rebook-close" style="min-height:44px">เก็บสิทธิ์ไว้</button><button type="button" class="btn danger sm" data-act="influ-rebook-cancel" data-id="${sid}" data-confirm="1" style="min-height:44px">ยืนยันยกเลิกสิทธิ์</button></div></div>`
+          : html`<div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-rebook-cancel" data-id="${sid}" style="min-height:44px">ยกเลิกสิทธิ์นัดใหม่ (ใน 15 นาที)</button></div>`)
+        : ''}
+      </div>` : ''}
+      ${!done && rbUsed ? html`<div class="infl-rebook-banner used"><b>ใช้สิทธิ์นัดใหม่แล้ว</b>${rbReason ? ' · ' + rbReason : ''}</div>` : ''}
+      ${done ? html`<div class="small" style="color:var(--ok)">เช็กอินเมื่อ ${isoTime(b.checkedInAt) || b.checkedInAt}${b.staffNote ? ' · ' + b.staffNote : ''}${rbRevoked ? ' · เพิกถอนลิงก์นัดใหม่แล้ว' : ''}</div>`
+        : canAct ? (editing
+          ? html`<div class="infl-note-box"><input class="input" id="infl-note-${sid}" maxlength="120" autocomplete="off" placeholder="หมายเหตุ เช่น โต๊ะ 4"><button type="button" class="btn primary sm" data-act="influ-checkin-go" data-id="${sid}" style="min-height:44px">${icon('check')} ยืนยัน</button></div>`
+          : rebooking
+            ? html`<div class="infl-rebook-form">
+              <div class="infl-rb-warn">ยืนยันเปิดสิทธิ์นัดวันใหม่ให้ <b>${b.displayName || 'ครีเอเตอร์'}</b>? ระบบจะส่งลิงก์เลือกวันใหม่ฟรีในแชต LINE (กดผิดยกเลิกได้ใน 15 นาที · หากเดินมาถึงร้านภายหลังให้กดเช็กอินทันที)</div>
+              <input class="input" id="infl-rebook-reason-${sid}" maxlength="140" autocomplete="off" placeholder="เหตุผล เช่น มาสายเกินช่วงสะดวก / ขอนัดวันใหม่">
+              <div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-rebook-close" style="min-height:44px">ยกเลิก</button><button type="button" class="btn sm infl-rebook-btn" data-act="influ-rebook-go" data-id="${sid}" style="min-height:44px">ยืนยันเปิดสิทธิ์นัดใหม่</button></div>
+            </div>`
+            : html`<div class="infl-act-row">
+              <button type="button" class="btn primary sm" data-act="influ-checkin-open" data-id="${sid}" style="min-height:44px">${icon('check')} เช็กอิน</button>
+              ${telHref ? html`<a class="btn sm infl-call-btn" href="${telHref}">📞 โทร ${b.phone}</a>` : ''}
+              ${!rbOpen && !rbUsed ? html`<button type="button" class="btn sm infl-rebook-btn" data-act="influ-rebook-open" data-id="${sid}" style="min-height:44px">เปิดสิทธิ์นัดใหม่</button>` : ''}
+            </div>`)
         : ''}
     </div>`;
   }
   function influSheetBody() {
     var d = influData();
-    if (!d && INFL.busy) return html`<div class="stack" aria-busy="true"><div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div>`;
+    if (!d && INFL.busy) return html`<div class="stack" aria-busy="true">${influGuideBox()}<div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div>`;
     d = d || { todayBookings: [], upcomingBookings: [], allBookings: [], counts: {} };
     var todayList = d.todayBookings || [];
     var allList = (d.allBookings && d.allBookings.length ? d.allBookings : d.upcomingBookings) || [];
@@ -36083,28 +36366,48 @@ body.look .kcl-again[data-off] { display: none !important; }
         </div>
         <button type="button" class="icon-btn" data-act="influ-reload" aria-label="อัปเดตคิวล่าสุด">${icon('refresh')}</button>
       </div>
-      <div class="small muted" style="margin:-4px 2px 0"><span class="infl-live"><i></i>เรียลไทม์</span>${d.round ? ' · รอบ ' + d.round : ''}${upd ? ' · อัปเดต ' + upd + ' น.' : ''}</div>
+      <div class="small muted" style="margin:-4px 2px 0"><span class="infl-live"><i></i>เรียลไทม์</span>${d.round ? ' · ' + (/^รอบ/.test(d.round) ? d.round : 'รอบ ' + d.round) : ''}${upd ? ' · อัปเดต ' + upd + ' น.' : ''}</div>
+      ${influGuideBox()}
       ${list.length ? list.map(influBookingCard) : html`<div class="empty">${INFL.tab === 'today' ? 'วันนี้ยังไม่มีคิวอินฟลูเข้ามาร้าน' : 'ยังไม่มีคิวอินฟลูในรอบนี้'}</div>`}
     </div>`;
   }
   function openInfluSheet(tab) {
     INFL.tab = tab === 'all' ? 'all' : 'today';
     INFL.noteId = '';
+    INFL.rebookId = '';
+    INFL.cancelId = '';
     openSheet({ title: INFLU_TITLE, body: influSheetBody(), foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>` });
     influLoad(true);
   }
   function influApplyLocal(id, note, checkedInAt) {
     var d = S.influ;
     if (!d) return;
+    var sid = String(id);
     ['todayBookings', 'upcomingBookings', 'allBookings'].forEach(function (k) {
       (d[k] || []).forEach(function (b) {
-        if (b && b.id === id) {
+        if (b && String(b.id) === sid) {
           b.checkedInAt = checkedInAt;
+          b.phone = '';
+          if (b.rebookStatus === 'open') b.rebookStatus = 'revoked_checked_in';
           if (note) b.staffNote = note;
         }
       });
     });
     if (d.counts) d.counts.checkedIn = (d.allBookings || d.todayBookings || []).filter(function (x) { return x && x.checkedInAt; }).length;
+  }
+  function influApplyRebookLocal(id, status, reason, requestedAt) {
+    var d = S.influ;
+    if (!d) return;
+    var sid = String(id);
+    ['todayBookings', 'upcomingBookings', 'allBookings'].forEach(function (k) {
+      (d[k] || []).forEach(function (b) {
+        if (b && String(b.id) === sid) {
+          b.rebookStatus = status || '';
+          b.rebookReason = reason || '';
+          b.rebookRequestedAt = requestedAt || '';
+        }
+      });
+    });
   }
   function influCheckinGo(btn) {
     var id = btn.dataset.id;
@@ -36117,6 +36420,8 @@ body.look .kcl-again[data-off] { display: none !important; }
       var ts = now().toISOString();
       influApplyLocal(id, note, ts);
       INFL.noteId = '';
+      INFL.rebookId = '';
+      INFL.cancelId = '';
       setSheetBody(influSheetBody());
       softRender();
       toast('เช็กอินคิวอินฟลูแล้ว (โหมดลอง)', 'ok');
@@ -36127,10 +36432,78 @@ body.look .kcl-again[data-off] { display: none !important; }
       var ts = (r && r.checkedInAt) || now().toISOString();
       influApplyLocal(id, (r && r.staffNote) || note, ts);
       INFL.noteId = '';
+      INFL.rebookId = '';
+      INFL.cancelId = '';
       setSheetBody(influSheetBody());
       softRender();
-      toast('เช็กอินคิวอินฟลูแล้ว', 'ok');
+      toast(r && r.revokedRebook ? 'เช็กอินแล้ว · เพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ' : 'เช็กอินคิวอินฟลูแล้ว', 'ok');
     }, function () {});
+  }
+  function influRebookGo(btn) {
+    var id = btn.dataset.id;
+    if (!id) return;
+    if (S.peek && !S.peek.try) return;
+    var inp = document.getElementById('infl-rebook-reason-' + id);
+    var reason = String((inp && inp.value) || '').trim().slice(0, 140);
+    if ((S.peek && S.peek.try) || DEMO_PAGE) {
+      var ts = now().toISOString();
+      influApplyRebookLocal(id, 'open', reason || 'หน้าร้านโทรแจ้งขออนุญาตนัดวันใหม่', ts);
+      INFL.rebookId = '';
+      INFL.cancelId = '';
+      setSheetBody(influSheetBody());
+      softRender();
+      toast('เปิดสิทธิ์นัดใหม่แล้ว (โหมดลอง)', 'ok');
+      return;
+    }
+    var auth = S.view === 'owner' && !S.peek ? ownerAuth() : staffAuth();
+    run(btn, call('influRebook', { id: id, reason: reason }, auth)).then(function (r) {
+      var ts = (r && r.requestedAt) || now().toISOString();
+      influApplyRebookLocal(id, (r && r.status) || 'open', (r && r.reason) || reason || 'หน้าร้านโทรแจ้งขออนุญาตนัดวันใหม่', ts);
+      INFL.rebookId = '';
+      INFL.cancelId = '';
+      setSheetBody(influSheetBody());
+      softRender();
+      toast('เปิดสิทธิ์นัดใหม่แล้ว (ยกเลิกได้ใน 15 นาที)', 'ok');
+    }, function (e) {
+      if (e && e.code === 'CONFLICT') {
+        INFL.rebookId = '';
+        INFL.cancelId = '';
+        influLoad(true);
+      }
+    });
+  }
+  function influRebookCancel(btn) {
+    var id = btn.dataset.id;
+    if (!id) return;
+    if (S.peek && !S.peek.try) return;
+    if (btn.dataset.confirm !== '1') {
+      INFL.cancelId = String(id);
+      INFL.noteId = '';
+      INFL.rebookId = '';
+      setSheetBody(influSheetBody());
+      return;
+    }
+    if ((S.peek && S.peek.try) || DEMO_PAGE) {
+      influApplyRebookLocal(id, '', '', '');
+      INFL.cancelId = '';
+      setSheetBody(influSheetBody());
+      softRender();
+      toast('ยกเลิกสิทธิ์นัดใหม่แล้ว (โหมดลอง)', 'ok');
+      return;
+    }
+    var auth = S.view === 'owner' && !S.peek ? ownerAuth() : staffAuth();
+    run(btn, call('influRebook', { id: id, cancelRebook: true }, auth)).then(function () {
+      influApplyRebookLocal(id, '', '', '');
+      INFL.cancelId = '';
+      setSheetBody(influSheetBody());
+      softRender();
+      toast('ยกเลิกสิทธิ์นัดใหม่แล้ว', 'ok');
+    }, function (e) {
+      if (e && e.code === 'CONFLICT') {
+        INFL.cancelId = '';
+        influLoad(true);
+      }
+    });
   }
   function openSelfClock() {
     var c = S.home && S.home.selfClock;
@@ -40425,6 +40798,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     // staff
     'tab': function (el) {
       if (el.dataset.tab !== 'me' && el.dataset.tab !== 'slips') slipBy = {}; // 2.14.2 (ข้อ ช) สลิปที่เปิดแล้วล้างเมื่อออกจากแท็บฉัน
+      if (el.dataset.tab !== 'team') S.tmMoreOpen = false;
       odBlurField(); // 2.14.6 ปิดแป้นพิมพ์ก่อนวาดแท็บใหม่ แล้วให้จอคำนวณที่ของแถบล่างใหม่
       S.tab = el.dataset.tab; S.sub = null; (window.scrollTo(0, 0), scrollNow = 0); render(); settleView();
       if (S.tab === 'team') loadTeam('open');
@@ -42171,7 +42545,6 @@ body.look .kcl-again[data-off] { display: none !important; }
     'kcl-as': function (el) { kclAs(el.dataset.id); },
     'kcl-again': function (el) { kclAgain(el); },
     'kcl-revert': function (el) { kclRevert(el); },
-    'kcl-past': function (el) { kclPastOpen(el.dataset.id); },
     'kcl-sample': function (el) { kclSampleOpen(el.dataset.view); },
     // k676 หน้าร้านวันนี้ พูดกับลูกค้า วัดเน็ต (Front.gs)
     'front-open': function () { openFront(false); },
@@ -42251,7 +42624,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     // k713 แท็บทีมยุบปุ่ม + คิวอินฟลูเรียลไทม์
     'team-fix-pick': function () { openTeamFixPick(); },
     'influ-open': function () { openInfluSheet('today'); },
-    'influ-tab': function (el) { INFL.tab = el.dataset.tab === 'all' ? 'all' : 'today'; INFL.noteId = ''; setSheetBody(influSheetBody()); },
+    'influ-tab': function (el) { INFL.tab = el.dataset.tab === 'all' ? 'all' : 'today'; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); },
     'influ-reload': function () {
       influLoad(true).then(function (res) {
         if (!sheetState || sheetState.title !== INFLU_TITLE) return;
@@ -42260,8 +42633,12 @@ body.look .kcl-again[data-off] { display: none !important; }
         else toast((res && res.error) || 'อัปเดตคิวไม่สำเร็จ กรุณาลองใหม่', 'bad');
       });
     },
-    'influ-checkin-open': function (el) { INFL.noteId = INFL.noteId === el.dataset.id ? '' : el.dataset.id; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-note-' + INFL.noteId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
+    'influ-checkin-open': function (el) { INFL.noteId = String(INFL.noteId) === String(el.dataset.id) ? '' : String(el.dataset.id || ''); INFL.rebookId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-note-' + INFL.noteId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
     'influ-checkin-go': function (el) { influCheckinGo(el); },
+    'influ-rebook-open': function (el) { INFL.rebookId = String(INFL.rebookId) === String(el.dataset.id) ? '' : String(el.dataset.id || ''); INFL.noteId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-rebook-reason-' + INFL.rebookId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
+    'influ-rebook-close': function () { INFL.rebookId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); },
+    'influ-rebook-go': function (el) { influRebookGo(el); },
+    'influ-rebook-cancel': function (el) { influRebookCancel(el); },
     // (k431 แตะเพื่อนแล้วยังไม่ได้แตะเรื่อง: เลื่อนให้เห็นปุ่มเรื่องที่เพื่อนช่วย ขั้นถัดไปอยู่ตรงหน้า)
     'thx-to': function (el) { if (!thx) return; thx.to = el.dataset.id; thanksRedraw(); var k = !thx.kind && $('#sheet-root .thx-kinds'); if (k && k.scrollIntoView) k.scrollIntoView({ block: 'nearest' }); },
     'thx-kind': function (el) { if (!thx) return; if (thx.kind !== el.dataset.kind && thxIsWord(thx.kind, thx.text)) thx.text = ''; thx.kind = el.dataset.kind; thanksRedraw(); },
@@ -42312,14 +42689,6 @@ body.look .kcl-again[data-off] { display: none !important; }
       run(el, call('employees', {}, ownerAuth())).then(function (d) { S.employees = d; openWlCard(id); }, function () {});
     },
     'wlc-copy': function () { var m = $('#wc-msg'); if (m) copyText(m.textContent, 'คัดลอกข้อความแล้ว · วางในแชตส่วนตัวของน้อง'); },
-    'coupon-admin': function () {
-      if (!S.owner || S.peek) return;
-      var a = document.createElement('a');
-      a.href = COUPON_OWNER_URL;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.click();
-    },
     'logout-staff': function () { closeSheet(); logoutStaff(); },
     'open-leave': function () { openLeaveForm(); },
     'submit-leave': function (el) {
@@ -42901,6 +43270,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     'farm-open': function () { openFarm(); },
     'farm-mini-visit': function (el) { openFarm(el.dataset.id || ''); },
     'isle-open': function () { openIsle(''); },
+    'isle-visit': function (el) { openIsle(el.dataset.id || ''); },
     'farm-modal': function (el) { if (fmSolo() && FM_SOLO_OFF.indexOf(el.dataset.tab) >= 0) return; FM_UI.drawer = el.dataset.tab || ''; FM_UI.drawerSub = 'all'; FM_UI.ctx = null; sfx('tap'); fmPatchHud(); },
     'farm-modal-x': function () { FM_UI.drawer = ''; fmPatchHud(); },
     'farm-cam-center': function () { FM_UI.cam.follow = true; FM_UI.cam.s = FM_DEF_ZOOM; fmCenterOnActor(true); sfx('tap'); },
@@ -43301,6 +43671,11 @@ body.look .kcl-again[data-off] { display: none !important; }
   function tapRun(el, ev, fn) {
     if (el.tagName === 'A' && el.getAttribute('href') && !/^#/.test(el.getAttribute('href'))) return;
     ev.preventDefault();
+    if (el.closest && el.closest('.tm-more-list')) {
+      S.tmMoreOpen = false;
+      var tmDet = el.closest('details.tm-more');
+      if (tmDet) tmDet.open = false;
+    }
     if (pplGate(el, fn)) return; // k674 งานของกะที่ยังเหลือขึ้นก่อนเข้าเกม
     noteLens(el);
     useAct(el);
@@ -43317,6 +43692,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (lookOn() || S.peek) return;
     formChange(ev);
   });
+  document.addEventListener('toggle', function (ev) {
+    if (ev.target && ev.target.classList && ev.target.classList.contains('tm-more')) {
+      S.tmMoreOpen = !!ev.target.open;
+    }
+  }, true);
   /** k214 บรรทัดวันแบบ พ.ศ. ใต้ช่องวันที่ของฟอร์มพนักงาน ตามค่าในช่องตอนนี้ */
   function dateBeSync() {
     document.querySelectorAll('#sheet-root small.date-be').forEach(function (b) {
