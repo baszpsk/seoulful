@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.108","page":"owner","e3":"9df1b528","r3":"f28a409c","edge":true,"build":"28d544b3bbb4"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.109","page":"owner","e3":"cb842e32","r3":"3007bd43","edge":true,"build":"6acfec44561c"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -5739,7 +5739,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
 .kcl-tabs .kcl-pill.quick { width: 100%; min-height: 44px; justify-content: center; border-radius: 12px; }
 .kcl-tab.on { background: var(--accent); color: var(--accent-ink); }
 /* k699 สเปกเพิ่ม 18 ธ.ค. 2569: มีคำค้น แท็บจาง (ผลมาจากทุกหมวด) · ทุกจุดกดได้สูงอย่างน้อย 44 (ข้อ 9) */
-.kcl-page:has(.kcl-qall) .kcl-tab { opacity: .5; }
+.kcl-page:has(.kcl-qall) .kcl-tabs > button { opacity: .5; }
 .kcl-qall { font-size: 13px; font-weight: 700; color: var(--muted); margin: 2px 2px 0; }
 .kcl-who2 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
 .kcl-list { min-height: 40px; }
@@ -5821,7 +5821,7 @@ body:has(.home-stack)::after { content: ""; position: fixed; z-index: 29; left: 
 .kcl-saved { display: block; font-size: 12px; color: var(--muted); }
 body.look .kcl-undo[data-off] { display: none !important; }
 .kcl-rule { flex: 1 1 100%; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; color: var(--ink); }
-.kcl-ok.again { color: #8a5a00; }
+.kcl-ok.again { color: var(--warn); }
 .kcl-again-b { display: inline-block; background: #fff1d6; color: #8a5a00; border: 1px solid #e3bb6c; border-radius: 6px; font-size: 12px; padding: 0 6px; margin-left: 6px; font-weight: 800; line-height: 1.5; }
 .kcl-inv { font-size: 13px; color: var(--ink-2); margin: 0 2px 4px; }
 .kcl-ul { margin: 0 0 8px; padding-left: 20px; font-size: 14px; line-height: 1.7; }
@@ -6428,7 +6428,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   // and the hat), the circle under it, what is on the head up out of it. Made once on the phone and kept,
   // as the characters are; on a phone that cannot, the initial and the drawn hat. (Someone's own photo
   // stays a photo.)
-  var HEAD_LOOK = ['g', 's', 'v', 'y', 'o', 'i', 'r', 'c', 'h', 'e', 'x', 'u', 'j'];
+  var HEAD_LOOK = ['g', 's', 'v', 'y', 'o', 'i', 'n', 'r', 'c', 'h', 'e', 'x', 'u', 'j'];
   function avHead(e, look, tried) {
     if (C3.state < 0 || !c3Base() || !e || !(e.id || e.empId)) return '';
     var L = {};
@@ -6817,6 +6817,10 @@ body.look .kcl-again[data-off] { display: none !important; }
       'i-arch': '<path class="cp-brow" d="M50.8 54.8Q47 49.8 42.6 53.2M69.2 54.8Q73 49.8 77.4 53.2" stroke="B" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
       'i-soft': '<path class="cp-brow" d="M50.6 52.6Q46.6 52.6 43 55.8M69.4 52.6Q73.4 52.6 77 55.8" stroke="B" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
       'i-thick': '<path class="cp-brow" d="M50.8 55.2Q47 53.2 42.6 55M69.2 55.2Q73 53.2 77.4 55" stroke="B" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      // k725 (L354 ข้อ 353): ทรงจมูก 2D (NS = สีเงาผิว)
+      'n-button': '<g class="cp-nose"><ellipse cx="60" cy="67.2" rx="1.6" ry="1.2" fill="NS" opacity=".72"/><circle cx="59.6" cy="66.8" r=".55" fill="#fff" opacity=".6"/></g>',
+      'n-drop': '<g class="cp-nose"><path d="M60 64.5c-1.1 1.5-1.8 2.6-1.6 3.5.2.8 1 1.2 1.6 1.2s1.4-.4 1.6-1.2c.2-.9-.5-2-1.6-3.5z" fill="NS" opacity=".66"/><ellipse cx="59.6" cy="67.5" rx=".55" ry=".42" fill="#fff" opacity=".55"/></g>',
+      'n-perk': '<g class="cp-nose"><path d="M59.2 65.2q.8 2.4 1.9 2.9q-1 .9-2.2.3" stroke="NS" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',
     };
     // k683 คิ้วแบบเดิมของภาพ 2D ตรงกับสามมิติ (chibi.py make_face): ผู้หญิงสั้นโค้งนุ่ม ผู้ชายตรงหนาเฉียงขึ้นด้านนอก
     var BROW2D = {
@@ -6871,9 +6875,10 @@ body.look .kcl-again[data-off] { display: none !important; }
       var fp = FACE_PAL[look.v] || FACE_PAL['v-classic'];
       var eyes2d = fp[0] === '#2b2320' ? EYES : EYES.replace(/fill="#2b2320"/g, 'fill="' + fp[0] + '"');
       var bc = browTint(hc[0]);
-      var f2 = function (id) { return FACE2D[id].replace(/"E"/g, '"' + fp[0] + '"').replace(/"B"/g, '"' + bc + '"').replace(/"C"/g, '"' + fp[1] + '"'); };
+      var f2 = function (id) { return FACE2D[id].replace(/"E"/g, '"' + fp[0] + '"').replace(/"B"/g, '"' + bc + '"').replace(/"C"/g, '"' + fp[1] + '"').replace(/"NS"/g, '"' + sk[1] + '"'); };
       if (FACE2D[look.y]) eyes2d = eyes2d.replace(/^<g class="cp-eyes">.*?<[/]g>/, f2(look.y));
       var mouth2d = FACE2D[look.o] ? MOUTH.replace(/^<g class="cp-mouth">.*?<[/]g>/, f2(look.o)) : MOUTH;
+      var nose2d = FACE2D[look.n] ? f2(look.n) : '';
       // (k683 คิ้ววาดหลังผมหน้าให้เห็นทับหน้าม้าทุกทรง แบบเดียวกับสามมิติ · ตาโตยกคิ้วขึ้นตามตา)
       var brow2d = FACE2D[look.i] ? f2(look.i) : BROW2D[m ? 'm' : 'f'].replace(/"B"/g, '"' + bc + '"');
       if (look.y === 'y-big') brow2d = brow2d.replace('<path ', '<path transform="translate(0 -1)" ');
@@ -6908,6 +6913,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         (jw.head || '') +
         eyes2d +
         '<ellipse cx="40" cy="72" rx="5" ry="3" fill="' + fp[1] + '" opacity="' + (m ? '.35' : '.55') + '"/><ellipse cx="80" cy="72" rx="5" ry="3" fill="' + fp[1] + '" opacity="' + (m ? '.35' : '.55') + '"/>' +
+        nose2d +
         mouth2d +
         H(hair[1]) +
         brow2d +
@@ -7083,7 +7089,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   // k683 (ข้อ 353 419 ตา ปาก คิ้วในภาพทั้งตัวในช่องของ 62×115 เล็กจนมองไม่ออกว่าแต่ละแบบต่างกัน): ช่องของหมวดทรงตา ปาก คิ้ว
   // เห็นหน้าใกล้ ภาพหัวสามมิติแบบภาพข้างชื่อ (avHead ขนาด 96) ทับภาพวาด 2D ที่ตัดเฉพาะหัวกรอบเดียวกัน (เครื่องที่ไม่มีสามมิติเห็นภาพวาด)
-  var FACE_SLOT = { y: 1, o: 1, i: 1 };
+  var FACE_SLOT = { y: 1, o: 1, i: 1, n: 1 };
   function faceTile(look) {
     look = look || {};
     var d2 = look;
@@ -11409,6 +11415,7 @@ body.look .kcl-again[data-off] { display: none !important; }
             var e = new Error((res && res.error) || BAD_ANSWER);
             e.code = res && res.code;
             e.transient = !!(res && res.transient);
+            e.wrongDate = !!(res && res.wrongDate);
             reject(e);
           }
         });
@@ -12274,8 +12281,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (sheet) sheet.addEventListener('transitionend', function (ev) { if (ev.target === sheet && ev.propertyName === 'transform') gone(); });
     setTimeout(gone, 700);
     if (o && o.onClose) o.onClose();
-    if (S.lvPending) setTimeout(function () { var p = S.lvPending; if (p && !sheetState) { S.lvPending = null; showLevelUp(p); } }, 420);
-    if (S.rvPending) setTimeout(function () { if (!sheetState && !S.lvPending) rvCheck(); }, 460); // k424 รีวิวรอแผ่นก่อนหน้าปิด
+    if (S.lvPending) setTimeout(function () { var p = S.lvPending; if (p && !sheetState && S.sub !== 'kcl') { S.lvPending = null; showLevelUp(p); } }, 420);
+    if (S.rvPending) setTimeout(function () { if (!sheetState && !S.lvPending && S.sub !== 'kcl') rvCheck(); }, 460); // k424 รีวิวรอแผ่นก่อนหน้าปิด · k725 ไม่เด้งทับหน้าเช็กลิสต์ครัว
     if (S.subPending) setTimeout(function () { if (!sheetState) subMustCheck(); }, 900); // k554 ของลองใหม่รอแผ่นก่อนหน้าปิด (หลังรีวิว)
     // k645 (ข้อ 428): เปิดแผ่นค้างข้าม 06:00 แล้วปิดแผ่น รีเฟรชวันทำงานใหม่ทันที
     setTimeout(function () { if (!sheetState) freshView(false); }, 300);
@@ -12371,8 +12378,8 @@ body.look .kcl-again[data-off] { display: none !important; }
       return v;
     }, function (e) {
       spin(btn, false);
-      // (CONFIRM: ถามยืนยันอีกครั้งแทนข้อความผิดพลาด เช่น อนุมัติสลับวันหยุดที่ทำงานติดกันนาน · งาน 327)
-      if (e.code !== 'CONFIRM') toast(e.message, 'bad');
+      // (CONFIRM: ถามยืนยันอีกครั้งแทนข้อความผิดพลาด เช่น อนุมัติสลับวันหยุด · wrongDate: แสดงกล่องยืนยันเช็กอินผิดวันแทนแถบแดงซ้ำ)
+      if (e.code !== 'CONFIRM' && !e.wrongDate) toast(e.message, 'bad');
       if (e.code === 'AUTH' && S.view === 'staff') logoutStaff();
       throw e;
     });
@@ -14647,9 +14654,10 @@ body.look .kcl-again[data-off] { display: none !important; }
     S.newsShown = '';
     // (k713) ตารางคิวอินฟลูและสถานะโหลดเป็นของรอบการใช้งานคนปัจจุบัน: ออกจากระบบแล้วล้างครบไม่ค้างไปคนถัดไป
     S.influ = null;
-    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.busy = false; INFL.p = null; INFL.compact = null; INFL.expId = ''; }
-    // (k724) ล้างสถานะเช็กลิสต์ครัวและแถบเลิกทำตอนสลับคนในเครื่องเดียวกัน
-    S.kcl = null; S.kclQ = ''; S.kclPart = 'f'; S.kclFilt = 'todo'; S.kclQuick = false; S.kclLastDay = null; S.kclWho = '';
+    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.wrongDateMsg = ''; INFL.wrongDateNote = ''; INFL.busy = false; INFL.p = null; INFL.compact = null; INFL.expId = ''; }
+    // (k724/k725) ล้างสถานะเช็กลิสต์ครัว คิวโหลด ลูบหัว และแถบเลิกทำตอนสลับคนในเครื่องเดียวกัน
+    S.kcl = null; S.kclQ = ''; S.kclPart = 'f'; S.kclFilt = 'todo'; S.kclQuick = false; S.kclLastDay = null; S.kclWho = ''; S.tmMoreOpen = false; S.patting = false;
+    if (typeof kclBusy !== 'undefined') kclBusy = '';
     if (typeof kclSnackGone === 'function') kclSnackGone();
   }
   function logoutStaff(msg) {
@@ -17022,7 +17030,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       : a ? html`<div class="kcl-ok again">${d.mode === 'owner' ? kclAgainLine(a) : 'ฝึกอีกครั้ง'}</div>`
       : give || plain ? '' : html`<div class="kcl-ok wait">อยู่ในเมนูที่เหลือ</div>`;
     var btn = !x ? (give ? html`<button class="btn sm primary kcl-give" data-act="kcl-give" data-id="${it.id}">ทำเป็นแล้ว</button>` : '')
-      : give || d.mode === 'new' ? html`${give && x.mine ? html`<button class="kcl-undo" data-act="kcl-undo" data-id="${it.id}">ลบที่กดผิด</button>` : ''}<button class="btn sm kcl-redo" data-act="kcl-again" data-id="${it.id}" data-from="me">ฝึกเมนูนี้อีกครั้ง</button>` : '';
+      : give || d.mode === 'new' ? html`${give && x.mine ? html`<button class="kcl-undo" data-act="kcl-undo" data-id="${it.id}">ลบที่กดผิด</button>` : ''}<button class="btn sm kcl-redo" data-act="kcl-again" data-id="${it.id}" data-from="me">ฝึกเมนูนี้<wbr>อีกครั้ง</button>` : '';
     return html`<div class="kcl-row${x ? ' done' : ''}"><div class="kcl-nm"><div class="kcl-name">${it.name}${kclSize(it.size)}</div>${line}</div>${btn ? html`<div class="kcl-act">${btn}</div>` : ''}</div>`;
   }
   /** แถวเรียงตามหมวดของหน้าเมนูร้าน · totals (ถ้าส่งมา): แสดงเลขคงเหลือท้ายหัวหมวด เช่น ผัด (STIR FRIED) · เหลือ 5/18 */
@@ -17162,9 +17170,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     var me = staffId();
     if (!(S.kcl && S.kcl.for === me) && kclBusy !== me) kclLoad(S.kclWho);
     var q = $('#kcl-q');
-    if (!q || q.kclOn) return;
+    if (!q) return;
+    var wantQ = S.kclQ || '';
+    if (q.value !== wantQ) q.value = wantQ;
+    if (q.kclOn) return;
     q.kclOn = true;
-    if (S.kclQ && q.value !== S.kclQ) q.value = S.kclQ;
     q.addEventListener('input', function () {
       S.kclQ = q.value;
       var cl = $('#kcl-qclear');
@@ -17380,6 +17390,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (S.home && S.home.me) S.home.me.name = whoName;
       S.kcl = { for: 'SAMPLE', d: tryPatch('kcl', tryCopy(S.peek.kclData)) };
       S.kclQ = ''; S.kclPart = 'f'; S.kclFilt = 'todo'; S.kclQuick = false;
+      var q = $('#kcl-q'); if (q) q.value = '';
       (window.scrollTo(0, 0), scrollNow = 0);
       render();
       return;
@@ -24195,7 +24206,14 @@ body.look .kcl-again[data-off] { display: none !important; }
   function missionGo(kind) {
     if (kind === 'note') return openDailyQuick('praise');
     if (kind === 'praise') { var d = mineOnly(shelf) && shelf.data; var friend = d && d.people.filter(function (p) { return p.id !== d.me; })[0]; return openShelf(friend ? { who: friend.id } : {}); }
-    if (kind === 'pet') { var box = $('.me-pet'); return box ? petPat(box) : openShop('char', 'p'); }
+    if (kind === 'pet') {
+      var box = $('.me-pet');
+      if (box) return petPat(box);
+      var lv = S.home && S.home.level;
+      var hasPet = !!(lv && (lv.pet || (lv.look && lv.look.p)));
+      if (hasPet) return r3On() ? openRoom3({ pat: true }) : petPat(null);
+      return openShop('char', 'p');
+    }
     if (kind === 'play' || kind === 'find') return openPlaza();
     toast('ลงเวลาให้ตรงเวลาในวันทำงาน ภารกิจนี้ผ่านเอง', 'ok');
   }
@@ -24907,7 +24925,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   /** The dressing: the character first (its moves), unless the other page was the last one used. */
   // The shop's pages and the kinds of things on each, in order (Levels.gs CHAR_SLOTS, LOOK_SLOTS, ROOM_SLOTS).
   // (the effects, f, are tried on the whole character too: they shine round it on its stage)
-  var SHOP_SLOTS = { char: ['m', 'p', 'f', 'h', 'r', 'c', 'v', 'y', 'o', 'i', 'u', 'l', 'k', 'a', 'e', 'j', 'w', 'x', 's', 'g', 'z'], av: ['h', 'f', 'b'], room: ['t', 'd'] };
+  var SHOP_SLOTS = { char: ['m', 'p', 'f', 'h', 'r', 'c', 'v', 'y', 'o', 'i', 'n', 'u', 'l', 'k', 'a', 'e', 'j', 'w', 'x', 's', 'g', 'z'], av: ['h', 'f', 'b'], room: ['t', 'd'] };
   /** k676 แถบ มาใหม่ (น้องหาที่ปิดหูไม่เจอทั้งที่มีขายแล้ว): ของที่เพิ่งมา 14 วันและของที่ขายเฉพาะช่วงนี้ รวมทุกหมวด เฉพาะที่ยังไม่มี
    *  ใกล้หมดเวลาก่อน แล้วราคาน้อยก่อน */
   function shopNews(d) {
@@ -25704,13 +25722,26 @@ body.look .kcl-again[data-off] { display: none !important; }
     return html`<button class="r3-x" data-act="sheet-close" aria-label="กลับ">${icon('left')}</button><div class="r3-nm"><b>${mine ? 'ห้องของฉัน' : 'ห้องของ' + r3NameOf(id)}</b><span>${lv ? 'ระดับ' + lvName(lv) : 'เริ่มสะสมแต้ม'} · ${icon('heart')} ${hearts || 0} · น้อง ${sc.n || 0}/${sc.of || 0}</span></div>
       <div class="r3-team" role="tablist" aria-label="ห้องของใคร">${team.map(function (e) { return html`<button role="tab" aria-selected="${e.id === id}" class="${e.id === id ? 'on' : ''}" data-act="r3-who" data-id="${e.id}" aria-label="${e.id === staffId() ? 'ห้องของฉัน' : 'ห้องของ' + ownName(e)}">${avatar(e)}</button>`; })}</div>`;
   }
+  function r3HasPet() {
+    var lv = S.home && S.home.level;
+    return !!(lv && (lv.pet || (lv.look && lv.look.p)));
+  }
+  function r3PatPet() {
+    if (!rm3 || !r3Mine() || peekRO()) return;
+    if (!r3HasPet()) { toast('ยังไม่มีสัตว์เลี้ยง ลองเลือกสัตว์เลี้ยงฟรีในแต่งตัวได้เลย', 'tip'); return; }
+    if (rm3.h && rm3.h.patPet) rm3.h.patPet();
+    petPat(null);
+  }
   function r3Foot() {
     if (rm3.edit) return '';
     var g = r3Gift(), asks = shelf && shelf.data && shelf.data.asks ? (shelf.data.asks.in || []).length : 0;
     if (r3Mine()) {
-      // (k705) เลิกปุ่มตู้โชว์แยกใต้ห้องสามมิติ (เจ้าของร้าน 17 ธ.ค. 10:23 ให้เลิกตู้แยกเพราะซ้ำซ้อนกับห้องที่เพื่อนเห็นจากหน้าแรก) + (k702) ใช้ g.n
+      var hasPet = r3HasPet() && !peekRO();
+      var lvPet = S.home && S.home.level && S.home.level.pet;
+      var wantsPat = !!(lvPet && !lvPet.today);
+      // (k705) เลิกปุ่มตู้โชว์แยกใต้ห้องสามมิติ + (k725 P0 ข้อ 563) เพิ่มปุ่มลูบหัวสัตว์เลี้ยงในห้อง 3 มิติเมื่อมีสัตว์เลี้ยง (คงความสูง 58px ไม่เบียด r3-info)
       return html`<button class="btn primary r3-main" data-act="r3-edit" ${peekRO() ? 'disabled' : ''}>${icon('edit')} แต่งห้อง${g && g.n ? html`<i class="r3-dot">${g.n}</i>` : ''}</button>
-        <div class="r3-side three"><button data-act="r3-col">${icon('gift')}<span>สะสม</span></button><button data-act="shop-open">${icon('bag')}<span>แต่งตัว</span></button><button data-act="r3-swap">${icon('swap')}<span>แลก</span>${asks ? html`<i class="r3-dot">${asks}</i>` : ''}</button></div>`;
+        <div class="r3-side${hasPet ? '' : ' three'}"><button data-act="r3-col">${icon('gift')}<span>สะสม</span></button><button data-act="shop-open">${icon('bag')}<span>แต่งตัว</span></button><button data-act="r3-swap">${icon('swap')}<span>แลก</span>${asks ? html`<i class="r3-dot">${asks}</i>` : ''}</button>${hasPet ? html`<button class="heart${wantsPat ? '' : ' on'}" data-act="r3-pat">${icon('heart')}<span>ลูบหัว</span>${wantsPat ? html`<i class="r3-dot">♥</i>` : ''}</button>` : ''}</div>`;
     }
     var p = r3Person();
     return html`<div class="r3-side wide"><button class="heart ${p && p.praised ? 'on' : ''}" data-act="r3-heart">${icon('heart')}<span>${p && p.praised ? 'ชมแล้ว' : 'ชมห้อง'}</span></button><button data-act="r3-note">${icon('note')}<span>แปะโน้ต</span></button><button data-act="r3-col">${icon('gift')}<span>ของสะสม</span></button><button data-act="r3-swap">${icon('swap')}<span>แลก</span></button></div>`;
@@ -25765,6 +25796,7 @@ body.look .kcl-again[data-off] { display: none !important; }
           var o = my.want || {};
           my.want = null;
           if (o.edit && mine && !peekRO()) { r3Edit(true); if (o.add) r3Place(o.add); else if (o.light && r3LightOwn(o.light)) { rm3.cat = 'l'; r3SetPart('l', o.light); r3Draw('panel'); } else if (o.cat) { rm3.cat = o.cat; r3Draw('panel'); } }
+          else if (o.pat && mine && !peekRO()) { r3PatPet(); }
         },
         onFail: function () { if (rm3 === my && sheetState && sheetState.r3) openShelf({ who: who, tab: 'room' }); },
       });
@@ -25776,6 +25808,16 @@ body.look .kcl-again[data-off] { display: none !important; }
     });
   }
   function r3Picked(it) {
+    // k725 (P0 ข้อ 563): แตะสัตว์เลี้ยงในห้อง 3 มิติของตัวเองในโหมดปกติ ลูบหัวและนับภารกิจทันที
+    if (it && it.kind === 'pet' && !rm3.edit && r3Mine() && !peekRO()) {
+      r3PatPet();
+      rm3.item = it.id;
+      r3Draw('info');
+      clearTimeout(rm3.itemT);
+      var my0 = rm3;
+      rm3.itemT = setTimeout(function () { if (rm3 === my0) { rm3.item = ''; r3Draw('info'); } }, 5000);
+      return;
+    }
     rm3.item = it && it.kind !== 'me' ? it.id : '';
     r3Draw('info');
     clearTimeout(rm3.itemT);
@@ -26762,7 +26804,7 @@ body.look .kcl-again[data-off] { display: none !important; }
           var w = figOf(d, x.want);
           return html`<div class="sw-ask"><div class="sw-ask-h"><b>${x.name}</b><span>ขอ${w.name} · ให้ ${x.give.length} ตัว</span></div>
             <div class="sw-ask-figs">${gives(x.give)}<span class="ask-arrow">${icon('swap')}</span>${miniFig(x.want)}</div>
-            <div class="sw-ask-btns"><button class="btn sm" data-act="ask-no" data-id="${x.id}">ไม่แลก</button><button class="btn sm primary" data-act="ask-yes" data-id="${x.id}" ${x.can ? '' : 'disabled'}>${x.can ? 'รับข้อเสนอ' : 'ตัวซ้ำไม่ว่าง (อาจติดจองรายการแลกอื่น)'}</button></div></div>`;
+            <div class="sw-ask-btns"><button class="btn sm" data-act="ask-no" data-id="${x.id}">ไม่แลกนะ</button><button class="btn sm primary" data-act="ask-yes" data-id="${x.id}" ${x.can ? '' : 'disabled'}>${x.can ? 'รับข้อเสนอ' : 'ตัวซ้ำไม่ว่าง (อาจติดจองรายการแลกอื่น)'}</button></div></div>`;
         }) : html`<p class="small muted" style="margin:0">ยังไม่มีใครขอแลก</p>`}</section>
       ${a.out.length ? html`<section class="card sh-swaps"><div class="card-h"><span class="eyebrow">ที่ฉันขอแลก · รอเพื่อนตอบ</span></div>${a.out.map(function (x) {
         return html`<div class="sw-row">${miniFig(x.want)}<div class="grow"><b>${x.toName}</b><span>ขอ${figOf(d, x.want).name} · ให้ ${x.give.map(function (id) { return figOf(d, id).name; }).join(', ')}</span></div><button class="btn sm" data-act="sw-cancel" data-id="${x.id}">ยกเลิก</button></div>`;
@@ -27316,23 +27358,27 @@ body.look .kcl-again[data-off] { display: none !important; }
     svg._trick = setTimeout(function () { svg.classList.remove(cls); }, 1600);
   }
   function petPat(el) {
-    var box = el.closest('.pet-box') || el;
+    var box = (el && el.closest && el.closest('.pet-box')) || null;
     var l = S.home && S.home.level;
-    petGo(box, l && l.pet ? l.pet.love : 1);
+    if (box && box.querySelector) petGo(box, l && l.pet ? l.pet.love : 1);
     buzz(10);
     sfx('pet');
-    // (2.13.42 g-c1) ลูบซ้ำระหว่างบันทึกเล่นท่าได้ แต่ไม่ส่งซ้ำ · ล้มแล้วบอกเหตุ ลูบใหม่ได้
-    if (box.patting) return;
-    box.patting = true;
+    // (2.13.42 g-c1 · k725 ใช้ตัวล็อกกลาง S.patting ตัวเดียว กันยิงซ้ำเมื่อสลับแตะปุ่ม/ตัว 3D และตรวจ staffId() ก่อนเขียนผล)
+    if (S.patting) return;
+    S.patting = true;
+    var who = staffId();
     call('petPat', {}, staffAuth()).then(function (r) {
-      box.patting = false;
+      if (who !== staffId()) return;
+      S.patting = false;
       if (S.home) S.home.level = r.level;
       if (shelf && shelf.data) { var me = shelfOf(shelf.data.me); if (me) me.pet = r.pet; }
-      if (r.up) setTimeout(function () { petGo(box, r.pet.love, r.pet.love); sfx('fanfare'); }, 900);
-      if (r.first || r.up) toast(r.notice, 'ok');
-      box.classList.remove('wants');
+      if (r.up && box && box.querySelector) setTimeout(function () { petGo(box, r.pet.love, r.pet.love); sfx('fanfare'); }, 900);
+      else if (r.up) sfx('fanfare');
+      if (r.first || r.up || !box) toast(r.notice, 'ok');
+      if (box && box.classList) box.classList.remove('wants');
+      if (rm3 && $('#r3p')) r3Draw('foot');
       softRender();
-    }, function (e) { box.patting = false; toast(e.message, 'bad'); });
+    }, function (e) { if (who !== staffId()) return; S.patting = false; toast(e.message, 'bad'); });
   }
   /** Days from one date to another. */
   function daysBetween(a, b) { return Math.round((new Date(b + 'T12:00:00+07:00') - new Date(a + 'T12:00:00+07:00')) / 86400000); }
@@ -35908,6 +35954,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       if (/^ib:/.test(go)) { openIssues(go.slice(3)); return; }
       if (go === 'issues') { openIssues(); return; }
       if (go === 'meet-sum') { meetData.up = false; openMeet(); return; }
+      if (go === 'kcl') { kclOwnerOpen(); return; } // k725 แตะแจ้งเตือน ม.17 14/7 วัน เปิดแผ่นสรุปเช็กลิสต์ครัวตรง
       if (go === 'daily-new') { openDailyInbox(); return; }
       // (k186) โหมดดู: แจ้งเตือนเรื่องอื่นพามาที่หน้าเดียวของโหมดดู ไม่เปิดแผ่นหรือแท็บที่ใช้ทำงาน
       if (lookOn()) { if (sheetState) closeSheet(); return; }
@@ -36213,14 +36260,14 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   // ---- k713 ตารางคิวอินฟลูเรียลไทม์ (คำสั่งเจ้าของ 19 ธ.ค. 13:12:41 · อัปเกรด 21 ธ.ค. คู่มือ 6 ข้อ / ป้ายมาสาย / โทร / เปิดสิทธิ์นัดใหม่) ----
   var INFLU_TITLE = 'คิวอินฟลูวันนี้';
-  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', at: 0, p: null, compact: null, expId: '' };
+  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', undoId: '', wrongDateId: '', wrongDateMsg: '', wrongDateNote: '', at: 0, p: null, compact: null, expId: '' };
   var INFLU_GUIDE_ITEMS = [
     ['ดูคิววันนี้ในแอป Seoulful ทุกเช้าและตอนเปลี่ยนกะ 21:30 น.', 'เปิดตารางคิวอินฟลูดูเวลา จำนวนคน เบอร์ติดต่อ และป้ายโน้ต [แจ้งมาสาย ~HH:MM] (ระบบอัปเดตเรียลไทม์และแสดงคิวค้างหลังเที่ยงคืนจนถึง 03:00 น.)'],
-    ['เมื่ออินฟลูมาถึงร้าน', 'ดูแค่ "ข้อความยืนยันนัดในแอป LINE @seoulful จริง" (ไม่รับภาพแคปและไม่ต้องขอดูหน้าโปรไฟล์ TikTok/IG) เทียบชื่อช่องในแอป Seoulful แล้วกดปุ่ม "เช็กอิน" ทันทีก่อนสั่งอาหาร (ห้ามลืม — ป้องกันระบบทวงงานผิดคนหรือกินฟรีซ้ำ)'],
-    ['กรณีมาสายยังไม่ถึงร้าน (โทรตามได้)', 'หากเลยเวลานัด 15–20 นาทีแล้วยังไม่มา หรือแจ้งว่าจะมาสายเกินช่วงที่หน้าร้าน/ครัวสะดวก น้องกดปุ่มโทรหาจากตารางคิวในแอปได้เลย หากตกลงกันว่าจะนัดเป็นวันอื่น ให้พูดสุภาพว่า "อยากดูแลให้เต็มที่ เดี๋ยวร้านเปิดสิทธิ์เลือกวันใหม่ฟรีในแชต LINE นะคะ" แล้วกดปุ่ม "เปิดสิทธิ์นัดใหม่" ในแอป (กดผิดยกเลิกได้ใน 15 นาที · ระบบจะส่งลิงก์เลือกวันใหม่ให้เองทันทีโดยไม่หักสิทธิ์เลื่อน)'],
-    ['กรณีเดินมาถึงหน้าร้านแล้ว (แม้มาสายหรือโทรไม่รับสาย)', 'รับทานและลด 1,000 บาทให้ตามสิทธิ์เสมอไม่ต้องไล่กลับ และกดปุ่ม "เช็กอิน" ทันที (ระบบจะเพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ กันกินฟรีรอบ 2) · หากมาผิดวันให้รีบแจ้งห้องอินฟลูทันที'],
-    ['บริการและถ่ายคลิป', 'จัดจานอาหารให้สวยเรียบร้อยก่อนเสิร์ฟ และอย่าลืมเสิร์ฟมินิซุปกิมจิฟรี (เติมได้ไม่อั้น) เพราะเป็นจุดขายที่ฝากครีเอเตอร์พูดถึงในคลิป'],
-    ['คิดเงิน', 'กดลด 1,000 บาทใน Ocha แบบเดิม (หักก่อนคิด VAT ใช้ได้ทุกเมนูรวมเครื่องดื่มทุกชนิด ส่วนเกินคิดปกติ · ออกใบจอดรถได้เหมือนลูกค้าทั่วไป)'],
+    ['เมื่ออินฟลูมาถึงร้าน', 'ดูแค่ "ข้อความยืนยันนัดในแอป LINE @seoulful จริง" (ไม่รับภาพแคปและไม่ต้องขอดูหน้าโปรไฟล์ TikTok/IG) เทียบชื่อช่องในแอป Seoulful แล้วกดปุ่ม "เช็กอิน" ทันทีก่อนสั่งอาหาร (กดผิดคิวยกเลิกได้ใน 15 นาที · ห้ามลืมเพื่อกันทวงงานผิดคนหรือรับสิทธิ์ซ้ำ) · หากมากัน 1 ท่านหรือบอกว่าเป็นตัวแทน/เอเจนซี ให้แจ้งห้องอินฟลูตรวจก่อน'],
+    ['กรณีมาสายยังไม่ถึงร้าน (โทรตามได้)', 'หากเลยเวลานัด 15–20 นาทีแล้วยังไม่มา หรือแจ้งว่าจะมาสายเกินช่วงที่หน้าร้าน/ครัวสะดวก น้องกดปุ่มโทรหาจากตารางคิวในแอปได้เลย หากตกลงกันว่าจะนัดเป็นวันอื่น ให้พูดสุภาพว่า "เกรงว่าเวลาจะกระชั้น อยากดูแลให้เต็มที่ เดี๋ยวร้านส่งลิงก์เลือกวันสะดวกวันใหม่ให้ในแชต LINE นะคะ" แล้วกดปุ่ม "เปิดสิทธิ์นัดใหม่" ในแอป (กดผิดยกเลิกได้ใน 15 นาที · ห้องอินฟลูจะส่งลิงก์เลือกวันใหม่ให้ในแชต 1:1 หรืออินฟลูพิมพ์ "เลือกวัน" ในแชตได้เลยโดยไม่หักสิทธิ์เลื่อน)'],
+    ['กรณีเดินมาถึงหน้าร้านแล้ว (แม้มาสายหรือโทรไม่รับสาย)', 'รับทานและลด 1,000 บาทให้ตามสิทธิ์เสมอไม่ต้องไล่กลับ และกดปุ่ม "เช็กอิน" ทันที (ระบบจะเพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ กันรับสิทธิ์รอบ 2) · หากมาผิดวันให้รีบแจ้งห้องอินฟลูทันที'],
+    ['บริการให้ประทับใจจนอยากกลับมาซ้ำและทำคลิปดีที่สุด', 'จัดโต๊ะแสงสวยและมุมถ่ายคลิปที่สะดวกไม่รบกวนโต๊ะข้างเคียง เสิร์ฟอาหารร้อนจัดจานสวย ยิ้มแย้มต้อนรับเหมือนแขก VIP อย่าลืมเสิร์ฟมินิซุปกิมจิฟรี (เติมได้ไม่อั้น) หากถามเมนูแนะนำให้แนะนำเมนูถ่ายขึ้นอย่างไก่ทอด 3 รส บิบิมบับหมู หม้อไฟ หรือโซจู/ชองฮา 30 รส (4 แถม 1) และตอนคิดเงินส่วนเกินชวนสะสมแต้มบัตรสมาชิกใน LINE ร้านด้วย'],
+    ['คิดเงินอย่างสุภาพเป็นส่วนตัว', 'กดลด 1,000 บาทใน Ocha แบบเดิม (หักก่อนคิด VAT ใช้ได้ทุกเมนูรวมเครื่องดื่มทุกชนิด ส่วนเกินคิดปกติ · ห้ามเรียกหรือพูดเสียงดังเรื่องส่วนลดรีวิวต่อหน้าโต๊ะข้างเคียง · ตรวจเงื่อนไขตราประทับจอดรถฟรี 6 ชม. ตามยอดสุทธิหลังหักส่วนลด)'],
   ];
   function influData() { return S.influ || null; }
   function influTelHref(phone) {
@@ -36232,6 +36279,13 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!b.rebookRequestedAt) return true;
     var t = Date.parse(b.rebookRequestedAt);
     if (!t) return true;
+    var cur = typeof now === 'function' ? now().getTime() : Date.now();
+    return cur - t <= 15 * 60 * 1000;
+  }
+  function influCanUndoCheckin(b) {
+    if (!b || !b.checkedInAt) return false;
+    var t = Date.parse(b.checkedInAt);
+    if (!t) return false;
     var cur = typeof now === 'function' ? now().getTime() : Date.now();
     return cur - t <= 15 * 60 * 1000;
   }
@@ -36349,12 +36403,15 @@ body.look .kcl-again[data-off] { display: none !important; }
     var sid = String(b.id == null ? '' : b.id);
     var done = !!b.checkedInAt;
     var plats = influPlatforms(b.platforms, b.channel);
-    var canAct = !done && (!S.peek || S.peek.try) && !(S.view === 'owner' && typeof lookOn === 'function' && lookOn() && !S.peek);
+    var canWrite = (!S.peek || S.peek.try) && !(S.view === 'owner' && typeof lookOn === 'function' && lookOn() && !S.peek);
+    var canAct = !done && canWrite;
     var editing = String(INFL.noteId || '') === sid && !!sid;
     var rebooking = String(INFL.rebookId || '') === sid && !!sid;
     var canceling = String(INFL.cancelId || '') === sid && !!sid;
+    var undoing = String(INFL.undoId || '') === sid && !!sid;
+    var wrongDating = String(INFL.wrongDateId || '') === sid && !!sid;
     var hasLate = !!(b.lateAt || b.lateEta || b.lateText);
-    var expanded = !compact || String(INFL.expId || '') === sid || editing || rebooking || canceling;
+    var expanded = !compact || String(INFL.expId || '') === sid || editing || rebooking || canceling || undoing || wrongDating;
     if (compact && !expanded) {
       var stMini = done ? html`<span class="pill ok">✓ เช็กอิน</span>` : b.rebookStatus === 'open' ? html`<span class="pill">นัดใหม่</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">สาย</span>` : html`<span class="pill gold">รอรับ</span>`;
       var tShort = typeof influTimeShort === 'function' ? influTimeShort(b) : String((b && b.time) || 'ไม่ระบุเวลา');
@@ -36368,6 +36425,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var rbUsed = rbStatus === 'used';
     var rbRevoked = rbStatus === 'revoked_checked_in';
     var canCancelRb = canAct && influCanCancelRebook(b);
+    var canUndoCi = done && canWrite && (typeof influCanUndoCheckin === 'function' ? influCanUndoCheckin(b) : false);
     return html`<div class="infl-item${done ? ' done' : hasLate ? ' late' : ''}" data-influ-id="${sid}">
       <div class="infl-top">
         <div class="grow"><b>${b.displayName || 'ครีเอเตอร์'}</b><div class="small muted">${[b.date ? thShort(b.date) : '', b.slotNo ? 'คิวที่ ' + b.slotNo : '', b.time || ''].filter(Boolean).join(' · ')}</div></div>
@@ -36389,12 +36447,20 @@ body.look .kcl-again[data-off] { display: none !important; }
         : ''}
       </div>` : ''}
       ${!done && rbUsed ? html`<div class="infl-rebook-banner used"><b>ใช้สิทธิ์นัดใหม่แล้ว</b>${rbReason ? ' · ' + rbReason : ''}</div>` : ''}
-      ${done ? html`<div class="small" style="color:var(--ok)">เช็กอินเมื่อ ${isoTime(b.checkedInAt) || b.checkedInAt}${b.staffNote ? ' · ' + b.staffNote : ''}${rbRevoked ? ' · เพิกถอนลิงก์นัดใหม่แล้ว' : ''}</div>`
-        : canAct ? (editing
+      ${done ? html`<div class="small" style="color:var(--ok)">เช็กอินเมื่อ ${isoTime(b.checkedInAt) || b.checkedInAt}${b.staffNote ? ' · ' + b.staffNote : ''}${rbRevoked ? ' · เพิกถอนลิงก์นัดใหม่แล้ว' : ''}</div>${canUndoCi ? (undoing
+          ? html`<div class="infl-rb-confirm"><div class="small">ยืนยันยกเลิกเช็กอินของคิวนี้ใช่ไหม? (กรณีเช็กอินผิดคิว)</div><div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-checkin-undo-close" style="min-height:44px">เก็บสถานะไว้</button><button type="button" class="btn danger sm" data-act="influ-checkin-undo" data-id="${sid}" data-confirm="1" style="min-height:44px">ยืนยันยกเลิกเช็กอิน</button></div></div>`
+          : html`<div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-checkin-undo" data-id="${sid}" style="min-height:44px">ยกเลิกเช็กอิน (ใน 15 นาที)</button></div>`)
+        : ''}`
+        : canAct ? (wrongDating
+          ? html`<div class="infl-rebook-form">
+              <div class="infl-rb-warn">${INFL.wrongDateMsg || 'คิวนี้ไม่ใช่วันนี้ กรุณาตรวจสอบวันนัดก่อนยืนยัน'}</div>
+              <div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-checkin-wrong-close" style="min-height:44px">ยกเลิก</button><button type="button" class="btn danger sm" data-act="influ-checkin-force" data-id="${sid}" style="min-height:44px">ยืนยันเช็กอินจริง (ผิดวัน)</button></div>
+            </div>`
+          : editing
           ? html`<div class="infl-note-box"><input class="input" id="infl-note-${sid}" maxlength="120" autocomplete="off" placeholder="หมายเหตุ เช่น โต๊ะ 4"><button type="button" class="btn primary sm" data-act="influ-checkin-go" data-id="${sid}" style="min-height:44px">${icon('check')} ยืนยัน</button></div>`
           : rebooking
             ? html`<div class="infl-rebook-form">
-              <div class="infl-rb-warn">ยืนยันเปิดสิทธิ์นัดวันใหม่ให้ <b>${b.displayName || 'ครีเอเตอร์'}</b>? ระบบจะส่งลิงก์เลือกวันใหม่ฟรีในแชต LINE (กดผิดยกเลิกได้ใน 15 นาที · หากเดินมาถึงร้านภายหลังให้กดเช็กอินทันที)</div>
+              <div class="infl-rb-warn">ยืนยันเปิดสิทธิ์นัดวันใหม่ให้ <b>${b.displayName || 'ครีเอเตอร์'}</b>? ห้องอินฟลูจะส่งลิงก์เลือกวันใหม่ให้ในแชต 1:1 หรืออินฟลูพิมพ์ "เลือกวัน" ในแชตได้เลยโดยไม่หักสิทธิ์เลื่อน (กดผิดยกเลิกได้ใน 15 นาที · หากเดินมาถึงร้านภายหลังให้กดเช็กอินทันที)</div>
               <input class="input" id="infl-rebook-reason-${sid}" maxlength="140" autocomplete="off" placeholder="เหตุผล เช่น มาสายเกินช่วงสะดวก / ขอนัดวันใหม่">
               <div class="infl-act-row"><button type="button" class="btn sm" data-act="influ-rebook-close" style="min-height:44px">ยกเลิก</button><button type="button" class="btn sm infl-rebook-btn" data-act="influ-rebook-go" data-id="${sid}" style="min-height:44px">ยืนยันเปิดสิทธิ์นัดใหม่</button></div>
             </div>`
@@ -36464,6 +36530,10 @@ body.look .kcl-again[data-off] { display: none !important; }
     INFL.noteId = '';
     INFL.rebookId = '';
     INFL.cancelId = '';
+    INFL.undoId = '';
+    INFL.wrongDateId = '';
+    INFL.wrongDateMsg = '';
+    INFL.wrongDateNote = '';
     INFL.compact = null;
     INFL.expId = '';
     openSheet({ title: INFLU_TITLE, body: influSheetBody(), foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>` });
@@ -36477,8 +36547,9 @@ body.look .kcl-again[data-off] { display: none !important; }
       (d[k] || []).forEach(function (b) {
         if (b && String(b.id) === sid) {
           b.checkedInAt = checkedInAt;
+          if (b.phone) b._prevPhone = b.phone;
           b.phone = '';
-          if (b.rebookStatus === 'open') b.rebookStatus = 'revoked_checked_in';
+          if (b.rebookStatus === 'open') { b._prevRebook = 'open'; b.rebookStatus = 'revoked_checked_in'; }
           if (note) b.staffNote = note;
         }
       });
@@ -36499,12 +36570,28 @@ body.look .kcl-again[data-off] { display: none !important; }
       });
     });
   }
-  function influCheckinGo(btn) {
+  function influApplyUndoLocal(id) {
+    var d = S.influ;
+    if (!d) return;
+    var sid = String(id);
+    ['todayBookings', 'upcomingBookings', 'allBookings'].forEach(function (k) {
+      (d[k] || []).forEach(function (b) {
+        if (b && String(b.id) === sid) {
+          b.checkedInAt = '';
+          b.staffNote = '';
+          if (!b.phone && b._prevPhone) b.phone = b._prevPhone;
+          if (b.rebookStatus === 'revoked_checked_in' && b._prevRebook) b.rebookStatus = b._prevRebook;
+        }
+      });
+    });
+    if (d.counts) d.counts.checkedIn = (d.allBookings || d.todayBookings || []).filter(function (x) { return x && x.checkedInAt; }).length;
+  }
+  function influCheckinGo(btn, forceWrongDate) {
     var id = btn.dataset.id;
     if (!id) return;
     if (S.peek && !S.peek.try) return;
     var inp = document.getElementById('infl-note-' + id);
-    var note = String((inp && inp.value) || '').trim().slice(0, 120);
+    var note = forceWrongDate ? String(INFL.wrongDateNote || '').trim().slice(0, 120) : String((inp && inp.value) || '').trim().slice(0, 120);
     // โหมดลอง/เดโม: จำลองเช็กอินบนเครื่องไม่ยิง API จริง
     if ((S.peek && S.peek.try) || DEMO_PAGE) {
       var ts = now().toISOString();
@@ -36512,22 +36599,77 @@ body.look .kcl-again[data-off] { display: none !important; }
       INFL.noteId = '';
       INFL.rebookId = '';
       INFL.cancelId = '';
+      INFL.undoId = '';
+      INFL.wrongDateId = '';
+      INFL.wrongDateMsg = '';
+      INFL.wrongDateNote = '';
       setSheetBody(influSheetBody());
       softRender();
       toast('เช็กอินคิวอินฟลูแล้ว (โหมดลอง)', 'ok');
       return;
     }
     var auth = S.view === 'owner' && !S.peek ? ownerAuth() : staffAuth();
-    run(btn, call('influCheckin', { id: id, note: note }, auth)).then(function (r) {
+    var payload = forceWrongDate ? { id: id, note: note, forceWrongDate: true } : { id: id, note: note };
+    run(btn, call('influCheckin', payload, auth)).then(function (r) {
       var ts = (r && r.checkedInAt) || now().toISOString();
       influApplyLocal(id, (r && r.staffNote) || note, ts);
       INFL.noteId = '';
       INFL.rebookId = '';
       INFL.cancelId = '';
+      INFL.undoId = '';
+      INFL.wrongDateId = '';
+      INFL.wrongDateMsg = '';
+      INFL.wrongDateNote = '';
       setSheetBody(influSheetBody());
       softRender();
       toast(r && r.revokedRebook ? 'เช็กอินแล้ว · เพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ' : 'เช็กอินคิวอินฟลูแล้ว', 'ok');
-    }, function () {});
+    }, function (e) {
+      if (!forceWrongDate && e && e.code === 'CONFLICT' && e.wrongDate) {
+        INFL.noteId = '';
+        INFL.wrongDateId = String(id);
+        INFL.wrongDateMsg = e.message || 'คิวนี้ไม่ใช่วันนี้ หากอินฟลูมาหน้าร้านจริงกรุณากดยืนยันเช็กอินผิดวัน';
+        INFL.wrongDateNote = note;
+        setSheetBody(influSheetBody());
+      } else if (e && e.wrongDate) {
+        toast(e.message, 'bad');
+      }
+    });
+  }
+  function influCheckinUndo(btn) {
+    var id = btn.dataset.id;
+    if (!id) return;
+    if (S.peek && !S.peek.try) return;
+    if (btn.dataset.confirm !== '1') {
+      INFL.undoId = String(id);
+      INFL.noteId = '';
+      INFL.rebookId = '';
+      INFL.cancelId = '';
+      INFL.wrongDateId = '';
+      setSheetBody(influSheetBody());
+      return;
+    }
+    if ((S.peek && S.peek.try) || DEMO_PAGE) {
+      influApplyUndoLocal(id);
+      INFL.undoId = '';
+      setSheetBody(influSheetBody());
+      softRender();
+      toast('ยกเลิกเช็กอินแล้ว (โหมดลอง)', 'ok');
+      return;
+    }
+    var auth = S.view === 'owner' && !S.peek ? ownerAuth() : staffAuth();
+    run(btn, call('influCheckin', { id: id, undo: true }, auth)).then(function () {
+      influApplyUndoLocal(id);
+      INFL.undoId = '';
+      setSheetBody(influSheetBody());
+      softRender();
+      toast('ยกเลิกเช็กอินแล้ว', 'ok');
+      influLoad(true);
+    }, function (e) {
+      if (e && e.code === 'CONFLICT') {
+        INFL.undoId = '';
+        influLoad(true);
+      }
+    });
   }
   function influRebookGo(btn) {
     var id = btn.dataset.id;
@@ -42742,12 +42884,17 @@ body.look .kcl-again[data-off] { display: none !important; }
         else toast((res && res.error) || 'อัปเดตคิวไม่สำเร็จ กรุณาลองใหม่', 'bad');
       });
     },
-    'influ-checkin-open': function (el) { INFL.noteId = String(INFL.noteId) === String(el.dataset.id) ? '' : String(el.dataset.id || ''); INFL.rebookId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-note-' + INFL.noteId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
-    'influ-checkin-go': function (el) { influCheckinGo(el); },
-    'influ-rebook-open': function (el) { INFL.rebookId = String(INFL.rebookId) === String(el.dataset.id) ? '' : String(el.dataset.id || ''); INFL.noteId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-rebook-reason-' + INFL.rebookId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
+    'influ-checkin-open': function (el) { INFL.noteId = String(INFL.noteId) === String(el.dataset.id) ? '' : String(el.dataset.id || ''); INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-note-' + INFL.noteId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
+    'influ-checkin-go': function (el) { influCheckinGo(el, false); },
+    'influ-checkin-undo': function (el) { influCheckinUndo(el); },
+    'influ-checkin-undo-close': function () { INFL.undoId = ''; setSheetBody(influSheetBody()); },
+    'influ-checkin-force': function (el) { influCheckinGo(el, true); },
+    'influ-checkin-wrong-close': function () { INFL.wrongDateId = ''; INFL.wrongDateMsg = ''; INFL.wrongDateNote = ''; setSheetBody(influSheetBody()); },
+    'influ-rebook-open': function (el) { INFL.rebookId = String(INFL.rebookId) === String(el.dataset.id) ? '' : String(el.dataset.id || ''); INFL.noteId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; setSheetBody(influSheetBody()); var inp = document.getElementById('infl-rebook-reason-' + INFL.rebookId); if (inp) setTimeout(function () { inp.focus(); }, 60); },
     'influ-rebook-close': function () { INFL.rebookId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); },
     'influ-rebook-go': function (el) { influRebookGo(el); },
     'influ-rebook-cancel': function (el) { influRebookCancel(el); },
+    'r3-pat': function (el) { r3PatPet(el); },
     // (k431 แตะเพื่อนแล้วยังไม่ได้แตะเรื่อง: เลื่อนให้เห็นปุ่มเรื่องที่เพื่อนช่วย ขั้นถัดไปอยู่ตรงหน้า)
     'thx-to': function (el) { if (!thx) return; thx.to = el.dataset.id; thanksRedraw(); var k = !thx.kind && $('#sheet-root .thx-kinds'); if (k && k.scrollIntoView) k.scrollIntoView({ block: 'nearest' }); },
     'thx-kind': function (el) { if (!thx) return; if (thx.kind !== el.dataset.kind && thxIsWord(thx.kind, thx.text)) thx.text = ''; thx.kind = el.dataset.kind; thanksRedraw(); },
