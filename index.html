@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.110","page":"","e3":"ae51fce0","r3":"ed2a882d","edge":true,"build":"e9c2c84208b1"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.112","page":"","e3":"ae51fce0","r3":"ed2a882d","edge":true,"build":"4923eeaa7fe4"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -5511,7 +5511,20 @@ html.i3-rm-t-wood .fr-stage.fr-th.th-t-wood::before, html.i3-rm-t-white .fr-stag
 .home-stack > .hello-row[data-board] > .hello { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 2px; font-size: 21px; line-height: 1.25; }
 .home-stack > .hello-row[data-board] > .hello .hl-nm { flex: 1; min-width: 0; margin: -4px 0 -6px; padding: 4px 0 6px; font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .home-stack > .hello-row[data-board] > .hello .hl-nm .nm-badge img.b3 { vertical-align: -.2em; }
+/* k781 ปุ่มสั่งของบนบรรทัดทักทาย: ตัวปุ่มแตะได้สูง 44 เม็ดที่เห็นสูง 32 ระยะลบบนล่างทำให้บรรทัดทักทายสูงเท่าเดิม การ์ดกับช่องบอกเรื่องไม่เลื่อนลง */
+.od-home { flex: none; position: relative; z-index: 2; display: inline-flex; align-items: center; height: 44px; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: 0; cursor: pointer; }
+.od-home > span { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px 0 10px; border-radius: 16px; background: var(--ink); color: var(--surface); font-size: 14px; font-weight: 700; line-height: 32px; white-space: nowrap; }
+.od-home svg { width: 17px; height: 17px; color: inherit !important; }
+.home-stack > .hello-row[data-board] > .hello > .od-home { align-self: center; margin: -12px 0 -8px; }
+@media (max-width: 379px) { .od-home > span { gap: 4px; padding: 0 10px 0 8px; font-size: 13px; } .od-home svg { width: 15px; height: 15px; } }
 .home-stack > .hello-row[data-board] > .hello .hl-hi { display: inline; margin: 0; font-size: inherit; font-weight: 700; letter-spacing: 0; }
+/* k781 มีปุ่มสั่งของบนบรรทัดเดียวกัน: ชื่อมาก่อนคำทักทาย ที่ไม่พอคำทักทายตกไปบรรทัดล่างที่ซ่อนไว้ทั้งคำ ชื่อยาวจึงขึ้นครบบนจอ 360 และหน้าไม่สูงขึ้น */
+.home-stack > .hello-row[data-board] > .hello:has(> .od-home) .hl-nm { display: flex; flex-wrap: wrap-reverse; align-content: flex-end; gap: 12px .28em; box-sizing: border-box; height: calc(1.25em + 16px); margin-top: -10px; padding-top: 10px; } /* บน 10: ประกายระดับ 5–6 ยื่นเหนือชื่อ ไม่ถูกตัด */
+.hello:has(> .od-home) .hl-own { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; margin: -10px 0 -6px; padding: 10px 0 6px; }
+.hello:has(> .od-home) .hl-own .nm-spark { position: relative; top: -.35em; vertical-align: baseline; }
+/* เน็ตหลุด: ป้ายข้อมูลเมื่อไรลงบรรทัดของตัวเอง ไม่เบียดชื่อจนหาย */
+.home-stack > .hello-row[data-board] > .hello:has(> .stale) { flex-wrap: wrap; }
+.home-stack > .hello-row[data-board] > .hello:has(> .stale) .hl-nm { flex: 1 1 140px; }
 .hb-hint { flex: none; font-size: 12.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .hb { display: grid; gap: 16px; padding-top: 13px; }
 .hb-row { display: flex; justify-content: center; gap: 7px; }
@@ -15781,14 +15794,21 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${due('influ', 'คิวอินฟลูวันนี้', influCard())}
       ${due('par', 'PAR รอตอบ', parDue(h.order) ? parCard(h.order) : '')}`);
     var on = !!(st.checkedIn && st.today), job = on ? flat(nowCard()) : '';
+    var odBtn = homeOrderBtn(h.order, job);
     if (!needClock && !job) upNewsSoon(); // k416 ข่าวสั้นตีบวกของเพื่อน · ไม่ขึ้นระหว่างรอลงเวลาหรือยังมีใบงานแรกอยู่บนหน้าแรก
     // ไม่มีการ์ดใหญ่ (งานหมดแล้ว หรือวันนี้ยังไม่ถึงช่วงลงเวลา): ช่องบอกเรื่องใช้ที่ว่างได้ (homeRest)
     var free = on ? !job : !clockBig(st) && !S.clockOpen;
     return html`<div class="stack home-stack"${on ? raw(' data-on="1"') : ''}${free ? raw(' data-free="1"') : ''}>
-      <div class="hello-row" ${cast ? raw('data-board="1"') : ''}><div class="hello"><b class="hl-nm"><span class="hl-hi">${greeting()}</span> ${nameTag(me, ownName(me))}</b>${cast ? html`<span class="hb-hint">แตะเพื่อนดูห้อง</span>` : ''}${S.homeErr ? staleNote(S.homeAt) : ''}</div>${needClock && h.rain && (h.rain.starts || []).length ? html`<p class="hl-rain">${icon('rain')}อาจมีฝน เผื่อเวลาเดินทาง</p>` : ''}${cast ? homeBoard(cast, h.level) : h.level ? meDuo(h.level) : ''}</div>
+      <div class="hello-row" ${cast ? raw('data-board="1"') : ''}><div class="hello"><b class="hl-nm"><span class="hl-hi">${odBtn ? 'สวัสดี' : greeting()}</span> <span class="hl-own">${nameTag(me, ownName(me))}</span></b>${odBtn || (cast ? html`<span class="hb-hint">แตะเพื่อนดูห้อง</span>` : '')}${S.homeErr ? staleNote(S.homeAt) : ''}</div>${needClock && h.rain && (h.rain.starts || []).length ? html`<p class="hl-rain">${icon('rain')}อาจมีฝน เผื่อเวลาเดินทาง</p>` : ''}${cast ? homeBoard(cast, h.level) : h.level ? meDuo(h.level) : ''}</div>
       ${on ? raw(job) : clockCard()}
       ${ideasLink(h)}
     </div>`;
+  }
+  /** k781 (เจ้าของร้าน 28 ธ.ค. 2569 "ทำไมแอปตอนนี้ไม่เห็นมีที่ให้สั่งของเลย"): ทางเข้าสั่งของเห็นบนหน้าแรกทุกสถานะ (ก่อนและหลังลงเวลา วันหยุด วันลา
+   *  ส่งแล้ว กดของครบแล้ว) แตะครั้งเดียวเข้าหน้าสั่งของ · ใบ ตอนนี้ทำอันนี้ เป็นสั่งของอยู่แล้วไม่ขึ้นซ้ำ */
+  function homeOrderBtn(o, job) {
+    if (!o || /data-now="order"/.test(job)) return '';
+    return html`<button class="od-home" data-act="od-open"><span>${icon('box')}เช็กของ · สั่งของ</span></button>`;
   }
   // ---- k211 เวทีหน้าแรก · k228 (เจ้าของร้าน 25 พ.ย. 2569 18:15): ทุกคนในทีมยืนเต็มตัว ตัวเองกลางแถวหน้า ภาพนิ่งสามมิติทางเดียวกับหน้าเพื่อน (charOf) ไม่มีฉากสดหรือท่าวนเพิ่ม ----
   /** เลขวัน (นับจาก 1 ม.ค. 1970) ของวันทำงาน ปปปป-ดด-วว */
