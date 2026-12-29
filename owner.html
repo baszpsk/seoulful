@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.112","page":"owner","e3":"ae51fce0","r3":"ed2a882d","edge":true,"build":"a98f984e025f"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.113","page":"owner","e3":"ae51fce0","r3":"ed2a882d","edge":true,"build":"220aa4b00bf0"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -1891,13 +1891,12 @@ button.item:active { background: var(--inset); transition-duration: 0s; }
 .rvw-card .grow { display: grid; gap: 2px; min-width: 0; }
 .rv-quote { overflow: hidden; font-size: 13px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
 .rvw-lead > svg { color: var(--bad); }
+.rvw-lead .rv-quote { overflow: visible; white-space: normal; }
 .rvw-lead.done > svg { color: var(--gold); }
 .rvw-lead.over { box-shadow: inset 0 0 0 1.5px var(--bad), var(--card-shadow); }
 .rvw-lead.over .rv-quote { color: var(--bad); font-weight: 700; }
 .rv-fix { display: grid; gap: 8px; margin-top: 8px; }
 .rv-fix textarea { min-height: 64px; resize: vertical; }
-.rv-duty { display: flex; flex-wrap: wrap; gap: 6px; }
-.rv-duty span { padding: 4px 10px; border-radius: 999px; background: var(--card); font-size: 13px; }
 .rv-ans { margin-top: 4px; font-size: 13.5px; line-height: 1.5; }
 /* k367 ช่องขอรูปหรือรายละเอียดเพิ่ม: ช่องเต็มแถว ปุ่มขึ้นบรรทัดล่าง */
 .row.ib-ask-form { flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -5878,7 +5877,7 @@ button.clock-one { min-height: 32px; margin-top: 2px; cursor: pointer; text-deco
 .stack.home-stack > .now-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; width: 100%; margin-top: 13px; padding: 14px 16px; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .now-tx { display: grid; gap: 1px; min-width: 0; }
 .now-h { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--gold-ink); }
-.now-left { justify-self: end; font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--ink-2); white-space: nowrap; }
+.now-card > .now-h { grid-column: 1 / -1; }
 .now-t { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .now-s { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 .now-n { display: inline-block; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #ad2f28; color: #fff; font-size: 12px; font-style: normal; font-weight: 700; line-height: 20px; text-align: center; vertical-align: 2px; }
@@ -15709,7 +15708,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   function noScanLine(ns) {
     if (!ns || !ns.dates || !ns.dates.length) return '';
     var n = ns.dates.length - (ns.free ? 1 : 0);
-    return html`<p class="small mt0 noscan-line" style="margin:8px 0 0;overflow-wrap:anywhere">${icon('info')} ไม่ได้สแกนลงเวลาเอง ${ns.dates.length} วัน (${ns.dates.map(thShort).join(' ')})${ns.free ? html` · ${thShort(ns.free)} หัวหน้าลงแทนพร้อมเหตุผล ไม่นับ` : ''}${n > 0 ? html` · นับ ${n} วัน ดูยอดในสลิป` : ''}</p>`;
+    return html`<p class="small mt0 noscan-line" style="margin:8px 0 0;overflow-wrap:anywhere">${icon('info')} มีคนลงเวลาแทนให้ ${ns.dates.length} วัน (${ns.dates.map(thShort).join(' ')})${ns.free ? html` · ${thShort(ns.free)} มีเหตุผล ไม่นับ` : ''}${n > 0 ? html` · นับ ${n} วัน ดูยอดในสลิป` : ''}</p>`;
   }
   function monthCard(m) {
     if (!m || !m.period) return '';
@@ -16057,9 +16056,9 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (pick && ta.placeholder !== pick) ta.placeholder = pick;
   }
   function dueRowHtml(list) {
-    return html`<div class="hm-due" role="group" aria-label="ต้องทำวันนี้"><span class="hm-due-h">ต้องทำวันนี้</span>${list.length
+    return html`<div class="hm-due" role="group" aria-label="งานของวันนี้"><span class="hm-due-h">งานของวันนี้</span>${list.length
       ? html`<span class="hm-due-list">${list.map(function (d) { return html`<button class="hm-due-go" data-act="due-go" data-k="${d.k}">${d.t}${d.n ? html`<i>${d.n}</i>` : ''}</button>`; })}</span>`
-      : html`<span class="hm-due-none">${icon('check')} ไม่มีงานค้าง</span>`}</div>`.s;
+      : html`<span class="hm-due-none">${icon('check')} เรียบร้อยแล้ว</span>`}</div>`.s;
   }
   // ---- k717 ตอนนี้ทำอันนี้: งานของวันนี้ทีละใบ ----
   //   HD = การ์ดทุกใบที่ due จดไว้ตอนวาดหน้าแรก (k ชื่อ จำนวน และตัวการ์ด) · หน้าแรกขึ้นใบเดียว บอกว่าเหลือกี่อย่าง (nowCard) · แตะหรือเปิดแอปแล้วแผ่นเปิดการ์ดเดิมทั้งใบ (nowBody)
@@ -16119,7 +16118,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (k === 'review') return !(((h.reviews || {}).lead || {}).todo || []).length;
     if (k === 'noise') return !(d.tell && d.tell.nzAsk) && !!h.noise && ['source', 'send', 'ask'].indexOf(h.noise.step) < 0;
     if (k === 'lead') return nowSeen(k) && !(lm.xin || []).some(function (x) { return !x.by; }) && !(lm.mine && !lm.sent && lm.canSend);
-    if (k === 'people') return nowSeen(k) && /data-act="pp-open" data-at="(tmr|rest|meet|new|party)"/.test(c);
+    if (k === 'people') return nowSeen(k) && /data-act="pp-open" data-at="(tmr|meet|new|party)"/.test(c);
     if (k === 'front') return f.due === 'decor' ? !!(f.decor && f.decor.done) : (f.jobs || []).some(function (x) { return x.mine && (f.due !== 'clip' || x.k === 'clip'); }); // เลือกทำ 1 อย่าง: ทำแล้วจบ เปิดดูเฉย ๆ ยังเป็นงาน · ใบถ่ายคลิปจบเมื่อส่งคลิป
     if (k === 'gift') return !/data-act="r3-box"/.test(c); // กล่องรางวัลให้เปิด = ทำ · แต้มพอซื้อของแต่งห้อง = เลือกเอง บอกบนการ์ด ครบแล้ว
     if (k === 'influ') {
@@ -16138,18 +16137,18 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   /** งานที่ไม่ได้พักไว้ (ใบแรก = ใบของตอนนี้) */
   function nowUp() { return nowList().filter(function (d) { return !nowNapOf(d.k); }); }
-  /** การ์ดงานใบเดียวบนหน้าแรกหลังลงเวลา: ใบของตอนนี้ และเหลือกี่อย่าง · พักไว้ทุกใบ บอกว่าเตือนอีกทีกี่โมง · หมดงานแล้วไม่มีการ์ด */
+  /** การ์ดงานใบเดียวบนหน้าแรกหลังลงเวลา: ใบของตอนนี้ (2.14.113 ไม่ขึ้นยอดที่เหลือ) · พักไว้ทุกใบ บอกว่าเตือนอีกทีกี่โมง · หมดงานแล้วไม่มีการ์ด */
   function nowCard() {
     var list = nowList(), d = list[0], z = d && nowNapOf(d.k);
     if (!d) return '';
-    return html`<button class="card now-card" data-act="now-open" data-now="${d.k}" data-k="${d.k}"><span class="now-h">${z ? 'พักไว้ · เตือนอีกที ' + nowHm(z) : 'ตอนนี้ทำอันนี้'}</span><span class="now-left">${nowLeft(list.length)}</span><span class="now-tx"><b class="now-t">${d.t}</b><span class="now-s">${d.s || NOW_SAY[d.k] || ''}</span></span><span class="btn primary now-go">ทำเลย</span></button>`;
+    return html`<button class="card now-card" data-act="now-open" data-now="${d.k}" data-k="${d.k}"><span class="now-h">${z ? 'พักไว้ · เตือนอีกที ' + nowHm(z) : 'ตอนนี้ทำอันนี้'}</span><span class="now-tx"><b class="now-t">${d.t}</b><span class="now-s">${d.s || NOW_SAY[d.k] || ''}</span></span><span class="btn primary now-go">ทำเลย</span></button>`;
   }
-  function nowLeft(n) { return n > 1 ? 'เหลือ ' + n + ' อย่าง' : 'เหลืออย่างเดียว'; }
-  /** บรรทัดบนของแผ่น: ทำไปแล้วแค่ไหน เหลือกี่อย่าง */
+  /** บรรทัดบนของแผ่น: ทำไปแล้วแค่ไหน (2.14.113 ไม่ขึ้นยอดที่เหลือ ให้ดูว่าทำได้แล้วเท่าไร) */
   function nowStep() {
-    var left = nowList().length;
+    var left = nowList().length, did;
     NOW.top = Math.max(NOW.top, left);
-    return html`<div class="now-step"><span class="now-bar" aria-hidden="true"><i style="width:${Math.round(100 * (NOW.top - left + 0.5) / (NOW.top + 0.5))}%"></i></span><b>${nowLeft(left)}</b></div>`;
+    did = NOW.top - left;
+    return html`<div class="now-step"><span class="now-bar" aria-hidden="true"><i style="width:${Math.round(100 * (NOW.top - left + 0.5) / (NOW.top + 0.5))}%"></i></span><b>${did ? 'ทำแล้ว ' + did + ' อย่าง' : 'เริ่มจากอันนี้'}</b></div>`;
   }
   /** เนื้อในแผ่น: การ์ดเดิมทั้งใบ ใบเดียว (ปุ่มและช่องเดิมทุกอย่าง) · หมดแล้วบอกว่าครบ */
   function nowBody(k) {
@@ -16251,7 +16250,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   function nowBell() {
     var st = (S.home && S.home.status) || {}, list = nowList();
     if (S.view !== 'staff' || !(HD.length || (st.checkedIn && st.today))) return '';
-    return html`<section class="card now-bell">${list.length ? html`<b>งานของวันนี้ ${nowLeft(list.length)}</b><div class="now-rest-l">${list.map(function (x) { return nowChip(x); })}</div>` : ''}${nowAgain()}${clockedFold()}</section>`;
+    return html`<section class="card now-bell">${list.length ? html`<b>งานของวันนี้</b><div class="now-rest-l">${list.map(function (x) { return nowChip(x); })}</div>` : ''}${nowAgain()}${clockedFold()}</section>`;
   }
   // แตะปุ่มของใบที่แค่ดู (NOW_LOOK) จากที่ไหนก็นับว่าเปิดแล้ววันนี้ (ในแผ่น ในกระดิ่ง แท็บฉัน)
   document.addEventListener('click', function (ev) {
@@ -16958,7 +16957,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var x = fxFind(code);
     if (!x) return;
     FX = { code: code, pic: '' };
-    openSheet({ title: x.name + ' ใช้ได้แล้วใช่ไหม', body: html`<p class="mt0">${x.can ? 'ยืนยันแล้วเรื่องนี้จบ คนที่บอกรู้ทันที' : 'หัวหน้าจะดูของจริงแล้วยืนยันอีกครั้ง'}</p><label class="btn block">${icon('camera')} ถ่ายรูปหลังซ่อม${x.can && x.mine ? '' : ' (ไม่มีก็ได้)'}<input type="file" id="fx-pic" accept="image/*" hidden></label><div id="fx-pic-show"></div>`,
+    openSheet({ title: x.name + ' ใช้ได้แล้วใช่ไหม', body: html`<p class="mt0">${x.can ? 'ยืนยันแล้วเรื่องนี้จบ คนที่บอกรู้ทันที' : 'เดี๋ยวหัวหน้าช่วยดูอีกที แล้วคนที่บอกจะรู้ด้วย'}</p><label class="btn block">${icon('camera')} ถ่ายรูปหลังซ่อม${x.can && x.mine ? '' : ' (ไม่มีก็ได้)'}<input type="file" id="fx-pic" accept="image/*" hidden></label><div id="fx-pic-show"></div>`,
       foot: html`<button class="btn" data-act="fx-open">ย้อน</button><button class="btn primary" data-act="fx-send" data-do="fixDone">${icon('check')} ${x.can ? 'ยืนยันว่าซ่อมแล้ว' : 'บอกว่าใช้ได้แล้ว'}</button>` });
     var inp = $('#fx-pic');
     if (inp) inp.onchange = function () {
@@ -16976,7 +16975,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!x) return;
     FX = { code: x.code, pic: '' };
     if (!x.can) { fixSend(btn, 'fixNotYet'); return; }
-    openSheet({ title: x.name + ' ยังไม่ได้ซ่อม', body: html`<label class="field"><span>นัดช่างหรือของมาวันไหน (ยังไม่มีวันนัด เว้นไว้ได้)</span><input class="input" type="date" id="fx-due" min="${workDate()}" max="${addDays(workDate(), 60)}" value="${x.due && x.due >= workDate() ? x.due : ''}"></label><p class="small muted">ใส่วันแล้วทุกคนเห็นวันนัดเดียวกัน · ไม่ใส่วัน เจ้าของร้านรู้ว่ายังค้างอยู่</p>`,
+    openSheet({ title: x.name + ' ยังไม่ได้ซ่อม', body: html`<label class="field"><span>นัดช่างหรือของมาวันไหน (ยังไม่มีวันนัด เว้นไว้ได้)</span><input class="input" type="date" id="fx-due" min="${workDate()}" max="${addDays(workDate(), 60)}" value="${x.due && x.due >= workDate() ? x.due : ''}"></label><p class="small muted">ใส่วันแล้วทุกคนเห็นวันนัดเดียวกัน · ยังไม่มีวันนัดก็บันทึกได้ เจ้าของร้านรู้ด้วย ใส่วันทีหลังได้</p>`,
       foot: html`<button class="btn" data-act="fx-open">ย้อน</button><button class="btn primary" data-act="fx-send" data-do="fixNotYet">บันทึก</button>` });
   }
   function fixSend(btn, act) {
@@ -17079,7 +17078,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (Date.now() - (S.homeAt || 0) > LR_STALE_MS) return false;
     LS.set(k, y.date);
     if (!S.peek) ydScanAsk.seen = k + y.date;
-    openSheet({ title: 'เมื่อวานมีอะไรอยากบอกไหม', body: html`<p class="small muted mt0">เมื่อวานยังไม่ได้บอกเรื่องไหน พิมพ์สั้น ๆ ได้เลย ได้แต้มเหมือนบอกในวัน</p><textarea class="input tl-text" id="yd-text" maxlength="500" rows="3" aria-label="เรื่องของเมื่อวาน" placeholder="เช่น ซอสหวานเหลือหลายจาน · หลอดไฟโต๊ะ 7 ดับ"></textarea>`,
+    openSheet({ title: 'เมื่อวานมีอะไรอยากบอกไหม', body: html`<p class="small muted mt0">นึกออกพิมพ์สั้น ๆ ได้เลย ได้แต้มเหมือนบอกในวัน · ไม่มีก็สแกนต่อได้เลย</p><textarea class="input tl-text" id="yd-text" maxlength="500" rows="3" aria-label="เรื่องของเมื่อวาน" placeholder="เช่น ซอสหวานเหลือหลายจาน · หลอดไฟโต๊ะ 7 ดับ"></textarea>`,
       foot: html`<button class="btn" data-act="lr-scan-go">สแกนเข้างานต่อ</button><button class="btn primary" data-act="yd-send" data-date="${y.date}">${icon('send')} ส่งเรื่องเมื่อวาน</button>` });
     return true;
   }
@@ -17485,7 +17484,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       foot: html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="thx-open">${icon('heart')} ขอบคุณเพื่อน</button>` });
   }
 
-  // ---- k674 คนและกะ (People.gs peopleHome_): พรุ่งนี้ใครมา ขอเพื่อนมาช่วย พักกินข้าว เก็บร้านเสร็จ เพื่อนใหม่ นัดคุย คนสมัครงาน งานปีใหม่ ----
+  // ---- k674 คนและกะ (People.gs peopleHome_): พรุ่งนี้ใครมา ขอเพื่อนมาช่วย เก็บร้านเสร็จ เพื่อนใหม่ นัดคุย คนสมัครงาน งานปีใหม่ ----
   // หน้าแรกขึ้นทีละเรื่องเดียว (peopleDue) เฉพาะช่วงที่ต้องตอบ ที่เหลืออยู่ในแผ่น คนและกะ (แท็บฉัน › งานทีมและร้าน)
   var PPL_TITLE = 'คนและกะ';
   var PPL = { me: '', info: null, at: '', off: '', time: '', who: null, shift: '', remind: null, end: '', meet: '', sure: false, gate: null };
@@ -17499,17 +17498,13 @@ body.look .kcl-again[data-off] { display: none !important; }
   function pplCard(head, body) { return html`<section class="card pp-card"><div class="eyebrow">${head}</div>${body}</section>`; }
   function pplChip(act, v, label, on) { return html`<button type="button" class="chip" data-act="${act}" data-v="${v}" aria-pressed="${!!on}">${label}</button>`; }
   function pplCoverCard(x) {
-    return html`<section class="card pp-card"><b>${pplWhen(x.date)} ร้านขาดคน มาช่วยได้ไหม</b>
+    return html`<section class="card pp-card"><b>${pplWhen(x.date)} มาช่วยร้านได้ไหม</b>
       ${x.days.length ? html`<p class="small muted" style="margin:4px 0 6px">เลือกวันหยุดแทนได้เลย วันพวกนี้คนครบ</p><div class="chips">${x.days.map(function (d) { return pplChip('pp-offday', d, pplD(d), PPL.off === d); })}</div>` : html`<p class="small muted" style="margin:4px 0 0">วันหยุดแทนตกลงกับหัวหน้าทีหลังได้</p>`}
       <div class="row" style="gap:8px;margin-top:10px"><button class="btn primary grow" data-act="pp-yes" data-id="${x.id}">มาช่วยได้</button><button class="btn grow" data-act="pp-no" data-id="${x.id}">ครั้งนี้ไม่สะดวก</button></div></section>`;
   }
   function pplFewCard(f) {
     return html`<section class="card pp-card"><b>ที่บอกว่าคนน้อย หมายถึงใคร</b>
       <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-act="pp-few" data-ref="${f.ref}" data-v="staff">คนทำงาน</button><button class="btn grow" data-act="pp-few" data-ref="${f.ref}" data-v="cust">ลูกค้า</button></div></section>`;
-  }
-  function pplRestCard(r) {
-    return html`<section class="card pp-card"><b>${r.told ? 'บอกหัวหน้าแล้ว ได้พักหรือยัง' : 'ได้พักกินข้าวหรือยัง'}</b><p class="small muted" style="margin:4px 0 0">เข้างานตั้งแต่ ${r.since}</p>
-      <div class="row" style="gap:8px;margin-top:10px"><button class="btn primary grow" data-act="pp-rest" data-ok="1">ได้พักแล้ว</button>${r.told ? '' : html`<button class="btn grow" data-act="pp-rest" data-ok="">ยังไม่ได้พัก</button>`}</div></section>`;
   }
   /** ข่าวเพื่อนเข้าออกที่เครื่องนี้ยังไม่ได้แตะรับทราบ */
   function pplNews(p) {
@@ -17523,19 +17518,16 @@ body.look .kcl-again[data-off] { display: none !important; }
     var ask = (p.cover || []).filter(function (x) { return x.ask; })[0];
     if (ask) return pplCoverCard(ask);
     if (p.few) return pplFewCard(p.few);
-    if (p.rest) return pplRestCard(p.rest);
     if (p.close) return pplRow('close', 'check', 'เก็บร้านเสร็จกี่โมง', 'แตะเวลาและคนที่ช่วยกัน ใช้ตอนลง OT');
-    var no = (p.rests || []).filter(function (x) { return x.no; });
-    if (no.length) return pplRow('rest', 'bell', 'เพื่อนยังไม่ได้พักกินข้าว ' + no.length + ' คน', no.map(function (x) { return x.name; }).join(' '));
     var t = p.tmr;
     // วันที่คนครบและพักพอไม่ขึ้น (เจ้าของร้าน 8 ธ.ค. 2569 หน้าแรกมีแค่งานที่ต้องทำ) ดูได้ในแผ่น
-    if (t && t.work && !t.mine && (t.short || t.lend || t.rest)) return pplRow('tmr', 'cal', 'พรุ่งนี้มา ' + t.n + ' คน' + (t.short ? ' น้อยกว่าที่ตั้งไว้' : ''), t.short ? 'ดูว่าใครมา แล้วเลือกกะของคุณ' : t.lend ? pplLendSay(t.lend) : 'คืนนี้เลิก ' + t.rest.end + ' ดูเวลาพักแล้วเลือกกะ');
+    if (t && t.work && !t.mine && (t.short || t.lend || t.rest)) return pplRow('tmr', 'cal', 'พรุ่งนี้มา ' + t.n + ' คน' + (t.short ? ' ช่วยกันนะ' : ''), t.short ? 'ดูว่าใครมา แล้วเลือกกะของคุณ' : t.lend ? pplLendSay(t.lend) : 'คืนนี้เลิก ' + t.rest.end + ' แตะเลือกกะของพรุ่งนี้');
     var m = (p.meet || []).filter(function (x) { return x.date <= addDays(workDate(), 1); })[0];
     if (m) return pplRow('meet', 'chat', m.lead ? 'นัดคุยกับ' + m.who + ' ' + pplWhen(m.date) : m.who + ' ชวนคุยสองคน ' + pplWhen(m.date), 'ราว 10 นาที คุยสบาย ๆ');
     var n = pplNews(p)[0];
     if (n) return html`<section class="card pp-card"><b>${n.title}</b><p class="small" style="margin:4px 0 0">${n.body}</p><div class="row" style="margin-top:10px"><button class="btn grow" data-act="pp-news" data-id="${n.id}">รับทราบ</button></div></section>`;
     var te = (p.teach || []).filter(function (x) { return !x.me && x.left && x.day <= 3; })[0];
-    if (te) return pplRow('new', 'star', 'ช่วยสอน' + te.name + 'หน่อยนะ', 'เหลือ ' + te.left + ' เรื่อง สอนแล้วแตะบอก เพื่อนจะได้ไม่สอนซ้ำ');
+    if (te) return pplRow('new', 'star', 'ช่วยสอน' + te.name + 'หน่อยนะ', 'สอนแล้วแตะบอก เพื่อนจะได้รู้ว่าเรื่องไหนสอนแล้ว');
     if (p.ot) return pplRow('ot', 'note', 'ยอด OT รอบ' + p.ot.month + ' ใช้ได้เลยไหม', 'แตะตอบครั้งเดียว');
     if (p.party && !p.party.join && !p.party.drawn) return pplRow('party', 'star', 'งานปีใหม่ของทีม', html`แลกของขวัญและกินเลี้ยง <span class="nw">ลงชื่อและโหวตวันได้</span>`);
     return '';
@@ -17547,7 +17539,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (p.tmr && !p.tmr.closed) say.push('พรุ่งนี้มา ' + p.tmr.n + ' คน');
     if ((p.few7 || []).length) say.push('วันคนน้อยใน 7 วัน ' + p.few7.length + ' วัน');
     if (p.talk) say.push('เรื่องวิธีพูดกัน ' + p.talk + ' ครั้ง');
-    return pplRow('', 'cal', PPL_TITLE, say.length ? say.join(' · ') : 'ใครมาพรุ่งนี้ ขอคนช่วย พักกินข้าว คนสมัครงาน งานปีใหม่');
+    return pplRow('', 'cal', PPL_TITLE, say.length ? say.join(' · ') : 'ใครมาพรุ่งนี้ ขอคนช่วย คนสมัครงาน งานปีใหม่');
   }
   function pplLendSay(x) { return x.dept + ' ' + x.n + ' คน คน' + x.from + 'สลับไปช่วยได้'; }
   function pplTmr(p) {
@@ -17558,17 +17550,17 @@ body.look .kcl-again[data-off] { display: none !important; }
     var line = function (d, label) { var s = names(d); return s ? html`<div class="small"><b>${label}</b> ${s}</div>` : ''; };
     var shift = PPL.shift || (t.mine ? t.mine.shift : ''), remind = pplRemind();
     var tips = (((S.home || {}).teamWork || {}).shortMode || {}).tips || [];
-    return pplCard('พรุ่งนี้ · ' + pplD(t.date), html`<b>มา ${t.n} คน</b>${t.short ? html`<span class="small"> · น้อยกว่าที่ตั้งไว้${t.side ? ' (' + t.side + ')' : ''}</span>` : ''}
+    return pplCard('พรุ่งนี้ · ' + pplD(t.date), html`<b>มา ${t.n} คน</b>${t.short ? html`<span class="small"> · ${t.side || 'ช่วยกันได้'}</span>` : ''}
       ${line('ครัว', 'ครัว')}${line('หน้าร้าน', 'หน้าร้าน')}${line('', 'ช่วยได้ทุกฝั่ง')}${t.lend ? html`<div class="small" style="margin-top:6px">${pplLendSay(t.lend)}ช่วงลูกค้าเยอะ</div>` : ''}
       ${t.short && tips.length ? html`<div class="small" style="margin-top:8px">${tips.map(function (x, i) { return html`<div>${i + 1}. ${x}</div>`; })}</div>` : ''}
       ${!t.work ? html`<p class="small muted" style="margin:8px 0 0">พรุ่งนี้คุณไม่ได้เข้างาน พักผ่อนนะ</p>` : html`<p class="small" style="margin:10px 0 6px"><b>พรุ่งนี้คุณเข้ากะไหน</b></p>
         <div class="chips">${t.shifts.map(function (s) { return pplChip('pp-shift', s.code, s.start + '–' + s.end, shift === s.code); })}${pplChip('pp-remind', '', 'เตือนก่อนเข้ากะ 1 ชั่วโมง', remind)}</div>
-        ${t.rest ? html`<p class="small" style="margin:8px 0 0">คืนนี้เลิก ${t.rest.end} · เข้างานตั้งแต่ ${t.rest.from} จะพักครบ ${t.rest.hours} ชั่วโมง</p>` : ''}
+        ${t.rest ? html`<p class="small" style="margin:8px 0 0">คืนนี้เลิก ${t.rest.end} · เลือกกะอื่นได้ เช่น ตั้งแต่ ${t.rest.from}</p>` : ''}
         <div class="row" style="margin-top:10px"><button class="btn primary grow" data-act="pp-tmr">${t.mine ? 'แก้กะพรุ่งนี้' : 'บันทึกกะพรุ่งนี้'}</button></div>`}`);
   }
   function pplShort(p) {
     var open = p.cover || [];
-    var rows = (p.few7 || []).map(function (x) { return { date: x.date, say: 'มา ' + x.n + ' คน' + (x.lend ? ' · ' + pplLendSay(x.lend) : x.side ? ' · ' + x.side : ' (ตั้งไว้ ' + x.min + ' คน)') }; });
+    var rows = (p.few7 || []).map(function (x) { return { date: x.date, say: 'มา ' + x.n + ' คน' + (x.lend ? ' · ' + pplLendSay(x.lend) : x.side ? ' · ' + x.side : ' · ช่วยกันได้') }; });
     open.forEach(function (c) { if (!rows.some(function (r) { return r.date === c.date; })) rows.push({ date: c.date, say: '' }); });
     if (!rows.some(function (r) { return r.date === workDate(); })) rows.unshift({ date: workDate(), say: 'ถ้ามีคนมาไม่ได้กะทันหัน' });
     return pplCard('ขอเพื่อนมาช่วย', html`${rows.map(function (x) {
@@ -17587,16 +17579,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     var past = (p.closes || []).length ? html`<details class="lk-more"${foldAttr('pp-closes', false)}><summary>เก็บร้านเสร็จกี่โมง 7 วัน</summary>${pplCloses(p.closes)}</details>` : '';
     return html`${form}${past}`;
   }
-  function pplRests(p) {
-    return html`${p.rest ? pplRestCard(p.rest) : ''}${(p.rests || []).length ? pplCard('พักกินข้าวของทีม', html`${p.rests.map(function (x) {
-      return html`<div class="ck-row"><div class="ck-t">${x.name} · เข้างาน ${x.since}${x.no ? ' · บอกว่ายังไม่ได้พัก' : ''}</div><button class="btn sm" data-act="pp-restgo" data-id="${x.id}">จัดพักให้แล้ว</button></div>`;
-    })}`) : ''}`;
-  }
   function pplLead(p, i) {
     var says = i.says || [];
     var list = function (l) { return html`<div class="small" style="margin-top:6px">${l.map(function (x, k) { return html`<div>${k + 1}. ${x}</div>`; })}</div>`; };
     return html`${p.talk ? pplCard('เรื่องวิธีพูดกันในทีม', html`<b>มีคนบอก ${p.talk} ครั้งใน 14 วัน</b>${says[0] ? list(says[0].l) : ''}<div class="row" style="margin-top:10px"><button class="btn primary grow" data-act="pp-talked">คุยกับทีมแล้ว</button></div><p class="small muted" style="margin:6px 0 0">คนที่บอกจะได้รู้ว่าคุยแล้ว ไม่มีชื่อใคร</p>`) : ''}
-      ${(p.early || []).length ? pplCard('คืนนี้เลิกดึก ก่อนจัดกะพรุ่งนี้', html`${p.early.map(function (x) { return html`<div class="small">${x.name} เลิก ${x.end} · พักครบเมื่อ ${x.from}</div>`; })}`) : ''}
+      ${(p.early || []).length ? pplCard('คืนนี้เลิกดึก ก่อนจัดกะพรุ่งนี้', html`${p.early.map(function (x) { return html`<div class="small">${x.name} เลิก ${x.end} · กะที่เริ่มตั้งแต่ ${x.from} จะไม่ติดกันเกินไป</div>`; })}`) : ''}
       ${says.length ? html`<details class="lk-more pp-more"${foldAttr('pp-says', false)}><summary>บทคุยสั้น ๆ สำหรับหัวหน้า</summary>${says.map(function (x) { return html`<div style="margin-top:8px"><b class="small">${x.t}</b>${list(x.l)}</div>`; })}</details>` : ''}`;
   }
   function pplOt(o) {
@@ -17658,7 +17645,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   }
   function pplBody() {
     var p = ppl(), i = PPL.info || {};
-    var parts = [['tmr', pplTmr(p)], ['rest', pplRests(p)], ['close', pplCloseForm(p)], ['ot', pplOt(p.ot)], ['lead', pplLead(p, i)], ['few7', pplShort(p)], ['tasks', pplTasks(p.tasks)], ['new', pplNew(p)], ['meet', pplMeets(p.meet)], ['party', pplParty(p.party)], ['hire', pplHire(i)], ['duty', pplDuty(p, i)]]
+    var parts = [['tmr', pplTmr(p)], ['close', pplCloseForm(p)], ['ot', pplOt(p.ot)], ['lead', pplLead(p, i)], ['few7', pplShort(p)], ['tasks', pplTasks(p.tasks)], ['new', pplNew(p)], ['meet', pplMeets(p.meet)], ['party', pplParty(p.party)], ['hire', pplHire(i)], ['duty', pplDuty(p, i)]]
       .filter(function (x) { return flat(x[1]).trim(); });
     var top = parts.filter(function (x) { return x[0] === PPL.at; });
     return html`<div class="stack pp-sheet">${top.concat(parts.filter(function (x) { return x[0] !== PPL.at; })).map(function (x) { return x[1]; })}</div>`;
@@ -17712,8 +17699,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     var left = pplLeft();
     if (!left.length) return false;
     PPL.gate = { el: el, fn: fn };
-    openSheet({ title: 'งานของกะนี้ยังเหลือ', body: html`<div class="stack">${left.slice(0, 5).map(function (x) { return html`<button class="card row" style="width:100%;text-align:left" data-act="pp-go" data-k="${x.k}">${icon('check')}<span class="grow">${x.t}</span>${icon('right')}</button>`; })}<p class="small muted mt0">ทำเสร็จแล้วกลับมาเล่นได้เลย</p></div>`,
-      foot: html`<button class="btn" data-act="pp-play">ตอนนี้พักอยู่ เล่นต่อ</button>` });
+    openSheet({ title: 'ก่อนเล่น มีงานของกะนี้ให้ทำ', body: html`<div class="stack">${left.slice(0, 5).map(function (x) { return html`<button class="card row" style="width:100%;text-align:left" data-act="pp-go" data-k="${x.k}">${icon('check')}<span class="grow">${x.t}</span>${icon('right')}</button>`; })}<p class="small muted mt0">ทำเสร็จแล้วกลับมาเล่นได้เลย</p></div>`,
+      foot: html`<button class="btn" data-act="pp-play">เล่นต่อ</button>` });
     return true;
   }
   /** หน้าเจ้าของร้าน ดูอย่างเดียว */
@@ -18830,7 +18817,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var items = o.parItems || [];
     var cats = [];
     items.forEach(function (i) { if (cats.indexOf(i.cat) < 0) cats.push(i.cat); });
-    openSheet({ use: 'แก้ PAR', title: 'แก้ PAR', body: html`<p class="small muted mt0">แก้ตัวเลขแล้วแอปบันทึกทันที · ปัดขึ้นตามขั้นของรายการ · เจ้าของร้านเห็นว่าใครแก้</p>
+    openSheet({ use: 'แก้ PAR', title: 'แก้ PAR', body: html`<p class="small muted mt0">แก้ตัวเลขแล้วแอปบันทึกทันที · ปัดขึ้นตามขั้นของรายการ · เจ้าของร้านเห็นชื่อด้วย จะได้ถามต่อได้</p>
       ${cats.map(function (c) {
         return html`<p class="small muted"><b>${c || 'อื่น ๆ'}</b></p><section class="card flush"><div class="list">${items.filter(function (i) { return i.cat === c; }).map(function (i) {
           return html`<div class="item"><div class="grow"><div class="t">${i.name}</div><div class="s">${i.unit}</div></div><input class="input" style="width:84px" type="number" inputmode="decimal" min="0" step="${i.step || 1}" value="${i.par == null ? '' : i.par}" data-change="par-set" data-id="${i.id}" aria-label="PAR ${i.name}"></div>`;
@@ -19465,7 +19452,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="odu-list" id="odu-list">${oduList()}</div>
       <label class="check"><input type="checkbox" id="odu-a" data-change="odu"><span>ไม่พอใช้ถึงปิดร้านวันนี้</span></label>
       <label class="check"><input type="checkbox" id="odu-b" data-change="odu"><span>ไม่มีของมาส่งวันนี้</span></label>
-      <p class="small muted" style="margin:0">สั่งด่วนใช้เมื่อจำเป็นนะ</p></div>`,
+      <p class="small muted" style="margin:0">กดแล้วเจ้าของร้านรู้ทันที จะได้ช่วยหาให้</p></div>`,
       foot: html`<button class="btn" data-act="sheet-close">ยกเลิก</button><button class="btn primary" id="odu-go" data-act="od-urgent-send" disabled>แจ้งเจ้าของ</button>` });
   }
   /** 2.13.11 ของที่ชื่อมีคำที่พิมพ์ เรียงตามชื่อ · ตัวที่แตะเลือกแล้วอยู่บนสุดเสมอ */
@@ -19865,11 +19852,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!S.subAns || S.subAns.key !== q.key) S.subAns = { key: q.key, ans: was && was.ans === 'no' ? 'no' : '', why: was ? was.why : '' };
     var st = S.subAns, src = subPic(q, true), no = st.ans === 'no';
     var shop = q.shop && !/^\d+$/.test(q.shop) ? ' ร้าน ' + q.shop : '';
-    return html`<div id="sub-ask-sheet">${n > 1 ? html`<p class="small muted mt0">ตอบทีละอย่าง · เหลือ ${n} อย่าง</p>` : ''}
+    return html`<div id="sub-ask-sheet">${n > 1 ? html`<p class="small muted mt0">ตอบทีละอย่างได้เลย</p>` : ''}
       ${src ? html`<img class="sub-pic" src="${src}" alt="${q.pname}" referrerpolicy="no-referrer">` : html`<div class="sub-pic none">ยังไม่มีรูป ดูจากชื่อสินค้า</div>`}
       <b class="sub-name">${q.pname}</b>
       <p class="small" style="margin:0">${q.sub ? 'ของแทน ' : 'ใช้เป็น '}${q.name} · ${q.store}${shop}</p>
-      <p class="small muted" style="margin:8px 0 0">${was ? 'ตอบไว้ว่า ' + SUB_SAID[was.ans] + ' · เลือกคำตอบใหม่ได้เลย' : 'ของที่สั่งมาใหม่ ลองใช้แล้วบอกหน่อย · เจ้าของร้านเห็นชื่อและคำตอบของคุณ'}</p>
+      <p class="small muted" style="margin:8px 0 0">${was ? 'ตอบไว้ว่า ' + SUB_SAID[was.ans] + ' · เลือกคำตอบใหม่ได้เลย' : 'ของที่สั่งมาใหม่ ลองใช้แล้วบอกหน่อย · คำตอบถึงเจ้าของร้าน เห็นชื่อด้วย จะได้ถามต่อได้'}</p>
       <div class="sub-yn"><button type="button" class="btn" data-act="sub-send" data-ans="ok">ใช้ได้</button><button type="button" class="btn" data-act="sub-pick" data-ans="no" aria-pressed="${no ? 'true' : 'false'}">ใช้ไม่ได้</button><button type="button" class="btn" data-act="sub-send" data-ans="later">ยังไม่ได้ลอง</button></div>
       ${no ? html`<p class="small" style="margin:12px 0 0">ใช้ไม่ได้เพราะอะไร พิมพ์สั้น ๆ แตะคำข้างล่างช่วยเติมได้</p>
         <div class="sub-other"><input class="input" id="sub-why" maxlength="200" value="${st.why}" autocomplete="off" placeholder="เช่น เหนียวกว่าเดิม" aria-label="ใช้ไม่ได้เพราะอะไร"><button type="button" class="btn primary" data-act="sub-send" data-ans="no">ส่ง</button></div>
@@ -24759,7 +24746,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     ['การลงเวลา', ['clockMode', 'phoneQr', 'qrScanInApp', 'qrLive', 'screenCam', 'phoneLock', 'shiftCheck', 'noGpsAlertMax', 'approverSelf', 'clockSelfIds', 'kioskPin', 'phoneSelfie', 'posterSelfie', 'kioskPhoto', 'radius']],
     ['กะงาน', [], shiftsBox],
     ['มาสายและฝนตก', ['lateGraceMin', 'lateAllowed', 'lateCut', 'lateTimeFrom', 'noScanCut', 'noScanFrom', 'rainGraceMin', 'rainLateMin', 'rainMinMm', 'rainLookbackMin', 'rainSoonChance', 'weatherKey']],
-    ['ลาและขาดงาน', ['absentCut', 'noShowCut', 'suddenLeaveCut', 'suddenFrom', 'minStaffPerDay', 'minStaffKitchen', 'restHours', 'mealRestAfter']],
+    ['ลาและขาดงาน', ['absentCut', 'noShowCut', 'suddenLeaveCut', 'suddenFrom', 'minStaffPerDay', 'minStaffKitchen', 'restHours']],
     ['ประเภทการลา', [], leaveTypesBox],
     ['วันหยุดและวันจ่ายเงิน', ['daysOffPerMonth', 'fixedHolidays', 'floatingHolidays', 'setHolidays', 'closedDates', 'payUnusedDaysOff', 'autoAbsent', 'payDay']],
     ['ประกันสังคม', ['ssoRate', 'ssoMin', 'ssoMax']],
@@ -25702,7 +25689,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var list = b.list || [];
     var hist = b.hist || [];
     var left = list.filter(function (x) { return !x.mine; }).length;
-    return html`${list.length ? html`<details class="card flush act-fold" data-acts-list="1"${foldAttr('act-list', left > 0)}><summary><span>แบบที่ร้านใช้ ${list.length} เรื่อง${left ? ' · ยังไม่กด ' + left : ''}</span>${icon('right')}</summary>${list.map(function (x) {
+    return html`${list.length ? html`<details class="card flush act-fold" data-acts-list="1"${foldAttr('act-list', left > 0)}><summary><span>แบบที่ร้านใช้ ${list.length} เรื่อง${left ? ' · รออ่าน ' + left : ''}</span>${icon('right')}</summary>${list.map(function (x) {
       return html`<div class="act-row" data-acts="${x.id}"><b>${x.title}</b><span class="s">ร้านแจ้ง ${whenAt(x.at)}</span>${actLines(x.text)}${actQs(x)}${x.mine ? html`<p class="act-done">${icon('check')}คุณกด${x.btn}แล้ว</p>` : html`<button class="btn primary block" style="margin-top:10px" data-act="act-ack" data-id="${x.id}">${x.btn}</button>`}${actAskBox(x)}</div>`;
     })}</details>` : ''}${hist.length ? html`<details class="card flush act-fold" data-acts-hist="1"${foldAttr('act-hist', false)}><summary><span>เรื่องที่ร้านรับไปแก้ ${hist.length} เรื่อง</span>${icon('right')}</summary>${hist.map(actHistRow)}</details>` : ''}`;
   }
@@ -32539,7 +32526,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (!w) return false;
     openSheet({
       title: title,
-      body: html`<p class="mt0">ตอนนี้เป็นช่วงพักเกมของร้าน (${w[0]}–${w[1]} น.) เพื่อให้โฟกัสลูกค้าเต็มที่ กลับมาเล่นต่อได้หลัง ${w[1]} น. นะ</p>`,
+      body: html`<p class="mt0">ตอนนี้เป็นช่วงพักเกมของร้าน (${w[0]}–${w[1]} น.) กลับมาเล่นต่อได้หลัง ${w[1]} น. นะ</p>`,
       foot: html`<button class="btn primary" data-act="sheet-close">เข้าใจแล้ว</button>`,
     });
     return true;
@@ -35305,7 +35292,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     LR_SCAN_SEEN[rd.date] = true;
     LS.set(lrScanKey(), rd.date);
     var told = ((dlHome() || {}).mine || []).filter(function (x) { return x.date === rd.date; }).length;
-    openSheet({ title: 'รายงานเมื่อวาน', full: true, body: html`<div class="lr-scan">${icon('note')}<h3>สรุปท้ายกะของเมื่อวานยังไม่ถึงร้าน</h3><p>${told ? 'เรื่องที่คุณบอกไว้เมื่อวาน ' + told + ' เรื่องถึงร้านแล้ว ขอบคุณนะ · ' : ''}ที่ยังขาดคือสรุปท้ายกะของหัวหน้า 4 ข้อ ส่งได้ทั้งวันนี้ ใช้เวลาไม่นาน</p></div>`,
+    openSheet({ title: 'รายงานเมื่อวาน', full: true, body: html`<div class="lr-scan">${icon('note')}<h3>ส่งสรุปท้ายกะของเมื่อวานได้เลย</h3><p>${told ? 'เรื่องที่คุณบอกไว้เมื่อวาน ' + told + ' เรื่องถึงร้านแล้ว ขอบคุณนะ · ' : ''}สรุปท้ายกะมี 4 ข้อ ส่งได้ทั้งวันนี้ ใช้เวลาไม่นาน</p></div>`,
       foot: html`<button class="btn" data-act="lr-scan-go">สแกนเข้างานต่อ</button><button class="btn primary" data-act="dl-form" data-date="${rd.date}">${icon('note')} ส่งรายงานเมื่อวาน</button>` });
     return true;
   }
@@ -35545,10 +35532,10 @@ body.look .kcl-again[data-off] { display: none !important; }
     var team = rd.team || [];
     var sent = rd.sent;
     var goods = lrGoodIds(dl.good);
-    return html`<p class="small muted mt0">ตอบให้ครบ 4 ข้อ${rd.late ? ' · ของเมื่อวานส่งได้ทั้งวันนี้ ขึ้นว่าส่งช้า' : ''}${sent ? ' · แก้ได้ถึงสิ้นวันนี้ เจ้าของร้านเห็นทั้งฉบับเดิมและที่แก้' : ''}</p>
+    return html`<p class="small muted mt0">ตอบให้ครบ 4 ข้อ${rd.late ? ' · ของเมื่อวานส่งได้ทั้งวันนี้' : ''}${sent ? ' · แก้ได้ถึงสิ้นวันนี้ ฉบับแรกยังเก็บไว้ เจ้าของร้านดูได้' : ''}</p>
       ${lrThingSec('stock', 1, 'ของหมดหรือใกล้หมด', 'box')}
       ${lrThingSec('waste', 2, 'ของเสียหรือทิ้ง', 'trash')}
-      <section class="lr-sec"><div class="lr-h">${icon('note')}<span class="grow">3. กะนี้เกิดอะไรขึ้นบ้าง</span></div><p class="small muted" style="margin:0 0 8px">${sent ? 'มีเรื่องเพิ่มพิมพ์ในข้อนั้น ข้อที่ไม่มีเพิ่มเว้นว่างได้' : 'ตอบทุกข้อ ข้อไหนไม่มีพิมพ์ว่า "ไม่มี"'}</p>
+      <section class="lr-sec"><div class="lr-h">${icon('note')}<span class="grow">3. กะนี้เกิดอะไรขึ้นบ้าง</span></div><p class="small muted" style="margin:0 0 8px">${sent ? 'มีเรื่องเพิ่มพิมพ์ในข้อนั้น ข้อที่ไม่มีเพิ่มเว้นว่างได้' : 'เล่าสัก 1 ข้อ ข้ออื่นไม่มีพิมพ์ว่า "ไม่มี"'}</p>
       ${lrProbs()}
       ${team.length ? html`<p class="small muted" style="margin:2px 0 6px">${icon('team')} เรื่องที่ทีมแจ้งในกะนี้ แตะเพื่อใส่ในสรุป</p>${team.map(function (x) { var on = !!dl.picks[x.id]; return html`<div class="lr-item ${on ? 'on' : ''}"><button type="button" class="lr-pick" data-act="lr-pick" data-id="${x.id}" aria-pressed="${on}"><span class="dl-mark">${icon(on ? 'check' : 'plus')}</span><span class="lr-t">${DL_SHORT[x.topic] || dlTopic(x.topic)[1]}${lrText(x) ? ' · ' + lrText(x) : ''}</span></button>${on ? lrHow('p|' + x.id, dl.picks[x.id]) : ''}</div>`; })}` : ''}
       ${sent ? (sent.items || []).filter(function (x) { return !x.team && dl.keep[x.id] && !lrIsThing(x); }).map(function (x) { return html`<div class="lr-item"><span class="lr-t">${DL_SHORT[x.topic] || dlTopic(x.topic)[1]} · ${lrText(x)} <span class="pill">ส่งแล้ว</span></span>${lrHow('k|' + x.id, dl.keep[x.id])}</div>`; }) : ''}
@@ -35686,7 +35673,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var things = {};
     ((dl.rep.sent || {}).items || []).forEach(function (x) { if (lrIsThing(x)) things[x.id] = true; });
     var keptProbs = keep.filter(function (x) { return !things[x.id]; });
-    if (!items.length && !picks.length && !keptProbs.length) { lrMiss([0]); tip('ข้อ 3 ทุกกะมีเรื่อง เล่าสักข้อว่าเกิดอะไร'); return; }
+    if (!items.length && !picks.length && !keptProbs.length) { lrMiss([0]); tip('ข้อ 3 เล่าเรื่องที่เจอในกะสักข้อก่อนส่งนะ'); return; }
     if (!picks.concat(keptProbs).every(need)) { tip('ข้อ 3 ทุกเรื่องใส่ว่าแก้ยังไง'); return; }
     if (dl.photo && !items.length && !stock.length && !waste.length) { tip('แนบรูปได้กับเรื่องที่คุณแจ้งเอง เล่าเรื่องในข้อ 3 ก่อนนะ'); return; }
     var draft = dl.draft || (dl.draft = randomDraft());
@@ -36777,7 +36764,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (h.check && h.check.mine) out.push('เช็กมาตรฐานของวันนี้');
     if (isApprover()) out.push('คำขอลาใหม่', 'การลงเวลาที่รอตรวจ');
     out.push('ผลวันลา');
-    if (h.daily && h.daily.lead) out.push('ลืมส่งสรุปหน้างาน');
+    if (h.daily && h.daily.lead) out.push('เตือนส่งสรุปหน้างาน');
     out.push('ร้านแก้เรื่องที่บันทึก', 'เพื่อนขอแลกน้อง', 'ของที่สั่งกำลังมา');
     return out;
   }
@@ -36822,7 +36809,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         <button class="btn primary block" data-act="push-on">${icon('bell')} เปิดแจ้งเตือน</button>
         <p class="push-hint">มือถือจะถาม ให้กด "อนุญาต" (Allow) เปิดครั้งเดียว ใช้แอปได้ทุกอย่าง · เด้งเฉพาะเรื่องของร้าน เช่น ผลวันลา</p>${pushElse()}</section>`;
     }
-    return html`<section class="card push-card">${head(PUSH.renew ? 'แจ้งเตือนหยุดไป กดเปิดใหม่ครั้งเดียว' : 'เปิดแจ้งเตือน ไม่พลาดเรื่องสำคัญ')}
+    return html`<section class="card push-card">${head(PUSH.renew ? 'แจ้งเตือนหยุดไป กดเปิดใหม่ครั้งเดียว' : 'เปิดแจ้งเตือน รู้เรื่องของคุณทันที')}
       ${PUSH.renew ? html`<p><b>แอปเปลี่ยนกุญแจแจ้งเตือน มือถือเครื่องนี้จึงต้องเปิดใหม่ กดปุ่มด้านล่างครั้งเดียว</b></p>` : ''}<p>มือถือจะเด้งและสั่นเมื่อมีเรื่องของคุณ เช่น</p>${what}${pushElse()}
       <button class="btn primary block" data-act="push-on">${icon('bell')} เปิดแจ้งเตือน</button>
       <p class="push-hint">มือถือจะถาม ให้กด "อนุญาต" (Allow) · ไม่มีโฆษณา มีแต่เรื่องของร้าน</p></section>`;
@@ -37079,7 +37066,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       var need = [], rest = [];
       sorted.forEach(function (n) { if (bellNeedsReply(n)) need.push(n); else rest.push(n); });
       list = need.length
-        ? html`<h3 class="nt-day nt-need-h">รอคุณตอบ · ต้องทำ (${need.length})</h3><section class="card flush"><div class="nt-list">${need.map(function (n) { return bellRowHtml(n, true); })}</div></section>${rest.length ? html`<h3 class="nt-day">แจ้งเตือนทั้งหมด</h3><section class="card flush"><div class="nt-list">${rest.map(function (n) { return bellRowHtml(n, false); })}</div></section>` : ''}`
+        ? html`<h3 class="nt-day nt-need-h">เรื่องถึงคุณ</h3><section class="card flush"><div class="nt-list">${need.map(function (n) { return bellRowHtml(n, true); })}</div></section>${rest.length ? html`<h3 class="nt-day">แจ้งเตือนทั้งหมด</h3><section class="card flush"><div class="nt-list">${rest.map(function (n) { return bellRowHtml(n, false); })}</div></section>` : ''}`
         : html`<section class="card flush"><div class="nt-list">${rest.map(function (n) { return bellRowHtml(n, false); })}</div></section>`;
     } else {
       list = html`<div class="empty">ยังไม่มีแจ้งเตือน<br><span class="small">ผลวันลา ข้อเสนอแลกน้อง หรือเรื่องที่ร้านแก้ จะขึ้นที่นี่</span></div>`;
@@ -37247,8 +37234,8 @@ body.look .kcl-again[data-off] { display: none !important; }
     rows.push({ done: t.report, label: 'สรุปท้ายกะ', ic: 'note', go: 'data-act="dl-form" data-date="' + t.date + '"' });
     var left = rows.filter(function (x) { return !x.done; }).length;
     if (!left) return html`<div class="card row lt-all">${icon('check')}<span class="grow"><b>งานหัวหน้าวันนี้ครบแล้ว</b></span></div>`;
-    return html`<section class="card pad-lg lt-card"><div class="card-h"><span class="eyebrow">${t.after ? 'ก่อนกลับบ้าน เหลืออีก ' + left + ' อย่าง' : 'งานหัวหน้าวันนี้'}</span></div>
-      ${rows.map(function (x) { var inner = html`${icon(x.done ? 'check' : x.ic)}<span class="grow"><b>${x.label}</b></span><span class="pill ${x.done ? 'ok' : 'warn'}">${x.done ? 'ทำแล้ว' : 'ยังไม่ทำ'}</span>`; return x.go && !x.done ? html`<button class="lt-row" ${raw(x.go)}>${inner}${icon('right')}</button>` : html`<div class="lt-row ${x.done ? 'done' : ''}">${inner}</div>`; })}
+    return html`<section class="card pad-lg lt-card"><div class="card-h"><span class="eyebrow">งานหัวหน้าวันนี้</span></div>
+      ${rows.map(function (x) { var inner = html`${icon(x.done ? 'check' : x.ic)}<span class="grow"><b>${x.label}</b></span><span class="pill ${x.done ? 'ok' : 'warn'}">${x.done ? 'ทำแล้ว' : x.go ? 'แตะเพื่อทำ' : 'รอทำ'}</span>`; return x.go && !x.done ? html`<button class="lt-row" ${raw(x.go)}>${inner}${icon('right')}</button>` : html`<div class="lt-row ${x.done ? 'done' : ''}">${inner}</div>`; })}
     </section>`;
   }
   /** On the home screen of the one who checks: the day's check. */
@@ -37279,7 +37266,7 @@ body.look .kcl-again[data-off] { display: none !important; }
         ${it.photo ? checkPhotoRow(it, a) : ''}
       </div>`;
     })}</div>
-    ${(c.people || []).length ? html`<div class="ck-who"><span class="eyebrow">ใครอยากให้ร้านช่วยสอนเพิ่ม · เจ้าของร้านเห็นคนเดียว (ไม่บังคับ)</span><p class="small muted" style="margin:2px 0 8px">แตะชื่อคนที่ยังทำบางขั้นไม่คล่อง เพื่อให้ร้านช่วยสอนเพิ่ม ไม่ใช่การลดแต้มหรือตำหนิ ข้ามได้ถ้าทุกคนทำคล่องแล้ว</p><div class="chips">${c.people.map(function (n) { return html`<button class="chip ${ck.who[n] ? 'on' : ''}" data-act="ck-who" data-name="${n}" aria-pressed="${!!ck.who[n]}">${n}</button>`; })}</div></div>` : ''}
+    ${(c.people || []).length ? html`<div class="ck-who"><span class="eyebrow">ใครอยากให้ร้านช่วยสอนเพิ่ม · เจ้าของร้านเห็นคนเดียว (ไม่บังคับ)</span><p class="small muted" style="margin:2px 0 8px">แตะชื่อเพื่อนที่อยากให้ร้านช่วยสอนเพิ่ม ข้ามได้</p><div class="chips">${c.people.map(function (n) { return html`<button class="chip ${ck.who[n] ? 'on' : ''}" data-act="ck-who" data-name="${n}" aria-pressed="${!!ck.who[n]}">${n}</button>`; })}</div></div>` : ''}
     <label class="field" style="margin-top:12px"><span>หมายเหตุ (ไม่บังคับ)</span><textarea class="input" id="ck-note" maxlength="300" rows="2" placeholder="เช่น เติมซุปใหม่แล้ว วัดอีกครั้งได้ 88 °C">${ck.note || ''}</textarea></label>
     <p class="small muted" style="margin:8px 2px 0">หัวหน้าเช็กเพื่อให้ร้านดีขึ้นด้วยกัน · เห็นอะไรไม่ตรงมาตรฐานระหว่างวัน ทุกคนบอกได้ที่บันทึกหน้างาน</p>`;
   }
@@ -37369,7 +37356,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     var c = S.home && S.home.check;
     if (!c || !ck) return;
     var missing = c.items.filter(function (it) { var a = ck.answers[it.i] || {}; return it.op ? a.v === '' || a.v == null || !isFinite(+a.v) : a.ok !== true && a.ok !== false; })[0];
-    if (missing) { toast('ยังไม่ได้ตอบ "' + missing.text + '"', 'tip'); return; }
+    if (missing) { toast('ตอบข้อ "' + missing.text + '" ก่อนนะ', 'tip'); return; }
     // k233 ข้อที่ต้องแนบรูป และข้อที่ไม่ผ่านต้องบอกจุด
     var noPic = c.items.filter(function (it) { return it.photo && ((ck.answers[it.i] || {}).photos || []).length < it.photo; })[0];
     if (noPic) { toast(noPic.photo > 1 ? 'แนบรูปให้ครบ ' + noPic.photo + ' รูปของ "' + noPic.text + '"' : 'แนบรูปของ "' + noPic.text + '" ก่อนนะ', 'tip'); return; }
@@ -37457,18 +37444,18 @@ body.look .kcl-again[data-off] { display: none !important; }
   // ขึ้นเฉพาะคนที่เจ้าของร้านตั้งไว้ และลงเวลาวันนี้แล้ว (k713 ซ่อนเมื่อไม่มีข้อมูลจริง/แก้แล้ว)
   function selfClockRow(c) {
     if (!c || !c.in || c.done) return '';
-    return html`<button class="card row sc-row" style="width:100%;text-align:left" data-act="sc-open">${icon('clock')}<span class="grow"><b>แก้เวลาเข้างานวันนี้</b><span class="small muted" style="display:block">ลงไว้ ${c.in} น. · แก้แล้วแอปแจ้งเจ้าของร้านทันที</span></span>${icon('right')}</button>`;
+    return html`<button class="card row sc-row" style="width:100%;text-align:left" data-act="sc-open">${icon('clock')}<span class="grow"><b>แก้เวลาเข้างานวันนี้</b><span class="small muted" style="display:block">ลงไว้ ${c.in} น. · กดช้าหรือกดผิดแก้ได้เลย เจ้าของร้านรู้ด้วย</span></span>${icon('right')}</button>`;
   }
   // ---- k713 ตารางคิวอินฟลูเรียลไทม์ (คำสั่งเจ้าของ 19 ธ.ค. 13:12:41 · อัปเกรด 21 ธ.ค. คู่มือ 6 ข้อ / ป้ายมาสาย / โทร / เปิดสิทธิ์นัดใหม่) ----
   var INFLU_TITLE = 'คิวอินฟลูวันนี้';
   var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', undoId: '', wrongDateId: '', wrongDateMsg: '', wrongDateNote: '', at: 0, p: null, compact: null, expId: '' };
   var INFLU_GUIDE_ITEMS = [
     ['ดูคิววันนี้ในแอป Seoulful ทุกเช้าและตอนเปลี่ยนกะ 21:30 น.', 'เปิดตารางคิวอินฟลูดูเวลา จำนวนคน เบอร์ติดต่อ และป้ายโน้ต [แจ้งมาสาย ~HH:MM] (ระบบอัปเดตเรียลไทม์และแสดงคิวค้างหลังเที่ยงคืนจนถึง 03:00 น.)'],
-    ['เมื่ออินฟลูมาถึงร้าน', 'ดูแค่ "ข้อความยืนยันนัดในแอป LINE @seoulful จริง" (ไม่รับภาพแคปและไม่ต้องขอดูหน้าโปรไฟล์ TikTok/IG) เทียบชื่อช่องในแอป Seoulful แล้วกดปุ่ม "เช็กอิน" ทันทีก่อนสั่งอาหาร (กดผิดคิวยกเลิกได้ใน 15 นาที · ห้ามลืมเพื่อกันทวงงานผิดคนหรือรับสิทธิ์ซ้ำ) · หากมากัน 1 ท่านหรือบอกว่าเป็นตัวแทน/เอเจนซี ให้แจ้งห้องอินฟลูตรวจก่อน'],
+    ['เมื่ออินฟลูมาถึงร้าน', 'ดูแค่ "ข้อความยืนยันนัดในแอป LINE @seoulful จริง" (ไม่รับภาพแคปและไม่ต้องขอดูหน้าโปรไฟล์ TikTok/IG) เทียบชื่อช่องในแอป Seoulful แล้วกดปุ่ม "เช็กอิน" ทันทีก่อนสั่งอาหาร (กดผิดคิวยกเลิกได้ใน 15 นาที · กดไว้ช่วยให้ร้านตามงานถูกคน และสิทธิ์ไม่ซ้ำ) · หากมากัน 1 ท่านหรือบอกว่าเป็นตัวแทน/เอเจนซี ให้แจ้งห้องอินฟลูตรวจก่อน'],
     ['กรณีมาสายยังไม่ถึงร้าน (โทรตามได้)', 'หากเลยเวลานัด 15–20 นาทีแล้วยังไม่มา หรือแจ้งว่าจะมาสายเกินช่วงที่หน้าร้าน/ครัวสะดวก น้องกดปุ่มโทรหาจากตารางคิวในแอปได้เลย หากตกลงกันว่าจะนัดเป็นวันอื่น ให้พูดสุภาพว่า "เกรงว่าเวลาจะกระชั้น อยากดูแลให้เต็มที่ เดี๋ยวร้านส่งลิงก์เลือกวันสะดวกวันใหม่ให้ในแชต LINE นะคะ" แล้วกดปุ่ม "เปิดสิทธิ์นัดใหม่" ในแอป (กดผิดยกเลิกได้ใน 15 นาที · ห้องอินฟลูจะส่งลิงก์เลือกวันใหม่ให้ในแชต 1:1 หรืออินฟลูพิมพ์ "เลือกวัน" ในแชตได้เลยโดยไม่หักสิทธิ์เลื่อน)'],
-    ['กรณีเดินมาถึงหน้าร้านแล้ว (แม้มาสายหรือโทรไม่รับสาย)', 'รับทานและลด 1,000 บาทให้ตามสิทธิ์เสมอไม่ต้องไล่กลับ และกดปุ่ม "เช็กอิน" ทันที (ระบบจะเพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ กันรับสิทธิ์รอบ 2) · หากมาผิดวันให้รีบแจ้งห้องอินฟลูทันที'],
-    ['บริการให้ประทับใจจนอยากกลับมาซ้ำและทำคลิปดีที่สุด', 'จัดโต๊ะแสงสวยและมุมถ่ายคลิปที่สะดวกไม่รบกวนโต๊ะข้างเคียง เสิร์ฟอาหารร้อนจัดจานสวย ยิ้มแย้มต้อนรับเหมือนแขก VIP อย่าลืมเสิร์ฟมินิซุปกิมจิฟรี (เติมได้ไม่อั้น) หากถามเมนูแนะนำให้แนะนำเมนูถ่ายขึ้นอย่างไก่ทอด 3 รส บิบิมบับหมู หม้อไฟ หรือโซจู/ชองฮา 30 รส (4 แถม 1) และตอนคิดเงินส่วนเกินชวนสะสมแต้มบัตรสมาชิกใน LINE ร้านด้วย'],
-    ['คิดเงินอย่างสุภาพเป็นส่วนตัว', 'กดลด 1,000 บาทใน Ocha แบบเดิม (หักก่อนคิด VAT ใช้ได้ทุกเมนูรวมเครื่องดื่มทุกชนิด ส่วนเกินคิดปกติ · ห้ามเรียกหรือพูดเสียงดังเรื่องส่วนลดรีวิวต่อหน้าโต๊ะข้างเคียง · ให้ใบจอดรถเหมือนลูกค้าปกติ)'],
+    ['กรณีเดินมาถึงหน้าร้านแล้ว (แม้มาสายหรือโทรไม่รับสาย)', 'รับทานและลด 1,000 บาทให้ตามสิทธิ์เสมอไม่ต้องไล่กลับ และกดปุ่ม "เช็กอิน" ทันที (ระบบจะเพิกถอนลิงก์นัดใหม่ให้อัตโนมัติ กันรับสิทธิ์รอบ 2) · หากมาผิดวัน บอกห้องอินฟลูได้เลย'],
+    ['บริการให้ประทับใจจนอยากกลับมาซ้ำและทำคลิปดีที่สุด', 'จัดโต๊ะแสงสวยและมุมถ่ายคลิปที่สะดวกไม่รบกวนโต๊ะข้างเคียง เสิร์ฟอาหารร้อนจัดจานสวย ยิ้มแย้มต้อนรับเหมือนแขก VIP เสิร์ฟมินิซุปกิมจิฟรีด้วยนะ (เติมได้ไม่อั้น) หากถามเมนูแนะนำให้แนะนำเมนูถ่ายขึ้นอย่างไก่ทอด 3 รส บิบิมบับหมู หม้อไฟ หรือโซจู/ชองฮา 30 รส (4 แถม 1) และตอนคิดเงินส่วนเกินชวนสะสมแต้มบัตรสมาชิกใน LINE ร้านด้วย'],
+    ['คิดเงินอย่างสุภาพเป็นส่วนตัว', 'กดลด 1,000 บาทใน Ocha แบบเดิม (หักก่อนคิด VAT ใช้ได้ทุกเมนูรวมเครื่องดื่มทุกชนิด ส่วนเกินคิดปกติ · คุยเรื่องส่วนลดเบา ๆ ที่โต๊ะ · ให้ใบจอดรถเหมือนลูกค้าปกติ)'],
   ];
   function influData() { return S.influ || null; }
   function influTelHref(phone) {
@@ -37941,7 +37928,7 @@ body.look .kcl-again[data-off] { display: none !important; }
   function openSelfClock() {
     var c = S.home && S.home.selfClock;
     if (!c) return;
-    openSheet({ title: 'แก้เวลาเข้างานวันนี้', body: html`<p class="small muted mt0">ลงไว้ ${c.in} น. · แอปเก็บเวลาเดิมไว้ทุกครั้ง และแจ้งเจ้าของร้านทันที</p>
+    openSheet({ title: 'แก้เวลาเข้างานวันนี้', body: html`<p class="small muted mt0">ลงไว้ ${c.in} น. · แก้แล้วเจ้าของร้านรู้ด้วย</p>
       <label class="field"><span>เวลาเข้างานจริง</span><input class="input" type="time" id="sc-time" value="${c.in}"></label>
       <label class="field" style="margin-top:12px"><span>เหตุผล</span><input class="input" id="sc-why" maxlength="200" placeholder="เช่น รับลูกค้าอยู่เลยกดลงเวลาช้า"></label>`,
       foot: html`<button class="btn" data-act="sheet-close">ยกเลิก</button><button class="btn primary" data-act="sc-send">${icon('check')} บันทึก</button>` });
@@ -37983,10 +37970,10 @@ body.look .kcl-again[data-off] { display: none !important; }
       var el = $('#tm-timer-say');
       if (Date.now() >= TM_TIMER.end) {
         clearInterval(TM_TIMER.iv); TM_TIMER.iv = 0; TM_TIMER.end = 0;
-        if (el) el.textContent = 'ครบ ' + TM_TIMER.label + ' แล้ว! รีบเช็กอาหารหรือแจ้งโต๊ะลูกค้า';
+        if (el) el.textContent = 'ครบ ' + TM_TIMER.label + ' แล้ว เช็กอาหารหรือบอกโต๊ะลูกค้าได้เลย';
         buzz(40);
         try { sfx('ding'); } catch (e) {}
-        toast('ครบเวลาครัว ' + TM_TIMER.label + ' แล้ว! รีบเช็กโต๊ะ/อาหารได้เลย', 'ok');
+        toast('ครบเวลาครัว ' + TM_TIMER.label + ' แล้ว เช็กโต๊ะหรืออาหารได้เลย', 'ok');
         return;
       }
       if (el) el.textContent = 'กำลังนับ ' + TM_TIMER.label + ' · เหลือ ' + tmTimerText();
@@ -38007,11 +37994,11 @@ body.look .kcl-again[data-off] { display: none !important; }
     if (t.drink && t.drink.low) say.push('มักกอลลีองุ่นเหลือ ' + t.drink.grape + ' ขวด');
     if ((t.lost || []).length) say.push('ของลูกค้าเก็บไว้ ' + t.lost.length + ' ชิ้น');
     if (t.cleanSpot && !t.cleanSpot.done) say.push('จุดสะอาดวันนี้: ' + t.cleanSpot.name);
-    if (t.shortMode && t.shortMode.on) say.push('โหมดคนน้อย (' + t.shortMode.count + ' คน)');
+    if (t.shortMode && t.shortMode.on) say.push('วันนี้อยู่กัน ' + t.shortMode.count + ' คน ช่วยกันนะ');
     if (t.lead && t.care && t.care.list.some(function (x) { return !x.done && !x.mine; })) say.unshift('มีเพื่อนให้ช่วยดูแล');
     if (t.fixN) say.push('ของรอซ่อม ' + t.fixN + ' อย่าง');
     // k742 แถวนี้อยู่ตลอด (ปุ่มขอครัวทำใหม่อยู่ในแผ่นงานทีมที่เดียว · แทน k713 ที่ซ่อนเมื่อไม่มีงานค้าง): ไม่มีงานค้างเป็นบรรทัดสั้นสีจาง บอกว่าแผ่นนี้ใช้ทำอะไร
-    if (!say.length) say.push('ไม่มีงานค้าง', 'ขอครัวทำใหม่ จดเหตุลูกค้า');
+    if (!say.length) say.push('วันนี้เรียบร้อยดี', 'ขอครัวทำใหม่ จดเหตุลูกค้า');
     return html`<button class="card row tm-card" style="width:100%;text-align:left" data-act="tm-open">${icon('star')}<span class="grow"><b>งานทีม</b><span class="small muted" style="display:block">${say.join(' · ')}</span></span>${icon('right')}</button>`;
   }
   function teamBody(t) {
@@ -38032,7 +38019,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${(t.helps || []).length ? html`<div class="card" style="background:var(--warn-soft);margin-bottom:12px"><div class="eyebrow">ขอหัวหน้าช่วยรับโต๊ะแทน</div>${t.helps.map(function (x) {
         return html`<div class="ck-row"><div class="ck-t">${x.place ? 'โต๊ะ ' + x.place + ' · ' : ''}${x.text}</div><div class="small muted">แจ้งโดย ${x.by}</div><button class="btn primary sm" data-act="tm-done" data-id="${x.id}">${icon('check')} ${x.mine ? 'โอเคขึ้นแล้ว' : 'หัวหน้ารับโต๊ะแล้ว'}</button></div>`;
       })}</div>` : ''}
-      ${sm && (sm.on || (sm.handoffs || []).length) ? html`<div class="card" style="margin-bottom:12px"><div class="eyebrow">${sm.on ? 'โหมดคนน้อยวันนี้ · มา ' + sm.count + ' คน (ตั้งไว้ ' + sm.min + ' คน)' : 'งานส่งต่อกะเช้าที่ยังค้าง'}</div>${sm.on ? (sm.tips || []).map(function (l, i) { return html`<div class="small" style="margin-top:4px">${i + 1}. ${l}</div>`; }) : ''}${(sm.handoffs || []).map(function (x) {
+      ${sm && (sm.on || (sm.handoffs || []).length) ? html`<div class="card" style="margin-bottom:12px"><div class="eyebrow">${sm.on ? 'โหมดคนน้อยวันนี้ · มา ' + sm.count + ' คน ช่วยกันนะ' : 'งานส่งต่อกะเช้า'}</div>${sm.on ? (sm.tips || []).map(function (l, i) { return html`<div class="small" style="margin-top:4px">${i + 1}. ${l}</div>`; }) : ''}${(sm.handoffs || []).map(function (x) {
         return html`<div class="ck-row" style="margin-top:8px"><div class="ck-t">${x.text}</div><div class="small muted">ส่งต่อเมื่อ ${thShort(x.date)}${x.by ? ' โดย ' + x.by : ''}</div><button class="btn sm" data-act="tm-done" data-id="${x.id}">${icon('check')} กะเช้าทำต่อแล้ว</button></div>`;
       })}<div class="row" style="gap:6px;margin-top:8px"><input class="input grow" id="tm-handoff" maxlength="200" placeholder="จดงานส่งต่อกะเช้าพรุ่งนี้ เช่น ล้างเครื่องกรอง"><button class="btn sm" data-act="tm-handoff">ส่งต่อ</button></div></div>` : ''}
       ${cs ? html`<div class="card" style="margin-bottom:12px"><div class="eyebrow">จุดสะอาดประจำวัน</div><div style="font-weight:700;margin-top:2px">${cs.name}</div>${cs.done ? html`<p class="small muted" style="margin:4px 0 0">${icon('check')} ทำแล้ววันนี้${cs.by ? ' โดย ' + cs.by : ''}</p>` : html`<div class="chips" style="margin-top:8px">${(cs.whys || []).map(function (w) { return html`<button class="chip ${w.k === 'ok' ? 'on' : ''}" data-act="tm-clean" data-why="${w.k}">${w.label}</button>`; })}</div>`}</div>` : ''}
@@ -38046,10 +38033,10 @@ body.look .kcl-again[data-off] { display: none !important; }
         <div class="small muted" id="tm-timer-say" style="margin-top:4px">${TM_TIMER.end ? 'กำลังนับ ' + TM_TIMER.label + ' · เหลือ ' + tmTimerText() : 'ใช้เตือนเวลารอนานในครัว (ทำงานในเครื่องนี้)'}</div>
       </div>
       ${t.lead ? html`<div class="eyebrow">เรื่องที่น้องแจ้ง ให้หัวหน้าคุยกับทีม</div>${(t.talks || []).length ? t.talks.map(function (x) {
-        return html`<div class="ck-row"><div class="ck-t">${x.title}${x.count ? ' · ' + x.count + ' ครั้ง' : ''}</div><div class="small muted">${x.talkedOn ? 'คุยแล้ว ' + thShort(x.talkedOn) : 'ยังไม่ได้คุย'}</div><button class="btn" data-act="tm-talk" data-ref="${x.id}">${icon('check')} คุยทีมแล้ว</button></div>`;
-      }) : html`<p class="small muted">ตอนนี้ไม่มีเรื่องค้าง</p>`}` : ''}
-      ${(t.short || []).length ? html`<div class="eyebrow" style="margin-top:14px">วันที่คนน้อยกว่าที่ร้านตั้งไว้</div>${(TM.shortAll ? t.short : t.short.slice(0, TM_SHORT_SHOW)).map(function (x) {
-        return html`<div class="ck-o-row tm-short">${thShort(x.date)} · มา ${x.n} คน (ตั้งไว้ ${x.min} คน)${x.side || ''}${x.off.length ? ' · หยุด ' + x.off.join(', ') : ''}</div>`;
+        return html`<div class="ck-row"><div class="ck-t">${x.title}${x.count ? ' · ' + x.count + ' ครั้ง' : ''}</div><div class="small muted">${x.talkedOn ? 'คุยแล้ว ' + thShort(x.talkedOn) : 'รอคุย'}</div><button class="btn" data-act="tm-talk" data-ref="${x.id}">${icon('check')} คุยทีมแล้ว</button></div>`;
+      }) : html`<p class="small muted">ตอนนี้เรียบร้อยดี</p>`}` : ''}
+      ${(t.short || []).length ? html`<div class="eyebrow" style="margin-top:14px">วันที่คนน้อย ช่วยกันได้</div>${(TM.shortAll ? t.short : t.short.slice(0, TM_SHORT_SHOW)).map(function (x) {
+        return html`<div class="ck-o-row tm-short">${thShort(x.date)} · มา ${x.n} คน${x.side || ''}</div>`;
       })}${!TM.shortAll && t.short.length > TM_SHORT_SHOW ? html`<button class="btn small" style="margin-top:6px" data-act="tm-short-more">ดูอีก ${t.short.length - TM_SHORT_SHOW} วัน</button>` : ''}` : ''}
       <div class="eyebrow" style="margin-top:14px">บันทึกเหตุลูกค้าและเหตุด่วน</div>
       <div class="chips">${(t.types || []).map(function (x) { return html`<button class="chip" data-act="tm-type" data-k="${x.k}" aria-pressed="${x.k === type.k}">${x.label}</button>`; })}</div>
@@ -38060,7 +38047,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="row" style="margin-top:8px;gap:8px">${type.k === 'upset' ? html`<button class="btn primary grow" data-act="tm-lead">เรียกหัวหน้ารับโต๊ะแทนด่วน</button>` : ''}${type.k === 'spill' || type.k === 'chicken' ? html`<button class="btn primary grow" data-act="tm-remake">ขอครัวทำจานใหม่</button>` : ''}<button class="btn ${type.k === 'upset' ? '' : 'primary'} grow" data-act="tm-send" data-kind="incident">บันทึกเหตุ</button></div>
       <div class="eyebrow" style="margin-top:14px">ของให้ร้านอื่นยืม · เตือนทวงคืนอัตโนมัติ 11:00 น.</div>
       ${lend.map(function (x) {
-        return html`<div class="ck-row" style="${x.over || x.dueToday ? 'background:var(--warn-soft);padding:8px;border-radius:10px;margin-bottom:6px' : ''}"><div class="ck-t">${x.text} · ${x.place}</div><div class="small muted">ยืม ${thShort(x.date)}${x.due ? ' · นัดคืน ' + thShort(x.due) + (x.over ? ' (เลยนัดแล้ว!)' : x.dueToday ? ' (ครบกำหนดวันนี้)' : '') : ''}</div><button class="btn sm" data-act="tm-done" data-id="${x.id}">${icon('check')} คืนครบแล้ว</button></div>`;
+        return html`<div class="ck-row" style="${x.over || x.dueToday ? 'background:var(--warn-soft);padding:8px;border-radius:10px;margin-bottom:6px' : ''}"><div class="ck-t">${x.text} · ${x.place}</div><div class="small muted">ยืม ${thShort(x.date)}${x.due ? ' · นัดคืน ' + thShort(x.due) + (x.over ? ' (เลยวันนัด)' : x.dueToday ? ' (ครบกำหนดวันนี้)' : '') : ''}</div><button class="btn sm" data-act="tm-done" data-id="${x.id}">${icon('check')} คืนครบแล้ว</button></div>`;
       })}
       <input class="input" id="tm-lend-txt" maxlength="200" placeholder="ของและจำนวน เช่น น้ำแข็ง 2 ถุง / ซอส 1 ขวด">
       <div class="row" style="gap:6px;margin-top:6px"><input class="input grow" id="tm-lend-pl" maxlength="60" value="ร้านข้างล่าง" placeholder="ร้านที่ยืม"><input class="input" type="date" id="tm-lend-due" style="width:146px" aria-label="วันนัดคืน"></div>
@@ -38148,7 +38135,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       <button class="btn primary block" style="margin-top:8px" data-act="kt-wait">${icon('clock')} เริ่มจับเวลาโต๊ะนี้</button>
       <p class="small muted" style="margin:6px 0 0">ครบ ${v.tell[0]} นาทีบอกหน้าร้าน ครบ ${v.tell[1]} นาทีขอคนช่วยครัว</p>
       ${ktSay(v.say.wait)}
-      ${v.slow.length ? html`<p class="small"><b>เมนูที่ออกช้าบ่อย 30 วัน:</b> ${v.slow.map(function (x) { return x.menu + ' ' + x.n + ' ครั้ง'; }).join(' · ')} · เตรียมของไว้ก่อนช่วงลูกค้าเยอะ</p>` : ''}
+      ${v.slow.length ? html`<p class="small"><b>เมนูที่ใช้เวลานาน 30 วันนี้:</b> ${v.slow.map(function (x) { return x.menu + ' ' + x.n + ' ครั้ง'; }).join(' · ')} · เตรียมของไว้ก่อนช่วงลูกค้าเยอะ</p>` : ''}
       ${v.set ? ktRange('wait', 'เตือนที่', v.tell.join('-'), 'นาที') : ''}`;
     var mist = html`${v.mist.length ? v.mist.map(function (m) {
       return html`<div class="ck-row"><div class="ck-t">${m.menu}${m.why ? ' · ' + m.why : ''}</div><div class="small muted">ทำใหม่ ${m.n} ครั้งใน 30 วัน ล่าสุด ${thShort(m.last)}</div><div class="small">${m.fix}</div></div>`;
@@ -38158,7 +38145,7 @@ body.look .kcl-again[data-off] { display: none !important; }
       ${v.pest.length ? v.pest.map(function (p) {
         var j = p.job;
         return html`<div class="ck-row"><div class="ck-t">${p.kind === 'roach' ? 'แมลงสาบ' : 'หนู'} · ${p.name}</div><div class="small muted">เจอ ${p.week} วันใน 7 วัน · ${p.fort} วันใน 14 วัน · ล่าสุด ${thShort(p.last)}${p.again ? ' · ทำไปแล้วแต่เจออีก' : ''}</div>
-          ${j && j.done ? html`<div class="small">${icon('check')} ${j.by}ทำแล้ว ${thShort(j.doneOn)}</div>` : html`${p.steps.map(function (s, i) { return html`<div class="small">${i + 1}. ${s}</div>`; })}${j ? html`<div class="small" style="margin-top:4px"><b>${j.mine ? 'งานของคุณ' : j.by + ' รับงานแล้ว'}</b> · ถึง ${thShort(j.due)}${j.over ? ' · เลยกำหนดแล้ว ช่วยกันได้' : ''}</div>${j.mine || j.over ? html`${ktPic(j.id, 'ถ่ายรูปหลังทำ')}<button class="btn primary" style="margin-top:8px" data-act="kt-done" data-id="${j.id}" data-pic="${j.id}">${icon('check')} ทำเสร็จแล้ว</button>` : ''}` : html`${ktPic(p.id, 'ถ่ายรูปก่อนทำ (ไม่บังคับ)')}<button class="btn" style="margin-top:8px" data-act="kt-take" data-ref="${p.id}">รับงานจุดนี้ ทำภายใน 3 วัน</button>`}`}</div>`;
+          ${j && j.done ? html`<div class="small">${icon('check')} ${j.by}ทำแล้ว ${thShort(j.doneOn)}</div>` : html`${p.steps.map(function (s, i) { return html`<div class="small">${i + 1}. ${s}</div>`; })}${j ? html`<div class="small" style="margin-top:4px"><b>${j.mine ? 'งานของคุณ' : j.by + ' รับงานแล้ว'}</b> · ถึง ${thShort(j.due)}${j.over ? ' · ช่วยกันได้' : ''}</div>${j.mine || j.over ? html`${ktPic(j.id, 'ถ่ายรูปหลังทำ')}<button class="btn primary" style="margin-top:8px" data-act="kt-done" data-id="${j.id}" data-pic="${j.id}">${icon('check')} ทำเสร็จแล้ว</button>` : ''}` : html`${ktPic(p.id, 'ถ่ายรูปก่อนทำ (ไม่บังคับ)')}<button class="btn" style="margin-top:8px" data-act="kt-take" data-ref="${p.id}">รับงานจุดนี้ ทำภายใน 3 วัน</button>`}`}</div>`;
       }) : html`<p class="small muted">ตอนนี้ไม่มีจุดที่เจอซ้ำ เห็นตรงไหนกด บอกได้ทุกเรื่อง ใส่คำว่า ขี้หนู หรือ แมลงสาบ และจุดที่เห็น</p>`}`;
     var ck = v.chick;
     var cutSay = [ck.wing ? 'ปีก ' + ck.wing.replace('-', '–') + ' ก.' : '', ck.thigh ? 'สะโพก ' + ck.thigh.replace('-', '–') + ' ก.' : ''].filter(Boolean).join(' · ');
@@ -38188,9 +38175,9 @@ body.look .kcl-again[data-off] { display: none !important; }
       <div class="row" style="gap:6px;margin-top:8px"><input class="input grow" id="kt-meal" maxlength="60" placeholder="เมนูที่อยากกิน" aria-label="เสนอเมนูพนักงาน"><button class="btn" data-act="kt-meal">เสนอ</button></div>`;
     return html`${ask}
       ${ktSec(v, 'beer', 'เบียร์สดและแก้วเบียร์', b.stop ? 'พักเสิร์ฟถังนี้อยู่' : '', beer)}
-      ${ktSec(v, 'food', 'ข้าวและหมูวันนี้', Object.keys(v.food).map(function (r) { var f = v.food[r]; return f.label + ' ' + (f.st ? foodSay[f.st] : 'ยังไม่ได้ตอบ'); }).join(' · '), food)}
+      ${ktSec(v, 'food', 'ข้าวและหมูวันนี้', Object.keys(v.food).map(function (r) { var f = v.food[r]; return f.label + ' ' + (f.st ? foodSay[f.st] : 'แตะตอบได้'); }).join(' · '), food)}
       ${ktSec(v, 'wait', 'โต๊ะที่รออาหาร', v.waits.length ? 'รออยู่ ' + v.waits.length + ' โต๊ะ' : 'จับเวลาต่อโต๊ะ แอปเตือนให้', wait)}
-      ${ktSec(v, 'mist', 'เมนูที่พลาดบ่อย', v.mist.length ? v.mist.map(function (m) { return m.menu; }).join(' · ') : '', mist)}
+      ${ktSec(v, 'mist', 'เมนูที่ควรทวนใบสั่ง', v.mist.length ? v.mist.map(function (m) { return m.menu; }).join(' · ') : '', mist)}
       ${ktSec(v, 'chick', 'ไก่ทอด: น้ำหนัก ความสุก และคำตอบลูกค้า', cutSay, chick)}
       ${ktSec(v, 'oil', 'น้ำมันทอดและควันเตาไก่', v.oil.changedOn ? 'เปลี่ยนล่าสุด ' + thShort(v.oil.changedOn) : '', oil)}
       ${ktSec(v, 'pest', 'หนูและแมลงสาบ', v.pest.length ? 'เจอซ้ำ ' + v.pest.length + ' จุด' : 'ไม่มีจุดที่เจอซ้ำ', pest)}
@@ -38725,14 +38712,12 @@ body.look .kcl-again[data-off] { display: none !important; }
     var l = v && v.lead;
     if (!l || !((l.todo || []).length || (l.open || []).length)) return '';
     var over = l.todo.filter(function (r) { return r.over; }).length;
-    var head = l.todo.length ? 'รีวิวติ รอหัวหน้าเขียน ' + l.todo.length + ' อัน' : 'รีวิวติ เขียนครบแล้ว ' + l.open.length + ' อัน';
-    var sub = over ? 'เลยกำหนดแล้ว ' + over + ' อัน · ช่วยกันเขียนวันนี้นะ' : l.todo.length ? 'หัวหน้าครัวกับหน้าบ้านช่วยกัน · ภายใน ' + thShort(l.todo[0].due) : 'ดูหรือเติมได้ถึง ' + thShort(l.open[0].due);
+    var head = l.todo.length ? rvTodoSay(l.todo.length) : 'ลูกค้าบอกมา ' + l.open.length + ' เรื่อง เขียนวิธีดูแลครบแล้ว';
+    var sub = over ? 'หัวหน้าครัวกับหน้าบ้านช่วยกันเขียนได้เลยนะ' : l.todo.length ? 'หัวหน้าครัวกับหน้าบ้านช่วยกัน · ภายใน ' + thShort(l.todo[0].due) : 'ดูหรือเติมได้ถึง ' + thShort(l.open[0].due);
     return html`<button class="card row rvw-card rvw-lead ${over ? 'over' : ''} ${l.todo.length ? '' : 'done'}" data-act="rvw-lead">${icon(l.todo.length ? 'alert' : 'check')}<span class="grow"><b>${head}</b><span class="rv-quote">${sub}</span></span>${icon('right')}</button>`;
   }
   function rvName(id) { var e = empById(id); return e ? ownName(e) : 'หัวหน้า'; }
-  function rvDutyNames(ids) {
-    return (ids || []).map(function (id) { var e = empById(id); return e ? ownName(e) : ''; }).filter(Boolean);
-  }
+  function rvTodoSay(n) { return 'ลูกค้าบอกมา ' + n + ' เรื่อง รอหัวหน้าเขียนวิธีดูแล'; }
   /** ช่องร่วม: ค่าล่าสุดเติมไว้ให้เติมหรือแก้ต่อ บอกว่าใครเขียนล่าสุด */
   function rvFixForm(r) {
     var by = function (id) { return id ? html` <small class="muted">(ล่าสุด ${rvName(id)})</small>` : ''; };
@@ -38745,14 +38730,13 @@ body.look .kcl-again[data-off] { display: none !important; }
     var l = S.home && S.home.reviews && S.home.reviews.lead;
     if (!l) return;
     var item = function (r) {
-      var duty = rvDutyNames(r.duty);
-      return rvItem(r, html`<div class="rv-when">${r.over ? html`<b style="color:var(--bad)">เลยกำหนดแล้ว (${thShort(r.due)}) ยังเขียนไม่ครบ</b>` : r.done ? 'เขียนครบแล้ว · เติมหรือแก้ได้ถึง ' + thShort(r.due) : 'เขียนภายใน ' + thShort(r.due)}</div>
-        ${duty.length ? html`<div class="rv-when">ลงเวลาอยู่ตอนลูกค้าสั่ง (ช่วยนึก)</div><div class="rv-duty">${duty.map(function (n) { return html`<span>${n}</span>`; })}</div>` : ''}${rvFixForm(r)}`);
+      return rvItem(r, html`<div class="rv-when">${r.over ? html`<b>เขียนต่อได้เลย (นัดไว้ ${thShort(r.due)})</b>` : r.done ? 'เขียนครบแล้ว · เติมหรือแก้ได้ถึง ' + thShort(r.due) : 'เขียนภายใน ' + thShort(r.due)}</div>
+        ${(r.duty || []).length ? html`<div class="rv-when">ถามคนที่อยู่กะนั้นช่วยเล่าได้</div>` : ''}${rvFixForm(r)}`);
     };
     var past = l.past || [];
-    openSheet({ title: 'รีวิวติ หัวหน้าช่วยกันเขียน', body: html`<div class="rv-sheet"><p class="small muted" style="margin:0 0 10px">ส่งถึงหัวหน้าครัวและหัวหน้าหน้าบ้านทั้งสองคน ใครเขียนก่อนก็ได้ อีกคนเติมหรือแก้ต่อ · ครบสองช่องภายในสิ้นวันถัดไป · ไม่มีผลกับเงินหรือแต้ม</p>
+    openSheet({ title: (l.todo || []).length ? rvTodoSay(l.todo.length) : 'ลูกค้าบอกมา หัวหน้าช่วยกันดูแล', body: html`<div class="rv-sheet"><p class="small muted" style="margin:0 0 10px">ส่งถึงหัวหน้าครัวและหัวหน้าหน้าบ้านทั้งสองคน ใครเขียนก่อนก็ได้ อีกคนเติมหรือแก้ต่อ · ครบสองช่องภายในสิ้นวันถัดไป · ไม่มีผลกับเงินหรือแต้ม</p>
       <div class="rv-list">${(l.todo || []).concat(l.open || []).map(item)}</div>
-      ${past.length ? html`<details class="lk-more" style="margin-top:14px"><summary>รีวิวติอื่นใน 30 วัน (${past.length})</summary><div class="rv-list" style="margin-top:8px">${past.map(function (r) {
+      ${past.length ? html`<details class="lk-more" style="margin-top:14px"><summary>รีวิวอื่นใน 30 วัน (${past.length})</summary><div class="rv-list" style="margin-top:8px">${past.map(function (r) {
         return rvItem(r, r.cause || r.prevent ? html`<div class="rv-ans">เกิดจาก ${r.cause || '-'}${r.causeBy ? ' (' + rvName(r.causeBy) + ')' : ''}</div><div class="rv-ans">จะกัน ${r.prevent || '-'}${r.preventBy ? ' (' + rvName(r.preventBy) + ')' : ''}</div>` : html`<div class="rv-when">ยังไม่มีใครเขียน</div>`);
       })}</div></details>` : ''}</div>` });
   }
@@ -40207,10 +40191,10 @@ body.look .kcl-again[data-off] { display: none !important; }
   // ประโยคพาวงในการ์ดคนนำเท่านั้น ไม่ขึ้นหน้าน้อง [เมื่อ, ประโยค, ทำ (ไม่ใช่ประโยคพูด)]
   var MEET_STEER = [
     ['มีคนพูดถึงตัวคน', 'ขอบคุณที่บอกนะ เรื่องตัวคนขอคุยตัวต่อตัว ตอนนี้ขอคุยว่าเกิดอะไรขึ้นกับงาน'],
-    ['มีคนบ่นยาว', 'ขอบคุณที่เล่า อยากลองแก้แบบไหน 1 อย่าง'],
+    ['มีคนอยากเล่าเยอะ', 'ขอบคุณที่เล่า อยากลองแก้แบบไหน 1 อย่าง'],
     ['มีคนพูดนาน', 'ขอให้เพื่อนอีกคนได้พูดก่อน แล้วค่อยกลับมาเรื่องนี้'],
     ['เรื่องซ้ำกับที่ร้านกำลังแก้', 'เรื่องนี้ร้านกำลังแก้อยู่ ขอเก็บแค่ว่าเจออีกตอนไหน'],
-    ['ไม่มีใครพูด', 'เล่าเรื่องที่คุณพลาดสัปดาห์นี้ก่อน 1 เรื่อง', true],
+    ['ไม่มีใครพูด', 'เล่าเรื่องที่คุณติดสัปดาห์นี้ก่อน 1 เรื่อง', true],
   ];
   // k690 บทนำวงของหัวหน้า (หัวหน้าที่นำวงบอก 16 ธ.ค. 2569 ข้อ 491–494 515–517 ไม่รู้จะนำยังไง อยากได้ตัวอย่างและคนช่วย · ห้อง 📱 ตัดสิน 17 ธ.ค. 09:04
   //  คงสัปดาห์ละ 10 นาที ลอง 4 สัปดาห์ แล้วแอปมีบทนำพร้อมตัวอย่าง): ทีละขั้นตามวาระ ประโยคที่พูดได้เลยทุกขั้นกับสิ่งที่ทำ
@@ -40227,7 +40211,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     kitchen: ['ดี: คืนวันเสาร์ออเดอร์เยอะ แต่ไม่มีจานต้องทำใหม่เลย', 'ติด: ข้าวหมดหม้อตอนคนเยอะ ลูกค้ารอ · ลองแก้: เหลือครึ่งหม้อเริ่มหุงหม้อใหม่', 'ขอหน้าร้าน: ลูกค้าขอไม่เผ็ดหรือไม่ใส่ผัก เขียนบนบิลให้ชัด'],
   };
   var MEET_HELP = [
-    ['ไม่มีใครพูด', ['หัวหน้าเล่าก่อน 1 เรื่องที่ตัวเองพลาดสัปดาห์นี้', 'ถามทีละคนตรง ๆ: วันที่คนเยอะ ตรงไหนเหนื่อยที่สุด', 'ยังไม่มีเรื่องติดก็ได้ บอกเรื่องดีมา 1 อย่าง', 'อ่านเรื่องจากบันทึกหน้างานในวาระ 1 เรื่อง แล้วถามว่าเจอบ้างไหม']],
+    ['ไม่มีใครพูด', ['หัวหน้าเล่าก่อน 1 เรื่องที่ตัวเองติดสัปดาห์นี้', 'ถามทีละคนตรง ๆ: วันที่คนเยอะ ตรงไหนเหนื่อยที่สุด', 'ยังไม่มีเรื่องติดก็ได้ บอกเรื่องดีมา 1 อย่าง', 'อ่านเรื่องจากบันทึกหน้างานในวาระ 1 เรื่อง แล้วถามว่าเจอบ้างไหม']],
     ['เถียงกัน', ['“ขอพักตรงนี้ก่อนนะ ทั้งสองคนอยากให้งานออกมาดีเหมือนกัน”', 'ให้เล่าทีละคน คนละ 1 นาที อีกคนฟังก่อนยังไม่ตอบ', 'ยังตกลงกันไม่ได้ แตะ รอเจ้าของร้านตัดสิน แล้วไปเรื่องต่อไป', 'เรื่องตัวคน คุยตัวต่อตัวหลังวง']],
     ['หมดเวลาแต่ยังพูดไม่ครบ', ['คนที่ยังไม่ได้พูด เขียนในบันทึกหน้างานได้เลย ครั้งหน้าเริ่มจากคนนั้นก่อน']],
   ];
@@ -42691,7 +42675,7 @@ body.look .kcl-again[data-off] { display: none !important; }
     'od-recv-issue': function (el) { var b = odBuy(el.dataset.id); if (b) rcOpen(b, false); },
     'rv-undo-ask': function (el) {
       var id = el.dataset.id;
-      confirmSheet({ title: 'ยังไม่ได้รับของใบนี้?', text: 'ใบนี้กลับไปเป็นกำลังมา ของที่แจ้งว่ามีปัญหาตอนรับหายไปด้วย · เจ้าของร้านเห็นว่าใครย้อน', yes: 'ย้อนเป็นยังไม่ได้รับ' }).then(function (ok) { if (ok) recvUndo(id); });
+      confirmSheet({ title: 'ยังไม่ได้รับของใบนี้?', text: 'ใบนี้กลับไปเป็นกำลังมา ของที่แจ้งว่ามีปัญหาตอนรับหายไปด้วย · เจ้าของร้านเห็นชื่อด้วย จะได้ถามต่อได้', yes: 'ย้อนเป็นยังไม่ได้รับ' }).then(function (ok) { if (ok) recvUndo(id); });
     },
     'rv-lead': function (el) {
       var id = el.dataset.id, came = el.dataset.came === '1';
@@ -43915,8 +43899,6 @@ body.look .kcl-again[data-off] { display: none !important; }
     'pp-no': function (el) { pplSend(el, { do: 'cover-no', id: el.dataset.id }); },
     'pp-off': function (el) { pplSend(el, { do: 'cover-off', id: el.dataset.id }); },
     'pp-few': function (el) { pplSend(el, { do: 'few', ref: el.dataset.ref, who: el.dataset.v }); },
-    'pp-rest': function (el) { pplSend(el, { do: 'rest', ok: !!el.dataset.ok }); },
-    'pp-restgo': function (el) { pplSend(el, { do: 'rest', id: el.dataset.id }); },
     'pp-time': function (el) { PPL.time = el.dataset.v; pplShow(); },
     'pp-who': function (el) { PPL.who = PPL.who || {}; PPL.who[el.dataset.v] = !PPL.who[el.dataset.v]; pplShow(); },
     'pp-close': function (el) {
