@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.117","page":"","e3":"bb2c9815","r3":"cff47ad9","edge":true,"build":"e7894e9953bf"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.118","page":"","e3":"bb2c9815","r3":"cff47ad9","edge":true,"build":"ca37ae2f6bcf"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -10767,7 +10767,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     if (LONG_WRITES.indexOf(action) >= 0) return 180000;
     try { return JSON.stringify(data || {}).length > BIG_BODY ? 90000 : WRITE_MAX; } catch (e) { return 90000; }
   }
-  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'otDay', 'payRev', 'teamDailyOt', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'farmParty', 'kcl', 'fcl', 'fclCheck', 'influSchedule'];
+  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'otDay', 'payRev', 'teamDailyOt', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'farmParty', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule'];
   // Reads not sent twice when slow (sendHedged): the shop screen's check-in every 45 seconds, which nobody
   // waits on; pictures and files, slow to come by their size, not by Google; and those slow by their nature
   // (GitHub, the week's use); the shop's tables as a file, slow by its size.
@@ -10780,7 +10780,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   // สลับด้วย ?work=1 / ?work=0 ครั้งเดียว จำในแท็บนั้น (k189 เดิมจำในเครื่อง) แล้วลบออกจากที่อยู่ (แบบ ?setup=) · กันกดพลาดและให้ดูง่าย ไม่ใช่ความปลอดภัย (รหัสเจ้าของเดียวกัน)
   // หน้าตัวอย่างลองเล่น (มีตัวสลับบทบาท ไม่มี SITE.page): ค่าเริ่มต้นเป็นโหมดทำงาน ให้ลองกดได้ครบ · ?work=0 ดูหน้าดูอย่างเดียว
   var LOOK_CALLS = ['owner', 'roomKeyOff', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees',
-    'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl', 'fcl', 'fclCheck', 'influSchedule', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'exceptions'];
+    'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'exceptions'];
   // (k465 · เจ้าของร้าน 8 ธ.ค. 2569 00:57 "ช่องของแทนกันควรมีรูปด้วยนะ") od-pic แตะรูปสินค้าดูรูปใหญ่ อ่านอย่างเดียว ไม่ส่งคำสั่ง ·
   //   เดิมไม่อยู่ในรายการ รูปสินค้าทุกที่ในโหมดดู (ของที่ใช้แทนกันได้ ตัวถูกสุด แผ่นดูของทั้งหมด) จึงถูกซ่อนทั้งรูป
   var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-retry', 'kcl-sample', 'own-refresh', 'own-shift-open', 'influ-open', 'influ-tab', 'influ-reload', 'influ-jump', 'influ-compact', 'influ-expand', 'oc-open', 'oc-sort', 'oc-filt', 'oc-look'];
@@ -10795,7 +10795,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   // (k187) ดูหน้าจอน้อง (ทั้งโหมดดูและโหมดทำงาน): ส่งได้แค่คำสั่งอ่านของน้องที่หลังบ้านยอมให้ดูแทน (Api.gs PEEK_ROUTES_ · boot ไม่ถามรหัส)
   //   กดได้แค่ปุ่มเปลี่ยนแท็บ เปิดหน้าย่อย เปิดกระดิ่ง ปิดแผ่น และกลับ (PEEK_ACTS ใช้เฉพาะตอนดูหน้าจอน้อง ไม่ปนกับปุ่มของหน้าเจ้าของโหมดดู)
   //   · ปุ่มเข้าออกการดู (peek-try peek-back) อยู่ใน LOOK_ACTS และคำสั่งดูทุกตัวอยู่ใน LOOK_CALLS (k187-peek.test.js ตรวจ)
-  var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm', 'kcl', 'fcl', 'fclCheck', 'influSchedule', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'leaves', 'exceptions'];
+  var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'leaves', 'exceptions'];
   // (k189) เพิ่มปุ่มเปิดแผ่นและเลื่อนดูของ แต่งตัว ห้องของฉัน ลาน: เปลี่ยนแค่สิ่งที่วาดบนจอ ไม่ส่งคำสั่งเขียน (ซื้อ ใส่ ลอง จัดห้อง เปิดกล่อง ลูบสัตว์ ยังปิด)
   var PEEK_ACTS = ['peek-back', 'tab', 'dl-go-me', 'me-go', 'open-slip', 'close-sub', 'month-nav', 'cal-nav', 'cal-pick', 'fr-reload', 'bell-open', 'sheet-close', 'retry-load', 'shop-open', 'shelf-open', 'plaza-open', 'shop-slot', 'shop-mode', 'sh-who', 'rm-tab', 'col-fold', 'way-open', 'fg-back', 'rm-things', 'r3-who', 'r3-col', 'r3-notes', 'r3-pop-x', 'r3-cheer-x', 'pz-who',
     'od-open', 'od-go', 'od-pic', 'od-how', 'od-coming',
@@ -10863,7 +10863,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     orderEdit: { list: 'orderList' }, orderTrim: { list: 'orderList' }, orderGot: { list: 'orderList' }, orderFix: { list: 'orderList' }, orderUrgent: {}, orderFridgeFull: { list: 'orderList' }, orderItemStaff: {},
     dailyEdit: {}, dailyDelete: {}, feedbackSend: { mine: 'feedbackMine' }, swapAsk: { shelf: 'shelf' }, boxHeart: { shelf: 'shelf' },
     leaveRequest: { home: 'home' }, leaveCancel: { home: 'home' },
-    clock: { status: 'status' }, clockSelfFix: { home: 'home' }, checkSave: { home: 'home' }, followFix: { home: 'home' }, planTick: { home: 'home' }, planSkip: { home: 'home' }, planRole: { home: 'home' }, actAck: { home: 'home' }, actAsk: { home: 'home' }, noiseStep: { home: 'home' }, noiseOpen: { home: 'home' }, sayAck: { home: 'home' },
+    clock: { status: 'status' }, clockSelfFix: { home: 'home' }, checkSave: { home: 'home' }, ratCloseSave: { home: 'home' }, followFix: { home: 'home' }, planTick: { home: 'home' }, planSkip: { home: 'home' }, planRole: { home: 'home' }, actAck: { home: 'home' }, actAsk: { home: 'home' }, noiseStep: { home: 'home' }, noiseOpen: { home: 'home' }, sayAck: { home: 'home' },
     shopSell: { shop: 'shop' }, lookBoxOpen: { shop: 'shop' }, boxOpen: { shelf: 'shelf' }, boxMelt: { shelf: 'shelf' }, boxPick: { shelf: 'shelf' }, figUp: { shelf: 'shelf' }, petPat: { shelf: 'shelf' }, plazaFind: { plaza: 'plaza' },
     swapOffer: { shelf: 'shelf' }, swapTake: { shelf: 'shelf' }, swapCancel: { shelf: 'shelf' }, swapAnswer: { shelf: 'shelf' },
     blockStart: { game: 'blockGame' }, blockSend: { game: 'blockGame' }, blockOff: { game: 'blockGame' },
@@ -10879,7 +10879,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     kclTick: { kcl: 'kcl' }, kclUndo: { kcl: 'kcl' },
     // k699 ฝึกเมนูนี้อีกครั้งและยกเลิกบนแถบ (พี่ครัวหรือน้องใหม่): ลองได้ หน้าเปลี่ยนตามจริง ไม่ออกจากเครื่อง
     kclAgain: { kcl: 'kcl' }, kclAgainUndo: { kcl: 'kcl' },
-    // เช็กลิสต์หน้าร้าน: กติกาเดียวกัน · ความเห็นของหัวหน้าหน้าบ้านจดในหน้าลองเท่านั้น (kclMkSet)
+    // เช็กลิสต์หน้าร้านและครัว: กติกาเดียวกัน · ความเห็นของหัวหน้าจดในหน้าลองเท่านั้น (kclMkSet)
+    kclCheckSave: { check: 'kclCheck' },
     fclTick: { kcl: 'fcl' }, fclUndo: { kcl: 'fcl' }, fclAgain: { kcl: 'fcl' }, fclAgainUndo: { kcl: 'fcl' }, fclCheckSave: { check: 'fclCheck' },
     // k713 เช็กอินและเปิดสิทธิ์นัดใหม่คิวอินฟลูในโหมดลอง: จำลองบนเครื่อง ไม่ส่งออก
     influCheckin: {}, influRebook: {},
@@ -11171,6 +11172,11 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       });
       out.check = out.home.check;
       out.noise = out.home.noise;
+    },
+    // คำถามเดียวปิดครัว ขี้หนู ในโหมดลอง: ส่งแล้วการ์ดหายจากหน้าแรกเหมือนจริง ไม่บันทึก
+    ratCloseSave: function (out) {
+      tryHome(out, function (h) { h.ratClose = null; });
+      out.ratClose = null;
     },
     // k218 ติ๊กเช็กลิสต์วิธีรับมือในโหมดลอง: เห็นผลเหมือนของน้อง ไม่มีอะไรถูกบันทึก
     planTick: function (out, data) {
@@ -13034,6 +13040,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     odBlurField(); // 2.13.27 k-tap: แป้นพิมพ์ปิดก่อน ชั้นคลุมได้ความสูงจอเต็ม
     document.body.classList.remove('pz-behind'); // k414 แผ่นใหม่แทนลาน: หน้าข้างหลังขยับต่อ (ลานใส่คืนเองใน openPlaza)
     if (typeof nowOver === 'function') nowOver(o); // k717 การ์ดในแผ่น ตอนนี้ทำอันนี้ เปิดแผ่นของตัวเอง
+    if ((!o || o.title !== INFLU_TITLE) && typeof influPollStop === 'function') influPollStop();
     sheetState = o;
     usePage();
     var root = $('#sheet-root');
@@ -13238,6 +13245,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     document.body.classList.remove('pz-behind'); // k414
     var o = sheetState;
     sheetState = null;
+    if (typeof influPollStop === 'function') influPollStop();
     usePage();
     // From wherever a finger left it, the sheet slides away down.
     var sheet = root.querySelector('.sheet'), scrim = root.querySelector('.scrim');
@@ -15689,9 +15697,11 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     S.newsShown = '';
     // (k713) ตารางคิวอินฟลูและสถานะโหลดเป็นของรอบการใช้งานคนปัจจุบัน: ออกจากระบบแล้วล้างครบไม่ค้างไปคนถัดไป
     S.influ = null;
+    if (typeof influPollStop === 'function') influPollStop();
     if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.wrongDateMsg = ''; INFL.wrongDateNote = ''; INFL.busy = false; INFL.p = null; INFL.compact = null; INFL.expId = ''; }
     // (k724/k725/k730) ล้างสถานะเช็กลิสต์ครัว คิวโหลด ลูบหัว และแถบเลิกทำตอนสลับคนในเครื่องเดียวกัน
     S.kclT = 'kcl'; S.kclChk = false;
+    if (typeof ratCloseOpen !== 'undefined') ratCloseOpen = false;
     if (typeof kclOps !== 'undefined') { kclOps = []; kclBad = {}; kclHold = null; kclMkOpen = ''; kclPlay = { done: {}, again: {}, was: {} }; }
     S.kcl = null; S.kclQ = ''; S.kclPart = 'f'; S.kclFilt = 'todo'; S.kclQuick = false; S.kclLastDay = null; S.kclWho = ''; S.kclCats = null; S.kclDayOpen = false; S.tmMoreOpen = false; S.patting = false;
     if (typeof kclBusy !== 'undefined') kclBusy = '';
@@ -15723,6 +15733,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       S.owner = null; S.ownerHome = null; S.ownerErr = ''; S.pay = null; S.team = null; S.employees = null; S.leaves = null;
     if (typeof payEye !== 'undefined') payEye.lock = ''; // (k772) รหัสที่ถูกพักเป็นของคนที่ออกไป
     S.influ = null;
+    if (typeof influPollStop === 'function') influPollStop();
     if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.busy = false; INFL.p = null; }
       S.pin = ''; S.pinErr = '';
       S.view = B.page === 'owner' ? 'ownerLogin' : 'start';
@@ -16505,7 +16516,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     return html`<div class="stack home-stack"${on ? raw(' data-on="1"') : ''}${free ? raw(' data-free="1"') : ''}>
       <div class="hello-row" ${cast ? raw('data-board="1"') : ''}><div class="hello"><b class="hl-nm"><span class="hl-hi">${odBtn ? 'สวัสดี' : greeting()}</span> <span class="hl-own">${nameTag(me, ownName(me))}</span></b>${odBtn || (cast ? html`<span class="hb-hint">แตะเพื่อนดูห้อง</span>` : '')}${S.homeErr ? staleNote(S.homeAt) : ''}</div>${needClock && h.rain && (h.rain.starts || []).length ? html`<p class="hl-rain">${icon('rain')}อาจมีฝน เผื่อเวลาเดินทาง</p>` : ''}${cast ? homeBoard(cast, h.level) : h.level ? meDuo(h.level) : ''}</div>
       ${on ? raw(job) : clockCard()}
-      ${kclDoor(h.kcl)}${h.fcl ? kclFcl(function () { return kclDoor(h.fcl); }) : ''}${h.fclCheck ? kclMkDoor(h.fclCheck) : ''}
+      ${kclDoor(h.kcl)}${h.kclCheck ? kclMkDoor(h.kclCheck, 'kcl') : ''}${h.fcl ? kclFcl(function () { return kclDoor(h.fcl); }) : ''}${h.fclCheck ? kclMkDoor(h.fclCheck, 'fcl') : ''}${ratCloseCard(h.ratClose)}
       ${ideasLink(h)}
     </div>`;
   }
@@ -18662,10 +18673,10 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     }).join('');
     return typeof h === 'string' ? out : raw(out);
   }
-  /** ส่งคำสั่งของหน้านี้ไปฝั่งที่เปิดอยู่ · หัวหน้าช่วยดูรายการ: อ่านทาง fclCheck ปุ่มฝึกจำลองในเครื่อง */
+  /** ส่งคำสั่งของหน้านี้ไปฝั่งที่เปิดอยู่ · หัวหน้าช่วยดูรายการ: อ่านทาง kclCheck/fclCheck ปุ่มฝึกจำลองในเครื่อง */
   function kclReq(action, data, auth, opts) {
     if (!kclChk()) return call(kclAct(action), data, auth, opts);
-    if (action === 'kcl') return call('fclCheck', {}, auth, opts).then(kclPlayOn);
+    if (action === 'kcl') return call(kclAct('kclCheck'), {}, auth, opts).then(kclPlayOn);
     return kclFake(action, data);
   }
   var kclPlay = { done: {}, again: {}, was: {} }; // ที่หัวหน้าลองกดในหน้าช่วยดู: อยู่ในหน้านี้เท่านั้น เปิดใหม่เริ่มใหม่
@@ -18691,8 +18702,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   var kclMkBusy = false, kclMkT = 0, kclMkTry = 0, kclMkOpen = '', kclMkN = 0;
   function kclMkAll() { var q = typeof LS === 'undefined' ? [] : LS.get(KCL_MK); return Array.isArray(q) ? q.filter(function (x) { return x && x.by && x.id; }) : []; }
   function kclMkKeep(list) { if (list.length) LS.set(KCL_MK, list); else LS.del(KCL_MK); }
-  function kclMkQ(id) { var me = String(staffId()); return kclMkAll().filter(function (x) { return x.by === me && x.id === id; })[0] || null; }
-  function kclMkPut(x) { kclMkKeep(kclMkAll().filter(function (y) { return !(y.by === x.by && y.id === x.id); }).concat([x])); }
+  function kclMkT(x) { return x && x.t === 'kcl' ? 'kcl' : 'fcl'; }
+  function kclMkQ(id, t) { var me = String(staffId()), side = t || kclT(); return kclMkAll().filter(function (x) { return x.by === me && kclMkT(x) === side && x.id === id; })[0] || null; }
+  function kclMkPut(x) { var side = kclMkT(x); kclMkKeep(kclMkAll().filter(function (y) { return !(y.by === x.by && kclMkT(y) === side && y.id === x.id); }).concat([x])); }
   function kclMkRows(d, id) { return /^เพิ่ม-/.test(id) ? ((d && d.adds) || []).filter(function (x) { return x.id === id; }) : ((d && d.marks) || {})[id] || []; }
   function kclMkSrv(d, id) { return kclMkRows(d, id).filter(function (x) { return x.mine; }).pop() || null; }
   /** ความเห็นของฉันที่ขึ้นจอ: ที่เพิ่งกดในเครื่องนี้ก่อน ไม่มีจึงของหลังบ้าน */
@@ -18704,8 +18716,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   function kclMkCount(d) { return kclItems(d).filter(function (it) { return kclMkSeen(d, it.id); }).length; }
   /** ข้อที่เพิ่มเอง: ของหลังบ้าน รวมที่เพิ่งพิมพ์ในเครื่องนี้ หักที่เพิ่งเอาออก */
   function kclMkAdds(d) {
-    var ids = ((d && d.adds) || []).map(function (x) { return x.id; }), me = String(staffId());
-    kclMkAll().forEach(function (x) { if (x.by === me && /^เพิ่ม-/.test(x.id) && ids.indexOf(x.id) < 0) ids.push(x.id); });
+    var ids = ((d && d.adds) || []).map(function (x) { return x.id; }), me = String(staffId()), side = kclT();
+    kclMkAll().forEach(function (x) { if (x.by === me && kclMkT(x) === side && /^เพิ่ม-/.test(x.id) && ids.indexOf(x.id) < 0) ids.push(x.id); });
     return ids.map(function (id) { var my = kclMkMy(d, id), other = kclMkRows(d, id).filter(function (x) { return !x.mine; })[0]; return my.v ? Object.assign({ id: id, mine: true }, my) : other || null; }).filter(Boolean);
   }
   function kclMkNext(d, after) {
@@ -18713,9 +18725,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     return all.slice(at).concat(all.slice(0, at)).filter(function (it) { return it.id !== after && !kclMkSeen(d, it.id); })[0] || null;
   }
   function kclMkDraft(id, text) {
-    var all = LS.get(KCL_MK_DRAFT) || {}, key = staffId() + '|' + id;
-    if (text === undefined) return all[key];
-    if (text === null) delete all[key]; else all[key] = text;
+    var all = LS.get(KCL_MK_DRAFT) || {}, side = kclT(), key = staffId() + '|' + side + '|' + id, old = side === 'fcl' ? staffId() + '|' + id : '';
+    if (text === undefined) return key in all ? all[key] : old ? all[old] : undefined;
+    if (text === null) { delete all[key]; if (old) delete all[old]; } else all[key] = text;
     if (Object.keys(all).length) LS.set(KCL_MK_DRAFT, all); else LS.del(KCL_MK_DRAFT);
   }
   function kclMkDev() {
@@ -18725,9 +18737,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   }
   /** กดความเห็น: ขึ้นจอทันที จดลงเครื่อง แล้วส่งเบื้องหลัง · กดซ้ำที่ปุ่มเดิม = เลิกทำ (v ว่าง) */
   function kclMkSet(id, v, text) {
-    var d = S.kcl && S.kcl.d, q = kclMkQ(id), srv = kclMkSrv(d, id);
+    var d = S.kcl && S.kcl.d, side = kclT(), q = kclMkQ(id, side), srv = kclMkSrv(d, id);
     if (!d || !d.check) return;
-    kclMkPut({ by: String(staffId()), id: id, v: v, text: v === 'fix' || v === 'add' ? String(text || '').trim() : '', ver: q && !q.clash ? q.ver : (srv && srv.ver) || '', at: kclNow().toISOString(), n: Date.now() + '-' + (++kclMkN) });
+    kclMkPut({ by: String(staffId()), t: side, id: id, v: v, text: v === 'fix' || v === 'add' ? String(text || '').trim() : '', ver: q && !q.clash ? q.ver : (srv && srv.ver) || '', at: kclNow().toISOString(), n: Date.now() + '-' + (++kclMkN) });
     if (kclMkOpen === id) kclMkOpen = '';
     if (S.peek && typeof toast === 'function') toast(TRY_NOTE);
     kclMkPaint(id);
@@ -18740,19 +18752,20 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var me = String(staffId()), x = kclMkAll().filter(function (y) { return y.by === me && !y.clash && !y.err; })[0];
     if (!x) { kclMkTry = 0; return; }
     if (kclNetOff()) return; // เน็ตกลับแล้วส่งเอง (online)
+    var side = kclMkT(x);
     kclMkBusy = true;
-    call('fclCheckSave', { id: x.id, v: x.v, text: x.text, ver: x.ver, dev: kclMkDev() }, staffAuth()).then(function (r) {
+    call(kclAct('kclCheckSave', side), { id: x.id, v: x.v, text: x.text, ver: x.ver, dev: kclMkDev() }, staffAuth()).then(function (r) {
       kclMkBusy = false;
       kclMkTry = 0;
       var mine = r && r.check ? kclMkSrv(r.check, r.id || x.id) : null, list = kclMkAll();
       list = list.map(function (y) {
-        if (y.by !== me || y.id !== x.id) return y;
+        if (y.by !== me || kclMkT(y) !== side || y.id !== x.id) return y;
         if (y.n === x.n) return r && r.clash ? Object.assign({}, y, { clash: true }) : null;
         return r && r.clash ? y : Object.assign({}, y, { ver: (mine && mine.ver) || '' }); // แก้ต่อระหว่างรอ: ส่งต่อจากของที่เพิ่งบันทึก
       }).filter(Boolean);
       kclMkKeep(list);
       if (String(staffId()) !== me) return;
-      if (r && r.check && S.kcl && S.kcl.d && S.kcl.d.check) { S.kcl.d.marks = r.check.marks; S.kcl.d.adds = r.check.adds; kclKeep('', S.kcl.d); }
+      if (r && r.check && S.kcl && S.kcl.d && S.kcl.d.check && kclT() === side) { S.kcl.d.marks = r.check.marks; S.kcl.d.adds = r.check.adds; kclKeep('', S.kcl.d); }
       kclMkPaint(x.id);
       kclMkRun();
     }, function (e) {
@@ -18761,7 +18774,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       if (e && e.code === 'AUTH' && S.view === 'staff') { toast(e.message, 'bad'); logoutStaff(); return; }
       if (kclSoft(e)) kclMkT = setTimeout(kclMkRun, KCL_Q_MS[Math.min(kclMkTry++, KCL_Q_MS.length - 1)]);
       else {
-        kclMkKeep(kclMkAll().map(function (y) { return y.by === me && y.id === x.id && y.n === x.n ? Object.assign({}, y, { err: kclPlain(e && e.message) || 'กดอีกครั้ง' }) : y; }));
+        kclMkKeep(kclMkAll().map(function (y) { return y.by === me && kclMkT(y) === side && y.id === x.id && y.n === x.n ? Object.assign({}, y, { err: kclPlain(e && e.message) || 'กดอีกครั้ง' }) : y; }));
         kclMkRun();
       }
       kclMkPaint(x.id);
@@ -18769,7 +18782,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   }
   /** วาดรายการและแผ่นของข้อที่เปิดอยู่ใหม่ · กำลังพิมพ์อยู่ ไม่วาดทับช่องพิมพ์ */
   function kclMkPaint(id) {
-    var d = S.kcl && S.kcl.d, h = S.home && S.home.fclCheck;
+    var d = S.kcl && S.kcl.d, h = S.home && S.home[kclT() + 'Check'];
     if (h && d && d.check) { h.seen = kclMkCount(d); h.adds = kclMkAdds(d).length; }
     kclPaint(id);
     if (sheetState && sheetState.kclDraw && !$('#fcl-text')) setSheetBody(sheetState.kclDraw());
@@ -18785,9 +18798,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   }
   /** ใต้กล่องวิธีของทุกข้อ (หน้าหัวหน้าช่วยดูเท่านั้น): คำถามช่วยเช็ก สามปุ่ม ช่องพิมพ์ และข้อถัดไป */
   function kclMkBox(d, it) {
-    var id = it.id, my = kclMkMy(d, id), help = (d.help || {})[id], next = kclMkNext(d, id);
+    var id = it.id, my = kclMkMy(d, id), help = (d.help || {})[id], next = kclMkNext(d, id), fl = kclFloor();
     var b = function (v) { var on = my.v === v; return html`<button type="button" class="btn${on ? ' on' : ''}" data-act="${v === 'fix' ? 'fcl-edit' : 'fcl-mark'}" data-id="${id}" data-v="${v}" aria-pressed="${on ? 'true' : 'false'}">${KCL_MK_SAY[v]}</button>`; };
-    return html`<section class="kcl-cks">${help ? html`<div class="kcl-tip"><b>ช่วยเช็ก</b><br>${kclPhrase(help)}</div>` : ''}<div class="kcl-lbl">ตรงกับที่หน้าร้านทำไหม</div>
+    return html`<section class="kcl-cks">${help ? html`<div class="kcl-tip"><b>ช่วยเช็ก</b><br>${kclPhrase(help)}</div>` : ''}<div class="kcl-lbl">${fl ? 'ตรงกับที่หน้าร้านทำไหม' : 'ตรงกับที่ครัวทำไหม'}</div>
       ${kclMkRows(d, id).filter(function (x) { return !x.mine; }).map(function (x) { return html`<p class="kcl-sub">${x.by} · ${KCL_MK_SAY[x.v]}${x.text ? html` · <span class="fcl-raw">${x.text}</span>` : ''}</p>`; })}
       <div class="kcl-ckb">${b('ok')}${b('fix')}${b('cut')}</div>
       ${kclMkOpen === id ? kclMkEdit(id, my, 'อยากให้เป็นแบบไหน') : html`${my.v === 'fix' && my.text && !my.clash ? html`<p class="kcl-said"><span class="fcl-raw">${my.text}</span></p><div class="kcl-ckb two"><button type="button" class="btn" data-act="fcl-mark" data-id="${id}" data-v="">เลิกทำ</button><button type="button" class="btn" data-act="fcl-edit" data-id="${id}">แก้คำ</button></div>` : ''}${kclMkState(d, id, my)}`}
@@ -18795,10 +18808,10 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   }
   /** การ์ดบนสุดของหน้าช่วยดู: ดูไปกี่ข้อ แตะไปข้อที่ยังไม่ได้ดู */
   function kclMkTop(d) {
-    var n = kclMkCount(d), of = kclItems(d).length, next = kclMkNext(d);
-    return html`<section class="card kcl-card kcl-nohit"><p class="kcl-lbl">ช่วยดูรายการฝึกน้องหน้าร้าน</p><h2 class="kcl-t">${kclPhrase(n >= of ? 'ดูครบ ' + of + ' ข้อแล้ว ขอบคุณมาก' : n ? 'ดูแล้ว ' + n + ' จาก ' + of + ' ข้อ' : 'ลองดูว่าตรงกับที่หน้าร้านทำไหม')}</h2>
+    var n = kclMkCount(d), of = kclItems(d).length, next = kclMkNext(d), fl = kclFloor();
+    return html`<section class="card kcl-card kcl-nohit"><p class="kcl-lbl">${fl ? 'ช่วยดูรายการฝึกน้องหน้าร้าน' : 'ช่วยดูรายการฝึกน้องครัว'}</p><h2 class="kcl-t">${kclPhrase(n >= of ? 'ดูครบ ' + of + ' ข้อแล้ว ขอบคุณมาก' : n ? 'ดูแล้ว ' + n + ' จาก ' + of + ' ข้อ' : fl ? 'ลองดูว่าตรงกับที่หน้าร้านทำไหม' : 'ลองดูว่าตรงกับที่ครัวทำไหม')}</h2>
       <div class="kcl-prog"><i style="width:${of ? ((n * 100) / of).toFixed(1) : 0}%"></i></div>
-      <p class="kcl-sub">${kclPhrase(n >= of ? 'แตะข้อไหนก็แก้ได้ตลอด' : 'แตะชื่องานเพื่อบอกความเห็น · ปุ่ม ทำเป็น กดลองได้ ไม่บันทึกเป็นผลฝึก')}</p>
+      <p class="kcl-sub">${kclPhrase(n >= of ? 'แตะข้อไหนก็แก้ได้ตลอด' : (fl ? 'แตะชื่องาน' : 'แตะชื่อเมนูหรืองาน') + 'เพื่อบอกความเห็น · ปุ่ม ทำเป็น กดลองได้ ไม่บันทึกเป็นผลฝึก')}</p>
       ${next ? html`<button type="button" class="btn primary block kcl-next" data-act="kcl-look" data-id="${next.id}"><span><small>${n ? 'ดูต่อ' : 'เริ่มจาก'}</small>${kclPhrase(kclShort(next))}</span>${icon('right')}</button>` : ''}</section>`;
   }
   /** ท้ายรายการ: ข้อที่ขาด */
@@ -18814,8 +18827,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var d = S.kcl && S.kcl.d;
     if (!d || !d.check) return;
     if (id === 'new') {
-      var had = Object.keys(LS.get(KCL_MK_DRAFT) || {}).map(function (k) { return k.split('|'); }).filter(function (k) { return k[0] === String(staffId()) && /^เพิ่ม-/.test(k[1]) && !kclMkMy(d, k[1]).v; })[0];
-      id = had ? had[1] : 'เพิ่ม-' + (Math.random().toString(36).slice(2, 10) + '000000').slice(0, 8);
+      var side = kclT();
+      var had = Object.keys(LS.get(KCL_MK_DRAFT) || {}).map(function (k) { return k.split('|'); }).filter(function (k) { return k[0] === String(staffId()) && (k.length >= 3 ? k[1] === side && /^เพิ่ม-/.test(k[2]) && !kclMkMy(d, k[2]).v : side === 'fcl' && /^เพิ่ม-/.test(k[1]) && !kclMkMy(d, k[1]).v); })[0];
+      id = had ? (had.length >= 3 ? had[2] : had[1]) : 'เพิ่ม-' + (Math.random().toString(36).slice(2, 10) + '000000').slice(0, 8);
     }
     if (/^เพิ่ม-/.test(id)) {
       var draw = function () { var my = kclMkMy(d = S.kcl.d, id); return html`<div class="kcl-sheet"><section class="kcl-cks">${my.clash || my.err ? kclMkState(d, id, my) : kclMkEdit(id, my, 'งานอะไร ทำแบบไหน')}${my.v ? html`<button type="button" class="btn block" data-act="fcl-mark" data-id="${id}" data-v="">เอาออก</button>` : ''}</section></div>`; };
@@ -18842,23 +18856,58 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   /** ปุ่ม ตรงแล้ว ไม่ต้องมี เลิกทำ และตัวเลือกเมื่ออีกเครื่องแก้ไปก่อน */
   function kclMkTap(el) {
     var id = el.dataset.id, d = S.kcl && S.kcl.d, my = kclMkMy(d, id), v = el.dataset.v || '';
-    if (el.dataset.drop) { var me = String(staffId()); kclMkKeep(kclMkAll().filter(function (y) { return !(y.by === me && y.id === id); })); kclMkPaint(id); }
+    if (el.dataset.drop) { var me = String(staffId()), side = kclT(); kclMkKeep(kclMkAll().filter(function (y) { return !(y.by === me && kclMkT(y) === side && y.id === id); })); kclMkPaint(id); }
     else if (el.dataset.keep) kclMkSet(id, my.v, my.text);
     else kclMkSet(id, my.v === v && !my.clash ? '' : v, '');
     if (/^เพิ่ม-/.test(id) && (el.dataset.drop || el.dataset.keep || !v)) closeSheet();
   }
-  /** แถวหน้าแรกของหัวหน้าหน้าบ้าน: ขึ้นเฉพาะคนในค่าตั้ง fclCheck */
-  function kclMkDoor(c) {
+  /** แถวหน้าแรกของหัวหน้าช่วยดูรายการ: ขึ้นเฉพาะคนในค่าตั้ง kclCheck / fclCheck */
+  function kclMkDoor(c, t) {
     if (!c || !c.total) return '';
-    return html`<button class="card row kcl-me kcl-door" data-act="fcl-open">${icon('list')}<b class="grow">ช่วยดูรายการฝึกน้องหน้าร้าน</b><span class="kcl-cnt">ดูแล้ว ${c.seen}/${c.total}</span>${icon('right')}</button>`;
+    var kcl = t === 'kcl';
+    return html`<button class="card row kcl-me kcl-door" data-act="fcl-open" data-t="${kcl ? 'kcl' : 'fcl'}">${icon(kcl ? 'bowl' : 'list')}<b class="grow">${kcl ? 'ช่วยดูรายการฝึกน้องครัว' : 'ช่วยดูรายการฝึกน้องหน้าร้าน'}</b><span class="kcl-cnt">ดูแล้ว ${c.seen}/${c.total}</span>${icon('right')}</button>`;
   }
-  /** แผ่นเจ้าของ: ความเห็นของหัวหน้าหน้าบ้าน ดูอย่างเดียว */
+  /** แผ่นเจ้าของ: ความเห็นของหัวหน้าที่ช่วยดูรายการ ดูอย่างเดียว */
   function kclCheckCard(c) {
     if (!c || (!(c.who || []).length && !c.seen && !(c.adds || []).length)) return ''; // ไม่ได้ตั้งหัวหน้าและยังไม่มีใครดู: ไม่มีอะไรให้เจ้าของอ่าน (กติกาเดียวกับ kclCheckLine)
     var who = (c.who || []).join(' '), row = function (r) { return html`<div class="kcl-rrow">${r.name ? html`<div class="kcl-name sm">${kclNameCut(r.name)}</div>` : ''}<div class="kcl-ok gray kcl-hlog">${kclSegs([KCL_MK_SAY[r.v], r.by, kclAt(r.at)].filter(Boolean).join(' · '))}</div>${r.text ? html`<p class="kcl-said"><span class="fcl-raw">${r.text}</span></p>` : ''}</div>`; };
     var box = function (name, list) { return list && list.length ? html`<details class="kcl-left kcl-hcat" data-c="-ck-${name}"><summary><span class="grow kcl-hlog">${name}</span><b>${list.length} ข้อ</b>${icon('right')}</summary>${list.map(row)}</details>` : ''; };
-    return html`<section class="card kcl-card"><div class="kcl-lbl kcl-hlog">หัวหน้าหน้าบ้านช่วยดูรายการ</div><div class="kcl-big2"><div class="kcl-ow">${who || 'ยังไม่ได้ตั้งหัวหน้าที่ช่วยดู'}</div><span>${c.seen}/${c.total}</span></div><div class="kcl-prog"><i style="width:${c.total ? ((c.seen * 100) / c.total).toFixed(1) : 0}%"></i></div>
+    return html`<section class="card kcl-card"><div class="kcl-lbl kcl-hlog">${kclFloor() ? 'หัวหน้าหน้าบ้านช่วยดูรายการ' : 'หัวหน้าครัวช่วยดูรายการ'}</div><div class="kcl-big2"><div class="kcl-ow">${who || 'ยังไม่ได้ตั้งหัวหน้าที่ช่วยดู'}</div><span>${c.seen}/${c.total}</span></div><div class="kcl-prog"><i style="width:${c.total ? ((c.seen * 100) / c.total).toFixed(1) : 0}%"></i></div>
       <div class="kcl-sub kcl-hlog">${kclSegs('ดูแล้ว ' + c.seen + ' จาก ' + c.total + ' ข้อ · ขอปรับ ' + (c.fix || []).length + ' · ขอเพิ่ม ' + (c.adds || []).length)}</div>${box('ข้อที่ขอปรับ', c.fix)}${box('ข้อที่ขอเพิ่ม', c.adds)}</section>`;
+  }
+  // ---- คำถามเดียวปิดครัว: ขี้หนู (Check.gs ratCloseHome_ / apiRatCloseSave_) ----
+  var ratCloseOpen = false;
+  function ratCloseCard(r) {
+    if (!r || r.done) return '';
+    return html`<section class="card pad-lg" data-rat-close="1">
+      <div class="eyebrow">ปิดครัวคืนนี้</div>
+      <p style="margin:4px 0 10px"><b>ปิดครัวคืนนี้ เห็นขี้หนูกี่จุด</b></p>
+      <div class="row" style="gap:8px">
+        <button class="btn primary grow" data-act="rat-zero">ไม่มี (0)</button>
+        <button class="btn grow" data-act="rat-form" aria-expanded="${ratCloseOpen ? 'true' : 'false'}">เห็น (ระบุจุด)</button>
+      </div>
+      ${ratCloseOpen ? html`<div class="stack" style="margin-top:12px;gap:8px">
+        <label class="field"><span>จำนวนจุดที่พบ (1–99)</span><input class="input" id="rat-cnt" type="number" inputmode="numeric" min="1" max="99" value="1"></label>
+        <label class="field"><span>จุดที่พบ</span><input class="input" id="rat-spot" maxlength="200" autocomplete="off" placeholder="เช่น ใต้ซิงก์ล้างจาน 1 จุด"></label>
+        <div class="row" style="gap:8px"><button class="btn" data-act="rat-form">ยกเลิก</button><button class="btn primary grow" data-act="rat-send">${icon('check')} บันทึก</button></div>
+      </div>` : ''}
+    </section>`;
+  }
+  function ratCloseSend(btn, zero) {
+    var count = 0, spot = '';
+    if (!zero) {
+      var cntEl = $('#rat-cnt'), spEl = $('#rat-spot');
+      count = Math.floor(Number((cntEl && cntEl.value) || 0));
+      spot = String((spEl && spEl.value) || '').trim();
+      if (!isFinite(count) || count < 1 || count > 99) { toast('ใส่จำนวนจุดตั้งแต่ 1 ถึง 99', 'tip'); if (cntEl) cntEl.focus(); return; }
+      if (spot.length < 2) { toast('ระบุจุดที่พบอย่างน้อย 2 ตัวอักษร', 'tip'); if (spEl) spEl.focus(); return; }
+    }
+    run(btn, call('ratCloseSave', { count: count, spot: spot }, staffAuth())).then(function (d) {
+      if (S.home) S.home.ratClose = null;
+      ratCloseOpen = false;
+      render();
+      toast((d && d.notice) || 'บันทึกปิดครัวแล้ว', 'ok');
+    }, function () {});
   }
   /** ชื่อแสดงผลของน้องตัวอย่าง (ตัด "(ตัวอย่าง)" ท้ายชื่อออกกันซ้ำกับป้ายฟ้า [ตัวอย่าง] · สเปกข้อ 9 ค) */
   function kclSampleDisp(name) { return String(name || '').replace(/\s*\(ตัวอย่าง\)\s*/g, '').trim() || 'น้องครัวใหม่'; }
@@ -19162,7 +19211,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var det = c.rest && !fail && !made; // บรรทัดบอกเหตุมาแทนคำอธิบาย แถวไม่สูงขึ้น เมนูข้างล่างไม่เลื่อนใต้นิ้ว · รอเน็ตบอกในช่องปุ่ม แถวจึงเหมือนเดิมทุกจุด · ช่องทำเป็นแล้วมีแค่ชื่อกับใครกดเมื่อไร
     var ck = d.check ? kclMkMy(d, it.id) : null, tag = !ck ? '' : ck.clash || ck.err ? 'รอเลือก' : ck.v ? KCL_MK_SAY[ck.v] : (d.help || {})[it.id] ? 'ช่วยเช็ก' : '';
     var say = html`<div class="kcl-name">${kclPhrase(c.head)}${kclSize(it.size)}${tag ? html`<span class="${ck.v === 'ok' && !ck.clash && !ck.err ? 'kcl-ckt ok' : 'kcl-ckt'}">${tag}</span>` : ''}</div>${det ? html`<div class="kcl-det">${kclDet(c.rest)}</div>` : ''}${line}`;
-    var go = !!kclMore(it) || !!(x && (made || (!held && !wait))); // แตะแล้วมีแผ่น = มีลูกศรทุกแถว แบบเดียวกับหน้าน้อง · เพิ่งกดหรือรอเน็ต แถวเหมือนก่อนกด ไม่มีลูกศรโผล่
+    var go = !!d.check || !!kclMore(it) || !!(x && (made || (!held && !wait))); // แตะแล้วมีแผ่น = มีลูกศรทุกแถว แบบเดียวกับหน้าน้อง · เพิ่งกดหรือรอเน็ต แถวเหมือนก่อนกด ไม่มีลูกศรโผล่
     var nm = go ? html`<button class="kcl-nm go" data-act="kcl-look" data-id="${it.id}"><span class="kcl-tx">${say}</span>${icon('right')}</button>` // ลูกศรแบบเดียวกับแถวอื่นของแอป: แตะแล้วมีแผ่น ลบที่กดผิดอยู่ในนั้น
       : x ? html`<button class="kcl-nm" data-act="kcl-look" data-id="${it.id}">${say}</button>` : html`<div class="kcl-nm no">${say}</div>`;
     var keep = held || (went && kclHeld(d, it)), tall = keep && keep.h ? raw(' style="min-height:' + (+keep.h) + 'px"') : '';
@@ -19651,7 +19700,11 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     }, 460);
   }
   /** ของที่เปิดครั้งก่อนของน้องคนเดิม (วันเดียวกันเท่านั้น · โหมดลองไม่เก็บไม่ใช้) */
-  function kclKeptKey(whoId, d) { return staffId() + '|' + String(whoId || '') + ((d ? d.t === 'fcl' : kclFloor()) ? '|fcl' + ((d ? d.check : kclChk()) ? '-ck' : '') : ''); }
+  function kclKeptKey(whoId, d) {
+    var fl = d ? d.t === 'fcl' : kclFloor();
+    var ck = d ? !!d.check : kclChk();
+    return staffId() + '|' + String(whoId || '') + (fl ? '|fcl' + (ck ? '-ck' : '') : ck ? '|kcl-ck' : '');
+  }
   function kclKeptOf(whoId) {
     var o = S.peek ? null : kclKept[kclKeptKey(whoId)];
     return o && o.d.today === kclWd() ? { for: staffId(), d: kclShown(kclPlayOn(JSON.parse(JSON.stringify(o.d)))), at: o.at } : null;
@@ -20273,7 +20326,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   function kclLook(id) {
     var it = kclItems(S.kcl && S.kcl.d).filter(function (x) { return x.id === id; })[0];
     var by = it ? kclDoneBox(it) : '', full = !!it && (S.kcl.d.mode === 'new' && !by ? kclGoMore(it) : kclMore(it, true)); // k730 ข้อที่ทำเป็นแล้วเปิดแผ่นได้เสมอ ดูว่าใครกดเมื่อไร
-    if (!it || (!sheetState && !full && !by)) return; // ไม่มีอะไรให้ดู ไม่เปิดแผ่นเปล่า (แผ่นเปิดอยู่แล้ว = ปุ่มลองอีกครั้งในแผ่น)
+    if (!it || (!sheetState && !full && !by && !S.kcl.d.check)) return; // ไม่มีอะไรให้ดู ไม่เปิดแผ่นเปล่า (แผ่นเปิดอยู่แล้ว = ปุ่มลองอีกครั้งในแผ่น)
     kclHush();
     var draw = function (state) { return kclW(html`<div class="kcl-sheet" id="kcl-look" data-id="${id}">${by}${full || !by ? kclLookBody(it, state) : kclSize(it.size, true)}${kclLookEnd(it, state)}${S.kcl.d.check ? kclMkBox(S.kcl.d, it) : ''}</div>`); };
     var need = it.part === 'f' && !kclMixOn();
@@ -27255,7 +27308,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       S.ownerErr = '';
       openAgainDone('owner');
       if (d.levels) { S.levels = d.levels; if (S.home) S.home.levels = d.levels; }
-      if (d.influ && !S.influ) S.influ = d.influ;
+      if (d.influ && !S.influ && ((d.influ.todayBookings && d.influ.todayBookings.length) || (d.influ.upcomingBookings && d.influ.upcomingBookings.length) || (d.influ.allBookings && d.influ.allBookings.length))) S.influ = d.influ;
       if (LS.get(KEY.owner)) remember('owner', d);
       syncFaces(d.avatarTag);
       useKeep('OWNER', d.useKey);
@@ -27306,6 +27359,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     S.owner = null; S.ownerHome = null; S.ownerErr = ''; S.pay = null; S.team = null; S.employees = null; S.leaves = null;
     if (typeof payEye !== 'undefined') payEye.lock = ''; // (k772) รหัสที่ถูกพักเป็นของคนที่ออกไป
     S.influ = null;
+    if (typeof influPollStop === 'function') influPollStop();
     if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.busy = false; INFL.p = null; }
     S.pin = ''; S.pinErr = msg || '';
     S.view = B.page === 'owner' ? 'ownerLogin' : 'start';
@@ -28294,7 +28348,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     ['ความคิดเห็นจากพนักงาน', [], githubHelp],
     ['บันทึกหน้างาน', ['dailyLeads', 'dailyAsk', 'kclAsk', 'fclAsk']],
     ['เกมของทีม', ['gameClosed']],
-    ['คนและกิจกรรมของทีม', ['teamNews', 'hireReply', 'partyDay', 'partyBudget', 'partyNote', 'fclCheck', 'fclOpen', 'fclNew', 'fclBy', 'nextDoorDeal', 'kclOpen', 'kclNew', 'kclBy']], // k685 เปิดเมนูที่น้องใหม่ครัวทำเป็นแล้วให้พนักงานเห็น (หลังเจ้าของร้านอนุมัติ)
+    ['คนและกิจกรรมของทีม', ['teamNews', 'hireReply', 'partyDay', 'partyBudget', 'partyNote', 'fclCheck', 'fclOpen', 'fclNew', 'fclBy', 'nextDoorDeal', 'kclCheck', 'kclOpen', 'kclNew', 'kclBy']], // k685 เปิดเมนูที่น้องใหม่ครัวทำเป็นแล้วให้พนักงานเห็น (หลังเจ้าของร้านอนุมัติ)
     ['เช็กมาตรฐาน (หัวหน้าเช็ก)', ['checkFront', 'checkKitchen', 'noiseMin', 'noiseRounds', 'followDays', 'lostKeepDays']],
     ['หน้าร้านและลูกค้า (น้องเห็นข้อความนี้)', ['shopNews', 'pushMenu', 'saySeat', 'lastOrder', 'songList', 'decorUntil', 'netSlow']],
     ['เป้ายอดขายทีม (แต้มทุกคน)', ['salesTarget', 'salesPoints']],
@@ -41217,10 +41271,11 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   }
   // ---- k713 ตารางคิวอินฟลูเรียลไทม์ (คำสั่งเจ้าของ 19 ธ.ค. 13:12:41 · อัปเกรด 21 ธ.ค. คู่มือ 6 ข้อ / ป้ายมาสาย / โทร / เปิดสิทธิ์นัดใหม่) ----
   var INFLU_TITLE = 'คิวอินฟลูวันนี้';
-  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', undoId: '', wrongDateId: '', wrongDateMsg: '', wrongDateNote: '', at: 0, p: null, compact: null, expId: '', err: '', fails: 0, next: 0 };
+  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', undoId: '', wrongDateId: '', wrongDateMsg: '', wrongDateNote: '', at: 0, p: null, timer: null, compact: null, expId: '', err: '', fails: 0, next: 0 };
   // k788 คิวอินฟลูโหลดไม่ได้: err 'off' = หลังบ้านบอกว่ายังไม่ได้ตั้งค่า · 'bad' = โหลดไม่สำเร็จ · next = ก่อนเวลานี้ไม่ถามเอง
   // ยังไม่ได้ตั้งค่า: เครื่องจำเวลาไว้ (มีแค่เวลา ไม่มีข้อมูลคิว) ไม่ถามเองอีก INFLU_OFF_MS แม้เปิดแอปใหม่ · คนเปิดแผ่นคิวหรือกดลองใหม่ยังถามได้
   var INFLU_OFF_MS = 6 * 3600000;
+  var INFLU_POLL_MS = 30000;
   var INFLU_GUIDE_ITEMS = [
     ['ดูคิววันนี้ในแอป Seoulful ทุกเช้าและตอนเปลี่ยนกะ 21:30 น.', 'เปิดตารางคิวอินฟลูดูเวลา จำนวนคน เบอร์ติดต่อ และป้ายโน้ต [แจ้งมาสาย ~HH:MM] (ระบบอัปเดตเรียลไทม์และแสดงคิวค้างหลังเที่ยงคืนจนถึง 03:00 น.)'],
     ['เมื่ออินฟลูมาถึงร้าน', 'ดูแค่ "ข้อความยืนยันนัดในแอป LINE @seoulful จริง" (ไม่รับภาพแคปและไม่ต้องขอดูหน้าโปรไฟล์ TikTok/IG) เทียบชื่อช่องในแอป Seoulful แล้วกดปุ่ม "เช็กอิน" ทันทีก่อนสั่งอาหาร (กดผิดคิวยกเลิกได้ใน 15 นาที · กดไว้ช่วยให้ร้านตามงานถูกคน และสิทธิ์ไม่ซ้ำ) · หากมากัน 1 ท่านหรือบอกว่าเป็นตัวแทน/เอเจนซี ให้แจ้งห้องอินฟลูตรวจก่อน'],
@@ -41249,10 +41304,54 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var cur = typeof now === 'function' ? now().getTime() : Date.now();
     return cur - t <= 15 * 60 * 1000;
   }
+  function influEditing() {
+    return !!(INFL.noteId || INFL.rebookId || INFL.cancelId || INFL.undoId || INFL.wrongDateId);
+  }
+  function influPollStop() {
+    if (INFL.timer) {
+      clearInterval(INFL.timer);
+      INFL.timer = null;
+    }
+  }
+  function influPollStart() {
+    influPollStop();
+    if (typeof document === 'undefined' || typeof setInterval !== 'function') return;
+    if (typeof DEMO_PAGE !== 'undefined' && DEMO_PAGE) return;
+    INFL.timer = setInterval(function () {
+      if (!sheetState || sheetState.title !== INFLU_TITLE) { influPollStop(); return; }
+      if (document.visibilityState === 'hidden') return;
+      if (influEditing()) return;
+      if (INFL.err === 'off') return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      if (!S.staff && !S.owner) { influPollStop(); return; }
+      influLoad(true);
+    }, INFLU_POLL_MS);
+  }
+  function influBack() {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
+    if (typeof DEMO_PAGE !== 'undefined' && DEMO_PAGE) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+    if (S.view === 'kiosk' || S.bootErr || (!S.staff && !S.owner)) return false;
+    if (INFL.err === 'off') return false;
+    if (Date.now() - (INFL.at || 0) < INFLU_POLL_MS) return false;
+    if (sheetState && sheetState.title === INFLU_TITLE) {
+      influLoad(true);
+      return true;
+    }
+    if (!sheetState) {
+      var onStaffHome = S.view === 'staff' && !!S.staff && !!S.home && S.tab === 'home' && !S.sub && !(S.peek && S.peek.kclSample);
+      var onOwnerHome = S.view === 'owner' && !!S.owner && !!S.ownerHome && S.ownerTab === 'overview';
+      if (onStaffHome || onOwnerHome) {
+        influLoad(false);
+        return true;
+      }
+    }
+    return false;
+  }
   function influLoad(force) {
     if (!S.staff && !S.owner) return Promise.resolve({ ok: false, error: 'กรุณาเข้าสู่ระบบก่อน', data: null });
     if (INFL.busy && INFL.p) return INFL.p;
-    if (!force && S.influ && Date.now() - INFL.at < 60000) return Promise.resolve({ ok: true, data: S.influ || null });
+    if (!force && S.influ && Date.now() - INFL.at < INFLU_POLL_MS) return Promise.resolve({ ok: true, data: S.influ || null });
     if (!force) {
       var offAt = typeof LS !== 'undefined' ? +LS.get('influOff') || 0 : 0;
       var offFor = Date.now() - offAt;
@@ -41270,8 +41369,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       INFL.next = 0;
       if (typeof LS !== 'undefined' && LS.get('influOff')) LS.del('influOff');
       S.influ = d || { todayBookings: [], upcomingBookings: [], allBookings: [], counts: {} };
-      if (sheetState && sheetState.title === INFLU_TITLE) setSheetBody(influSheetBody());
-      else if ((S.view === 'staff' && S.tab === 'home' && !S.sub) || (S.view === 'owner' && !S.peek)) softRender();
+      if (sheetState && sheetState.title === INFLU_TITLE) {
+        if (!influEditing()) setSheetBody(influSheetBody());
+      } else if ((S.view === 'staff' && S.tab === 'home' && !S.sub) || (S.view === 'owner' && !S.peek)) softRender();
       return { ok: true, data: S.influ };
     }, function (e) {
       INFL.busy = false;
@@ -41282,8 +41382,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       INFL.fails = off ? 0 : (INFL.fails || 0) + 1;
       INFL.next = Date.now() + (off ? INFLU_OFF_MS : Math.min(10, Math.pow(2, Math.min(INFL.fails, 6) - 1)) * 60000);
       if (off && typeof LS !== 'undefined') LS.set('influOff', Date.now());
-      // แผ่นที่เปิดรออยู่ต้องเลิกหมุน · กำลังพิมพ์หมายเหตุอยู่ไม่วาดทับ
-      if (sheetState && sheetState.title === INFLU_TITLE && !INFL.noteId && !INFL.rebookId) setSheetBody(influSheetBody());
+      // แผ่นที่เปิดรออยู่ต้องเลิกหมุน · กำลังพิมพ์หมายเหตุหรือเปิดกล่องยืนยันอยู่ไม่วาดทับ
+      if (sheetState && sheetState.title === INFLU_TITLE && !influEditing()) setSheetBody(influSheetBody());
       return { ok: false, off: off, error: off ? 'ตารางคิวยังไม่ได้เปิดใช้ในแอป' : (e && e.message) || 'อัปเดตคิวไม่สำเร็จ กรุณาลองใหม่', data: S.influ || null };
     });
     INFL.p = p;
@@ -41498,7 +41598,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var upd = d.updatedAt ? isoTime(d.updatedAt) : '';
     var bodyRows = '';
     // k788 โหลดไม่ได้ต้องบอกตามจริง ไม่ขึ้นว่าวันนี้ไม่มีคิว · ยังไม่ได้ตั้งค่าไม่มีปุ่มให้กดซ้ำ
-    var off = INFL.err === 'off', noData = !S.influ && !!INFL.err;
+    var off = INFL.err === 'off', noData = off || (!S.influ && !!INFL.err);
     if (noData && off) {
       bodyRows = html`<div class="empty"><b>ตารางคิวยังไม่ได้เปิดใช้ในแอป</b><div class="small" style="margin-top:6px">${S.view === 'owner' && !S.peek ? 'หลังบ้านยังไม่ได้ตั้งค่าการเชื่อมต่อกับระบบคิว จึงยังไม่รู้ว่าวันนี้มีคิวหรือไม่' : 'ไม่ได้เกิดจากเครื่องหรือเน็ตของคุณ ถ้ามีครีเอเตอร์มาถึง ดูข้อความยืนยันนัดใน LINE ของเขาได้เลย'}</div></div>`;
     } else if (noData) {
@@ -41547,7 +41647,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     INFL.compact = null;
     INFL.expId = '';
     influLoad(true); // k788 เริ่มโหลดก่อนวาด แผ่นจึงขึ้นว่ากำลังโหลด ไม่ขึ้นว่าไม่มีคิวก่อนรู้ผล
-    openSheet({ title: INFLU_TITLE, body: influSheetBody(), foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>` });
+    openSheet({ title: INFLU_TITLE, body: influSheetBody(), foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>`, onClose: influPollStop });
+    influPollStart();
   }
   function influApplyLocal(id, note, checkedInAt) {
     var d = S.influ;
@@ -47850,8 +47951,12 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     'tm-menu': function (el) { openMenuInfo(el); },
     // k685 เมนูที่น้องใหม่ครัวทำเป็นแล้ว: หน้าในแท็บฉัน แผ่นติ๊ก ยกเลิก · เจ้าของร้านดูแผ่นสรุป ทุกข้อ และลองเป็นพี่ครัวหรือน้องใหม่
     'kcl-open': function (el) { kclOpen(el && el.dataset && el.dataset.t); },
-    // หัวหน้าหน้าบ้านช่วยดูรายการฝึก (FloorLearn.gs)
-    'fcl-open': function () { kclOpen('fcl', true); },
+    // หัวหน้าช่วยดูรายการฝึก (KitchenLearn.gs / FloorLearn.gs)
+    'fcl-open': function (el) { kclOpen((el && el.dataset && el.dataset.t) || 'fcl', true); },
+    // คำถามเดียวปิดครัว ขี้หนู (Check.gs)
+    'rat-zero': function (el) { ratCloseSend(el, true); },
+    'rat-form': function () { ratCloseOpen = !ratCloseOpen; render(); },
+    'rat-send': function (el) { ratCloseSend(el, false); },
     'fcl-mark': function (el) { kclMkTap(el); },
     'fcl-edit': function (el) { kclMkAsk(el.dataset.id); },
     'fcl-shut': function (el) { kclMkOpen = ''; if (/^เพิ่ม-/.test(el.dataset.id)) closeSheet(); else { var t = $('#fcl-text'); if (t && t.parentNode) t.parentNode.removeChild(t); if (sheetState && sheetState.kclDraw) setSheetBody(sheetState.kclDraw()); } },
@@ -47956,7 +48061,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     // k713 แท็บทีมยุบปุ่ม + คิวอินฟลูเรียลไทม์
     'team-fix-pick': function () { openTeamFixPick(); },
     'influ-open': function () { openInfluSheet('today'); },
-    'influ-tab': function (el) { INFL.tab = el.dataset.tab === 'all' ? 'all' : 'today'; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.expId = ''; setSheetBody(influSheetBody()); },
+    'influ-tab': function (el) { INFL.tab = el.dataset.tab === 'all' ? 'all' : 'today'; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.expId = ''; setSheetBody(influSheetBody()); },
     'influ-compact': function () {
       var d = influData() || {};
       var list = INFL.tab === 'all' ? ((d.allBookings && d.allBookings.length ? d.allBookings : d.upcomingBookings) || []) : (d.todayBookings || []);
@@ -49315,6 +49420,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     backAt = t;
     tick();
     freshView(true);
+    if (typeof influBack === 'function') influBack();
   }
   document.addEventListener('visibilitychange', backToApp);
   window.addEventListener('pageshow', backToApp);
