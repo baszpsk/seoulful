@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.119","page":"owner","e3":"bb2c9815","r3":"cff47ad9","edge":true,"build":"34e65ae4e242"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.120","page":"owner","e3":"cdc65dcd","r3":"cff47ad9","edge":true,"build":"81e5a6d57c9f"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -5124,7 +5124,15 @@ html.i3-rm-t-wood .hb-rm.hb-th.th-t-wood .hb-floor, html.i3-rm-t-white .hb-rm.hb
 .hb-rm.r3-card-live.star { --hb-ring: #e2b23a; box-shadow: 0 4px 16px rgba(226, 178, 58, .55); }
 @keyframes r3-sheen { 0%, 62% { transform: translate3d(-120%, 0, 0); opacity: 0; } 74% { opacity: .9; } 88% { opacity: .85; } 100% { transform: translate3d(120%, 0, 0); opacity: 0; } }
 @keyframes r3-spark { 0%, 100% { opacity: .12; transform: scale(.88); } 48% { opacity: .92; transform: scale(1.06); } }
+.hello-row .hl-hi { display: inline-block; animation: hl-in .48s cubic-bezier(.22, 1, .36, 1) both; }
+.hb-bd.star { animation: bd-glow 3.2s ease-in-out infinite; }
+.hl-rain svg { animation: rain-bob 2.4s ease-in-out infinite; }
+@keyframes hl-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+@keyframes bd-glow { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } 50% { transform: translate3d(0, -1.5px, 0) scale(1.04); opacity: .92; } }
+@keyframes rain-bob { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, 2px, 0); } }
+body.fx-lite .hello-row .hl-hi, body.fx-lite .hb-bd.star, body.fx-lite .hl-rain svg { animation: none; }
 @media (prefers-reduced-motion: reduce) { .hb-rm.r3-fx .hb-clip::before, .hb-rm.r3-fx .hb-clip::after { animation: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hello-row .hl-hi, .hb-bd.star, .hl-rain svg { animation: none; } }
 .r3p { --btn: #fff; --btn-line: rgba(92, 68, 36, .12); --ink: #37271a; --ink-2: #6b543f; --inset: #fbf1e2; --line: rgba(92, 68, 36, .12); position: relative; flex: 1; min-height: 0; overflow: hidden; background: radial-gradient(120% 64% at 50% 34%, #fff6e8, #f6e2c6 62%, #e8cba4); color: var(--ink); }
 #sheet-root .sheet.immersive:has(.r3p) { background: #f3dcbb; }
 #sheet-root:not(.closing) .sheet.immersive.r3-zoom { transform: none; transition: none; animation: r3-zoom .42s cubic-bezier(.22, .8, .24, 1) both; }
@@ -6556,6 +6564,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     };
     var SHOES = {
       'k-sneaker': '<g><path d="M40 182c0-4 4-6 10-6s8 2 8 6v4H40z" fill="#ffffff" stroke="#d1d5db"/><path d="M62 182c0-4 2-6 8-6s10 2 10 6v4H62z" fill="#ffffff" stroke="#d1d5db"/><path d="M43 181h12M65 181h12" stroke="#f472b6" stroke-width="2"/></g>',
+      'k-heels': '<g fill="#d6415b"><path d="M41 178c0-4 4-6 9-6s8 2 8 6v4H41z"/><path d="M62 178c0-4 2-6 8-6s9 2 9 6v4H62z"/></g><path d="M44 174h12M64 174h12" stroke="#d6415b" stroke-width="2"/><g fill="#a82c44"><path d="M41 181h8v5h-7zM53 181h5l-1 5h-3zM62 181h5l-1 5h-3zM71 181h8l-1 5h-7z"/></g>',
       'k-mary': '<g fill="#2b2320"><path d="M41 182c0-4 4-6 9-6s8 2 8 6v4H41z"/><path d="M62 182c0-4 2-6 8-6s9 2 9 6v4H62z"/></g><path d="M44 178h12M64 178h12" stroke="#2b2320" stroke-width="2"/>',
       'k-boots': '<g fill="#8b5a2b"><path d="M44 166h12v16c0 3-2 5-4 5h-12c0-6 2-7 4-7z"/><path d="M64 166h12v14c2 0 4 1 4 7H68c-2 0-4-2-4-5z"/></g><path d="M44 168h12M64 168h12" stroke="#6b4420" stroke-width="2"/>',
       'k-furboots': '<g fill="#a47148"><path d="M44 168h12v14c0 3-2 5-4 5h-12c0-6 2-7 4-7z"/><path d="M64 168h12v12c2 0 4 1 4 7H68c-2 0-4-2-4-5z"/></g><path d="M40 185.6h14M66 185.6h14" stroke="#6b4420" stroke-width="1.6"/><g fill="#fffaf0" stroke="#e7dcc8" stroke-width=".8"><path d="M42 174q2-3 4 0q2-3 4 0q2-3 4 0q2-3 4 0v5q-2 2-4 0q-2 2-4 0q-2 2-4 0q-2 2-4 0z"/><path d="M62 174q2-3 4 0q2-3 4 0q2-3 4 0q2-3 4 0v5q-2 2-4 0q-2 2-4 0q-2 2-4 0q-2 2-4 0z"/></g>',

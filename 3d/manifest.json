@@ -146,7 +146,7 @@
    ],
    "kb": {
     "f": 62,
-    "m": 63
+    "m": 64
    }
   },
   "u-sweater": {
@@ -415,7 +415,7 @@
   }
  },
  "credits": {},
- "v": "be6b5951",
+ "v": "e8dcef9a",
  "props": [
   "a-balloon",
   "a-boba",
@@ -454,10 +454,10 @@
   "h-santa",
   "h-straw",
   "h-witch",
+  "j-amulet",
   "j-bowtie",
   "j-chain",
   "j-gold",
-  "j-amulet",
   "j-heart",
   "j-jasmine",
   "j-lei",
