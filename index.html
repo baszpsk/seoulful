@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.120","page":"","e3":"cdc65dcd","r3":"cff47ad9","edge":true,"build":"d1819e1e4b18"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.121","page":"","e3":"cdc65dcd","r3":"cff47ad9","edge":true,"build":"b7f78e5ca904"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -444,8 +444,8 @@ body.look [data-off] [data-act] { pointer-events: auto; }
 .own-staff-st.in { color: #15803d; }
 .own-staff-st.leave { color: #b45309; }
 .own-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-.own-tools-grid > .own-tool:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 64px; }
-.own-tool { position: relative; appearance: none; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 12px 11px; border-radius: 18px; background: #fffdf9; border: 1px solid rgba(186, 154, 108, .24); color: #231b14; font: inherit; cursor: pointer; min-height: 92px; box-shadow: 0 10px 22px -14px rgba(48, 35, 22, .24), inset 0 1px 0 rgba(255, 255, 255, .9); transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .18s; }
+.own-tools-grid > .own-tool:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 54px; padding: 9px 12px; }
+.own-tool { position: relative; appearance: none; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 10px 12px 9px; border-radius: 18px; background: #fffdf9; border: 1px solid rgba(186, 154, 108, .24); color: #231b14; font: inherit; cursor: pointer; min-height: 80px; box-shadow: 0 10px 22px -14px rgba(48, 35, 22, .24), inset 0 1px 0 rgba(255, 255, 255, .9); transition: transform .18s cubic-bezier(.22, 1, .36, 1), border-color .18s; }
 .own-tool:active { transform: scale(.965); border-color: rgba(182, 134, 66, .55); }
 .own-tool-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .own-tool-ic { width: 34px; height: 34px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 17px; }
@@ -463,9 +463,9 @@ body.look [data-off] [data-act] { pointer-events: auto; }
 .own-other > summary > span.own-other-sub { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 500; color: #756452; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .own-other > summary > svg:last-child { width: 16px; height: 16px; color: #8c7760; transition: transform .2s; flex: none; }
 .own-other[open] > summary > svg:last-child { transform: rotate(90deg); }
-.own-learn { display: grid; gap: 10px; }
+.own-learn { display: grid; gap: 6px; }
 .own-learn:empty { display: none; }
-.own-other-body { padding: 6px 12px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(186, 154, 108, .16); }
+.own-other-body { padding: 6px 12px 8px; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(186, 154, 108, .16); }
 .own-other-body > .card { box-shadow: none; border: 1px solid rgba(186, 154, 108, .18); }
 .own-other-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .own-other-btn { appearance: none; display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding: 10px 11px; border-radius: 13px; border: 1px solid rgba(186, 154, 108, .22); background: #fffdf9; color: #2b2118; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; transition: transform .18s cubic-bezier(.22, 1, .36, 1); }
@@ -5880,6 +5880,88 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
 .mine-tag.shop { background: var(--gold-soft, #f7ecd8); color: var(--gold-ink); }
 .mine-tag.app { background: var(--rain-soft); color: var(--rain); }
 .q-sales-line { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--ink-2); }
+.lb-card { width: 100%; text-align: left; }
+.lb-one { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-card .grow, .item .lb-one { min-width: 0; }
+.lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0; }
+.lb-h { margin: 14px 2px 0; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.lb-item { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.lb-item.off { opacity: .62; }
+.lb-top { display: flex; align-items: flex-start; gap: 8px; }
+.lb-top .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lb-when { font-size: 17px; line-height: 1.35; }
+.lb-who { font-size: 15px; line-height: 1.45; }
+.lb-note, .lb-q { font-size: 15px; line-height: 1.55; white-space: pre-line; }
+.lb-note { color: var(--ink-2); }
+.lb-same { font-weight: 600; }
+.lb-hint { font-size: 14px; line-height: 1.5; color: var(--gold-ink); background: var(--gold-soft); border-radius: 12px; padding: 8px 12px; overflow-wrap: anywhere; }
+.lb-q { padding: 10px 12px; border-radius: 12px; background: var(--inset); }
+.lb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 13.5px; color: var(--muted); }
+.lb-tel { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.lb-tel svg { width: 16px; height: 16px; }
+.lb-acts { display: flex; gap: 8px; }
+.lb-acts > .btn { flex: 1 1 0; min-width: 0; min-height: 48px; text-decoration: none; }
+.lb-acts.col { flex-direction: column; }
+.lb-acts.col > .btn { flex: none; width: 100%; }
+.lb-ask { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.lb-call { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: var(--warn-soft); font-size: 14px; line-height: 1.5; }
+.lb-call .lb-acts { margin-top: 6px; }
+.lb-call.late { background: var(--bad-soft); }
+.lb-call.late b { color: var(--bad); }
+#line-call { position: fixed; inset: 0; z-index: 10050; display: flex; background: radial-gradient(120% 70% at 50% 0, #4a3413 0, #1c1611 58%, #120f0c 100%); color: #fbf6ee; overflow-y: auto; overscroll-behavior: contain; }
+body.line-on #toasts { z-index: 10060; }
+.lc-in { margin: 0 auto; width: 100%; max-width: 560px; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: calc(28px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom)); text-align: center; overflow-wrap: anywhere; }
+.lc-top { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lc-bell { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #f0c66b; color: #2a1d06; box-shadow: 0 0 0 0 rgba(240, 198, 107, .55); animation: lc-pulse 1.6s ease-out infinite; }
+.lc-bell svg { width: 40px; height: 40px; }
+@keyframes lc-pulse { to { box-shadow: 0 0 0 34px rgba(240, 198, 107, 0); } }
+.lc-title { font-size: 22px; font-weight: 700; }
+.lc-more { font-size: 15px; color: #f0c66b; font-weight: 600; }
+.lc-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.lc-when { font-size: clamp(32px, 9.6vw, 46px); line-height: 1.25; font-weight: 800; }
+.lc-who1 { font-size: 22px; line-height: 1.4; font-weight: 600; }
+.lc-note { font-size: 17px; line-height: 1.5; color: #ddd0bd; }
+.lc-same { font-size: 18px; line-height: 1.5; font-weight: 600; color: #f3d9a4; }
+.lc-hint { font-size: 16px; line-height: 1.5; color: #f3d9a4; }
+.lc-tel { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; color: #ddd0bd; font-size: 16px; text-decoration: none; }
+.lc-tel svg { width: 18px; height: 18px; }
+.lc-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lc-acts { display: flex; gap: 12px; width: 100%; }
+.lc-btn { appearance: none; border: 0; font: inherit; flex: 1 1 0; min-width: 0; min-height: 68px; padding: 8px 14px; border-radius: 22px; font-size: 21px; font-weight: 700; background: rgba(255, 248, 238, .14); color: #fbf6ee; }
+.lc-btn.yes { background: #f0c66b; color: #2a1d06; }
+.lc-btn:active { transform: scale(.97); }
+.lc-btn:disabled { opacity: .6; }
+.lc-btn.loading::after { content: ''; display: inline-block; width: 16px; height: 16px; margin-left: 10px; vertical-align: -2px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: lc-spin .8s linear infinite; }
+@keyframes lc-spin { to { transform: rotate(1turn); } }
+.lc-later { appearance: none; border: 0; background: none; font: inherit; font-size: 16px; min-height: 48px; padding: 0 18px; color: #ddd0bd; }
+.lc-ask { font-size: 18px; line-height: 1.5; font-weight: 600; }
+.lc-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+.lc-bad { font-size: 16px; line-height: 1.5; font-weight: 600; color: #ffb4a8; }
+.lc-mute { font-size: 14px; color: #c9b99f; }
+@media (max-height: 700px) and (max-width: 599px) {
+  .lc-in { gap: 12px; padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .lc-top, .lc-main, .lc-foot { gap: 5px; }
+  .lc-bell { width: 52px; height: 52px; }
+  .lc-bell svg { width: 26px; height: 26px; }
+  .lc-btn { min-height: 60px; }
+  .lc-ask { font-size: 16px; }
+}
+@media (min-width: 700px) {
+  .lc-in { max-width: 760px; }
+  .lc-title { font-size: 32px; }
+  .lc-more { font-size: 21px; }
+  .lc-when { font-size: 64px; }
+  .lc-who1 { font-size: 40px; }
+  .lc-same { font-size: 28px; }
+  .lc-ask { font-size: 26px; }
+  .lc-btn { min-height: 92px; font-size: 30px; }
+  .lc-later { font-size: 22px; min-height: 60px; }
+  .lc-bad { font-size: 22px; }
+  .lc-mute { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-bell { animation: none; } }
+.lb-bad { font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--bad); }
+textarea.input.lb-in { min-height: 68px; font-size: 16px; }
 .infl-card { width: 100%; text-align: left; border: 1px solid rgba(182, 138, 66, .28); transition: transform .18s cubic-bezier(0.22, 1, 0.36, 1); }
 .infl-card:active { transform: scale(.98); }
 .infl-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ok); }
@@ -5907,22 +5989,25 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
 .infl-rebook-banner.open { background: #eff6ff; border: 1px solid rgba(37, 99, 235, .35); color: #1e40af; }
 .infl-rebook-banner.used { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); }
 .infl-rb-confirm { margin-top: 4px; padding-top: 6px; border-top: 1px dashed rgba(37, 99, 235, .3); display: flex; flex-direction: column; gap: 6px; }
-.infl-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
-.infl-st { min-height: 44px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-.infl-st.done { background: var(--ok-soft); border-color: rgba(46, 125, 82, .35); color: var(--ok); }
-.infl-st.late { background: #fef3c7; border-color: rgba(217, 119, 6, .55); color: #92400e; }
 .infl-day-h { font-size: 13px; font-weight: 800; color: var(--gold-ink); margin: 10px 2px 2px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-.infl-row-mini { width: 100%; text-align: left; display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 46px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: inherit; cursor: pointer; }
-.infl-row-mini.done { border-color: rgba(46, 125, 82, .32); background: var(--ok-soft); }
-.infl-row-mini.late { border-color: rgba(217, 119, 6, .62); background: rgba(254, 243, 199, .72); }
-.infl-row-mini .t { font-weight: 800; font-size: 13.5px; white-space: nowrap; min-width: 44px; }
-.infl-row-mini .nm { flex: 1; min-width: 0; font-weight: 700; font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.infl-row-mini .ppl { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tb-row { appearance: none; width: 100%; text-align: left; font: inherit; color: var(--ink); display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); cursor: pointer; }
+.tb-row:active { transform: scale(.985); }
+.tb-row.done { border-color: rgba(46, 125, 82, .32); background: var(--ok-soft); }
+.tb-row.late { border-color: rgba(217, 119, 6, .62); }
+.tb-row.off { opacity: .6; }
+.tb-face { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold-ink); font-size: 19px; font-weight: 700; }
+.tb-face svg { width: 22px; height: 22px; }
+.tb-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tb-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tb-name { font-size: 17px; line-height: 1.35; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.tb-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.tb-tag { font-size: 12px; line-height: 1.5; font-weight: 600; color: var(--gold-ink); background: var(--gold-soft); border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+.tb-end { flex: none; text-align: right; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tb-end b { font-size: 16px; line-height: 1.35; color: var(--ink); white-space: nowrap; }
 .od-brand { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; line-height: 1.35; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .infl-item.late { background: rgba(120, 53, 15, .32); border-color: rgba(251, 191, 36, .58); }
-  :root:not([data-theme="light"]) .infl-row-mini.late { background: rgba(120, 53, 15, .32); border-color: rgba(251, 191, 36, .58); }
-  :root:not([data-theme="light"]) .infl-st.late { background: rgba(180, 83, 9, .38); border-color: rgba(251, 191, 36, .6); color: #fde68a; }
+  :root:not([data-theme="light"]) .tb-row.late { border-color: rgba(251, 191, 36, .58); }
   :root:not([data-theme="light"]) .infl-late-badge { background: rgba(180, 83, 9, .38); border-color: rgba(251, 191, 36, .6); color: #fde68a; }
   :root:not([data-theme="light"]) .infl-call-btn { background: rgba(22, 101, 52, .3); border-color: rgba(74, 222, 128, .4); color: #bbf7d0; }
   :root:not([data-theme="light"]) .infl-rebook-btn { background: rgba(146, 64, 14, .32); border-color: rgba(251, 191, 36, .45); color: #fde68a; }
@@ -5931,8 +6016,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   :root:not([data-theme="light"]) .infl-rebook-banner.open { background: rgba(30, 64, 175, .28); border-color: rgba(96, 165, 250, .45); color: #dbeafe; }
 }
 :root[data-theme="dark"] .infl-item.late { background: rgba(120, 53, 15, .32); border-color: rgba(251, 191, 36, .58); }
-:root[data-theme="dark"] .infl-row-mini.late { background: rgba(120, 53, 15, .32); border-color: rgba(251, 191, 36, .58); }
-:root[data-theme="dark"] .infl-st.late { background: rgba(180, 83, 9, .38); border-color: rgba(251, 191, 36, .6); color: #fde68a; }
+:root[data-theme="dark"] .tb-row.late { border-color: rgba(251, 191, 36, .58); }
 :root[data-theme="dark"] .infl-late-badge { background: rgba(180, 83, 9, .38); border-color: rgba(251, 191, 36, .6); color: #fde68a; }
 :root[data-theme="dark"] .infl-call-btn { background: rgba(22, 101, 52, .3); border-color: rgba(74, 222, 128, .4); color: #bbf7d0; }
 :root[data-theme="dark"] .infl-rebook-btn { background: rgba(146, 64, 14, .32); border-color: rgba(251, 191, 36, .45); color: #fde68a; }
@@ -9436,17 +9520,17 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     if (LONG_WRITES.indexOf(action) >= 0) return 180000;
     try { return JSON.stringify(data || {}).length > BIG_BODY ? 90000 : WRITE_MAX; } catch (e) { return 90000; }
   }
-  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'otDay', 'payRev', 'teamDailyOt', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'farmParty', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule'];
-  var NO_HEDGE = ['kioskPing', 'payRev', 'farmParty', 'photo', 'photos', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderCatalog', 'pushKey', 'usageReport', 'exportTables', 'influSchedule'];
+  var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'otDay', 'payRev', 'teamDailyOt', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'farmParty', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'lineInbox'];
+  var NO_HEDGE = ['kioskPing', 'payRev', 'farmParty', 'photo', 'photos', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderCatalog', 'pushKey', 'usageReport', 'exportTables', 'influSchedule', 'lineInbox'];
   var LOOK_CALLS = ['owner', 'roomKeyOff', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees',
-    'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'exceptions'];
-  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-retry', 'kcl-sample', 'own-refresh', 'own-shift-open', 'influ-open', 'influ-tab', 'influ-reload', 'influ-jump', 'influ-compact', 'influ-expand', 'oc-open', 'oc-sort', 'oc-filt', 'oc-look'];
+    'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'lineInbox', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'exceptions'];
+  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-retry', 'kcl-sample', 'own-refresh', 'own-shift-open', 'influ-open', 'influ-tab', 'influ-reload', 'influ-expand', 'line-open', 'line-expand', 'oc-open', 'oc-sort', 'oc-filt', 'oc-look'];
   var LOOK_TALK = [['รอคุณตกลง', 'รอตกลงในแชต'], ['รอคุณตอบ', 'รอตอบ'], ['รอคุณตัดสิน', 'รอตัดสินในแชต'], ['รอคุณปิด', 'รอ Claude ปิด'], ['ยังรอคุณอยู่', 'ยังรออยู่'],
     ['วันนี้คุณต้องทำ', 'เรื่องที่ยังรออยู่'], ['วันนี้ไม่ต้องทำอะไร', 'วันนี้ไม่มีเรื่องรอ'], ['รอคุณยอมรับ', 'รอยอมรับในแชต'], ['รอคุณบอกตัดออก', 'รอตัดออก'], ['รอคุณอนุมัติ', 'รออนุมัติ'], ['รอคุณยืนยัน', 'รอยืนยัน'], [' · รอคุณ ', ' · รอตอบ '], ['รอคุณ', 'รอ']];
-  var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'leaves', 'exceptions'];
+  var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'lineInbox', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'leaves', 'exceptions'];
   var PEEK_ACTS = ['peek-back', 'tab', 'dl-go-me', 'me-go', 'open-slip', 'close-sub', 'month-nav', 'cal-nav', 'cal-pick', 'fr-reload', 'bell-open', 'sheet-close', 'retry-load', 'shop-open', 'shelf-open', 'plaza-open', 'shop-slot', 'shop-mode', 'sh-who', 'rm-tab', 'col-fold', 'way-open', 'fg-back', 'rm-things', 'r3-who', 'r3-col', 'r3-notes', 'r3-pop-x', 'r3-cheer-x', 'pz-who',
     'od-open', 'od-go', 'od-pic', 'od-how', 'od-coming',
-    'meet-open', 'talk-open', 'lv-open', 'quest-open', 'vacation-info', 'howto-open', 'kcl-open', 'fcl-open', 'kcl-tab', 'kcl-filt', 'kcl-quick', 'kcl-qclear', 'kcl-who', 'kcl-look', 'kcl-retry', 'kcl-goto', 'influ-open', 'influ-tab', 'influ-reload', 'influ-jump', 'influ-compact', 'influ-expand', 'now-open', 'now-pick', 'daily-ot-open', 'daily-ot-nav', 'daily-ot-tab', 'daily-ot-day', 'daily-ot-back', 'entries-nav'];
+    'meet-open', 'talk-open', 'lv-open', 'quest-open', 'vacation-info', 'howto-open', 'kcl-open', 'fcl-open', 'kcl-tab', 'kcl-filt', 'kcl-quick', 'kcl-qclear', 'kcl-who', 'kcl-look', 'kcl-retry', 'kcl-goto', 'influ-open', 'influ-tab', 'influ-reload', 'influ-expand', 'line-open', 'line-expand', 'now-open', 'now-pick', 'daily-ot-open', 'daily-ot-nav', 'daily-ot-tab', 'daily-ot-day', 'daily-ot-back', 'entries-nav'];
   var WORK_SKIP = ['feedbackSeen', 'notesSeen'];
   var DEMO_PAGE = !!window.__SEOULFUL_HOOKS__;
   var DEMO_AS = '';
@@ -9504,6 +9588,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     kclCheckSave: { check: 'kclCheck' },
     fclTick: { kcl: 'fcl' }, fclUndo: { kcl: 'fcl' }, fclAgain: { kcl: 'fcl' }, fclAgainUndo: { kcl: 'fcl' }, fclCheckSave: { check: 'fclCheck' },
     influCheckin: {}, influRebook: {},
+    lineBooking: {}, lineQuestion: {},
     pushKey: {}, pushOn: {}, pushOff: {}, pushCant: {}, pushTest: {},
     entrySave: {}, entryDelete: {}, otDay: {}, payRev: {}, otDaySave: {}, teamOtConfirm: {},
     clockFix: {}, clockDelete: {}, clockReview: {}, rainSet: {}, rainEnd: {},
@@ -12781,6 +12866,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     if (S.view === 'kiosk' && S.k.step === 'names') drawLiveQr();
     if (camWanted()) { startScreenCam(); attachMirror(); } else if (S.k.cam.stream || S.k.cam.state !== 'off') { stopScreenCam(); S.k.cam.state = 'off'; }
     if (S.view === 'kiosk') keepAwake(); else letSleep();
+    if (typeof lineCallSync === 'function') lineCallSync();
     if (S.view === 'kiosk' && S.k.result && !S.k.result.played && $('.k-result .res-char')) { S.k.result.played = true; charGo($('.k-result .res-char')); }
     if (S.view === 'staff' && S.tab === 'home' && S.staff && S.greeted !== S.staff.empId && $('.me-char')) {
       S.greeted = S.staff.empId;
@@ -13297,7 +13383,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var p = parts(now());
     var t = p.hh * 60 + p.mi;
     var busy = (B.starts || []).some(function (st) { var m = hmMin(st); return t >= m - 60 && t <= m + 45; });
-    return busy ? 8000 : 45000;
+    return S.k.line ? 5000 : busy ? 8000 : 20000;
   }
   function kioskPing() {
     if (S.view !== 'kiosk' || !S.kiosk) return;
@@ -13315,6 +13401,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       markDone(d.checkedIn || []);
       if (fresh.length) kioskWelcome(fresh);
       (d.shots || []).forEach(sendShot);
+      if (typeof lineKiosk === 'function') lineKiosk(d.line);
       pingSoon();
     }, function (e) {
       if (e.code !== 'KIOSK') kioskGone(false);
@@ -13609,6 +13696,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     if (typeof influLoad === 'function') influLoad(false);
     fbQueueRun(); // k200 ไฟล์แนบที่ค้างจากครั้งก่อน ส่งต่อ
     if (typeof kclQRun === 'function') kclQRun(); // k730 ที่พี่ครัวกดไว้ตอนเน็ตหลุด ส่งต่อ
+    if (typeof lineLoad === 'function') lineLoad(false);
     goSoon();
   }
   function homeTag(id, data) { return id + '|' + ((data && data.status && data.status.workDate) || workDate()); }
@@ -13687,8 +13775,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     S.setMore = false;
     S.newsShown = '';
     S.influ = null;
+    if (typeof lineReset === 'function') lineReset();
     if (typeof influPollStop === 'function') influPollStop();
-    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.wrongDateMsg = ''; INFL.wrongDateNote = ''; INFL.busy = false; INFL.p = null; INFL.compact = null; INFL.expId = ''; }
+    if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.wrongDateMsg = ''; INFL.wrongDateNote = ''; INFL.busy = false; INFL.p = null; INFL.expId = ''; }
     S.kclT = 'kcl'; S.kclChk = false;
     if (typeof ratCloseOpen !== 'undefined') ratCloseOpen = false;
     if (typeof kclOps !== 'undefined') { kclOps = []; kclBad = {}; kclHold = null; kclMkOpen = ''; kclPlay = { done: {}, again: {}, was: {} }; }
@@ -13718,6 +13807,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       S.owner = null; S.ownerHome = null; S.ownerErr = ''; S.pay = null; S.team = null; S.employees = null; S.leaves = null;
     if (typeof payEye !== 'undefined') payEye.lock = ''; // (k772) รหัสที่ถูกพักเป็นของคนที่ออกไป
     S.influ = null;
+    if (typeof lineReset === 'function') lineReset();
     if (typeof influPollStop === 'function') influPollStop();
     if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.busy = false; INFL.p = null; }
       S.pin = ''; S.pinErr = '';
@@ -14338,6 +14428,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       ${due('leave', 'อนุมัติลา', approver && h.approver && h.approver.pendingLeaves ? html`<button class="card row" style="width:100%;text-align:left" data-act="tab" data-tab="team">${icon('approve')}<span class="grow"><b>มีคำขอลารออนุมัติ ${h.approver.pendingLeaves} รายการ</b></span>${icon('right')}</button>` : '', approver && h.approver ? h.approver.pendingLeaves : 0)}
       ${due('push', 'เปิดแจ้งเตือน', pushFold())}
       ${due('recv', 'รับของ', html`${recvLeadCard(h.order)}${recvCards(h.order)}`)}${due('sub', 'ของใหม่ใช้ได้ไหม', subAskCard(h.order))}${due('order', 'เช็กของ · สั่งของ', orderCard(h.order))}
+      ${due('line', 'ลูกค้าไลน์', lineCard(h))}
       ${due('kcl', kclDueName(h.kcl), kclHomeCard(h.kcl), 0, kclDueSay(h.kcl))}${h.fcl ? kclDue2(h.fcl) : ''}
       ${due('front', 'หน้าร้านวันนี้', frontCard(h))}
       ${due('influ', 'คิวอินฟลูวันนี้', influCard())}
@@ -14574,8 +14665,9 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       ? html`<span class="hm-due-list">${list.map(function (d) { return html`<button class="hm-due-go" data-act="due-go" data-k="${d.k}">${d.t}${d.n ? html`<i>${d.n}</i>` : ''}</button>`; })}</span>`
       : html`<span class="hm-due-none">${icon('check')} เรียบร้อยแล้ว</span>`}</div>`.s;
   }
-  var NOW_ORDER = ['kcl', 'noise', 'fcl', 'recv', 'people', 'leave', 'daily', 'kit', 'say', 'plan', 'act', 'lead-todo', 'check', 'lead', 'order', 'sub', 'fb', 'front', 'influ', 'par', 'rain', 'review', 'mfreq', 'ask', 'welcome', 'push', 'fixed', 'gift', 'news'];
+  var NOW_ORDER = ['kcl', 'noise', 'line', 'fcl', 'recv', 'people', 'leave', 'daily', 'kit', 'say', 'plan', 'act', 'lead-todo', 'check', 'lead', 'order', 'sub', 'fb', 'front', 'influ', 'par', 'rain', 'review', 'mfreq', 'ask', 'welcome', 'push', 'fixed', 'gift', 'news'];
   var NOW_SAY = {
+    line: 'ลูกค้ารออยู่ แตะเพื่อดู',
     noise: 'ตอบสั้น ๆ เรื่องเสียงในร้าน', recv: 'ดูของที่มาส่ง แล้วกดรับ', people: 'ดูเรื่องคนในกะ', leave: 'มีเพื่อนรอคำตอบเรื่องลา',
     daily: 'เล่าสั้น ๆ ว่าวันนี้ร้านเป็นอย่างไร', kit: 'ดูของที่ครัวเตรียมวันนี้', say: 'อ่านแล้วกดรับทราบ', plan: 'ทำตามทีละขั้น', act: 'ดูแบบที่ร้านใช้ตอนนี้',
     'lead-todo': 'งานของหัวหน้าวันนี้', check: 'ดูของจริง แล้วแตะตอบทีละข้อ', lead: 'เรื่องที่จะคุยกับทีม', order: 'ดูของที่ใกล้หมด แล้วสั่ง', sub: 'ลองแล้วเป็นอย่างไร แตะตอบได้เลย',
@@ -14607,6 +14699,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   function nowHm(t) { var p = parts(new Date(+now() + (t - Date.now()))); return pad(p.hh) + ':' + pad(p.mi); }
   function nowOk(k, c) {
     var h = S.home || {}, o = h.order || {}, d = h.daily || {}, lm = d.leadMeet || {}, f = (h.teamWork || {}).front || {}, left;
+    if (k === 'line') return !lineNews().n;
     if (k === 'order') return o.mine > 0 || nowSeen(k);
     if (k === 'push') return pushCantKept() || ['old', 'none'].indexOf(pushState()) >= 0; // เครื่องนี้รับแจ้งเตือนไม่ได้ ร้านส่ง LINE แทน ไม่มีปุ่มให้ทำ จึงไม่เด้ง
     if (k === 'recv') return !(o.leadAsk || []).length && !!(o.recv || []).length && o.recv.every(function (b) { return b.notYet && !b.arrived; });
@@ -14667,6 +14760,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     NOW.k = nowHas(k) ? k : (nowList()[0] || { k: '' }).k;
     NOW.look = !!NOW.k && !nowDue(NOW.k); // เปิดใบที่ทำแล้วมาดูหรือใช้ซ้ำ: ไม่นับเป็นงาน ไม่มีพักไว้ก่อน ปิดแล้วไม่ต่อใบอื่น
     if (NOW.k === 'sub' && !peekRO() && ((S.home.status || {}).checkedIn)) { NOW.wait = 'sub'; subMustOpen(); return; }
+    if (NOW.k === 'line' && !auto) { NOW.wait = NOW.look ? '' : 'line'; if (sheetState) closeSheet(); openLineBox(); return; } // แตะแล้วถึงรายการเลย
     if ((NOW.k === 'kcl' || NOW.k === 'fcl') && !auto) { var kt = NOW.k; NOW.wait = NOW.look ? '' : kt; nowSaw(kt); if (sheetState) closeSheet(); kclOpen(kt); return; } // k730 นิ้วแตะใบเช็กลิสต์ครัว เข้าหน้าเลย ไม่ต้องแตะการ์ดในแผ่นอีกครั้ง
     openSheet({ title: NOW.k && !NOW.look ? 'ตอนนี้ทำอันนี้' : 'วันนี้ของฉัน', use: 'ตอนนี้ทำอันนี้', now: true, body: nowBody(NOW.k), foot: NOW.k && !NOW.look && !peekRO() ? html`<button class="btn" data-act="now-later">พักไว้ก่อน เตือนอีกที 30 นาที</button>` : '' });
     if (NOW.k === 'news') newsSeen(); // เห็นเต็มใบแล้วจึงเริ่มนับวัน (ใบอยู่ท้ายคิว วาดหน้าแรกยังไม่นับ)
@@ -23733,7 +23827,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       syncFaces(d.avatarTag);
       useKeep('OWNER', d.useKey);
       useFresh();
-      if (S.view === 'owner') { softRender(); if (typeof influLoad === 'function') influLoad(false); }
+      if (S.view === 'owner') { softRender(); if (typeof influLoad === 'function') influLoad(false); if (typeof lineLoad === 'function') lineLoad(false); }
       prefetchTabs();
       syncDailySums(d.daily);
       syncUseAdvice(d.usage);
@@ -23777,6 +23871,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     S.owner = null; S.ownerHome = null; S.ownerErr = ''; S.pay = null; S.team = null; S.employees = null; S.leaves = null;
     if (typeof payEye !== 'undefined') payEye.lock = ''; // (k772) รหัสที่ถูกพักเป็นของคนที่ออกไป
     S.influ = null;
+    if (typeof lineReset === 'function') lineReset();
     if (typeof influPollStop === 'function') influPollStop();
     if (typeof INFL !== 'undefined' && INFL) { INFL.at = 0; INFL.err = ''; INFL.fails = 0; INFL.next = 0; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.busy = false; INFL.p = null; }
     S.pin = ''; S.pinErr = msg || '';
@@ -24235,6 +24330,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var wait = lookWaitRows(o);
     var waitGo = wait.filter(function (r) { return r[2]; });
     var waitSay = wait.filter(function (r) { return !r[2]; });
+    var lineRow = today.length || wait.length ? lineCard(null, true) : '';
     var push = pushCard();
     var todayRow = function (r) { return r[2] ? html`<button class="item" data-act="${r[2]}" data-id="${r[3] || ''}">${icon(r[0])}<span class="grow">${r[1]}</span>${icon('right')}</button>` : lookRow(r[0], r[1]); };
     var fold = function (rows, draw) {
@@ -24300,10 +24396,12 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
         </section>
         ${peekLine(o)}
         ${(today.length || wait.length)
-          ? html`<section class="card flush own-glass own-alert-bar own-stagger" style="--st:130ms" data-look="today"><div class="own-alert-head"><span class="eyebrow">ต้องดูวันนี้</span><span class="own-cap">${today.length + wait.length} เรื่อง</span></div>
+          ? html`<section class="card flush own-glass own-alert-bar own-stagger" style="--st:130ms" data-look="today"><div class="own-alert-head"><span class="eyebrow">ต้องดูวันนี้</span><span class="own-cap">${today.length + wait.length + (lineRow && lineNews().n ? 1 : 0)} เรื่อง</span></div>
+            ${lineRow ? html`<div class="list">${lineRow}</div>` : ''}
             ${today.length ? fold(today, todayRow) : ''}
             ${wait.length ? html`<div class="own-wait-in" data-look="wait">${waitGo.length ? html`<div class="list">${waitGo.map(todayRow)}</div>` : ''}${waitSay.length ? html`<details class="lk-more" data-wait="say"><summary>${waitGo.length ? 'และอีก ' : ''}${waitSay.length} เรื่องรอตกลงในแชต</summary><div class="lk-notes">${waitSay.map(function (r) { return html`<p>${r[1]}</p>`; })}</div></details>` : ''}</div>` : ''}</section>`
           : html`<div class="own-alert-ok own-stagger" style="--st:130ms" data-look="today"><i class="own-dot ok" aria-hidden="true"></i><span>ร้านเรียบร้อยทุกจุด · วันนี้ไม่มีเรื่องผิดปกติ</span></div>`}
+        ${today.length || wait.length ? '' : lineCard()}
         <section class="own-tools-grid own-stagger" style="--st:180ms" data-look="tools">
           <button class="own-tool" data-act="ck-list">
             <div class="own-tool-top"><span class="own-tool-ic t-issue">${icon('shield')}</span>${ckBadge ? html`<span class="own-tool-badge${ckFail ? '' : ' warn'}">${ckBadge}</span>` : ''}</div>
@@ -24314,8 +24412,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
             <div><div class="own-tool-t">รายงานเมื่อวาน</div><div class="own-tool-s">${mrSub}</div></div>
           </button>
           <button class="own-tool" data-act="influ-open">
-            <div class="own-tool-top"><span class="own-tool-ic t-hi">${icon('star')}</span>${inflToday ? html`<span class="own-tool-badge warn">${inflToday}</span>` : ''}</div>
-            <div><div class="own-tool-t">คิวอินฟลู</div><div class="own-tool-s">${inflSub}</div></div>
+            <div class="own-tool-top"><span class="own-tool-ic t-hi">${icon('calendar')}</span>${inflToday + lineToday().length ? html`<span class="own-tool-badge warn">${inflToday + lineToday().length}</span>` : ''}</div>
+            <div><div class="own-tool-t">โต๊ะวันนี้</div><div class="own-tool-s">${lineNews().n ? 'รอตอบ ' + lineNews().n + ' · ' : ''}${lineToday().length ? 'ลูกค้า ' + lineToday().length + ' · ' : ''}${inflSub}</div></div>
           </button>
         </section>
         <div class="own-learn own-stagger" style="--st:210ms">${kclOwnerRow(o.kcl)}${o.fcl ? kclFcl(function () { return kclOwnerRow(o.fcl); }) : ''}${ownerCookRow(o.ownerCook)}</div>
@@ -35717,7 +35815,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
   }
 
   var bellList = null; // {notes, unread, phones} as last fetched
-  var NOTE_ICON = { 'lead-rep': 'note', sent: 'check', 'say-one': 'chat', 'say-all': 'bell', 'say-heads': 'bell', review: 'clock', 'leave-ask': 'leave', leave: 'leave', 'staff-short': 'team', 'daily-fixed': 'check', 'daily-fixing': 'tool', 'daily-new': 'note', 'daily-seen': 'check', 'issue-done': 'check', 'daily-nopts': 'note', 'daily-ask': 'note', daily: 'note', 'fb-new': 'chat', fb: 'chat', 'swap-ask': 'swap', swap: 'swap', praise: 'heart', order: 'truck', 'order-fix': 'truck', 'order-edit': 'edit', 'order-wait': 'cart', check: 'shield', temp: 'team', 'rain-soon': 'rain', 'clock-fix': 'edit', 'clock-mine': 'clock', 'pin-lock': 'lock', 'self-name': 'team', test: 'bell', battle: 'shield', 'ot-ask': 'clock', 'ot-add': 'clock', 'kiosk-link': 'tablet' };
+  var NOTE_ICON = { line: 'chat', 'lead-rep': 'note', sent: 'check', 'say-one': 'chat', 'say-all': 'bell', 'say-heads': 'bell', review: 'clock', 'leave-ask': 'leave', leave: 'leave', 'staff-short': 'team', 'daily-fixed': 'check', 'daily-fixing': 'tool', 'daily-new': 'note', 'daily-seen': 'check', 'issue-done': 'check', 'daily-nopts': 'note', 'daily-ask': 'note', daily: 'note', 'fb-new': 'chat', fb: 'chat', 'swap-ask': 'swap', swap: 'swap', praise: 'heart', order: 'truck', 'order-fix': 'truck', 'order-edit': 'edit', 'order-wait': 'cart', check: 'shield', temp: 'team', 'rain-soon': 'rain', 'clock-fix': 'edit', 'clock-mine': 'clock', 'pin-lock': 'lock', 'self-name': 'team', test: 'bell', battle: 'shield', 'ot-ask': 'clock', 'ot-add': 'clock', 'kiosk-link': 'tablet' };
   function noteWhen(iso) {
     var ms = now().getTime() - Date.parse(iso);
     if (ms < 60000) return 'เมื่อสักครู่';
@@ -35959,8 +36057,10 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var b = myBell();
     if (b && unread != null) { if (S.view === 'owner' && b.look != null) b.look = unread; else if (S.view !== 'owner') b.unread = unread; }
     badgeSet(unread || 0);
-    sfx('ding');
     var n = (notes || [])[0];
+    var line = !!n && n.go === 'line';
+    if (!(line && S.view === 'owner')) sfx('ding'); // ลูกค้าไลน์: เครื่องเจ้าของร้านเงียบ
+    if (line && S.view === 'staff' && typeof lineLoad === 'function') lineLoad(true); // การ์ดเต็มจอขึ้นทันที ไม่รอรอบถาม
     if (n && n.title && n.id !== 'new') toast(n.title + (n.body ? ' · ' + n.body : ''));
     if (bellShown()) loadBell();
     if (S.view === 'staff' && !(S.peek && S.peek.kclSample)) loadHome(true, true);
@@ -36005,6 +36105,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     }
     if (go === 'acts') { FOLDS['act-list'] = true; if (bellShown()) setSheetBody(bellBody()); else openBell(); return; }
     if (go === 'fcl') { if (sheetState) closeSheet(); if (S.home.fcl) kclOpen('fcl'); return; }
+    if (go === 'line') { if (sheetForm() && !lineShown()) { toast('ทำแผ่นนี้ให้เสร็จก่อน ลูกค้าไลน์อยู่ที่หน้าแรก'); return; } if (sheetState) closeSheet(); openLineBox(); return; }
     if (go === 'kcl') { if (sheetState) closeSheet(); kclOpen(); return; } // k724 แตะแจ้งเตือนชวนพี่ครัวเปิดเช็กลิสต์ครัวตรง
     if (go === 'kit') { if (sheetState) closeSheet(); openKit(); return; } // k675 ครัววันนี้
     if (go === 'arena' || go === 'block') { if (sheetState) closeSheet(); openBlock(); return; }
@@ -36274,8 +36375,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     if (!c || !c.in || c.done) return '';
     return html`<button class="card row sc-row" style="width:100%;text-align:left" data-act="sc-open">${icon('clock')}<span class="grow"><b>แก้เวลาเข้างานวันนี้</b><span class="small muted" style="display:block">ลงไว้ ${c.in} น. · กดช้าหรือกดผิดแก้ได้เลย เจ้าของร้านรู้ด้วย</span></span>${icon('right')}</button>`;
   }
-  var INFLU_TITLE = 'คิวอินฟลูวันนี้';
-  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', undoId: '', wrongDateId: '', wrongDateMsg: '', wrongDateNote: '', at: 0, p: null, timer: null, compact: null, expId: '', err: '', fails: 0, next: 0 };
+  var INFLU_TITLE = 'โต๊ะวันนี้';
+  var INFL = { tab: 'today', busy: false, noteId: '', rebookId: '', cancelId: '', undoId: '', wrongDateId: '', wrongDateMsg: '', wrongDateNote: '', at: 0, p: null, timer: null, expId: '', err: '', fails: 0, next: 0 };
   var INFLU_OFF_MS = 6 * 3600000;
   var INFLU_POLL_MS = 30000;
   var INFLU_GUIDE_ITEMS = [
@@ -36310,6 +36411,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     return !!(INFL.noteId || INFL.rebookId || INFL.cancelId || INFL.undoId || INFL.wrongDateId);
   }
   function influPollStop() {
+    if (typeof lineKeep === 'function') lineKeep(); // คำตอบที่พิมพ์ค้างไว้ อยู่ต่อเมื่อเปิดแผ่นใหม่
     if (INFL.timer) {
       clearInterval(INFL.timer);
       INFL.timer = null;
@@ -36322,6 +36424,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     INFL.timer = setInterval(function () {
       if (!sheetState || sheetState.title !== INFLU_TITLE) { influPollStop(); return; }
       if (document.visibilityState === 'hidden') return;
+      if (typeof lineLoad === 'function' && typeof LINEB !== 'undefined' && !Object.keys(LINEB.busy).length) lineLoad(true);
       if (influEditing()) return;
       if (INFL.err === 'off') return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
@@ -36372,7 +36475,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       if (typeof LS !== 'undefined' && LS.get('influOff')) LS.del('influOff');
       S.influ = d || { todayBookings: [], upcomingBookings: [], allBookings: [], counts: {} };
       if (sheetState && sheetState.title === INFLU_TITLE) {
-        if (!influEditing()) setSheetBody(influSheetBody());
+        if (!(typeof influEditing === 'function' && influEditing()) && !(typeof lineTyping === 'function' && lineTyping())) setSheetBody(influSheetBody());
       } else if ((S.view === 'staff' && S.tab === 'home' && !S.sub) || (S.view === 'owner' && !S.peek)) softRender();
       return { ok: true, data: S.influ };
     }, function (e) {
@@ -36383,7 +36486,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       INFL.fails = off ? 0 : (INFL.fails || 0) + 1;
       INFL.next = Date.now() + (off ? INFLU_OFF_MS : Math.min(10, Math.pow(2, Math.min(INFL.fails, 6) - 1)) * 60000);
       if (off && typeof LS !== 'undefined') LS.set('influOff', Date.now());
-      if (sheetState && sheetState.title === INFLU_TITLE && !influEditing()) setSheetBody(influSheetBody());
+      if (sheetState && sheetState.title === INFLU_TITLE && !(typeof influEditing === 'function' && influEditing()) && !(typeof lineTyping === 'function' && lineTyping())) setSheetBody(influSheetBody());
       return { ok: false, off: off, error: off ? 'ตารางคิวยังไม่ได้เปิดใช้ในแอป' : (e && e.message) || 'อัปเดตคิวไม่สำเร็จ กรุณาลองใหม่', data: S.influ || null };
     });
     INFL.p = p;
@@ -36398,7 +36501,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var lateN = list.filter(function (x) { return !x.checkedInAt && !!(x.lateAt || x.lateEta || x.lateText); }).length;
     var next = list.filter(function (x) { return !x.checkedInAt; })[0] || list[0];
     var chan = function (x) { var c = String((x && x.channel) || '').trim(); return /^(tiktok|ig|instagram|facebook|fb|youtube|lemon8)$/i.test(c) ? '' : c; };
-    var who = function (x) { return chan(x) || x.displayName || 'ครีเอเตอร์'; };
+    var who = function (x) { return x.displayName || chan(x) || 'ครีเอเตอร์'; };
     var seated = list.filter(function (x) { return !!x.checkedInAt; }).map(function (x) { return who(x) + (x.staffNote ? ' (' + x.staffNote + ')' : ''); });
     return html`<button class="card infl-card" data-act="influ-open">
       <div class="fb-invite-h"><span class="fb-ico od">${icon('star')}</span><div class="grow"><span class="eyebrow">คิวอินฟลูวันนี้ · <span class="infl-live"><i></i>เรียลไทม์</span>${lateN ? html` · <span style="color:var(--warn);font-weight:800">แจ้งมาสาย ${lateN}</span>` : ''}</span><b>${left ? 'รอต้อนรับ ' + left + ' คิว' + (done ? ' · เช็กอินแล้ว ' + done : '') : 'เช็กอินครบทั้ง ' + list.length + ' คิวแล้ว'}</b></div>${icon('right')}</div>
@@ -36418,8 +36521,10 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var d = influData();
     var todayN = ((d && d.todayBookings) || []).length;
     var allN = ((d && d.allBookings) || []).length;
-    var sub = todayN ? 'วันนี้ ' + todayN + ' คิว · ทั้งรอบ ' + (allN || todayN) + ' คิว' : allN ? 'ทั้งรอบ ' + allN + ' คิว · แตะดูตารางคิว' : typeof INFL !== 'undefined' && INFL.err === 'off' ? 'คู่มือรับครีเอเตอร์ · ตารางคิวยังไม่ได้เปิดใช้' : 'ดูตารางคิวและเช็กอิน';
-    return html`<button class="card row" style="width:100%;text-align:left" data-act="influ-open">${icon('star')}<span class="grow"><b>คิวอินฟลู</b><span class="small muted" style="display:block">${sub}</span></span>${todayN ? html`<span class="pill gold">${todayN} คิว</span>` : ''}${icon('right')}</button>`;
+    var line = typeof lineMine === 'function' && lineMine(h) ? lineToday().length : 0;
+    var news = typeof lineMine === 'function' && typeof lineNews === 'function' && lineMine(h) ? lineNews().n : 0;
+    var sub = [news ? 'รอตอบ ' + news : '', line ? 'ลูกค้า ' + line : '', todayN ? 'อินฟลู ' + todayN : ''].filter(Boolean).join(' · ') || (allN ? 'วันนี้ยังไม่มี · อินฟลูวันอื่น ' + allN : typeof INFL !== 'undefined' && INFL.err === 'off' ? 'คู่มือรับครีเอเตอร์ · ตารางคิวยังไม่ได้เปิดใช้' : 'ลูกค้าจองและคิวอินฟลู');
+    return html`<button class="card row" style="width:100%;text-align:left" data-act="influ-open">${icon('calendar')}<span class="grow"><b>โต๊ะวันนี้</b><span class="small muted" style="display:block">${sub}</span></span>${line + todayN ? html`<span class="pill gold">${line + todayN}</span>` : ''}${icon('right')}</button>`;
   }
   function influPlatforms(p, ch) {
     var raw = [];
@@ -36460,42 +36565,28 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
       return (+a.slotNo || 0) - (+b.slotNo || 0);
     });
   }
-  function influTimeStrip(list) {
-    if (!list || !list.length) return '';
-    var sorted = influSortByTime(list);
-    return html`<div class="infl-strip" role="navigation" aria-label="สรุปเวลาคิววันนี้">${sorted.map(function (b) {
-      var sid = String(b.id == null ? '' : b.id);
-      var done = !!b.checkedInAt;
-      var hasLate = !done && !!(b.lateAt || b.lateEta || b.lateText);
-      var t = influTimeShort(b);
-      var lbl = done
-        ? '✓ ' + t
-        : hasLate
-          ? t + ' (' + (b.lateEta ? '~' + b.lateEta + ' ' : '') + 'สาย' + (b.people ? ' · ' + b.people + ' คน' : '') + ')'
-          : t + (b.people ? ' (' + b.people + ' คน)' : '');
-      return html`<button type="button" class="infl-st${done ? ' done' : hasLate ? ' late' : ''}" data-act="influ-jump" data-id="${sid}">${lbl}</button>`;
-    })}</div>`;
+  var TB_BAD = {};
+  function tbFace(url, name) {
+    var m = /[ก-ฮA-Za-z0-9\u3131-\uD79D]/.exec(String(name || ''));
+    var ok = /^https:\/\/[a-z0-9.-]+\//i.test(String(url || '')) && !TB_BAD[url];
+    return html`<span class="tb-face" aria-hidden="true">${m ? m[0].toUpperCase() : icon('user')}${ok ? html`<img class="tb-pic" src="${url}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</span>`;
   }
-  function influDayHead(date, rows) {
-    var times = influSortByTime(rows).map(influTimeShort).filter(Boolean);
-    var dLabel = date ? thShort(date) : 'ไม่ระบุวันที่';
-    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      var parts = date.split('-');
-      var dow = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'][new Date(+parts[0], +parts[1] - 1, +parts[2]).getDay()];
-      dLabel = dow + ' ' + thShort(date);
-    }
-    return dLabel + ' · ' + rows.length + ' คิว' + (times.length ? ' · ' + times.join(', ') : '');
+  function tbDay(d) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'][new Date(d + 'T12:00:00+07:00').getUTCDay()] + ' ' + thShort(d) : 'ไม่ระบุวัน';
   }
-  function influCompactMode(list) {
-    return INFL.compact == null ? (list && list.length >= 3) : !!INFL.compact;
+  function tbIsToday(b) { var d = S.influ && S.influ.today; return !b.date || b.date === (d || (typeof workDate === 'function' ? workDate() : '')); }
+  function tbRow(r) {
+    return html`<button type="button" class="tb-row${r.cls || ''}" data-act="${r.act}" data-id="${r.id}"${r.act === 'influ-expand' ? raw(' data-influ-id="' + esc(r.id) + '"') : ''} aria-expanded="false">${tbFace(r.pic, r.name)}<span class="tb-mid"><b class="tb-name">${r.name}</b>${r.tag || r.pill ? html`<span class="tb-tags">${r.tag ? html`<span class="tb-tag">${r.tag}</span>` : ''}${r.pill}</span>` : ''}</span><span class="tb-end"><b>${r.time}</b>${r.people ? html`<span>${r.people} คน</span>` : ''}</span></button>`;
   }
-  function influBookingCard(b, compact) {
+  function influTag(b) { return 'อินฟลู' + (b.discount > 0 ? ' · ลด ' + Number(b.discount).toLocaleString('en-US') : ''); }
+  function influBookingCard(b, compact, when) {
     var sid = String(b.id == null ? '' : b.id);
     var done = !!b.checkedInAt;
     var chan = String(b.channel || '').trim();
     if (/^(tiktok|ig|instagram|facebook|fb|youtube|lemon8)$/i.test(chan)) chan = '';
-    var title = chan || b.displayName || 'ครีเอเตอร์';
-    var lineName = chan && b.displayName && b.displayName !== chan ? b.displayName : '';
+    var title = b.displayName || chan || 'ครีเอเตอร์';
+    var show = String(b.showChannel || '').trim() || chan;
+    if (show === title) show = '';
     var pending = !!b.pendingVerify && !b.checkedInAt;
     var bNote = pending ? '' : String(b.note || '').split(/\[(?:แจ้งมาสาย|เปิดสิทธิ์นัดใหม่แล้ว)/)[0].replace(/[\s·]+$/, '').trim();
     var plats = influPlatforms(b.platforms, chan ? '' : b.channel);
@@ -36508,10 +36599,10 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var wrongDating = String(INFL.wrongDateId || '') === sid && !!sid;
     var hasLate = !!(b.lateAt || b.lateEta || b.lateText);
     var expanded = !compact || String(INFL.expId || '') === sid || editing || rebooking || canceling || undoing || wrongDating;
-    if (compact && !expanded) {
-      var stMini = done ? html`<span class="pill ok">✓ เช็กอิน</span>` : b.rebookStatus === 'open' ? html`<span class="pill">นัดใหม่</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">สาย</span>` : pending ? html`<span class="pill">รอตรวจช่อง</span>` : html`<span class="pill gold">รอรับ</span>`;
+    if (compact && !expanded && typeof tbRow === 'function') {
+      var stMini = done ? html`<span class="pill ok">✓ เช็กอิน</span>` : b.rebookStatus === 'open' ? html`<span class="pill">นัดใหม่</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">สาย</span>` : pending ? html`<span class="pill">รอตรวจช่อง</span>` : '';
       var tShort = typeof influTimeShort === 'function' ? influTimeShort(b) : String((b && b.time) || 'ไม่ระบุเวลา');
-      return html`<button type="button" class="infl-row-mini${done ? ' done' : hasLate ? ' late' : ''}" data-act="influ-expand" data-id="${sid}" data-influ-id="${sid}"><span class="t">${tShort}</span><span class="nm">${title}${lineName ? ' · ' + lineName : ''}</span>${b.people ? html`<span class="ppl">${b.people} คน</span>` : ''}${stMini}</button>`;
+      return tbRow({ act: 'influ-expand', id: sid, name: title, pic: b.pictureUrl, people: b.people, time: (when ? when + ' ' : '') + tShort, tag: influTag(b), pill: stMini, cls: done ? ' done' : hasLate ? ' late' : '' });
     }
     var lateMsg = hasLate ? ('แจ้งมาสาย' + (b.lateEta ? ' ~' + b.lateEta + ' น.' : (!b.lateText && b.lateAt ? ' ' + (isoTime(b.lateAt) || b.lateAt) + ' น.' : '')) + (b.lateText ? ' · ' + b.lateText : '')) : '';
     var telHref = !done ? influTelHref(b.phone) : '';
@@ -36522,11 +36613,12 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     var rbRevoked = rbStatus === 'revoked_checked_in';
     var canCancelRb = canAct && influCanCancelRebook(b);
     var canUndoCi = done && canWrite && (typeof influCanUndoCheckin === 'function' ? influCanUndoCheckin(b) : false);
+    var showWait = typeof tbIsToday === 'function' ? tbIsToday(b) : true;
     return html`<div class="infl-item${done ? ' done' : hasLate ? ' late' : ''}" data-influ-id="${sid}">
       <div class="infl-top">
-        <div class="grow"><b style="overflow-wrap:anywhere">${title}</b>${lineName ? html`<div class="small muted">ชื่อในไลน์ ${lineName}</div>` : ''}<div class="small muted">${[b.date ? thShort(b.date) : '', b.slotNo ? 'คิวที่ ' + b.slotNo : '', b.time || ''].filter(Boolean).join(' · ')}</div></div>
+        <div class="grow"><b style="overflow-wrap:anywhere">${title}</b>${show ? html`<div class="small muted" style="overflow-wrap:anywhere">ช่อง ${show}</div>` : ''}<div class="small muted">${[b.date ? thShort(b.date) : '', b.slotNo ? 'คิวที่ ' + b.slotNo : '', b.time || ''].filter(Boolean).join(' · ')}</div></div>
         ${compact ? html`<button type="button" class="btn ghost sm" data-act="influ-expand" data-id="${sid}" style="min-height:44px;padding:4px 12px">ย่อ</button>` : ''}
-        ${done ? html`<span class="pill ok">${icon('check')} เช็กอินแล้ว</span>` : rbOpen ? html`<span class="pill">เปิดสิทธิ์นัดใหม่แล้ว</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">แจ้งมาสาย</span>` : pending ? html`<span class="pill">รอร้านตรวจช่อง</span>` : html`<span class="pill gold">รอต้อนรับ</span>`}
+        ${done ? html`<span class="pill ok">${icon('check')} เช็กอินแล้ว</span>` : rbOpen ? html`<span class="pill">เปิดสิทธิ์นัดใหม่แล้ว</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">แจ้งมาสาย</span>` : pending ? html`<span class="pill">รอร้านตรวจช่อง</span>` : showWait ? html`<span class="pill gold">รอต้อนรับ</span>` : ''}
       </div>
       ${hasLate ? html`<div class="infl-late-badge" role="note"><span aria-hidden="true">⏰</span><span>${lateMsg}</span></div>` : ''}
       ${bNote ? html`<div class="small" style="overflow-wrap:anywhere">โน้ต: ${bNote}</div>` : ''}
@@ -36571,8 +36663,10 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     </div>`;
   }
   function influSheetBody() {
+    if (typeof lineKeep === 'function') lineKeep();
     var d = influData();
-    if (!d && INFL.busy) return html`<div class="stack" aria-busy="true">${influGuideBox()}<div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div>`;
+    var lb = typeof lineMine === 'function' && lineMine() ? S.lineBox : null, lineN = lb ? lb.bookings.length + lb.questions.length : 0;
+    if (!d && INFL.busy && !lineN) return html`<div class="stack" aria-busy="true">${influGuideBox()}<div class="skel" style="height:84px"></div><div class="skel" style="height:84px"></div></div>`;
     d = d || { todayBookings: [], upcomingBookings: [], allBookings: [], counts: {} };
     var tKey = typeof influTimeKey === 'function' ? influTimeKey : function (b) { var m = /(\d{1,2})[:.](\d{2})/.exec(String((b && b.time) || '')); return m ? (m[1].length === 1 ? '0' : '') + m[1] + ':' + m[2] : '99:99'; };
     var sortList = typeof influSortByTime === 'function' ? influSortByTime : function (arr) {
@@ -36584,51 +36678,72 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
         return (+a.slotNo || 0) - (+b.slotNo || 0);
       });
     };
-    var drawStrip = typeof influTimeStrip === 'function' ? influTimeStrip : function () { return ''; };
-    var drawDayH = typeof influDayHead === 'function' ? influDayHead : function (dt, rows) { return (dt ? thShort(dt) : 'ไม่ระบุวันที่') + ' · ' + rows.length + ' คิว'; };
-    var isCompact = typeof influCompactMode === 'function' ? influCompactMode : function (arr) { return INFL.compact == null ? (arr && arr.length >= 3) : !!INFL.compact; };
     var todayList = sortList(d.todayBookings || []);
     var allList = sortList((d.allBookings && d.allBookings.length ? d.allBookings : d.upcomingBookings) || []);
-    var list = INFL.tab === 'all' ? allList : todayList;
-    var compact = isCompact(list);
+    var all = INFL.tab === 'all';
+    var nightOf = function (b) { return typeof lineNight === 'function' ? lineNight(b) : String(b.date || ''); };
+    var mark = function (k) {
+      return function (b) {
+        var dt = k === 'l' ? nightOf(b) : String(b.date || '');
+        var lateNight = k === 'l' && dt !== String(b.date || '');
+        return { k: k, b: b, date: dt, at: (lateNight ? '~' : '') + tKey(b) };
+      };
+    };
+    var books = lb ? lb.bookings.filter(function (b) { return !lineNeed(b); }) : [];
+    var today = String(d.today || (typeof workDate === 'function' ? workDate() : ''));
+    var lineNow = books.filter(function (b) { return nightOf(b) === today; });
+    var live = function (b) { return b.status !== 'full' && b.status !== 'cancelled'; };
+    var list = (all ? allList : todayList).map(mark('i')).concat((all ? books : lineNow).map(mark('l'))).sort(function (a, b) {
+      return a.date !== b.date && all ? (a.date < b.date ? -1 : 1) : a.at < b.at ? -1 : a.at > b.at ? 1 : 0;
+    });
+    var nToday = todayList.length + lineNow.filter(live).length, nAll = allList.length + books.filter(live).length;
+    var rowOf = function (x, when) { return x.k === 'i' ? influBookingCard(x.b, true, when) : lineRow(x.b, when); };
     var upd = d.updatedAt ? isoTime(d.updatedAt) : '';
+    var lineTop = typeof lineWait === 'function' ? lineWait() : '';
     var bodyRows = '';
     var off = INFL.err === 'off', noData = off || (!S.influ && !!INFL.err);
+    var inflMiss = noData && lineN ? html`<div class="small muted">${off ? 'คิวอินฟลูยังไม่ได้เปิดใช้ในแอป แสดงเฉพาะลูกค้าไลน์' : 'คิวอินฟลูโหลดไม่สำเร็จ แสดงเฉพาะลูกค้าไลน์'}</div>` : '';
+    if (inflMiss) noData = false;
+    var fmtDay = typeof tbDay === 'function' ? tbDay : function (dt) { return dt ? thShort(dt) : 'ไม่ระบุวัน'; };
     if (noData && off) {
       bodyRows = html`<div class="empty"><b>ตารางคิวยังไม่ได้เปิดใช้ในแอป</b><div class="small" style="margin-top:6px">${S.view === 'owner' && !S.peek ? 'หลังบ้านยังไม่ได้ตั้งค่าการเชื่อมต่อกับระบบคิว จึงยังไม่รู้ว่าวันนี้มีคิวหรือไม่' : 'ไม่ได้เกิดจากเครื่องหรือเน็ตของคุณ ถ้ามีครีเอเตอร์มาถึง ดูข้อความยืนยันนัดใน LINE ของเขาได้เลย'}</div></div>`;
     } else if (noData) {
       bodyRows = html`<div class="empty"><b>โหลดคิวไม่สำเร็จ</b><div class="small" style="margin:6px 0 10px">ยังไม่รู้ว่าวันนี้มีคิวหรือไม่</div><button type="button" class="btn primary sm" data-act="influ-reload" style="min-height:44px">ลองใหม่</button></div>`;
     } else if (!list.length) {
-      bodyRows = html`<div class="empty">${INFL.tab === 'today' ? 'วันนี้ยังไม่มีคิวอินฟลูเข้ามาร้าน' : 'ยังไม่มีคิวอินฟลูในรอบนี้'}</div>`;
+      bodyRows = (lb && lineNews().n) || lineTop ? '' : html`<div class="empty">${INFL.tab === 'today' ? 'วันนี้ยังไม่มีโต๊ะจองหรือคิวอินฟลู' : 'ยังไม่มีโต๊ะจองหรือคิวอินฟลู'}</div>`;
     } else if (INFL.tab === 'all') {
       var groups = [], byDay = {};
-      list.forEach(function (b) {
-        var dk = String(b.date || '');
-        if (!byDay[dk]) { byDay[dk] = []; groups.push({ date: dk, rows: byDay[dk] }); }
-        byDay[dk].push(b);
+      list.forEach(function (x) {
+        if (!byDay[x.date]) { byDay[x.date] = []; groups.push({ date: x.date, rows: byDay[x.date] }); }
+        byDay[x.date].push(x);
       });
       bodyRows = groups.map(function (g) {
-        return html`<div class="infl-day-h">${drawDayH(g.date, g.rows)}</div>${g.rows.map(function (b) { return influBookingCard(b, compact); })}`;
+        if (g.rows.length === 1) return rowOf(g.rows[0], fmtDay(g.date));
+        return html`<div class="infl-day-h">${fmtDay(g.date)} · ${g.rows.length} โต๊ะ</div>${g.rows.map(function (x) { return rowOf(x, ''); })}`;
       });
     } else {
-      bodyRows = list.map(function (b) { return influBookingCard(b, compact); });
+      bodyRows = list.map(function (x) { return rowOf(x, ''); });
     }
-    if (noData) return html`<div class="stack" id="influ-sheet">${bodyRows}${influGuideBox()}${S.view === 'staff' && S.home && S.home.creator ? creatorRow(S.home.creator) : ''}</div>`;
+    if (noData) return html`<div class="stack" id="influ-sheet">${lineTop}${bodyRows}${influGuideBox()}${S.view === 'staff' && S.home && S.home.creator ? creatorRow(S.home.creator) : ''}</div>`;
     return html`<div class="stack" id="influ-sheet">
       <div class="infl-head">
-        <div class="seg" role="group" aria-label="สลับมุมมองคิวอินฟลู" style="flex:1">
-          <button type="button" data-act="influ-tab" data-tab="today" aria-pressed="${INFL.tab === 'today' ? 'true' : 'false'}">วันนี้ (${todayList.length})</button>
-          <button type="button" data-act="influ-tab" data-tab="all" aria-pressed="${INFL.tab === 'all' ? 'true' : 'false'}">ทั้งรอบ (${allList.length})</button>
+        <div class="seg" role="group" aria-label="สลับวันนี้กับทั้งหมด" style="flex:1">
+          <button type="button" data-act="influ-tab" data-tab="today" aria-pressed="${INFL.tab === 'today' ? 'true' : 'false'}">วันนี้ (${nToday})</button>
+          <button type="button" data-act="influ-tab" data-tab="all" aria-pressed="${INFL.tab === 'all' ? 'true' : 'false'}">ทั้งหมด (${nAll})</button>
         </div>
-        ${list.length ? html`<button type="button" class="btn sm" data-act="influ-compact" aria-pressed="${compact ? 'true' : 'false'}" style="min-height:44px">${compact ? 'ละเอียด' : 'ย่อ'}</button>` : ''}
         <button type="button" class="icon-btn" data-act="influ-reload" aria-label="อัปเดตคิวล่าสุด">${icon('refresh')}</button>
       </div>
-      <div class="small muted" style="margin:-4px 2px 0">${INFL.err ? 'อัปเดตไม่สำเร็จ · แสดงคิวที่โหลดไว้ล่าสุด' : html`<span class="infl-live"><i></i>เรียลไทม์</span>`}${d.round ? ' · ' + (/^รอบ/.test(d.round) ? d.round : 'รอบ ' + d.round) : ''}${upd ? ' · อัปเดต ' + upd + ' น.' : ''}</div>
-      ${INFL.tab === 'today' ? drawStrip(todayList) : ''}
-      ${influGuideBox()}
+      <div class="small muted" style="margin:-4px 2px 0">${INFL.err && !inflMiss ? 'อัปเดตไม่สำเร็จ · แสดงคิวที่โหลดไว้ล่าสุด' : html`<span class="infl-live"><i></i>เรียลไทม์</span>`}${upd ? ' · อัปเดต ' + upd + ' น.' : ''}</div>
+      ${inflMiss}
+      ${lb ? lineNew(list.length > 0) : lineTop}
       ${bodyRows}
+      ${influGuideBox()}
       ${S.view === 'staff' && S.home && S.home.creator ? creatorRow(S.home.creator) : ''}
     </div>`;
+  }
+  function influHead() {
+    var h = typeof document !== 'undefined' && document.querySelector ? document.querySelector('#sheet-root .sheet-h h2') : null;
+    if (h) h.textContent = INFL.tab === 'all' ? 'โต๊ะทั้งหมด' : INFLU_TITLE;
   }
   function openInfluSheet(tab) {
     INFL.tab = tab === 'all' ? 'all' : 'today';
@@ -36639,11 +36754,12 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     INFL.wrongDateId = '';
     INFL.wrongDateMsg = '';
     INFL.wrongDateNote = '';
-    INFL.compact = null;
     INFL.expId = '';
+    if (typeof LINEB !== 'undefined') { LINEB.full = ''; LINEB.exp = ''; lineLoad(true); }
     influLoad(true); // k788 เริ่มโหลดก่อนวาด แผ่นจึงขึ้นว่ากำลังโหลด ไม่ขึ้นว่าไม่มีคิวก่อนรู้ผล
-    openSheet({ title: INFLU_TITLE, body: influSheetBody(), foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>`, onClose: influPollStop });
+    openSheet({ title: INFLU_TITLE, body: influSheetBody(), onClose: influPollStop });
     influPollStart();
+    influHead();
   }
   function influApplyLocal(id, note, checkedInAt) {
     var d = S.influ;
@@ -36841,6 +36957,374 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
         influLoad(true);
       }
     });
+  }
+  var LINE_POLL_MS = 30000;
+  var LINE_OFF_MS = 10 * 60000; // บอทยังไม่มีช่องนี้: ไม่ถามเองถี่ เปิดแผ่นแล้วถามใหม่ทันทีเสมอ
+  function lineFresh() { return { p: null, at: 0, next: 0, fails: 0, err: '', busy: {}, bad: {}, draft: {}, full: '', exp: '', timer: null }; }
+  var LINEB = lineFresh();
+  function lineReset() {
+    if (LINEB.timer) clearInterval(LINEB.timer);
+    LINEB = lineFresh();
+    S.lineBox = null;
+    LCALL.later = {};
+    lineCallSync();
+  }
+  function lineOwner() { return S.view === 'owner' && !!S.owner && !S.peek; }
+  function lineMine(h) {
+    if (lineOwner()) return true;
+    if (!S.staff && !S.peek) return false;
+    var me = ((h || S.home || {}).me) || {};
+    return String(me.dept || '').trim() === 'หน้าร้าน';
+  }
+  function lineCanAct() { return lineOwner() ? !lookOn() : !S.peek || !!S.peek.try; }
+  function lineShown() { return !!sheetState && sheetState.title === INFLU_TITLE; }
+  function lineTyping() { var a = document.activeElement; return !!(a && a.tagName === 'TEXTAREA' && a.closest('#influ-sheet')); }
+  function lineNeed(b) { return !!b.call || b.status === 'waiting'; }
+  function lineLate(b) { return b.status === 'waiting' && (!!b.overdue || Date.parse(b.date + 'T' + b.time + ':00+07:00') < now().getTime()); }
+  function lineNews() {
+    var d = S.lineBox || {}, rank = function (b) { return lineLate(b) ? 0 : b.status === 'waiting' ? 1 : 2; };
+    var list = (d.bookings || []).filter(lineNeed).sort(function (a, b) { return rank(a) - rank(b) || (a.date + a.time < b.date + b.time ? -1 : 1); });
+    return { books: list, asks: d.questions || [], n: list.length + (d.questions || []).length };
+  }
+  function lineNight(b) { return b.shopDate || b.date; }
+  function lineToday() { return ((S.lineBox || {}).bookings || []).filter(function (b) { return lineNight(b) === workDate() && (b.status === 'confirmed' || b.status === 'arrived'); }); }
+  function lineWho(x) { return x.name || x.displayName || 'ลูกค้า'; }
+  function lineDay(d) { return d === workDate() ? 'วันนี้' : TH_DAYS[dowOf(d)] + ' ' + thShort(d); }
+  function lineWhen(b) {
+    var d = lineNight(b), day = d === b.date ? lineDay(d) : d === workDate() ? 'คืนนี้' : 'คืน ' + lineDay(d);
+    return day + (b.time ? ' ' + b.time + ' น.' : '');
+  }
+  function lineSame(b) {
+    var s = b.sameTime || {};
+    return s.tables > 0 ? 'เวลานี้จองไว้แล้ว ' + s.tables + ' โต๊ะ' + (s.people > 0 ? ' ' + s.people + ' คน' : '') : '';
+  }
+  function lineDraw() {
+    if (lineShown()) {
+      if (lineTyping() || influEditing()) return; // กำลังพิมพ์ ไม่วาดทับ
+      setSheetBody(influSheetBody());
+      return;
+    }
+    if (!sheetState || sheetState.now) softRender();
+  }
+  function lineKeep() {
+    [].forEach.call(document.querySelectorAll('#influ-sheet textarea[data-q]'), function (t) { LINEB.draft[t.dataset.q] = t.value; });
+  }
+  function lineLoad(force) {
+    if (!lineMine()) return Promise.resolve(false);
+    if (LINEB.p) return LINEB.p;
+    if (!force && Date.now() < LINEB.next) return Promise.resolve(false);
+    var mine = LINEB;
+    var p = mine.p = call('lineInbox', {}, lineOwner() ? ownerAuth() : staffAuth(), { fresh: true }).then(function (d) {
+      if (mine !== LINEB) return false;
+      mine.p = null; mine.at = Date.now(); mine.err = ''; mine.fails = 0;
+      var was = LCALL.id;
+      S.lineBox = { bookings: (d && d.bookings) || [], questions: (d && d.questions) || [], duty: !!(d && d.duty) };
+      lineDraw();
+      var on = lineCallSync();
+      mine.next = mine.at + (d && d.off ? LINE_OFF_MS : on ? LINE_CALL_POLL_MS : LINE_POLL_MS);
+      var gone = was && LCALL.id !== was && S.lineBox.bookings.filter(function (b) { return b.id === was && lineBy(b); })[0];
+      if (gone) toast(lineBy(gone) + ' · โต๊ะ ' + lineWhen(gone), 'ok');
+      lineWatch();
+      return true;
+    }, function (e) {
+      if (mine !== LINEB) return false;
+      mine.p = null; mine.err = (e && e.message) || 'โหลดไม่สำเร็จ';
+      mine.fails++;
+      mine.next = Date.now() + Math.min(10, Math.pow(2, mine.fails - 1)) * 60000;
+      if (lineShown()) lineDraw();
+      return false;
+    });
+    return p;
+  }
+  var LINE_CALL_POLL_MS = 6000;
+  var LINE_LATER_MS = 60000;
+  var LINE_RING_MS = 8000;
+  var LCALL = { id: '', html: '', later: {}, rang: 0, ctx: null, mute: false, timer: null, ask: '', act: '', busy: false, bad: '' };
+  function lineCallList() {
+    var t = Date.now(), wait = function (x) { return !(LCALL.later[x.id] > t); };
+    if (S.view === 'kiosk') return S.kiosk && S.k.step === 'names' && !sheetState ? (((S.k.line || {}).list) || []).filter(wait) : [];
+    if (S.view !== 'staff' || S.peek || !S.lineBox || !S.lineBox.duty || !lineMine()) return [];
+    var at = now().getTime();
+    return S.lineBox.bookings.filter(function (b) {
+      var from = Date.parse(b.notifyAt || b.createdAt || ''), when = Date.parse(b.date + 'T' + b.time + ':00+07:00');
+      return b.status === 'waiting' && !(from > at) && !(when < at) && wait(b);
+    }).sort(function (a, b) { return a.createdAt < b.createdAt ? -1 : 1; });
+  }
+  function lineCallBody(list) {
+    var b = list[0], id = b.id, shop = S.view === 'kiosk', more = list.length - 1;
+    var bad = shop ? LCALL.bad : LINEB.bad[id];
+    var btn = function (act, word, cls) {
+      var on = shop ? LCALL.busy : LINEB.busy[id];
+      return html`<button type="button" class="lc-btn ${cls || ''}${on === act ? ' loading' : ''}" data-act="${act}" data-id="${id}"${on ? raw(' disabled') : ''}>${word}</button>`;
+    };
+    var main, acts;
+    if (shop) {
+      var part = String(b.line || '').replace(/^จองโต๊ะ\s+/, '').split(' · ');
+      main = html`<b class="lc-when">${part[0]}</b>${part.length > 1 ? html`<span class="lc-who1">${part.slice(1).join(' · ')}</span>` : ''}${b.same ? html`<span class="lc-same">${b.same}</span>` : ''}`;
+      if (LCALL.ask === id) {
+        var who = ((S.k.line || {}).who) || [];
+        acts = html`<div class="lc-ask">${LCALL.act === 'full' ? 'บอกลูกค้าว่าเต็ม' : 'รับโต๊ะนี้'} · ใครเป็นคนกด</div>
+          <div class="lc-who">${who.map(function (e) { return html`<button type="button" class="lc-btn${LCALL.busy === e.id ? ' loading' : ''}" data-act="line-pick" data-id="${id}" data-emp="${e.id}"${LCALL.busy ? raw(' disabled') : ''}>${e.name}</button>`; })}<button type="button" class="lc-btn${LCALL.busy === 'shop' ? ' loading' : ''}" data-act="line-pick" data-id="${id}" data-emp=""${LCALL.busy ? raw(' disabled') : ''}>${who.length ? 'คนอื่น' : 'ยืนยัน'}</button></div>
+          <button type="button" class="lc-later" data-act="line-full-x"${LCALL.busy ? raw(' disabled') : ''}>กลับ</button>`;
+      }
+    } else {
+      main = html`<b class="lc-when">${lineWhen(b)}</b><span class="lc-who1">${lineWho(b)}${b.people ? ' · ' + b.people + ' คน' : ''}</span>${lineSame(b) ? html`<span class="lc-same">${lineSame(b)}</span>` : ''}${b.note ? html`<span class="lc-note">${b.note}</span>` : ''}${b.staffHint ? html`<span class="lc-hint">${b.staffHint}</span>` : ''}${lineTel(b.phone, '', 'lc-tel')}`;
+      if (LINEB.full === id) acts = html`<div class="lc-ask">บอกลูกค้าว่าเวลานี้เต็มแล้ว และให้เลือกเวลาอื่น</div><div class="lc-acts">${btn('line-full-x', 'กลับ')}${btn('line-full', 'บอกว่าเต็ม', 'yes')}</div>`;
+    }
+    if (!acts) acts = html`<div class="lc-acts">${btn('line-full-ask', 'เต็ม')}${btn('line-accept', 'รับ', 'yes')}</div><button type="button" class="lc-later" data-act="line-later">${shop ? 'ลงเวลาก่อน' : 'ขอทำอย่างอื่นก่อน'}</button>`;
+    return html`<div class="lc-in" role="alertdialog" aria-modal="true" aria-label="ลูกค้าขอจองโต๊ะ"><div class="lc-top"><span class="lc-bell">${icon('bell')}</span><b class="lc-title">ลูกค้าขอจองโต๊ะ</b>${more ? html`<span class="lc-more">รออยู่อีก ${more} โต๊ะ</span>` : ''}</div>
+      <div class="lc-main">${main}</div>
+      <div class="lc-foot">${bad ? html`<div class="lc-bad" role="alert">${bad}</div>` : ''}${acts}${LCALL.mute ? html`<div class="lc-mute">แตะจอหนึ่งครั้ง เพื่อเปิดเสียงเตือน</div>` : ''}</div></div>`;
+  }
+  function lineCallSync() {
+    var list = lineCallList(), box = $('#line-call');
+    if (!list.length) {
+      LCALL.id = ''; LCALL.html = ''; LCALL.ask = ''; LCALL.bad = ''; LCALL.rang = 0;
+      if (box) { box.remove(); document.body.classList.remove('line-on'); }
+      return false;
+    }
+    if (LCALL.id !== list[0].id) { LCALL.id = list[0].id; LCALL.ask = ''; LCALL.bad = ''; LCALL.rang = 0; }
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'line-call';
+      document.body.appendChild(box);
+      document.body.classList.add('line-on');
+      LCALL.html = '';
+    }
+    lineRing();
+    var h = String(lineCallBody(list));
+    if (h !== LCALL.html) { LCALL.html = h; box.innerHTML = h; }
+    return true;
+  }
+  function lineSound() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!LCALL.ctx && AC) LCALL.ctx = new AC();
+      if (LCALL.ctx && LCALL.ctx.state !== 'running') { var p = LCALL.ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) { LCALL.ctx = null; }
+  }
+  function lineRing() {
+    if (Date.now() - LCALL.rang < LINE_RING_MS || document.visibilityState === 'hidden') return;
+    var c = LCALL.ctx;
+    LCALL.mute = !c || c.state !== 'running';
+    if (LCALL.mute) return;
+    LCALL.rang = Date.now();
+    try {
+      [[784, 0], [988, 0.18], [1319, 0.36], [784, 0.9], [988, 1.08], [1319, 1.26]].forEach(function (n) {
+        var t = c.currentTime + n[1], o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle';
+        o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.7, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + 0.45);
+      });
+      if (navigator.vibrate) navigator.vibrate([300, 120, 300]);
+    } catch (e) { LCALL.ctx = null; }
+  }
+  function lineTouch() {
+    if (S.view !== 'kiosk' && !(S.view === 'staff' && !S.peek && S.lineBox && S.lineBox.duty)) return;
+    if (LCALL.ctx && LCALL.ctx.state === 'running') return;
+    lineSound();
+    if (LCALL.id) setTimeout(lineCallSync, 300);
+  }
+  function lineWatch() {
+    if (LCALL.timer) return;
+    LCALL.timer = setInterval(function () {
+      if (S.view !== 'kiosk' && (S.view !== 'staff' || S.peek || !lineMine())) { clearInterval(LCALL.timer); LCALL.timer = null; lineCallSync(); return; }
+      if (document.visibilityState === 'hidden') return;
+      lineCallSync();
+      if (S.view === 'staff' && !Object.keys(LINEB.busy).length) lineLoad(false);
+    }, 2000);
+  }
+  function lineLater() {
+    var until = Date.now() + LINE_LATER_MS;
+    lineCallList().forEach(function (b) { LCALL.later[b.id] = until; });
+    LINEB.full = '';
+    lineCallSync();
+  }
+  function lineKiosk(d) {
+    S.k.line = d || null;
+    lineCallSync();
+    lineWatch();
+  }
+  function lineKioskAsk(id, act) { LCALL.ask = act ? id : ''; LCALL.act = act; LCALL.bad = ''; lineCallSync(); }
+  function lineKioskSend(el) {
+    var id = String(el.dataset.id || ''), emp = String(el.dataset.emp || ''), act = LCALL.act;
+    if (!id || !act || LCALL.busy || !S.kiosk) return; // กดรัว: คำขอเดียว
+    LCALL.busy = emp || 'shop'; LCALL.bad = '';
+    lineCallSync();
+    call('kioskLine', { id: id, act: act, empId: emp }, { kiosk: S.kiosk.token }).then(function (r) {
+      LCALL.busy = false; LCALL.ask = '';
+      if (S.k.line) S.k.line.list = S.k.line.list.filter(function (x) { return x.id !== id; });
+      LCALL.later[id] = Date.now() + LINE_LATER_MS; // คำตอบที่ถามไว้ก่อนกดอาจยังมีโต๊ะนี้
+      lineCallSync();
+      toast(r.gone || r.already ? 'มีคนกดให้ก่อนแล้ว ขอบคุณนะ' : r.customerNotified === false ? 'บันทึกแล้ว แต่ไลน์ยังไม่ถึงลูกค้า ช่วยเปิดเบอร์ในมือถือแล้วโทรบอก' : act === 'full' ? 'บอกลูกค้าว่าเต็มแล้ว' : 'รับโต๊ะแล้ว บอกลูกค้าให้แล้ว', r.customerNotified === false ? 'bad' : 'ok');
+    }, function (e) {
+      LCALL.busy = false;
+      LCALL.bad = e && e.network ? 'เน็ตสะดุด ยังไม่ได้รับผล กดใหม่ได้เลย' : (e && e.message) || 'ยังไม่ได้บันทึก กดใหม่ได้เลย';
+      if (!lineCallSync()) toast(LCALL.bad, 'bad');
+    });
+  }
+  function lineBack() {
+    if (S.view === 'kiosk' || (S.view === 'staff' ? !S.home : !S.ownerHome)) return;
+    lineLoad(false);
+  }
+  function lineCard(h, row) {
+    if (!lineMine(h)) return '';
+    var w = lineNews(), t = lineToday();
+    var next = !w.n && !t.length && lineOwner() ? ((S.lineBox || {}).bookings || []).filter(function (x) { return x.status === 'confirmed'; }) : [];
+    if (!w.n && !t.length && !next.length) return '';
+    if (next.length) t = next;
+    var b = w.books[0] || next[0], q = w.asks[0];
+    var lateN = w.books.filter(lineLate).length, head = lateN ? 'เลยเวลานัด ยังไม่ได้ตอบ ' + lateN + ' โต๊ะ' : '';
+    var sub = b ? lineWho(b) + ' · ' + lineWhen(b) + (b.people ? ' · ' + b.people + ' คน' : '') : q ? q.text : t.filter(function (x) { return x.status !== 'arrived'; }).map(function (x) { return x.time + ' ' + lineWho(x); }).join(' · ') || 'มาครบแล้ว';
+    if (row) return html`<button class="item" data-act="line-open">${icon('chat')}<span class="grow lb-one">${(head ? head : w.n ? 'ลูกค้าไลน์ใหม่ ' + w.n + ' เรื่อง' : (next.length ? 'ลูกค้าจองไว้ ' : 'วันนี้จองไว้ ') + t.length + ' โต๊ะ') + ' · ' + sub}</span>${icon('right')}</button>`;
+    return html`<button class="card row lb-card" data-act="line-open">${icon('chat')}<span class="grow"><b>${head ? head : w.n ? 'ลูกค้าไลน์รอตอบ ' + w.n + ' เรื่อง' : (next.length ? 'ลูกค้าจองไว้ ' : 'วันนี้จองไว้ ') + t.length + ' โต๊ะ'}</b><span class="small muted lb-one">${sub}</span></span>${icon('right')}</button>`;
+  }
+  function lineTel(phone, word, cls) {
+    var href = influTelHref(phone);
+    return href ? html`<a class="${cls || 'lb-tel'}" href="${href}">${icon('phone')} ${word ? word + ' ' : ''}${phone}</a>` : '';
+  }
+  function lineBtn(act, id, word, cls) {
+    var on = LINEB.busy[id];
+    return html`<button type="button" class="btn ${cls || ''}${on === act ? ' loading' : ''}" data-act="${act}" data-id="${id}"${on ? raw(' disabled') : ''}>${word}</button>`;
+  }
+  function lineBadRow(id) { return LINEB.bad[id] ? html`<div class="lb-bad" role="alert">${LINEB.bad[id]}</div>` : ''; }
+  function lineBy(b) {
+    if (!b || !b.answeredBy || b.status === 'waiting') return '';
+    var at = b.answeredAt && !isNaN(Date.parse(b.answeredAt)) ? ' ' + hmOf(new Date(b.answeredAt)) + ' น.' : '';
+    return b.answeredBy + (b.status === 'full' ? ' บอกว่าเต็ม' : ' รับ') + at;
+  }
+  function lineRow(b, when) {
+    if (LINEB.exp === b.id) return lineBookCard(b);
+    var off = b.status === 'full' || b.status === 'cancelled';
+    var lateNight = lineNight(b) !== b.date;
+    var timeTxt = lateNight ? (when ? 'คืน ' + when + ' ' : '') + (b.time || '') + (when ? '' : ' หลังเที่ยงคืน') : (when ? when + ' ' : '') + (b.time || '');
+    var pill = b.status === 'arrived' ? html`<span class="pill ok">✓ มาแล้ว</span>` : b.status === 'full' ? html`<span class="pill">เต็ม</span>` : b.status === 'cancelled' ? html`<span class="pill">ยกเลิก</span>` : '';
+    return tbRow({ act: 'line-expand', id: b.id, name: lineWho(b), pic: b.pictureUrl, people: b.people, time: timeTxt, tag: '', pill: pill, cls: off ? ' off' : b.status === 'arrived' ? ' done' : '' });
+  }
+  function lineBookCard(b) {
+    var id = b.id, can = lineCanAct(), today = lineNight(b) === workDate(), over = lineLate(b);
+    var pill = over ? html`<span class="pill bad">เลยเวลานัด</span>`
+      : b.status === 'waiting' ? html`<span class="pill warn">รอคำตอบ</span>`
+      : b.status === 'cancelled' ? html`<span class="pill">ลูกค้ายกเลิก</span>`
+      : b.status === 'full' ? html`<span class="pill">เต็ม</span>`
+      : b.status === 'arrived' ? html`<span class="pill ok">${icon('check')} มาแล้ว</span>`
+      : html`<span class="pill ok">รับแล้ว</span>`;
+    var acts = '';
+    if (b.call) {
+      acts = html`<div class="lb-call"><b>ไลน์ยังส่งไม่ถึงลูกค้า</b><span>${b.phone ? 'ช่วยโทรบอก' : 'ไม่มีเบอร์ ช่วยทักในแชตไลน์ของร้าน บอก'}ลูกค้าว่า${b.call === 'cancel' ? 'ขอโทษที่ตอบเรื่องจองไม่ทัน' : b.call === 'full' ? 'เวลานี้เต็มแล้ว' : 'รับจองแล้ว'}</span>
+        <div class="lb-acts col">${lineTel(b.phone, 'โทร', 'btn primary')}${can ? lineBtn('line-called', id, b.phone ? 'โทรแล้ว' : 'บอกแล้ว') : ''}</div></div>`;
+    } else if (over) {
+      acts = html`<div class="lb-call late"><b>เลยเวลานัดแล้ว ยังไม่มีใครตอบ</b><span>${b.phone ? 'ช่วยโทรหา' : 'ไม่มีเบอร์ ช่วยทักในแชตไลน์ของร้าน หา'}ลูกค้าตอนนี้เลย</span>
+        ${LINEB.full === id && can
+          ? html`<div class="lb-ask">ปิดเรื่องนี้ แล้วไลน์ส่งข้อความขอโทษให้ลูกค้า</div><div class="lb-acts">${lineBtn('line-full-x', id, 'กลับ')}${lineBtn('line-cancel', id, 'ขอโทษและปิดเรื่อง', 'primary')}</div>`
+          : html`<div class="lb-acts col">${lineTel(b.phone, 'โทร', 'btn primary')}${can ? html`<div class="lb-acts">${lineBtn('line-full-ask', id, 'ปิดเรื่อง')}${lineBtn('line-accept', id, 'ลูกค้ายังมา รับ')}</div>` : ''}</div>`}</div>`;
+    } else if (!can) acts = '';
+    else if (b.status === 'waiting') {
+      acts = LINEB.full === id
+        ? html`<div class="lb-ask">บอกลูกค้าว่า ${lineWhen(b)} เต็มแล้ว และให้เลือกเวลาอื่น</div><div class="lb-acts">${lineBtn('line-full-x', id, 'กลับ')}${lineBtn('line-full', id, 'บอกลูกค้าว่าเต็ม', 'primary')}</div>`
+        : html`<div class="lb-acts">${lineBtn('line-full-ask', id, 'เต็ม')}${lineBtn('line-accept', id, 'รับ', 'primary')}</div>`;
+    } else if (b.status === 'confirmed' && today) acts = html`<div class="lb-acts">${lineBtn('line-arrived', id, 'มาแล้ว')}</div>`;
+    var gone = b.status === 'cancelled' || b.status === 'full';
+    var line = b.displayName && b.displayName !== b.name && b.name ? 'ไลน์ ' + b.displayName : '';
+    return html`<article class="lb-item${gone && !lineNeed(b) ? ' off' : ''}" data-line-id="${id}">
+      <div class="lb-top"><div class="grow"><b class="lb-when">${lineWhen(b)}</b><span class="lb-who">${lineWho(b)}${b.people ? ' · ' + b.people + ' คน' : ''}</span></div>${pill}${LINEB.exp === id && !lineNeed(b) ? html`<button type="button" class="btn ghost sm" data-act="line-expand" data-id="${id}" style="min-height:44px;padding:4px 12px">ย่อ</button>` : ''}</div>
+      ${b.status === 'waiting' && !over && lineSame(b) ? html`<div class="lb-same">${lineSame(b)}</div>` : ''}
+      ${b.note ? html`<div class="lb-note">${b.note}</div>` : ''}
+      ${b.staffHint && !gone ? html`<div class="lb-hint">${b.staffHint}</div>` : ''}
+      ${line || (b.phone && !b.call && !over && !gone) ? html`<div class="lb-meta">${b.phone && !b.call && !over && !gone ? lineTel(b.phone) : ''}${line ? html`<span>${line}</span>` : ''}</div>` : ''}
+      ${lineBy(b) ? html`<div class="small muted">${lineBy(b)}</div>` : ''}
+      ${acts}${lineBadRow(id)}
+    </article>`;
+  }
+  function lineAskCard(q) {
+    var id = q.id, at = q.at ? noteWhen(q.at) : '', miss = !!q.undelivered;
+    return html`<article class="lb-item" data-line-id="${id}">
+      <div class="lb-top"><div class="grow"><b class="lb-who">${lineWho(q)}</b>${at ? html`<span class="small muted">${at}</span>` : ''}</div>${miss ? html`<span class="pill bad">ยังไม่ถึงลูกค้า</span>` : html`<span class="pill warn">คำถาม</span>`}</div>
+      <div class="lb-q">${q.text}</div>
+      ${miss ? html`<div class="lb-call late"><b>ไลน์ส่งคำตอบไม่ถึงลูกค้า</b><span>กดส่งใหม่ หรือทักในแชตไลน์ของร้านแล้วกดปิดเรื่อง</span>${!lineCanAct() && q.reply ? html`<span>คำตอบ: ${q.reply}</span>` : ''}</div>` : ''}
+      ${lineCanAct() ? html`<textarea class="input lb-in" data-q="${id}" rows="2" maxlength="500" aria-label="คำตอบถึงลูกค้า" placeholder="พิมพ์ตอบสั้น ๆ ส่งเข้าไลน์ลูกค้าเลย">${LINEB.draft[id] != null ? LINEB.draft[id] : miss ? q.reply || '' : ''}</textarea>
+      <div class="lb-acts">${lineBtn('line-done', id, miss ? 'ปิดเรื่อง' : 'ตอบแล้ว')}${lineBtn('line-reply', id, miss ? 'ส่งใหม่' : 'ส่งคำตอบ', 'primary')}</div>` : ''}${lineBadRow(id)}
+    </article>`;
+  }
+  function lineWait() {
+    if (typeof lineMine !== 'function' || !lineMine() || S.lineBox) return '';
+    return LINEB.err && !LINEB.p ? html`<div class="lb-call"><b>รายการลูกค้าไลน์โหลดไม่สำเร็จ</b><span>เน็ตอาจสะดุด ลองอีกครั้งได้เลย</span><div class="lb-acts"><button type="button" class="btn" data-act="influ-reload">ลองใหม่</button></div></div>` : html`<div class="small muted" aria-busy="true">กำลังโหลดลูกค้าไลน์</div>`;
+  }
+  function lineNew(hasRows) {
+    var w = lineNews(), card = function (b) { return lineBookCard(b); };
+    return html`${LINEB.err ? html`<div class="small muted">ลูกค้าไลน์อัปเดตไม่สำเร็จ แสดงรายการล่าสุดที่โหลดไว้</div>` : ''}
+      ${w.n ? html`<h3 class="lb-h">รอตอบ ${w.n}</h3>${w.books.filter(function (b) { return b.status === 'waiting'; }).map(card)}${w.asks.map(lineAskCard)}${w.books.filter(function (b) { return b.status !== 'waiting'; }).map(card)}${hasRows ? html`<h3 class="lb-h">โต๊ะ</h3>` : ''}` : ''}`;
+  }
+  function openLineBox() { openInfluSheet('today'); }
+  function lineApply(kind, id, act, r, text) {
+    var d = S.lineBox;
+    if (!d) return;
+    if (kind === 'lineQuestion') {
+      var q = d.questions.filter(function (x) { return x.id === id; })[0];
+      delete LINEB.draft[id];
+      if (q && act === 'reply' && r && r.customerNotified === false) { q.undelivered = true; q.reply = text; return; } // คงไว้ให้ส่งใหม่หรือปิดเรื่อง
+      d.questions = d.questions.filter(function (x) { return x.id !== id; });
+      return;
+    }
+    d.bookings = d.bookings.map(function (b) {
+      if (b.id !== id) return b;
+      var n = Object.assign({}, b, (r && r.booking) || {});
+      if (act === 'called') { delete n.call; return n; }
+      if (!(r && r.booking)) n.status = act === 'accept' ? 'confirmed' : act === 'full' ? 'full' : act === 'arrived' ? 'arrived' : act === 'cancel' ? 'cancelled' : n.status;
+      if (n.status !== 'waiting') delete n.overdue;
+      return n;
+    });
+  }
+  function lineSend(kind, el, act, say, text) {
+    var id = String(el.dataset.id || ''), mine = LINEB;
+    if (!id || mine.busy[id] || !lineCanAct()) return; // กดรัว: คำขอเดียว
+    delete mine.bad[id];
+    var data = { id: id, act: act };
+    if (text) data.text = text;
+    var sent = S.peek && S.peek.try ? Promise.resolve({}) : null;
+    mine.busy[id] = el.dataset.act;
+    if (lineShown()) setSheetBody(influSheetBody());
+    lineCallSync();
+    (sent || call(kind, data, lineOwner() ? ownerAuth() : staffAuth())).then(function (r) {
+      if (mine !== LINEB) return;
+      delete mine.busy[id];
+      mine.full = '';
+      LCALL.later[id] = Date.now() + 15000; // รายการที่ถามไว้ก่อนกดอาจยังเป็นสถานะเดิม
+      lineApply(kind, id, act, r, text);
+      lineAfter();
+      lineCallSync();
+      toast(sent ? 'ลองแล้ว ไม่ได้ส่งจริง' : r && r.already ? 'มีคนกดให้ก่อนแล้ว ขอบคุณนะ' + (lineBy(r.booking) ? ' · ' + lineBy(r.booking) : '') : r && r.customerNotified === false ? 'บันทึกแล้ว แต่ไลน์ยังไม่ถึงลูกค้า' : say, !sent && r && !r.already && r.customerNotified === false ? 'bad' : 'ok');
+    }, function (e) {
+      if (mine !== LINEB) return;
+      delete mine.busy[id];
+      if (e && e.code === 'AUTH' && S.view === 'staff') { logoutStaff(); return; }
+      mine.bad[id] = e && e.network ? 'เน็ตสะดุด ยังไม่ได้รับผล กดใหม่ได้เลย' : (e && e.message) || 'ยังไม่ได้บันทึก กดใหม่ได้เลย';
+      lineAfter();
+      if (lineCallSync()) return; // การ์ดเต็มจอบอกเหตุอยู่แล้ว
+      if (!lineShown()) toast(mine.bad[id], 'bad');
+    });
+  }
+  function lineAfter() {
+    if (!lineShown()) { lineDraw(); return; }
+    var a = document.activeElement, q = a && a.dataset ? a.dataset.q : '', at = q ? a.selectionStart : 0;
+    setSheetBody(influSheetBody());
+    var t = q && [].filter.call(document.querySelectorAll('#influ-sheet textarea[data-q]'), function (x) { return x.dataset.q === q; })[0];
+    if (t) { t.focus(); try { t.setSelectionRange(at, at); } catch (e) { /* เคอร์เซอร์อยู่ท้ายแทน */ } }
+  }
+  function lineReply(el) {
+    var id = String(el.dataset.id || '');
+    lineKeep();
+    var text = String(LINEB.draft[id] || '').trim();
+    if (!text) {
+      LINEB.bad[id] = 'พิมพ์คำตอบก่อน แล้วกดส่ง';
+      lineAfter();
+      return;
+    }
+    lineSend('lineQuestion', el, 'reply', 'ส่งคำตอบแล้ว', text);
   }
   function openSelfClock() {
     var c = S.home && S.home.selfClock;
@@ -42514,33 +42998,28 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     },
     'thx-open': function (el) { openThanks(el.dataset.id); },
     'team-fix-pick': function () { openTeamFixPick(); },
+    'line-open': function () { openLineBox(); },
+    'line-expand': function (el) { var id = String(el.dataset.id || ''); LINEB.exp = LINEB.exp === id ? '' : id; setSheetBody(influSheetBody()); },
+    'line-accept': function (el) { if (S.view === 'kiosk') lineKioskAsk(String(el.dataset.id || ''), 'accept'); else lineSend('lineBooking', el, 'accept', 'รับโต๊ะแล้ว บอกลูกค้าให้แล้ว'); },
+    'line-full-ask': function (el) { if (S.view === 'kiosk') { lineKioskAsk(String(el.dataset.id || ''), 'full'); return; } LINEB.full = String(el.dataset.id || ''); if (!lineCallSync()) lineAfter(); },
+    'line-full-x': function () { if (S.view === 'kiosk') { lineKioskAsk('', ''); return; } LINEB.full = ''; if (!lineCallSync()) lineAfter(); },
+    'line-pick': function (el) { lineKioskSend(el); },
+    'line-later': function () { lineLater(); },
+    'line-full': function (el) { lineSend('lineBooking', el, 'full', 'บอกลูกค้าว่าเต็มแล้ว'); },
+    'line-cancel': function (el) { lineSend('lineBooking', el, 'cancel', 'ส่งข้อความขอโทษให้ลูกค้าแล้ว'); },
+    'line-arrived': function (el) { lineSend('lineBooking', el, 'arrived', 'บันทึกว่ามาแล้ว'); },
+    'line-called': function (el) { lineSend('lineBooking', el, 'called', 'ขอบคุณที่ช่วยบอกลูกค้า'); },
+    'line-reply': function (el) { lineReply(el); },
+    'line-done': function (el) { lineSend('lineQuestion', el, 'done', 'บันทึกว่าตอบแล้ว'); },
     'influ-open': function () { openInfluSheet('today'); },
-    'influ-tab': function (el) { INFL.tab = el.dataset.tab === 'all' ? 'all' : 'today'; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.expId = ''; setSheetBody(influSheetBody()); },
-    'influ-compact': function () {
-      var d = influData() || {};
-      var list = INFL.tab === 'all' ? ((d.allBookings && d.allBookings.length ? d.allBookings : d.upcomingBookings) || []) : (d.todayBookings || []);
-      INFL.compact = !influCompactMode(list);
-      INFL.expId = '';
-      setSheetBody(influSheetBody());
-    },
+    'influ-tab': function (el) { INFL.tab = el.dataset.tab === 'all' ? 'all' : 'today'; INFL.noteId = ''; INFL.rebookId = ''; INFL.cancelId = ''; INFL.undoId = ''; INFL.wrongDateId = ''; INFL.expId = ''; setSheetBody(influSheetBody()); influHead(); },
     'influ-expand': function (el) {
       var id = String(el.dataset.id || '');
       INFL.expId = String(INFL.expId || '') === id ? '' : id;
       setSheetBody(influSheetBody());
     },
-    'influ-jump': function (el) {
-      var id = String(el.dataset.id || '');
-      if (!id) return;
-      INFL.expId = id;
-      setSheetBody(influSheetBody());
-      var cards = document.querySelectorAll('#influ-sheet [data-influ-id]');
-      var card = null;
-      for (var i = 0; i < cards.length; i++) {
-        if (cards[i].dataset && cards[i].dataset.influId === id) { card = cards[i]; break; }
-      }
-      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    },
     'influ-reload': function () {
+      if (typeof lineLoad === 'function') lineLoad(true);
       influLoad(true).then(function (res) {
         if (!sheetState || sheetState.title !== INFLU_TITLE) return;
         setSheetBody(influSheetBody());
@@ -43761,6 +44240,8 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     document[f]('input', tryTyped);
     document[f]('change', tryChanged);
   }
+  document.addEventListener('error', function (ev) { var t = ev.target; if (t && t.classList && t.classList.contains('tb-pic')) { TB_BAD[t.getAttribute('src')] = 1; t.remove(); } }, true);
+  ['pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, lineTouch, { capture: true, passive: true }); });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && S.view === 'kiosk') {
       keepAwake();
@@ -43811,6 +44292,7 @@ body.look .kcl-rt:has(> .kcl-again[data-off]) { display: none; } /* ปุ่ม
     tick();
     freshView(true);
     if (typeof influBack === 'function') influBack();
+    if (typeof lineBack === 'function') lineBack();
   }
   document.addEventListener('visibilitychange', backToApp);
   window.addEventListener('pageshow', backToApp);
