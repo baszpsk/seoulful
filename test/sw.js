@@ -349,15 +349,43 @@ self.addEventListener('install', function () {
   self.skipWaiting();
 });
 
+// k625 มือถือที่รับแจ้งเตือนของเจ้าของร้าน (App.html pushKeep: page owner.html) ไอคอนแอปไม่มีเลข
+// (เจ้าของร้านสั่ง 11 ธ.ค. 2569 เลข 91 เกะกะ) · มือถือน้องยังขึ้นเลขเรื่องที่ยังไม่อ่านตามเดิม
+function ownerKey(key) {
+  return !!key && key.page === 'owner.html';
+}
+
+function badgeClear() {
+  try {
+    if (self.navigator && self.navigator.clearAppBadge) return self.navigator.clearAppBadge().catch(function () {});
+  } catch (err) {
+    /* no badge here */
+  }
+  return Promise.resolve();
+}
+
 self.addEventListener('activate', function (e) {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    Promise.all([
+      self.clients.claim(),
+      // k625 ตัวช่วยรุ่นนี้เริ่มทำงาน: มือถือของเจ้าของร้านล้างเลขที่รุ่นก่อนตั้งไว้ทันที
+      Promise.resolve()
+        .then(keyOf)
+        .then(function (key) {
+          return ownerKey(key) ? badgeClear() : null;
+        })
+        .catch(function () {}),
+    ]),
+  );
 });
 
 self.addEventListener('push', function (e) {
+  var owner = false;
   e.waitUntil(
     keyOf()
       .then(function (key) {
         if (!key) return { notes: [] };
+        owner = ownerKey(key);
         return ask(key, 'pushNotes', { token: key.token }).then(function (res) {
           return res && res.ok ? res.data : { notes: [] };
         });
@@ -368,27 +396,35 @@ self.addEventListener('push', function (e) {
       .then(function (d) {
         // A phone must show something for every push: the words if they came, else a short line.
         var notes = d.notes && d.notes.length ? d.notes : [{ id: 'new', title: 'Seoulful', body: 'มีเรื่องใหม่ในแอป แตะเพื่อดู', go: 'bell' }];
-        // An open app hears of it too (its bell counts up), and the icon on the home screen shows the count.
+        // An open app hears of it too (its bell counts up), and the icon on the home screen shows the count
+        // (not on the owner's phone: k625, the number cleared instead).
         self.clients.matchAll({ type: 'window' }).then(function (list) {
           list.forEach(function (c) {
             c.postMessage({ type: 'seoulful-notes', unread: d.unread || 0, notes: notes });
           });
         });
         try {
-          if (d.unread && self.navigator.setAppBadge) self.navigator.setAppBadge(d.unread).catch(function () {});
+          if (owner) badgeClear();
+          else if (d.unread && self.navigator.setAppBadge) self.navigator.setAppBadge(d.unread).catch(function () {});
         } catch (err) {
           /* no badge here */
         }
         return Promise.all(
           notes.map(function (n) {
-            return self.registration.showNotification(n.title, {
+            var o = {
               body: n.body || '',
               tag: 'seoulful-' + n.id,
               icon: 'icon-192.png',
               vibrate: [180, 80, 180],
               data: { go: n.go || 'bell' },
               lang: 'th',
-            });
+            };
+            // ลูกค้าไลน์: เครื่องเจ้าของร้านเงียบ (เจ้าของร้าน 31 ธ.ค. 2569 22:13 "เครื่องฉันไม่ต้องมีเสียงนะแจ้งเตือนอย่างเดียวพอ") · เครื่องน้องสั่นยาวกว่าเรื่องอื่น
+            if (n.kind === 'line' && owner) {
+              delete o.vibrate; // (เงียบพร้อมสั่นไม่ได้ เบราว์เซอร์ปฏิเสธทั้งแจ้งเตือน)
+              o.silent = true;
+            } else if (n.kind === 'line') o.vibrate = [400, 150, 400, 150, 700];
+            return self.registration.showNotification(n.title, o);
           }),
         );
       }),
@@ -422,12 +458,20 @@ self.addEventListener('notificationclick', function (e) {
   );
 });
 
+function b64uBytes(s) {
+  if (typeof s !== 'string' || typeof atob !== 'function' || typeof Uint8Array !== 'function') return s;
+  var b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+  var out = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) out[i] = b.charCodeAt(i);
+  return out;
+}
+
 // The push service gave this phone a new address: the shop keeps it with this phone's key.
 self.addEventListener('pushsubscriptionchange', function (e) {
   e.waitUntil(
     keyOf().then(function (key) {
       if (!key || !key.server) return null;
-      var sub = e.newSubscription ? Promise.resolve(e.newSubscription) : self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key.server });
+      var sub = e.newSubscription ? Promise.resolve(e.newSubscription) : self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(key.server) });
       return sub.then(function (s) {
         return ask(key, 'pushRenew', { token: key.token, endpoint: s.endpoint });
       });

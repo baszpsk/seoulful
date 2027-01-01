@@ -1,0 +1,88 @@
+{
+ "file": "villagers.glb",
+ "root": "villager",
+ "people": [
+  {
+   "id": "bunny-chef",
+   "th": "กระต่ายเชฟ",
+   "tris": 1886
+  },
+  {
+   "id": "bunny-farmer",
+   "th": "กระต่ายชาวสวน",
+   "tris": 1950
+  },
+  {
+   "id": "bunny-bow",
+   "th": "กระต่ายโบว์ชมพู",
+   "tris": 2022
+  },
+  {
+   "id": "bunny-ginger",
+   "th": "กระต่ายน้ำตาลผ้าพันคอ",
+   "tris": 1822
+  },
+  {
+   "id": "bunny-grey",
+   "th": "กระต่ายเทาเสื้อเหลือง",
+   "tris": 1822
+  },
+  {
+   "id": "panda-chef",
+   "th": "แพนด้าเชฟ",
+   "tris": 1952
+  },
+  {
+   "id": "panda-merchant",
+   "th": "แพนด้าพ่อค้า",
+   "tris": 2144
+  },
+  {
+   "id": "panda-bow",
+   "th": "แพนด้าโบว์แดง",
+   "tris": 2088
+  }
+ ],
+ "clips": [
+  {
+   "id": "idle",
+   "sec": 1
+  },
+  {
+   "id": "walk",
+   "sec": 1
+  },
+  {
+   "id": "run",
+   "sec": 0.57
+  },
+  {
+   "id": "sit-eat",
+   "sec": 0.67
+  },
+  {
+   "id": "wave",
+   "sec": 1.67
+  },
+  {
+   "id": "hold",
+   "sec": 1
+  },
+  {
+   "id": "walk-hold",
+   "sec": 1
+  },
+  {
+   "id": "cheer",
+   "sec": 0.8
+  },
+  {
+   "id": "chop",
+   "sec": 0.67
+  },
+  {
+   "id": "stir",
+   "sec": 0.67
+  }
+ ]
+}

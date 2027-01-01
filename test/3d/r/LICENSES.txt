@@ -1,0 +1,4 @@
+ของแต่งห้องสามมิติ (site/3d/r) ที่มาและสัญญาอนุญาต
+1 โมเดล fn-*.glb ภาพจิ๋ว fn-*.webp ลายผนัง wl-*.webp ลายพื้น fl-*.webp: ปั้นและวาดขึ้นใหม่ทั้งหมดด้วยโค้ดใน payroll/dev/3d/room-kit/ สำหรับแอปนี้ ไม่มีโมเดล ภาพ หรือลายของผู้อื่นปน
+2 เครื่องมือที่ใช้ตอนสร้าง ไม่ได้แนบมากับไฟล์: three.js (MIT) · meshoptimizer/gltfpack (MIT) · esbuild (MIT) · playwright (Apache-2.0)
+3 ชุดโมเดล CC0 ที่เปิดอ่านสัญญาแล้วแต่ไม่ได้ใช้: KayKit Furniture Bits, Restaurant Bits, Halloween Bits และ Tiny Treats
