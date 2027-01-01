@@ -265,6 +265,18 @@
    },
    "full": true
   },
+  "u-mhanbok": {
+   "tint": [
+    "#1e2f4d",
+    "#fffaf0",
+    "#c81e1e",
+    "#f5eedc"
+   ],
+   "kb": {
+    "f": 40,
+    "m": 40
+   }
+  },
   "l-skirt": {
    "tint": [
     "#2d3a64",
@@ -415,7 +427,7 @@
   }
  },
  "credits": {},
- "v": "e8dcef9a",
+ "v": "e545ce9f",
  "props": [
   "a-balloon",
   "a-boba",
@@ -427,6 +439,7 @@
   "a-icecream",
   "a-krathong",
   "a-pinwheel",
+  "a-pouch",
   "a-skate",
   "a-sparkler",
   "a-spatula",
@@ -441,6 +454,7 @@
   "e-sun",
   "h-beanie",
   "h-bow",
+  "h-bucket",
   "h-bunny",
   "h-cap",
   "h-cat",
@@ -538,6 +552,8 @@
   "d-kimchi": 45,
   "d-cocoa": 103,
   "d-snowman": 31,
+  "d-teaset": 25,
+  "d-piggy": 37,
   "kimchi": 37,
   "tteok": 34,
   "mandu": 55,
