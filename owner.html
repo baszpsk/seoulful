@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.125","page":"owner","e3":"2852167d","r3":"cff47ad9","edge":true,"build":"95f21e0609cd"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.126","page":"owner","e3":"2852167d","r3":"cff47ad9","edge":true,"build":"5e8982d3a8ae"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -14711,7 +14711,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   var NOW_WAIT_MS = 20000; // ปิดแผ่นของงานแล้วรอผลจากหลังบ้านไม่เกินเท่านี้ เกินแล้วไม่เด้งใบถัดไปเอง
   var NOW_NAP_MS = 30 * 60000; // พักไว้ก่อน หรือปิดแผ่นทั้งที่งานยังอยู่: เงียบเท่านี้แล้วเตือนใหม่ แม้ปิดแอปแล้วเปิดใหม่ก่อนครบ
   var NOW_SAFE_MS = 650; // ใบใหม่เพิ่งขึ้นเองใต้นิ้ว: แตะซ้ำเร็ว ๆ ที่ตั้งใจให้ใบก่อน ไม่กดปุ่มของใบใหม่
-  var NOW = { k: '', day: '', shown: 0, top: 0, wait: '', waitAt: 0, look: false, safe: 0, hid: 0, t: 0, nt: 0 };
+  var NOW = { k: '', day: '', shown: 0, top: 0, wait: '', waitAt: 0, was: '', look: false, safe: 0, hid: 0, t: 0, nt: 0 };
   function nowHush() { NOW.day = workDate(); NOW.shown = Date.now(); }
   function nowReset() { NOW.k = ''; NOW.day = workDate(); NOW.shown = 0; NOW.top = 0; NOW.wait = ''; NOW.waitAt = 0; NOW.look = false; NOW.safe = 0; }
   function nowHas(k) { return !!k && HD.some(function (d) { return d.k === k; }); }
@@ -14733,9 +14733,9 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var h = S.home || {}, o = h.order || {}, d = h.daily || {}, lm = d.leadMeet || {}, f = (h.teamWork || {}).front || {}, left;
     if (k === 'line') return !lineNews().n;
     if (k === 'order') return o.mine > 0 || nowSeen(k);
-    if (k === 'push') return pushCantKept() || ['old', 'none'].indexOf(pushState()) >= 0; // เครื่องนี้รับแจ้งเตือนไม่ได้ ร้านส่ง LINE แทน ไม่มีปุ่มให้ทำ จึงไม่เด้ง
+    if (k === 'push' && (pushCantKept() || ['old', 'none'].indexOf(pushState()) >= 0)) return true; // เครื่องนี้รับแจ้งเตือนไม่ได้ ร้านส่ง LINE แทน ไม่มีปุ่มให้ทำ จึงไม่เด้ง
     if (k === 'recv') return !(o.leadAsk || []).length && !!(o.recv || []).length && o.recv.every(function (b) { return b.notYet && !b.arrived; });
-    if (k === 'lead-todo') return /class="card row lt-all"/.test(c);
+    if (k === 'lead-todo') return /class="card row lt-all"/.test(c) || (!(d.todo || {}).after && !/data-act="ck-open"/.test(c)); // เหลือแต่สรุปท้ายกะ: เป็นงานเมื่อถึงเวลาเลิกกะ ก่อนนั้นส่งได้จากกระดิ่ง
     if (k === 'plan') return !/class="card pl-card "/.test(c);
     if (k === 'review') return !(((h.reviews || {}).lead || {}).todo || []).length;
     if (k === 'noise') return !(d.tell && d.tell.nzAsk) && !!h.noise && ['source', 'send', 'ask'].indexOf(h.noise.step) < 0;
@@ -14748,8 +14748,9 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       left = ((influData() || {}).todayBookings || []).filter(function (x) { return !x.checkedInAt; });
       return !left.length || (nowSeen(k) && !left.some(function (x) { return hmMin(x.time) - homeNowMin() <= 30; }));
     }
-    return false;
+    return nowSeen(k) && nowPlain(c);
   }
+  function nowPlain(c) { return !/<(button|input|textarea|select|a)\b/.test(c); }
   function nowDue(k) { return HD.some(function (d) { return d.k === k && !nowOk(d.k, d.c); }); }
   function nowList() {
     var at = function (d) { var i = NOW_ORDER.indexOf(d.k); return i < 0 ? NOW_ORDER.length : i; };
@@ -14774,7 +14775,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     return html`<div class="stack home-stack now-in" data-now-in="${d.k}">
       ${NOW.look ? '' : nowStep()}
       ${raw(d.c.replace(/^(\s*<details)\b/, '$1 open'))}
-      ${d.k === 'order' && !NOW.look && !peekRO() ? html`<button class="btn block" data-act="now-full">เช็กแล้ว ของครบ</button>` : ''}
+      ${!NOW.look && !peekRO() && (d.k === 'order' || nowPlain(d.c)) ? html`<button class="btn block" data-act="now-full">${d.k === 'order' ? 'เช็กแล้ว ของครบ' : 'ดูแล้ว'}</button>` : ''}
     </div>`;
   }
   function nowAgain() {
@@ -14811,7 +14812,9 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     s.q = Date.now() + NOW_NAP_MS;
     nowKeep(s);
   }
-  function nowOver(o) { if (sheetState && sheetState.now && !(o && o.now) && NOW.k && !NOW.look) { NOW.wait = NOW.k; NOW.waitAt = 0; } }
+  function nowOver(o) { if (sheetState && sheetState.now && !(o && o.now) && NOW.k && !NOW.look) nowAway(); }
+  function nowText(k) { return HD.filter(function (d) { return d.k === k; }).map(function (d) { return d.c; }).join(''); }
+  function nowAway() { NOW.wait = NOW.k; NOW.waitAt = 0; NOW.was = nowText(NOW.k); }
   function nowReady() {
     var st = (S.home && S.home.status) || {};
     return S.view === 'staff' && !!S.staff && !!S.home && !S.home.slipOnly && !S.peek && S.tab === 'home' && !S.sub && !!(st.checkedIn && st.today) && !document.hidden && !pushGate();
@@ -14828,6 +14831,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     if (NOW.wait) {
       if (!nowDue(NOW.wait)) { NOW.wait = ''; nowNext(); softRender(); return; }
       if (NOW.wait === 'sub') { nowNap('sub'); NOW.wait = ''; softRender(); return; } // กด ไว้ตอบทีหลัง ในแผ่นของใหม่
+      if (NOW.was && NOW.wait !== 'order' && NOW.was !== nowText(NOW.wait)) { openNow(NOW.wait, true); return; } // ทำไปแล้วบางส่วน (ส่งสรุปแล้ววันหนึ่ง เหลืออีกวัน): เปิดส่วนที่เหลือต่อเลย · การ์ดสั่งของเปลี่ยนเองเมื่อเพื่อนส่ง จึงไม่นับ
       if (!NOW.waitAt) NOW.waitAt = Date.now();
       if (Date.now() - NOW.waitAt <= NOW_WAIT_MS) { NOW.nt = setTimeout(nowPop, NOW.waitAt + NOW_WAIT_MS - Date.now() + 300); return; } // ผลอาจตามมาทีหลัง
       NOW.wait = ''; NOW.shown = NOW.waitAt; // กลับมาแล้วยังไม่เสร็จ: เงียบครบเวลาพักนับจากตอนกลับมา แล้วเตือนใหม่ แม้หน้าแรกไม่ถูกวาดอีก
@@ -14842,7 +14846,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     if (S.view !== 'staff' || !S.home) return;
     if (typeof tellResume === 'function') tellResume(); // k749 เรื่องที่รอเน็ตอยู่
     if (!sheetState || !sheetState.now) { if (nowReady()) nowSoon(); return; }
-    if (S.tab !== 'home' || S.sub) { if (!NOW.look) { NOW.wait = NOW.k; NOW.waitAt = 0; } closeSheet(); return; }
+    if (S.tab !== 'home' || S.sub) { if (!NOW.look) nowAway(); closeSheet(); return; }
     if (!NOW.k) { setSheetBody(nowBody('')); return; }
     if (NOW.look ? !nowHas(NOW.k) : !nowDue(NOW.k)) { nowNext(); return; }
     var a = document.activeElement;
@@ -28402,7 +28406,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   function pzSpan(id) {
     var el = document.getElementById('pz-' + id);
     var w = Math.max(pzTagW(id) / 2, (el && el._reach) || 32);
-    return [w, Math.max(w, el && el.querySelector('.pz-pet') ? 42 : el && el.querySelector('.pz-zz') ? 40 : 0)];
+    return [w, Math.max(w, el && el.querySelector('.pz-pet') ? 58 : el && el.querySelector('.pz-zz') ? 40 : 0)];
   }
   function pzIn(id, x) {
     var scene = $('#plaza .pz-scene'), W = (scene && scene.offsetWidth) || 860, s = pzSpan(id);
@@ -42148,7 +42152,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       if (S.tab !== 'home' || S.sub) { closeSheet(); ACTIONS.tab({ dataset: { tab: 'home' } }); nowWant(k); return; }
       openNow(k);
     },
-    'now-full': function () { nowSaw('order'); softRender(); },
+    'now-full': function () { nowSaw(NOW.k || 'order'); softRender(); },
     'now-later': function () {
       var z = NOW.k ? nowNap(NOW.k) : 0;
       closeSheet();
