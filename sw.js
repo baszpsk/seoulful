@@ -20,6 +20,8 @@ var PAGES = DB + '-pages';
 // asked again as the page opens drew its words in the phone's own type a moment, then in the app's.
 var FONTS = DB + '-fonts';
 var FONT = /^(?:fonts\/[\w-]+\.[0-9a-f]{10}\.woff2|block\.[0-9a-f]{8}\.js)$/;
+// (k793) ไฟล์เกมฟาร์ม 3 มิติที่ระบุแฮช 8 ตัวใน ?v=: เก็บลงเครื่องไม่โหลด 1.72 MB ซ้ำบน 4G และลบรุ่นเก่าเองเมื่อเปลี่ยนรุ่น
+var FARM_VER = /^3d\/farm\/(?:farm\.js|cover\.webp)\?v=[0-9a-f]{8}$/;
 
 function kv(mode, fn) {
   return new Promise(function (ok, bad) {
@@ -131,17 +133,23 @@ function lib(e) {
     });
 }
 
-/** Whether `url` is one of the site's fonts in this helper's own folder (not one below it: the test app's). */
+/** Whether `url` is one of the site's fonts or hashed assets in this helper's own folder (not one below it: the test app's). */
 function isFont(url) {
   var scope = self.registration.scope;
-  url = String(url || '').split(/[?#]/)[0];
-  return url.indexOf(scope) === 0 && FONT.test(url.slice(scope.length));
+  url = String(url || '');
+  if (url.indexOf(scope) !== 0) return false;
+  var tail = url.slice(scope.length).split('#')[0];
+  if (FARM_VER.test(tail)) return true;
+  return FONT.test(tail.split('?')[0]);
 }
 
-/** A font: the one kept, else the site's, kept as it comes (the face's file before it, made again, gone). */
+/** A font or versioned asset: the one kept, else the site's, kept as it comes (the older hash gone). */
 function font(e) {
   var req = e.request;
-  var url = String(req.url).split(/[?#]/)[0];
+  var rawUrl = String(req.url || '').split('#')[0];
+  var scope = self.registration.scope;
+  var isFarm = rawUrl.indexOf(scope) === 0 && FARM_VER.test(rawUrl.slice(scope.length));
+  var url = isFarm ? rawUrl : rawUrl.split('?')[0];
   var after;
   e.waitUntil(
     new Promise(function (done) {
@@ -165,7 +173,9 @@ function font(e) {
           }
           return fetch(req).then(
             function (r) {
-              if (c && r.ok) {
+              var ct = String((r.headers && r.headers.get && r.headers.get('content-type')) || '');
+              var okCache = r.status === 200 && (!isFarm || !/\btext\/html\b/i.test(ct));
+              if (c && okCache) {
                 c.put(url, r.clone())
                   .then(function () {
                     return forgetOld(c, url);
@@ -208,7 +218,7 @@ function forgetOtherLibs(c, url) {
 function forgetOld(c, url) {
   if (!c.keys) return null;
   var face = function (u) {
-    return String(u).replace(/\.[0-9a-f]{10}\.woff2$/, '').replace(/\.[0-9a-f]{8}\.js$/, '');
+    return String(u).split(/[?#]/)[0].replace(/\.[0-9a-f]{10}\.woff2$/, '').replace(/\.[0-9a-f]{8}\.js$/, '');
   };
   return c.keys().then(function (list) {
     return Promise.all(

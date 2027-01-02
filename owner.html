@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.132","page":"owner","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","edge":true,"build":"8f4ae43bf4f5"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.133","page":"owner","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","f3":"8e923dcf","edge":true,"build":"8cc9c55ceef2"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -4949,7 +4949,9 @@ body>*:not(#sheet-root){display:none !important}
 .stack.fr>.fr-farm3d>svg{align-self:center;margin-right:14px}
 .isle-card{padding:0;overflow:hidden;display:flex;flex-direction:column;border:1.5px solid rgba(217,159,98,.55);box-shadow:0 8px 24px rgba(32,68,92,.16),0 2px 6px rgba(90,52,16,.08);background:linear-gradient(180deg,#fffdf7,#fff6e4)}
 .isle-pv-slot{position:relative;height:224px;background:linear-gradient(180deg,#7ed0ff 0%,#4bb3e8 60%,#7cd36a 100%);cursor:pointer;touch-action:pan-y;overflow:hidden}
-.isle-pv{position:absolute;inset:0}
+.isle-pv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;z-index:0;display:block}
+.isle-pv{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .35s ease}
+.isle-pv.isle-pv-ready{opacity:1}
 .isle-pv-slot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(16,46,72,.38) 0%,rgba(16,46,72,0) 34%,rgba(18,42,24,0) 56%,rgba(18,36,18,.72) 100%)}
 .isle-pv-top{position:absolute;left:10px;right:10px;top:10px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
 .isle-pv-me{display:inline-flex;align-items:center;gap:5px;max-width:58%;padding:4px 10px;border-radius:999px;background:rgba(24,48,68,.84);color:#fff;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 2px 8px rgba(0,0,0,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -32550,8 +32552,9 @@ var ISLE = { p: null, mock: null, who: '', game: null, pv: null, pvEl: null, pvB
 function isleOn() { return (tryOn() || DEMO_PAGE) ? !!(c3Base() && window.WebGL2RenderingContext) : !!(S.home && S.home.farm && S.home.farm.open && c3Base() && window.WebGL2RenderingContext); }
 function isleUseMock() { return tryOn() || DEMO_PAGE; }
 function isleBase() { return new URL(c3Base() + 'farm/', location.href).href; }
+function isleV() { return (SITE && SITE.f3) || c3EngineV(); }
 function isleLoad() {
-if (!ISLE.p) ISLE.p = import(isleBase() + 'farm.js?v=' + encodeURIComponent(c3EngineV())).catch(function (e) { ISLE.p = null; throw e; });
+if (!ISLE.p) ISLE.p = import(isleBase() + 'farm.js?v=' + encodeURIComponent(isleV())).catch(function (e) { ISLE.p = null; throw e; });
 return ISLE.p;
 }
 function isleApi(m) {
@@ -32670,8 +32673,9 @@ frBar.innerHTML = '';
 }
 function isleCard() {
 setTimeout(isleMountPv, 0);
+var bg = (SITE && SITE.f3) ? html`<img class="isle-pv-bg" src="${isleBase() + 'cover.webp?v=' + encodeURIComponent(isleV())}" alt="" decoding="async" fetchpriority="high">` : '';
 return html`<section class="card isle-card" aria-label="เกาะโซลฟูล์">
-      <div class="isle-pv-slot" data-act="isle-open" role="button" aria-label="เข้าเกาะของฉัน">
+      <div class="isle-pv-slot" data-act="isle-open" role="button" aria-label="เข้าเกาะของฉัน">${bg}
         <div class="isle-pv-top"><span class="isle-pv-me"><i></i>เกาะของฉัน</span><span class="isle-pv-rain">บอกเรื่องร้านรับฝนทอง!</span></div>
         <div class="isle-pv-pills"><span class="isle-pill ripe">ผักสุกพร้อมเก็บ</span><span class="isle-pill gift">กล่องเช้าฟรี!</span></div>
       </div>
@@ -32684,14 +32688,35 @@ var slot = document.querySelector('.isle-pv-slot');
 if (!slot) { if (ISLE.pv && !ISLE.pvGone) ISLE.pvGone = setTimeout(isleDropPv, 20000); return; }
 clearTimeout(ISLE.pvGone); ISLE.pvGone = 0;
 if (!ISLE.pvEl) { ISLE.pvEl = document.createElement('div'); ISLE.pvEl.className = 'isle-pv'; }
-if (ISLE.pvEl.parentNode !== slot) slot.insertBefore(ISLE.pvEl, slot.firstChild);
-if (ISLE.pv) { isleSyncCard(ISLE.pv); return; }
+var topEl = slot.querySelector('.isle-pv-top');
+if (ISLE.pvEl.parentNode !== slot) slot.insertBefore(ISLE.pvEl, topEl || null);
+if (ISLE.pv) {
+ISLE.pvEl.classList.add('isle-pv-ready');
+if (ISLE.pv.world && ISLE.pv.world.pause && !ISLE.box) ISLE.pv.world.pause(false);
+isleSyncCard(ISLE.pv);
+return;
+}
 if (ISLE.pvBusy) return;
 ISLE.pvBusy = true;
 isleLoad().then(function (m) {
+if (!document.querySelector('.isle-pv-slot') || !ISLE.pvEl) return null;
 return m.preview(ISLE.pvEl, { api: isleApi(m), me: isleMe(), base: isleBase(), chars: new URL(c3Base(), location.href).href, reduced: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), onTap: function () { openIsle(''); } });
-}).then(function (pv) { ISLE.pv = pv; ISLE.pvBusy = false; if (pv && !document.querySelector('.isle-pv-slot')) isleDropPv(); else if (pv) isleSyncCard(pv); })
-.catch(function (e) { ISLE.pvBusy = false; console.warn('พรีวิวเกาะ', e); });
+}).then(function (pv) {
+ISLE.pv = pv; ISLE.pvBusy = false;
+var curSlot = document.querySelector('.isle-pv-slot');
+if (pv && !curSlot) isleDropPv();
+else if (pv) {
+if (ISLE.pvEl) {
+if (ISLE.pvEl.parentNode !== curSlot) curSlot.insertBefore(ISLE.pvEl, curSlot.querySelector('.isle-pv-top') || null);
+ISLE.pvEl.classList.add('isle-pv-ready');
+}
+isleSyncCard(pv);
+}
+}).catch(function (e) {
+ISLE.pvBusy = false;
+if (ISLE.pvEl) { ISLE.pvEl.classList.remove('isle-pv-ready'); ISLE.pvEl.innerHTML = ''; }
+console.warn('พรีวิวเกาะ', e);
+});
 }
 function isleDropPv() { ISLE.pvGone = 0; if (document.querySelector('.isle-pv-slot')) return; if (ISLE.pv) { ISLE.pv.dispose(); ISLE.pv = null; } if (ISLE.pvEl) { ISLE.pvEl.remove(); ISLE.pvEl = null; } }
 function fmSolo() { return !tryOn() && !DEMO_PAGE; }
@@ -44021,7 +44046,7 @@ var f = on ? 'addEventListener' : 'removeEventListener';
 document[f]('input', tryTyped);
 document[f]('change', tryChanged);
 }
-document.addEventListener('error', function (ev) { var t = ev.target; if (t && t.classList && t.classList.contains('tb-pic')) { TB_BAD[t.getAttribute('src')] = 1; t.remove(); } }, true);
+document.addEventListener('error', function (ev) { var t = ev.target; if (t && t.classList && t.classList.contains('tb-pic')) { TB_BAD[t.getAttribute('src')] = 1; t.remove(); } else if (t && t.classList && t.classList.contains('isle-pv-bg')) t.remove(); }, true);
 ['pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, lineTouch, { capture: true, passive: true }); });
 document.addEventListener('visibilitychange', function () {
 if (document.visibilityState === 'visible' && S.view === 'kiosk') {
