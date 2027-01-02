@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.133","page":"","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","f3":"8e923dcf","edge":true,"build":"def678a2a75e"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.134","page":"","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","f3":"72733814","edge":true,"build":"860174ed74ed"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -5475,6 +5475,7 @@ body:has(#sheet-root.open) .rv-undo{bottom:auto;top:calc(10px + env(safe-area-in
 .stack.fr>.fr-plaza>.fr-plaza-tx{padding:12px 8px 14px 16px}
 .stack.fr>.fr-plaza>svg:last-child{margin-right:14px}
 .fr-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fr-games:empty{display:none}
 .fr-games>.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;gap:0;width:auto;min-width:0;min-height:44px;padding:0;overflow:hidden}
 .fr-games>:only-child{grid-column:1 / -1}
 .fr-games>.card>.bks,.fr-games>.card>.fr-run-art{grid-column:1 / -1;justify-self:stretch}
@@ -5483,6 +5484,10 @@ body:has(#sheet-root.open) .rv-undo{bottom:auto;top:calc(10px + env(safe-area-in
 .fr-games .fr-block-tx,.fr-games .fr-plaza-tx{align-self:start;padding:10px 4px 12px 12px}
 .fr-games .fr-block-tx b,.fr-games .fr-plaza-tx b{font-size:15px}
 .fr-games>.card>svg:last-child{align-self:start;margin:12px 10px 0 0}
+.fr-games>.card:only-child .bks-c{gap:16px}
+.fr-games>.card:only-child .bks-side{flex:none}
+.fr-games>.card:only-child>.fr-block-tx{padding:12px 8px 14px 16px}
+.fr-games>.card:only-child>svg:last-child{margin:14px 14px 0 0}
 @media (max-width:374px){.fr-games .bks-c,.fr-games .fr-run-art{zoom:.9}
 }
 @media (max-width:339px){.fr-games .bks-c,.fr-games .fr-run-art{zoom:.8}
@@ -16597,7 +16602,7 @@ return html`<div class="stack fr">
       <button class="card fr-plaza" data-act="plaza-open"><span class="fr-plaza-art">${raw(PLAZA_ART(pzSky(), ''))}</span>
         <span class="fr-plaza-tx"><b>ลานโซลฟูล์</b><span>${n ? 'มีคนเล่นด้วย ' + n + ' ครั้ง · ไปเล่นตอบ' : 'เดินเล่น ทักทาย ไฮไฟว์ ปาหมอนใส่เพื่อน'}</span></span>${icon('right')}</button>
       ${questRow(l.quest, S.home.sales)}
-      <div class="fr-games">${blockCard(l)}${runCard(l)}</div>
+      <div class="fr-games">${blockCard(l)}</div>
       ${blockNews(l)}
       ${farmCard(l)}
       ${farmShowcaseStrip(l)}
