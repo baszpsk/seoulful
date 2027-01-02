@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.126","page":"owner","e3":"2852167d","r3":"cff47ad9","edge":true,"build":"5e8982d3a8ae"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.127","page":"owner","e3":"2852167d","r3":"cff47ad9","edge":true,"build":"473a86d8f758"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -3952,6 +3952,10 @@ html.i3-box-s1-body.i3-box-s1-lid .bx-svg.s1 .bx-body, html.i3-box-s2-body.i3-bo
 .emp-card .net b { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .emp-card .net span { display: block; font-size: 12px; color: var(--muted); }
 .emp-card .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.emp-pay { background: var(--card); box-shadow: var(--card-shadow); border-radius: var(--r-lg); }
+.emp-pay + .emp-pay { margin-top: 10px; }
+.emp-pay .emp-card { background: none; box-shadow: none; padding-bottom: 8px; }
+.emp-pay-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 16px 10px; }
 .lines { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 .lines td { padding: 8px 0; vertical-align: top; border-top: 1px solid var(--line); }
 .lines tr:first-child td { border-top: 0; }
@@ -4299,7 +4303,7 @@ body.noscroll:has(.kcl-page) .toast:not(.upnews, .try-preview) { display: none; 
 .isle-pill.party { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 2px 6px rgba(139, 92, 246, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .isle-pill.online { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 2px 6px rgba(21, 128, 61, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .isle-pill.ripe { background: linear-gradient(135deg, #52c434, #2f9619); box-shadow: 0 2px 6px rgba(32, 110, 14, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
-.isle-pill.gift { background: linear-gradient(135deg, #ff6b9d, #e12b6e); box-shadow: 0 2px 6px rgba(170, 20, 74, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.isle-pill.gift { background: linear-gradient(135deg, #d4256a, #a80f4b); box-shadow: 0 2px 6px rgba(170, 20, 74, .45), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .isle-pill.boat { background: linear-gradient(135deg, #38bdf8, #0284c7); box-shadow: 0 2px 6px rgba(2, 100, 160, .4), inset 0 1px 0 rgba(255, 255, 255, .45); }
 .isle-go { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 64px; padding: 10px 12px; border: 0; background: linear-gradient(180deg, #fffdf8, #ffefd2); text-align: left; color: #4d2f1a; font: inherit; cursor: pointer; }
 .isle-go-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -13885,7 +13889,22 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   function friendsNews() {
     var l = S.home && S.home.level;
     if (!l) return 0;
-    return (l.asks || 0) + thxNew();
+    return (l.asks || 0) + thxNew() + isleGifts();
+  }
+  function isleGifts() {
+    var f = S.home && S.home.farm;
+    return (f && f.open && f.gifts) || 0;
+  }
+  function isleGiftSet(n) {
+    var f = S.home && S.home.farm;
+    if (!f || !f.open || (f.gifts || 0) === n) return;
+    f.gifts = n;
+    var tab = document.querySelector('.tabbar .tab[data-tab="friends"]');
+    if (!tab) return;
+    var old = tab.querySelector('.badge');
+    var all = friendsNews();
+    if (old) old.remove();
+    if (all) tab.insertAdjacentHTML('beforeend', '<span class="badge">' + all + '</span>');
   }
   function tabBar(tabs, current, act, inert) {
     return html`<nav class="tabbar" aria-label="เมนู"><div class="wrap" role="tablist">${tabs.map(function (t) {
@@ -23471,8 +23490,12 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     }, function (e) { if (payOut(e)) throw e; if (seq === S.paySeq) { payBad(e); throw e; } });
   }
   var PAY_BOX_ST = html`<p id="pay-box-st" class="pay-box-st" role="status"></p>`;
-  function payBoxText(d, box) {
-    var t = d.payroll.totals;
+  function payDone(d) { return (d.period.status === 'approved' && d.paidOne) || {}; }
+  function payRest(d) { var done = payDone(d); return d.payroll.employees.filter(function (e) { return !done[e.id]; }); }
+  function payBoxText(d, box, id) {
+    var t = d.payroll.totals, rest = box && Object.keys(payDone(d)).length ? payRest(d) : null;
+    if (box === 'one') { var one = d.payroll.employees.filter(function (e) { return e.id === id; })[0]; return one ? money(one.pay.net, true) + ' บาท · หลังยืนยัน ' + one.name + 'จะเห็นสลิปในแอป' : ''; }
+    if (box === 'paid' && rest) return 'ที่เหลือ ' + rest.length + ' คน รวม ' + money(rest.reduce(function (a, e) { return a + e.pay.net; }, 0)) + ' บาท · หลังยืนยัน พนักงานจะเห็นสลิปในแอป';
     if (box === 'paid') return 'รวม ' + money(t.net) + ' บาท · หลังยืนยัน พนักงานจะเห็นสลิปในแอป';
     return (t.net != null ? 'รวมจ่ายสุทธิ ' + money(t.net) + ' บาท ' : 'ทั้งหมด ') + t.headcount + ' คน หลังอนุมัติจะแก้ข้อมูลเดือนนี้ไม่ได้จนกว่าจะยกเลิกอนุมัติ และระบบจะส่ง Excel ให้' + (t.net != null ? 'คุณ' : 'เจ้าของร้าน');
   }
@@ -23481,9 +23504,10 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     if (sheetState.payEmp) { var b = $('#sheet-body'), top = b ? b.scrollTop : 0; empDetail(sheetState.payEmp); if ($('#sheet-body')) $('#sheet-body').scrollTop = top; return; }
     var box = sheetState.payBox;
     if (!box) return;
-    if (box === 'paid' ? d.period.status !== 'approved' : d.period.status || !d.canApprove) { closeSheet(); return; }
+    if (box === 'one' && payDone(d)[sheetState.payId]) { closeSheet(); return; }
+    if (box === 'paid' || box === 'one' ? d.period.status !== 'approved' : d.period.status || !d.canApprove) { closeSheet(); return; }
     var old = was.payroll.totals.net, now = d.payroll.totals.net, p = $('#sheet-body p'), mine = sheetState;
-    if (p) p.textContent = (old !== now ? 'ยอดเพิ่งเปลี่ยนจาก ' + money(old) + ' บาท · ' : 'รายละเอียดรายคนเพิ่งเปลี่ยน · ') + payBoxText(d, box);
+    if (p) p.textContent = (old !== now ? 'ยอดเพิ่งเปลี่ยนจาก ' + money(old) + ' บาท · ' : 'รายละเอียดรายคนเพิ่งเปลี่ยน · ') + payBoxText(d, box, mine.payId);
     mine.payHold = true;
     payMark();
     clearTimeout(payEye.yes);
@@ -23578,6 +23602,8 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var owner = S.view === 'owner';
     var seesPay = !res.noMoney; // (ผู้อนุมัติไม่เห็นเงิน 25 ต.ค. 2569)
     var st = statusText(p);
+    var some = Object.keys(payDone(d)).length; // k780 จ่ายแล้วบางคน
+    if (some) st = ['จ่ายแล้ว ' + some + ' จาก ' + res.employees.length + ' คน', 'คนที่จ่ายแล้วเห็นสลิปในแอปแล้ว'];
     var mark = payShow(), sure = p.status === 'paid' || !payState();
     payEye.shown = payShown();
     payKeep();
@@ -23587,8 +23613,9 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var main = function (act, label) { return fail ? html`<button class="btn block" data-act="retry-part" data-what="pay">${icon('refresh')} โหลดยอดล่าสุดไม่ได้ · ลองอีกครั้ง</button>` : html`<button class="btn ${act === 'pay-unlock' ? '' : 'primary '}block" data-act="${act}" ${wait || (act === 'pay-approve' && !d.canApprove) ? 'disabled' : ''}>${!sure && S.payBusy !== 'send' ? (mark === 'lock' ? (p.status || d.canApprove ? payEye.lock : label) : mark === 'wait' ? payWord() : PAY_LOADING) : p.status === 'paid' && payPaidWhy() || label}</button>`; };
     if (!p.status) actions.push(html`${main('pay-approve', html`${icon('approve')} ${S.payBusy === 'send' ? 'กำลังอนุมัติ…' : 'อนุมัติเงินเดือน' + res.period.month}`)}${d.canApprove ? '' : html`<p class="small muted center" style="margin:6px 0 0">อนุมัติได้ตั้งแต่วันสุดท้ายของรอบ (${thShort(p.end)})</p>`}`);
     if (p.status === 'approved') {
-      if (owner) actions.push(main('pay-paid', html`${icon('money')} ยืนยันจ่ายเงินแล้ว`));
-      actions.push(html`<button class="btn block" data-act="pay-unapprove" ${wait}>ยกเลิกอนุมัติเพื่อแก้ไข</button>`);
+      if (owner) actions.push(main('pay-paid', html`${icon('money')} ${some ? 'ยืนยันจ่ายที่เหลือ ' + payRest(d).length + ' คน' : 'ยืนยันจ่ายเงินแล้ว'}`));
+      if (some && owner) actions.push(main('pay-unlock', html`${icon('lock')} ปลดล็อกเพื่อแก้ไข`));
+      else actions.push(html`<button class="btn block" data-act="pay-unapprove" ${wait}>ยกเลิกอนุมัติเพื่อแก้ไข</button>`);
     }
     if (p.status === 'paid' && owner) actions.push(main('pay-unlock', html`${icon('lock')} ปลดล็อกเพื่อแก้ไข`));
     var head = function (text) { return html`<div class="pay-top">${fail ? html`<span class="pay-st bad" role="alert">${payWord(true)}</span>` : html`<span class="eyebrow">${text}</span>`}${mark && !fail ? html`<span class="pay-st" role="status">${mark === 'old' ? html`<i></i>` : ''}${payWord(true)}</span>` : ''}</div>`; };
@@ -23603,7 +23630,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
         <div class="row wrapx small" style="margin-top:12px;gap:14px;opacity:.85"><span>OT ${hrs(t.otHours)} ชม.</span><span>สาย ${t.lateMinor + t.lateMajor} ครั้ง</span><span>ลา ${t.leaveDays} วัน</span>${t.absentDays ? html`<span>ขาด ${t.absentDays} วัน</span>` : ''}</div></section>`}
       ${owner ? leaversCard(d) : ''}${owner ? yearEndCard(d) : ''}
       ${actions}
-      <div>${res.employees.map(empCard)}</div>
+      <div>${owner && p.status === 'approved' && d.paidOne ? res.employees.map(function (e) { return empPay(e, d.paidOne[e.id], wait); }) : res.employees.map(empCard)}</div>
       ${seesPay ? html`<button class="btn block" data-act="excel">${icon('download')} ดาวน์โหลด Excel</button>` : ''}
     </div>`;
   }
@@ -23677,6 +23704,9 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var lates = e.counts.lateMinor + e.counts.lateMajor;
     return html`<button class="emp-card" data-act="emp-detail" data-id="${e.id}"><div class="top">${avatar(e)}<div class="grow"><b>${e.name}</b><div class="small muted">${e.dept}${e.probation ? ' · ทดลองงาน' : ''}</div></div>${e.pay ? html`<div class="net"><b>${money(e.pay.net)}</b><span>บาท</span><i class="net-st"></i></div>` : ''}</div>
       <div class="facts"><span class="pill">${e.counts.workDays} วัน</span><span class="pill gold">OT ${hrs(e.ot.hours)} ชม.</span>${lates ? html`<span class="pill">สาย ${lates}</span>` : ''}${e.counts.leaveDays ? html`<span class="pill">ลา ${e.counts.leaveDays}</span>` : ''}${e.counts.absent ? html`<span class="pill">ขาด ${e.counts.absent}</span>` : ''}${e.warnings.length ? html`<span class="pill warn">${icon('alert')} ต้องตรวจ ${e.warnings.length} จุด</span>` : ''}${e.acct && e.acct.length ? html`<span class="pill gold">ปรับตามบัญชี</span>` : ''}</div></button>`;
+  }
+  function empPay(e, date, wait) {
+    return html`<div class="emp-pay">${empCard(e)}<div class="emp-pay-row">${date ? html`<span class="pill ok">${icon('check')} จ่ายแล้ว ${thShort(date)}</span>` : html`<span class="small muted">ยังไม่จ่าย</span><button class="btn sm" data-act="pay-one" data-id="${e.id}" aria-label="ลงว่าจ่าย ${e.name} แล้ว" ${wait}>จ่ายแล้ว</button>`}</div></div>`;
   }
   function empDetail(id) {
     var e = S.pay.payroll.employees.filter(function (x) { return x.id === id; })[0];
@@ -32973,12 +33003,14 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   }
   function closeIsle() {
     var box = ISLE.box, g = ISLE.game; ISLE.box = null; ISLE.game = null; document.documentElement.classList.remove('isle-open');
+    if (g && g.coop && g.st) isleGiftSet(((g.coop.gin || {})[g.st.id] || []).length); // k718
     Promise.resolve(g && g.close()).catch(function () {}).then(function () { if (box) box.remove(); if (ISLE.pv) ISLE.pv.world.pause(false); });
   }
   function isleSyncCard(pv) {
     var cardEl = document.querySelector('.isle-card');
     if (!cardEl || !pv) return;
     var c = pv.card || {};
+    isleGiftSet(c.gifts || 0); // k718
     var meTag = cardEl.querySelector('.isle-pv-me');
     if (meTag) {
       var nm = c.isle || 'เกาะของฉัน';
@@ -32994,6 +33026,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var pills = cardEl.querySelector('.isle-pv-pills');
     if (pills) {
       var L = [];
+      if (c.gifts > 0) L.push('<span class="isle-pill gift">ของขวัญจากเพื่อน ' + c.gifts + ' กล่อง</span>'); // k718
       if (c.meteor > 0) L.push('<span class="isle-pill party">ฝนดาวตก!</span>');
       else if (c.online > 0) L.push('<span class="isle-pill online">ออนไลน์ ' + c.online + ' คน</span>');
       if (c.ripe > 0) L.push('<span class="isle-pill ripe">ผักสุก ' + c.ripe + ' แปลง</span>');
@@ -43478,6 +43511,19 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     },
     'pay-paid-go': function (el) {
       run(el, call('payrollPaid', { period: S.payKey, payDate: $('#paid-date').value, seen: S.pay.seen }, ownerAuth())).then(function (d) { closeSheet(); payChanged(d); render(); toastCalm(); toast(d.notice, 'ok'); loadOwner(false, true); }, payAgain);
+    },
+    'pay-one': function (el) {
+      var id = el.dataset.id;
+      payLive(el).then(function (d) {
+      var e = d && d.payroll.employees.filter(function (x) { return x.id === id; })[0];
+      if (!e || S.payKey !== d.period.key || d.period.status !== 'approved' || payDone(d)[id]) return;
+      openSheet({ use: 'ยืนยันจ่ายเงินเดือนรายคน', payBox: 'one', payId: id, title: 'ยืนยันจ่าย ' + e.name + ' · ' + d.payroll.period.month, body: html`<p class="muted mt0">${payBoxText(d, 'one', id)}</p>${PAY_BOX_ST}<label class="field"><span>วันที่จ่าย</span><input class="input" type="date" id="paid-date" value="${workDate()}"></label>`,
+        foot: html`<button class="btn" data-act="sheet-close">ยกเลิก</button><button class="btn primary" data-act="pay-one-go" data-id="${id}">ยืนยันจ่ายแล้ว</button>` });
+      payBoxMark();
+      });
+    },
+    'pay-one-go': function (el) {
+      run(el, call('payrollPaidOne', { period: S.payKey, empId: el.dataset.id, payDate: $('#paid-date').value, seen: S.pay.seen }, ownerAuth())).then(function (d) { closeSheet(); payChanged(d); render(); toastCalm(); toast(d.notice, 'ok'); loadOwner(false, true); }, payAgain);
     },
     'pay-unlock': function (el) {
       confirmSheet({ title: 'ปลดล็อกเงินเดือนที่จ่ายแล้ว', text: 'สลิปของเดือนนี้จะซ่อนจากพนักงานจนกว่าจะอนุมัติและยืนยันจ่ายใหม่ ใช้เมื่อจำเป็นต้องแก้ไขจริง ๆ เท่านั้น', yes: 'ปลดล็อก', danger: true }).then(function (ok) {
