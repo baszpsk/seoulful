@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.131","page":"owner","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","edge":true,"build":"6368ba1b1e61"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.132","page":"owner","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","edge":true,"build":"8f4ae43bf4f5"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -30119,9 +30119,9 @@ var BLOCK_UI = null;
 var BLOCK_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 function blockBoot() { return BLOCK_UI; }
 var BLOCK_P = null;
-function blockLoad() {
+function blockCode() {
 if (BLOCK_UI) return Promise.resolve(BLOCK_UI);
-if (!SITE.bk) {
+if (!(SITE && SITE.bk)) {
 try { return Promise.resolve(blockBoot()); } catch (e) { return Promise.reject(e); }
 }
 if (typeof window.__SEOULFUL_BLOCK__ === 'function') {
@@ -30137,7 +30137,7 @@ if (typeof window.__SEOULFUL_BLOCK__ === 'function') {
 try { BLOCK_UI = window.__SEOULFUL_BLOCK__(); ok(BLOCK_UI); } catch (e) { BLOCK_P = null; bad(e); }
 } else { BLOCK_P = null; bad(new Error('โหลดเกมไม่ครบ')); }
 };
-sc.onerror = function () { BLOCK_P = null; bad(new Error('โหลดเกมไม่ได้')); };
+sc.onerror = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); BLOCK_P = null; bad(new Error('โหลดเกมไม่ได้')); };
 document.head.appendChild(sc);
 });
 return BLOCK_P;
@@ -30232,9 +30232,9 @@ if (!el._bkd) {
 var sb = null;
 try { sb = blockBoot(); } catch (e) { sb = null; }
 if (!sb) {
-if (el._bkl || typeof blockLoad !== 'function') return;
+if (el._bkl || typeof blockCode !== 'function') return;
 el._bkl = true;
-blockLoad().then(function (SB) {
+blockCode().then(function (SB) {
 el._bkl = false;
 if (!el._bkd && SB) {
 try { el._bkd = SB.demo(el, { seed: BKS_SEED, pre: BKS_PRE, n: BKS_N, art: function () { return c3Base() ? c3Base() + 'i/' : ''; }, ver: CODE_VERSION, ok: function () { return bksLive(el); } }); }
@@ -30265,6 +30265,7 @@ function openBlock() {
 var me = S.staff ? S.staff.empId : '';
 if (!block || block.me !== me) { blockDrop(); block = { me: me, data: null }; }
 openSheet({ title: 'ครัวโซลฟูล์', sound: true, wide: true, body: block.data ? blockBody() : blockWaitBody(), foot: html`<button class="btn primary" data-act="sheet-close">ปิด</button>` });
+if (SITE && SITE.bk) blockCode().catch(function () {});
 blockLoad();
 }
 function blockDrop() {
@@ -30451,7 +30452,7 @@ if (!block || block.busy || !block.data) return;
 if (!free && blockNeedNote()) { blockNoteCard(); return; }
 block.busy = true;
 blockHush(BLOCK_FX_MS);
-run(el, Promise.all([blockAsk(free), blockLoad()])).then(function (res) {
+run(el, Promise.all([blockAsk(free), blockCode()])).then(function (res) {
 block.busy = false;
 blockShow(blockWithRun(res[0]), res[1]);
 }, function (e) {
