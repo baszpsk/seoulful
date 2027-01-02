@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.135","page":"owner","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","f3":"72733814","edge":true,"build":"53b2844f7393"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.136","page":"owner","e3":"10c42362","bk":"b1b920d3","r3":"f18e324f","f3":"72733814","edge":true,"build":"40c14fdac635"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="เจ้าของร้าน">
@@ -15305,6 +15305,7 @@ flat(html`${due('fixed', 'ร้านแก้แล้ว', dlFixedBanner(h.da
       ${due('push', 'เปิดแจ้งเตือน', pushFold())}
       ${due('recv', 'รับของ', html`${recvLeadCard(h.order)}${recvCards(h.order)}`)}${due('sub', 'ของใหม่ใช้ได้ไหม', subAskCard(h.order))}${due('order', 'เช็กของ · สั่งของ', orderCard(h.order))}
       ${due('line', 'ลูกค้าไลน์', lineCard(h))}
+      ${due('influ-ask', 'ยืนยันคิวอินฟลู', influAskCard(h), ((h.influAsk && h.influAsk.items) || []).length)}
       ${due('kcl', kclDueName(h.kcl), kclHomeCard(h.kcl), 0, kclDueSay(h.kcl))}${h.fcl ? kclDue2(h.fcl) : ''}
       ${due('front', 'หน้าร้านวันนี้', frontCard(h))}
       ${due('influ', 'คิวอินฟลูวันนี้', influCard())}
@@ -15559,9 +15560,10 @@ return html`<div class="hm-due" role="group" aria-label="งานของว�
 ? html`<span class="hm-due-list">${list.map(function (d) { return html`<button class="hm-due-go" data-act="due-go" data-k="${d.k}">${d.t}${d.n ? html`<i>${d.n}</i>` : ''}</button>`; })}</span>`
 : html`<span class="hm-due-none">${icon('check')} เรียบร้อยแล้ว</span>`}</div>`.s;
 }
-var NOW_ORDER = ['kcl', 'noise', 'line', 'fcl', 'recv', 'people', 'leave', 'daily', 'kit', 'say', 'plan', 'act', 'lead-todo', 'check', 'lead', 'order', 'sub', 'fb', 'front', 'influ', 'par', 'rain', 'review', 'mfreq', 'ask', 'welcome', 'push', 'fixed', 'gift', 'news'];
+var NOW_ORDER = ['kcl', 'noise', 'line', 'influ-ask', 'fcl', 'recv', 'people', 'leave', 'daily', 'kit', 'say', 'plan', 'act', 'lead-todo', 'check', 'lead', 'order', 'sub', 'fb', 'front', 'influ', 'par', 'rain', 'review', 'mfreq', 'ask', 'welcome', 'push', 'fixed', 'gift', 'news'];
 var NOW_SAY = {
 line: 'ลูกค้ารออยู่ แตะเพื่อดู',
+'influ-ask': 'คิวอินฟลูเลยเวลานัดแล้ว แตะยืนยัน 1 จิ้ม',
 noise: 'ตอบสั้น ๆ เรื่องเสียงในร้าน', recv: 'ดูของที่มาส่ง แล้วกดรับ', people: 'ดูเรื่องคนในกะ', leave: 'มีเพื่อนรอคำตอบเรื่องลา',
 daily: 'เล่าสั้น ๆ ว่าวันนี้ร้านเป็นอย่างไร', kit: 'ดูของที่ครัวเตรียมวันนี้', say: 'อ่านแล้วกดรับทราบ', plan: 'ทำตามทีละขั้น', act: 'ดูแบบที่ร้านใช้ตอนนี้',
 'lead-todo': 'งานของหัวหน้าวันนี้', check: 'ดูของจริง แล้วแตะตอบทีละข้อ', lead: 'เรื่องที่จะคุยกับทีม', order: 'ดูของที่ใกล้หมด แล้วสั่ง', sub: 'ลองแล้วเป็นอย่างไร แตะตอบได้เลย',
@@ -15607,7 +15609,7 @@ if (k === 'front') return f.due === 'decor' ? !!(f.decor && f.decor.done) : (f.j
 if (k === 'kcl' || k === 'fcl') return nowSeen(k);
 if (k === 'gift') return !/data-act="r3-box"/.test(c);
 if (k === 'influ') {
-left = ((influData() || {}).todayBookings || []).filter(function (x) { return !x.checkedInAt; });
+left = ((influData() || {}).todayBookings || []).filter(function (x) { return !x.checkedInAt && x.status !== 'noshow' && !x.noShowAt; });
 return !left.length || (nowSeen(k) && !left.some(function (x) { return hmMin(x.time) - homeNowMin() <= 30; }));
 }
 return nowSeen(k) && nowPlain(c);
@@ -15657,7 +15659,8 @@ NOW.look = !!NOW.k && !nowDue(NOW.k);
 if (NOW.k === 'sub' && !peekRO() && ((S.home.status || {}).checkedIn)) { NOW.wait = 'sub'; subMustOpen(); return; }
 if (NOW.k === 'line' && !auto) { NOW.wait = NOW.look ? '' : 'line'; if (sheetState) closeSheet(); openLineBox(); return; }
 if ((NOW.k === 'kcl' || NOW.k === 'fcl') && !auto) { var kt = NOW.k; NOW.wait = NOW.look ? '' : kt; nowSaw(kt); if (sheetState) closeSheet(); kclOpen(kt); return; }
-openSheet({ title: NOW.k && !NOW.look ? 'ตอนนี้ทำอันนี้' : 'วันนี้ของฉัน', use: 'ตอนนี้ทำอันนี้', now: true, body: nowBody(NOW.k), foot: NOW.k && !NOW.look && !peekRO() ? html`<button class="btn" data-act="now-later">พักไว้ก่อน เตือนอีกที 30 นาที</button>` : '' });
+var isInfluAsk = NOW.k === 'influ-ask';
+openSheet({ title: NOW.k && !NOW.look ? 'ตอนนี้ทำอันนี้' : 'วันนี้ของฉัน', use: 'ตอนนี้ทำอันนี้', now: true, body: nowBody(NOW.k), foot: NOW.k && !NOW.look && !peekRO() && !isInfluAsk ? html`<button class="btn" data-act="now-later">พักไว้ก่อน เตือนอีกที 30 นาที</button>` : '' });
 if (NOW.k === 'news') newsSeen();
 }
 function nowNext() {
@@ -15671,7 +15674,8 @@ setTimeout(function () { if (sheetState && sheetState === o) closeSheet(); }, 22
 function nowShut() {
 if (!NOW.k || NOW.look || NOW.wait || !nowDue(NOW.k)) return;
 var s = nowBook();
-s.q = Date.now() + NOW_NAP_MS;
+var mustInflu = NOW.k === 'influ-ask' && !!(S.home && S.home.influAsk && S.home.influAsk.must);
+s.q = Date.now() + (mustInflu ? 5 * 60000 : NOW_NAP_MS);
 nowKeep(s);
 }
 function nowOver(o) { if (sheetState && sheetState.now && !(o && o.now) && NOW.k && !NOW.look) nowAway(); }
@@ -35822,6 +35826,17 @@ return;
 if (go === 'acts') { FOLDS['act-list'] = true; if (bellShown()) setSheetBody(bellBody()); else openBell(); return; }
 if (go === 'fcl') { if (sheetState) closeSheet(); if (S.home.fcl) kclOpen('fcl'); return; }
 if (go === 'line') { if (sheetForm() && !lineShown()) { toast('ทำแผ่นนี้ให้เสร็จก่อน ลูกค้าไลน์อยู่ที่หน้าแรก'); return; } if (sheetState) closeSheet(); openLineBox(); return; }
+if (go === 'influ-ask') {
+if (sheetForm()) { toast('ทำแผ่นนี้ให้เสร็จก่อน คิวอินฟลูอยู่ที่หน้าแรก'); return; }
+if (sheetState) closeSheet();
+tab('home');
+loadHome(true, true).then(function () {
+if (S.view === 'staff' && S.tab === 'home' && !S.sub && !sheetState && nowHas('influ-ask')) openNow('influ-ask');
+else openInfluSheet('today');
+});
+return;
+}
+if (go === 'influ') { if (sheetState) closeSheet(); openInfluSheet('today'); return; }
 if (go === 'kcl') { if (sheetState) closeSheet(); kclOpen(); return; }
 if (go === 'kit') { if (sheetState) closeSheet(); openKit(); return; }
 if (go === 'arena' || go === 'block') { if (sheetState) closeSheet(); openBlock(); return; }
@@ -36210,15 +36225,23 @@ function influCard() {
 var d = influData();
 var list = (d && d.todayBookings) || [];
 if (!list.length) return '';
+var isNoShow = function (x) { return !x.checkedInAt && (x.status === 'noshow' || !!x.noShowAt); };
 var done = list.filter(function (x) { return !!x.checkedInAt; }).length;
-var left = list.length - done;
-var lateN = list.filter(function (x) { return !x.checkedInAt && !!(x.lateAt || x.lateEta || x.lateText); }).length;
-var next = list.filter(function (x) { return !x.checkedInAt; })[0] || list[0];
+var noShowN = list.filter(isNoShow).length;
+var waiting = list.filter(function (x) { return !x.checkedInAt && !isNoShow(x); });
+var left = waiting.length;
+var lateN = waiting.filter(function (x) { return !!(x.lateAt || x.lateEta || x.lateText); }).length;
+var next = waiting[0] || list[0];
 var chan = function (x) { var c = String((x && x.channel) || '').trim(); return /^(tiktok|ig|instagram|facebook|fb|youtube|lemon8)$/i.test(c) ? '' : c; };
 var who = function (x) { return x.displayName || chan(x) || 'ครีเอเตอร์'; };
 var seated = list.filter(function (x) { return !!x.checkedInAt; }).map(function (x) { return who(x) + (x.staffNote ? ' (' + x.staffNote + ')' : ''); });
+var summaryTxt = left
+? 'รอต้อนรับ ' + left + ' คิว' + (done ? ' · เช็กอินแล้ว ' + done : '') + (noShowN ? ' · ไม่มา ' + noShowN : '')
+: noShowN
+? (done ? 'เช็กอินแล้ว ' + done + ' · ' : '') + 'ไม่มา ' + noShowN + ' คิว'
+: 'เช็กอินครบทั้ง ' + list.length + ' คิวแล้ว';
 return html`<button class="card infl-card" data-act="influ-open">
-      <div class="fb-invite-h"><span class="fb-ico od">${icon('star')}</span><div class="grow"><span class="eyebrow">คิวอินฟลูวันนี้ · <span class="infl-live"><i></i>เรียลไทม์</span>${lateN ? html` · <span style="color:var(--warn);font-weight:800">แจ้งมาสาย ${lateN}</span>` : ''}</span><b>${left ? 'รอต้อนรับ ' + left + ' คิว' + (done ? ' · เช็กอินแล้ว ' + done : '') : 'เช็กอินครบทั้ง ' + list.length + ' คิวแล้ว'}</b></div>${icon('right')}</div>
+      <div class="fb-invite-h"><span class="fb-ico od">${icon('star')}</span><div class="grow"><span class="eyebrow">คิวอินฟลูวันนี้ · <span class="infl-live"><i></i>เรียลไทม์</span>${lateN ? html` · <span style="color:var(--warn);font-weight:800">แจ้งมาสาย ${lateN}</span>` : ''}</span><b>${summaryTxt}</b></div>${icon('right')}</div>
       ${next && left ? html`<p class="small muted" style="margin:8px 0 0">${next.time ? next.time + ' · ' : ''}${who(next)}${next.people ? ' (' + next.people + ' คน)' : ''}${next.pendingVerify ? ' · รอร้านตรวจช่อง' : ''}</p>` : ''}
       ${seated.length ? html`<p class="small muted" style="margin:${left ? '2px' : '8px'} 0 0;overflow-wrap:anywhere">มาแล้ว: ${seated.join(' · ')}</p>` : ''}
     </button>`;
@@ -36300,9 +36323,97 @@ function tbRow(r) {
 return html`<button type="button" class="tb-row${r.cls || ''}" data-act="${r.act}" data-id="${r.id}"${r.act === 'influ-expand' ? raw(' data-influ-id="' + esc(r.id) + '"') : ''} aria-expanded="false">${tbFace(r.pic, r.name)}<span class="tb-mid"><b class="tb-name">${r.name}</b>${r.tag || r.pill ? html`<span class="tb-tags">${r.tag ? html`<span class="tb-tag">${r.tag}</span>` : ''}${r.pill}</span>` : ''}</span><span class="tb-end"><b>${r.time}</b>${r.people ? html`<span>${r.people} คน</span>` : ''}</span></button>`;
 }
 function influTag(b) { return 'อินฟลู' + (b.discount > 0 ? ' · ลด ' + Number(b.discount).toLocaleString('en-US') : ''); }
+function influAskCard(h) {
+if (S.view !== 'staff' || S.peek || !lineFront(h)) return '';
+var st = (h && h.status) || {};
+if (!st.checkedIn || !st.today) return '';
+var box = h && h.influAsk;
+var items = (box && box.items) || [];
+if (!items.length) return '';
+return html`<section class="card stack" data-influ-ask="1" style="gap:10px">
+      <div class="row" style="align-items:center;gap:8px">${icon('bell')}<div class="grow"><b>ยืนยันคิวอินฟลูวันนี้</b><div class="small muted">${box.must ? 'เลยเวลานัดหรือใกล้ปิดกะแล้ว ช่วยยืนยันว่ามาแล้วหรือไม่มา' : 'เลยเวลานัดแล้ว แตะยืนยัน 1 จิ้มได้เลย'}</div></div></div>
+      ${items.map(function (it) {
+var sid = String(it.id || '');
+var must = it.stage === 'must';
+var busy = !!(INFL.askBusy && INFL.askBusy[sid]);
+var dis = busy ? raw(' disabled') : '';
+return html`<div class="infl-item" data-influ-ask-id="${sid}">
+          <div class="infl-top">
+            <div class="grow"><b style="overflow-wrap:anywhere">${it.name || 'ครีเอเตอร์'}</b><div class="small muted">นัด ${it.time || '-'} น.${it.people ? ' · ' + it.people + ' คน' : ''} · เลยมา ${it.overMin || 30} นาที</div></div>
+            <span class="pill ${must ? 'bad' : 'warn'}">${must ? 'รอยืนยัน' : 'เลยนัด'}</span>
+          </div>
+          <div class="infl-act-row" style="margin-top:8px">
+            <button type="button" class="btn primary sm" data-act="influ-ask-act" data-id="${sid}" data-v="arrived" style="min-height:44px"${dis}>${icon('check')} มาแล้ว</button>
+            ${must ? '' : html`<button type="button" class="btn sm" data-act="influ-ask-act" data-id="${sid}" data-v="snooze" style="min-height:44px"${dis}>ยังไม่มา (เตือนอีก 30 น.)</button>`}
+            <button type="button" class="btn sm" data-act="influ-ask-act" data-id="${sid}" data-v="noshow" style="min-height:44px"${dis}>ไม่มา</button>
+          </div>
+        </div>`;
+})}
+    </section>`;
+}
+function influApplyNoShowLocal(id, noShowAt) {
+var d = S.influ;
+if (!d) return;
+var sid = String(id);
+['todayBookings', 'upcomingBookings', 'allBookings'].forEach(function (k) {
+(d[k] || []).forEach(function (b) {
+if (b && String(b.id) === sid && !b.checkedInAt) {
+b.status = 'noshow';
+b.noShowAt = noShowAt || now().toISOString();
+}
+});
+});
+}
+function influDropAskLocal(id) {
+if (!S.home || !S.home.influAsk || !Array.isArray(S.home.influAsk.items)) return;
+var sid = String(id);
+var left = S.home.influAsk.items.filter(function (x) { return x && String(x.id) !== sid; });
+if (!left.length) S.home.influAsk = null;
+else {
+S.home.influAsk.items = left;
+S.home.influAsk.must = left.some(function (x) { return x.stage === 'must'; });
+}
+}
+function influAskAct(btn) {
+var id = String((btn && btn.dataset && btn.dataset.id) || '');
+var act = String((btn && btn.dataset && btn.dataset.v) || '');
+if (!id || ['arrived', 'snooze', 'noshow'].indexOf(act) < 0) return;
+if (S.peek && !S.peek.try) return;
+INFL.askBusy = INFL.askBusy || {};
+if (INFL.askBusy[id]) return;
+var doneMsg = act === 'arrived' ? 'บันทึกว่าอินฟลูมาแล้ว' : act === 'snooze' ? 'เลื่อนเตือนอีก 30 นาทีแล้ว' : 'บันทึกว่าอินฟลูไม่มาแล้ว';
+if ((S.peek && S.peek.try) || DEMO_PAGE) {
+var ts = now().toISOString();
+if (act === 'arrived') influApplyLocal(id, '', ts);
+else if (act === 'noshow') influApplyNoShowLocal(id, ts);
+influDropAskLocal(id);
+if (lineShown()) setSheetBody(influSheetBody());
+softRender();
+toast(doneMsg + ' (โหมดลอง)', 'ok');
+return;
+}
+INFL.askBusy[id] = act;
+softRender();
+var auth = S.view === 'owner' && !S.peek ? ownerAuth() : staffAuth();
+run(btn, call('influStatus', { id: id, act: act }, auth)).then(function (r) {
+delete INFL.askBusy[id];
+var resAct = (r && r.act) || act;
+var ts = (r && (r.checkedInAt || r.noShowAt)) || now().toISOString();
+if (resAct === 'arrived') influApplyLocal(id, (r && r.staffNote) || '', ts);
+else if (resAct === 'noshow') influApplyNoShowLocal(id, ts);
+influDropAskLocal(id);
+if (lineShown()) setSheetBody(influSheetBody());
+softRender();
+toast(resAct === 'arrived' ? 'บันทึกว่าอินฟลูมาแล้ว' : doneMsg, 'ok');
+}, function () {
+delete INFL.askBusy[id];
+softRender();
+});
+}
 function influBookingCard(b, compact, when) {
 var sid = String(b.id == null ? '' : b.id);
 var done = !!b.checkedInAt;
+var noShow = !done && (b.status === 'noshow' || !!b.noShowAt);
 var chan = String(b.channel || '').trim();
 if (/^(tiktok|ig|instagram|facebook|fb|youtube|lemon8)$/i.test(chan)) chan = '';
 var title = b.displayName || chan || 'ครีเอเตอร์';
@@ -36322,9 +36433,9 @@ var wrongDating = String(INFL.wrongDateId || '') === sid && !!sid;
 var hasLate = !!(b.lateAt || b.lateEta || b.lateText);
 var expanded = !compact || String(INFL.expId || '') === sid || editing || rebooking || canceling || undoing || wrongDating;
 if (compact && !expanded && typeof tbRow === 'function') {
-var stMini = done ? html`<span class="pill ok">✓ เช็กอิน</span>` : b.rebookStatus === 'open' ? html`<span class="pill">นัดใหม่</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">สาย</span>` : pending ? html`<span class="pill">รอตรวจช่อง</span>` : '';
+var stMini = done ? html`<span class="pill ok">✓ เช็กอิน</span>` : noShow ? html`<span class="pill">ไม่มา</span>` : b.rebookStatus === 'open' ? html`<span class="pill">นัดใหม่</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">สาย</span>` : pending ? html`<span class="pill">รอตรวจช่อง</span>` : '';
 var tShort = typeof influTimeShort === 'function' ? influTimeShort(b) : String((b && b.time) || 'ไม่ระบุเวลา');
-return tbRow({ act: 'influ-expand', id: sid, name: title, pic: b.pictureUrl, people: b.people, time: (when ? when + ' ' : '') + tShort, tag: influTag(b), pill: stMini, cls: done ? ' done' : hasLate ? ' late' : '' });
+return tbRow({ act: 'influ-expand', id: sid, name: title, pic: b.pictureUrl, people: b.people, time: (when ? when + ' ' : '') + tShort, tag: influTag(b), pill: stMini, cls: done || noShow ? ' done' : hasLate ? ' late' : '' });
 }
 var lateMsg = hasLate ? ('แจ้งมาสาย' + (b.lateEta ? ' ~' + b.lateEta + ' น.' : (!b.lateText && b.lateAt ? ' ' + (isoTime(b.lateAt) || b.lateAt) + ' น.' : '')) + (b.lateText ? ' · ' + b.lateText : '')) : '';
 var telHref = !done && !ro ? influTelHref(b.phone) : '';
@@ -36340,7 +36451,7 @@ return html`<div class="infl-item${done ? ' done' : hasLate ? ' late' : ''}" dat
       <div class="infl-top">
         <div class="grow"><b style="overflow-wrap:anywhere">${title}</b>${show ? html`<div class="small muted" style="overflow-wrap:anywhere">ช่อง ${show}</div>` : ''}<div class="small muted">${[b.date ? thShort(b.date) : '', b.slotNo ? 'คิวที่ ' + b.slotNo : '', b.time || ''].filter(Boolean).join(' · ')}</div></div>
         ${compact ? html`<button type="button" class="btn ghost sm" data-act="influ-expand" data-id="${sid}" style="min-height:44px;padding:4px 12px">ย่อ</button>` : ''}
-        ${done ? html`<span class="pill ok">${icon('check')} เช็กอินแล้ว</span>` : rbOpen ? html`<span class="pill">เปิดสิทธิ์นัดใหม่แล้ว</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">แจ้งมาสาย</span>` : pending ? html`<span class="pill">รอร้านตรวจช่อง</span>` : showWait ? html`<span class="pill gold">รอต้อนรับ</span>` : ''}
+        ${done ? html`<span class="pill ok">${icon('check')} เช็กอินแล้ว</span>` : noShow ? html`<span class="pill">ไม่มา</span>` : rbOpen ? html`<span class="pill">เปิดสิทธิ์นัดใหม่แล้ว</span>` : hasLate ? html`<span class="pill" style="background:#f59e0b;color:#fff">แจ้งมาสาย</span>` : pending ? html`<span class="pill">รอร้านตรวจช่อง</span>` : showWait ? html`<span class="pill gold">รอต้อนรับ</span>` : ''}
       </div>
       ${hasLate ? html`<div class="infl-late-badge" role="note"><span aria-hidden="true">⏰</span><span>${lateMsg}</span></div>` : ''}
       ${bNote ? html`<div class="small" style="overflow-wrap:anywhere">โน้ต: ${bNote}</div>` : ''}
@@ -36378,6 +36489,7 @@ return html`<div class="infl-item${done ? ' done' : hasLate ? ' late' : ''}" dat
             </div>`
 : html`<div class="infl-act-row">
               <button type="button" class="btn primary sm" data-act="influ-checkin-open" data-id="${sid}" style="min-height:44px">${icon('check')} เช็กอิน</button>
+              ${showWait && !noShow ? html`<button type="button" class="btn sm" data-act="influ-ask-act" data-id="${sid}" data-v="noshow" style="min-height:44px">ไม่มา</button>` : ''}
               ${telHref ? html`<a class="btn sm infl-call-btn" href="${telHref}">📞 โทร ${b.phone}</a>` : ''}
               ${!rbOpen && !rbUsed ? html`<button type="button" class="btn sm infl-rebook-btn" data-act="influ-rebook-open" data-id="${sid}" style="min-height:44px">เปิดสิทธิ์นัดใหม่</button>` : ''}
             </div>`)
@@ -36495,6 +36607,8 @@ var sid = String(id);
 (d[k] || []).forEach(function (b) {
 if (b && String(b.id) === sid) {
 b.checkedInAt = checkedInAt;
+b.status = 'arrived';
+b.noShowAt = '';
 if (b.phone) b._prevPhone = b.phone;
 b.phone = '';
 if (b.rebookStatus === 'open') { b._prevRebook = 'open'; b.rebookStatus = 'revoked_checked_in'; }
@@ -36543,6 +36657,7 @@ var note = forceWrongDate ? String(INFL.wrongDateNote || '').trim().slice(0, 120
 if ((S.peek && S.peek.try) || DEMO_PAGE) {
 var ts = now().toISOString();
 influApplyLocal(id, note, ts);
+influDropAskLocal(id);
 INFL.noteId = '';
 INFL.rebookId = '';
 INFL.cancelId = '';
@@ -36560,6 +36675,7 @@ var payload = forceWrongDate ? { id: id, note: note, forceWrongDate: true } : { 
 run(btn, call('influCheckin', payload, auth)).then(function (r) {
 var ts = (r && r.checkedInAt) || now().toISOString();
 influApplyLocal(id, (r && r.staffNote) || note, ts);
+influDropAskLocal(id);
 INFL.noteId = '';
 INFL.rebookId = '';
 INFL.cancelId = '';
@@ -36627,6 +36743,7 @@ var reason = String((inp && inp.value) || '').trim().slice(0, 140);
 if ((S.peek && S.peek.try) || DEMO_PAGE) {
 var ts = now().toISOString();
 influApplyRebookLocal(id, 'open', reason || 'หน้าร้านโทรแจ้งขออนุญาตนัดวันใหม่', ts);
+influDropAskLocal(id);
 INFL.rebookId = '';
 INFL.cancelId = '';
 setSheetBody(influSheetBody());
@@ -36638,6 +36755,7 @@ var auth = S.view === 'owner' && !S.peek ? ownerAuth() : staffAuth();
 run(btn, call('influRebook', { id: id, reason: reason }, auth)).then(function (r) {
 var ts = (r && r.requestedAt) || now().toISOString();
 influApplyRebookLocal(id, (r && r.status) || 'open', (r && r.reason) || reason || 'หน้าร้านโทรแจ้งขออนุญาตนัดวันใหม่', ts);
+influDropAskLocal(id);
 INFL.rebookId = '';
 INFL.cancelId = '';
 setSheetBody(influSheetBody());
@@ -42787,6 +42905,7 @@ else toast((res && res.error) || 'อัปเดตคิวไม่สำเ�
 'influ-rebook-close': function () { INFL.rebookId = ''; INFL.cancelId = ''; setSheetBody(influSheetBody()); },
 'influ-rebook-go': function (el) { influRebookGo(el); },
 'influ-rebook-cancel': function (el) { influRebookCancel(el); },
+'influ-ask-act': function (el) { influAskAct(el); },
 'r3-pat': function (el) { r3PatPet(el); },
 'thx-to': function (el) { if (!thx) return; thx.to = el.dataset.id; thanksRedraw(); var k = !thx.kind && $('#sheet-root .thx-kinds'); if (k && k.scrollIntoView) k.scrollIntoView({ block: 'nearest' }); },
 'thx-kind': function (el) { if (!thx) return; if (thx.kind !== el.dataset.kind && thxIsWord(thx.kind, thx.text)) thx.text = ''; thx.kind = el.dataset.kind; thanksRedraw(); },

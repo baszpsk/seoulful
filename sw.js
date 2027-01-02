@@ -429,11 +429,11 @@ self.addEventListener('push', function (e) {
               data: { go: n.go || 'bell' },
               lang: 'th',
             };
-            // ลูกค้าไลน์: เครื่องเจ้าของร้านเงียบ (เจ้าของร้าน 31 ธ.ค. 2569 22:13 "เครื่องฉันไม่ต้องมีเสียงนะแจ้งเตือนอย่างเดียวพอ") · เครื่องน้องสั่นยาวกว่าเรื่องอื่น
-            if (n.kind === 'line' && owner) {
+            // ลูกค้าไลน์และเตือนเช็กอินคิวอินฟลู: เครื่องเจ้าของร้านเงียบ 100% · เครื่องน้องสั่นชัด
+            if ((n.kind === 'line' || n.kind === 'influ-ask') && owner) {
               delete o.vibrate; // (เงียบพร้อมสั่นไม่ได้ เบราว์เซอร์ปฏิเสธทั้งแจ้งเตือน)
               o.silent = true;
-            } else if (n.kind === 'line') o.vibrate = [400, 150, 400, 150, 700];
+            } else if (n.kind === 'line' || n.kind === 'influ-ask') o.vibrate = [400, 150, 400, 150, 700];
             return self.registration.showNotification(n.title, o);
           }),
         );
