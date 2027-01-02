@@ -19,7 +19,7 @@ var PAGES = DB + '-pages';
 // never asked for again. GitHub Pages has a phone keep a file 10 minutes, then ask whether it changed; a font
 // asked again as the page opens drew its words in the phone's own type a moment, then in the app's.
 var FONTS = DB + '-fonts';
-var FONT = /^fonts\/[\w-]+\.[0-9a-f]{10}\.woff2$/;
+var FONT = /^(?:fonts\/[\w-]+\.[0-9a-f]{10}\.woff2|block\.[0-9a-f]{8}\.js)$/;
 
 function kv(mode, fn) {
   return new Promise(function (ok, bad) {
@@ -208,7 +208,7 @@ function forgetOtherLibs(c, url) {
 function forgetOld(c, url) {
   if (!c.keys) return null;
   var face = function (u) {
-    return String(u).replace(/\.[0-9a-f]{10}\.woff2$/, '');
+    return String(u).replace(/\.[0-9a-f]{10}\.woff2$/, '').replace(/\.[0-9a-f]{8}\.js$/, '');
   };
   return c.keys().then(function (list) {
     return Promise.all(
