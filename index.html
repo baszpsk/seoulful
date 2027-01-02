@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.127","page":"","e3":"2852167d","r3":"cff47ad9","edge":true,"build":"83cac02c4354"};</script>
+<script>window.__SEOULFUL_SITE__ = {"api":"https://seoulful.seeds-to-success9.workers.dev/exec","version":"2.14.128","page":"","e3":"2852167d","r3":"cff47ad9","edge":true,"build":"e7e68947a02d"};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Seoulful">
@@ -3905,6 +3905,15 @@ html.i3-box-s1-body.i3-box-s1-lid .bx-svg.s1 .bx-body, html.i3-box-s2-body.i3-bo
 .me-duo-go { display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0; padding: 13px 0 13px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .me-side { flex: none; }
 .lv-cancel { margin-top: 6px; }
+.kf-host { flex-wrap: wrap; }
+.dot-today { align-self: center; }
+.kf-acts { flex: 1 0 100%; gap: 8px; margin-top: 2px; }
+.kf-day-btn { grid-column: 3; grid-row: 1; }
+.kf { display: grid; gap: 14px; }
+.kf > * { margin: 0; }
+.kf > .btn { justify-self: start; }
+.kf-time { display: grid; gap: 10px; }
+.kf-time .field { margin: 0; }
 .fr-card .fr-stats { font-size: 12px; gap: 4px; line-height: 17px; }
 .fr-card .fr-stats svg { width: 12px; height: 12px; }
 
@@ -3921,9 +3930,9 @@ html.i3-box-s1-body.i3-box-s1-lid .bx-svg.s1 .bx-body, html.i3-box-s2-body.i3-bo
 .cal-day.today .n { background: var(--ink); color: var(--bg); }
 .cal-day[aria-pressed="true"] { background: var(--surface); box-shadow: inset 0 0 0 2px var(--ink); }
 .cal-day.closed { background: repeating-linear-gradient(135deg, var(--inset) 0 5px, transparent 5px 10px), var(--surface-2); }
-.cal-day .lbl { font-size: 10px; line-height: 1.2; color: var(--muted); padding: 0 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-day .lbl { font-size: 11.5px; line-height: 1.2; color: var(--muted); padding: 0 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-ppl { display: flex; flex-wrap: wrap; gap: 2px; }
-.pip { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 9.5px; font-style: normal; font-weight: 600; line-height: 1; flex: none; }
+.pip { width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11.5px; font-style: normal; font-weight: 600; line-height: 1; flex: none; }
 .pip.leave { background: var(--gold); color: var(--surface); }
 .pip.pending { border: 1.3px dashed var(--gold); color: var(--gold); }
 .pip.more { width: auto; padding: 0 2px; color: var(--muted); }
@@ -9549,15 +9558,15 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   }
   var READS = ['boot', 'kioskPing', 'status', 'home', 'month', 'calendar', 'payslips', 'payslip', 'team', 'entries', 'otDay', 'payRev', 'teamDailyOt', 'leaves', 'exceptions', 'payroll', 'photo', 'photos', 'owner', 'employees', 'feedbackMine', 'feedbackList', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderList', 'orderOwner', 'orderCatalog', 'notes', 'pushKey', 'usageReport', 'exportTables', 'rainHistory', 'howTo', 'leaveCost', 'leaveAddCost', 'farm', 'farmParty', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'lineInbox'];
   var NO_HEDGE = ['kioskPing', 'payRev', 'farmParty', 'photo', 'photos', 'feedbackFile', 'noiseFile', 'feedbackSync', 'orderCatalog', 'pushKey', 'usageReport', 'exportTables', 'influSchedule', 'lineInbox'];
-  var LOOK_CALLS = ['owner', 'roomKeyOff', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees',
+  var LOOK_CALLS = ['owner', 'roomKeyOff', 'fixDecide', 'boot', 'notes', 'avatars', 'dailyList', 'dailyDay', 'dailyPhoto', 'feedbackList', 'feedbackFile', 'checkList', 'problemList', 'issueBoard', 'tasteList', 'noiseFile', 'orderOwner', 'orderCatalog', 'pushKey', 'pushOn', 'pushOff', 'notesSeen', 'feedbackSeen', 'photo', 'usageReport', 'employees',
     'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'howTo', 'status', 'blockGame', 'farm', 'leaves', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'lineInbox', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'exceptions'];
-  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-retry', 'kcl-sample', 'own-refresh', 'own-shift-open', 'influ-open', 'influ-tab', 'influ-reload', 'influ-expand', 'line-open', 'line-expand', 'oc-open', 'oc-sort', 'oc-filt', 'oc-look'];
+  var LOOK_ACTS = ['room-key-off', 'room-key-off-go', 'kf-own', 'kf-own-yes', 'kf-own-no', 'lr-owner', 'bell-open', 'sheet-close', 'dl-day', 'dl-inbox', 'dl-all', 'dl-toggle', 'dl-photo-open', 'dl-photo-x', 'mr-open', 'meet-open', 'fb-inbox', 'fb-open', 'fb-play', 'photo', 'team-one', 'use-open', 'use-days', 'use-back', 'ck-list', 'push-on', 'retry-load', 'peek-try', 'peek-back', 'odo-look-all', 'odo-look-item', 'odo-look-back', 'pb-open', 'pb-row', 'pb-fresh', 'pb-chip', 'pb-media', 'ib-open', 'ib-row', 'ib-chip', 'ib-pic', 'ib-older', 'ib-jump', 'ib-view', 'ib-view-x', 'pb-list', 'ts-open', 'ts-row', 'ts-sort', 'od-pic', 'lk-leaves', 'nt-read', 'nt-all', 'nt-past', 'nt-past-open', 'nz-file', 'media-save', 'odo-late-open', 'odo-wait-open', 'ld-go', 'ld-sheet', 'ld-eff', 'ld-quiet', 'ld-pairs', 'wlc-open', 'wlc-copy', 'nz-sum', 'kcl-owner', 'kcl-all', 'kcl-as', 'kcl-retry', 'kcl-sample', 'own-refresh', 'own-shift-open', 'influ-open', 'influ-tab', 'influ-reload', 'influ-expand', 'line-open', 'line-expand', 'oc-open', 'oc-sort', 'oc-filt', 'oc-look'];
   var LOOK_TALK = [['รอคุณตกลง', 'รอตกลงในแชต'], ['รอคุณตอบ', 'รอตอบ'], ['รอคุณตัดสิน', 'รอตัดสินในแชต'], ['รอคุณปิด', 'รอ Claude ปิด'], ['ยังรอคุณอยู่', 'ยังรออยู่'],
     ['วันนี้คุณต้องทำ', 'เรื่องที่ยังรออยู่'], ['วันนี้ไม่ต้องทำอะไร', 'วันนี้ไม่มีเรื่องรอ'], ['รอคุณยอมรับ', 'รอยอมรับในแชต'], ['รอคุณบอกตัดออก', 'รอตัดออก'], ['รอคุณอนุมัติ', 'รออนุมัติ'], ['รอคุณยืนยัน', 'รอยืนยัน'], [' · รอคุณ ', ' · รอตอบ '], ['รอคุณ', 'รอ']];
   var PEEK_CALLS = ['boot', 'home', 'month', 'calendar', 'payslips', 'payslip', 'feedbackMine', 'orderList', 'shop', 'shelf', 'plaza', 'runs', 'notes', 'howTo', 'status', 'avatars', 'blockGame', 'farm', 'kcl', 'kclCheck', 'fcl', 'fclCheck', 'influSchedule', 'lineInbox', 'menuInfo', 'team', 'entries', 'teamDailyOt', 'leaves', 'exceptions'];
   var PEEK_ACTS = ['peek-back', 'tab', 'dl-go-me', 'me-go', 'open-slip', 'close-sub', 'month-nav', 'cal-nav', 'cal-pick', 'fr-reload', 'bell-open', 'sheet-close', 'retry-load', 'shop-open', 'shelf-open', 'plaza-open', 'shop-slot', 'shop-mode', 'sh-who', 'rm-tab', 'col-fold', 'way-open', 'fg-back', 'rm-things', 'r3-who', 'r3-col', 'r3-notes', 'r3-pop-x', 'r3-cheer-x', 'pz-who',
     'od-open', 'od-go', 'od-pic', 'od-how', 'od-coming',
-    'meet-open', 'talk-open', 'lv-open', 'quest-open', 'vacation-info', 'howto-open', 'kcl-open', 'fcl-open', 'kcl-tab', 'kcl-filt', 'kcl-quick', 'kcl-qclear', 'kcl-who', 'kcl-look', 'kcl-retry', 'kcl-goto', 'influ-open', 'influ-tab', 'influ-reload', 'influ-expand', 'line-open', 'line-expand', 'now-open', 'now-pick', 'daily-ot-open', 'daily-ot-nav', 'daily-ot-tab', 'daily-ot-day', 'daily-ot-back', 'entries-nav'];
+    'meet-open', 'talk-open', 'lv-open', 'quest-open', 'vacation-info', 'howto-open', 'kcl-open', 'fcl-open', 'kcl-tab', 'kcl-filt', 'kcl-quick', 'kcl-qclear', 'kcl-who', 'kcl-look', 'kcl-retry', 'kcl-goto', 'influ-open', 'influ-tab', 'influ-reload', 'influ-expand', 'line-open', 'line-expand', 'now-open', 'now-pick', 'daily-ot-open', 'daily-ot-nav', 'daily-ot-today', 'daily-ot-tab', 'daily-ot-day', 'daily-ot-back', 'entries-nav'];
   var WORK_SKIP = ['feedbackSeen', 'notesSeen'];
   var DEMO_PAGE = !!window.__SEOULFUL_HOOKS__;
   var DEMO_AS = '';
@@ -9598,14 +9607,14 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     orderAdd: { list: 'orderList' }, orderArrive: { list: 'orderList' }, runSave: { runs: 'runs' }, dailySend: {}, leadReport: {}, welcomeSeen: {}, notesSeen: {},
     orderEdit: { list: 'orderList' }, orderTrim: { list: 'orderList' }, orderGot: { list: 'orderList' }, orderFix: { list: 'orderList' }, orderUrgent: {}, orderFridgeFull: { list: 'orderList' }, orderItemStaff: {},
     dailyEdit: {}, dailyDelete: {}, feedbackSend: { mine: 'feedbackMine' }, swapAsk: { shelf: 'shelf' }, boxHeart: { shelf: 'shelf' },
-    leaveRequest: { home: 'home' }, leaveCancel: { home: 'home' },
+    leaveRequest: { home: 'home' }, leaveCancel: { home: 'home' }, selfFix: { home: 'home' }, fixFor: {}, fixDecide: {},
     clock: { status: 'status' }, clockSelfFix: { home: 'home' }, checkSave: { home: 'home' }, ratCloseSave: { home: 'home' }, followFix: { home: 'home' }, planTick: { home: 'home' }, planSkip: { home: 'home' }, planRole: { home: 'home' }, actAck: { home: 'home' }, actAsk: { home: 'home' }, noiseStep: { home: 'home' }, noiseOpen: { home: 'home' }, sayAck: { home: 'home' },
     shopSell: { shop: 'shop' }, lookBoxOpen: { shop: 'shop' }, boxOpen: { shelf: 'shelf' }, boxMelt: { shelf: 'shelf' }, boxPick: { shelf: 'shelf' }, figUp: { shelf: 'shelf' }, petPat: { shelf: 'shelf' }, plazaFind: { plaza: 'plaza' },
     swapOffer: { shelf: 'shelf' }, swapTake: { shelf: 'shelf' }, swapCancel: { shelf: 'shelf' }, swapAnswer: { shelf: 'shelf' },
     blockStart: { game: 'blockGame' }, blockSend: { game: 'blockGame' }, blockOff: { game: 'blockGame' },
     meetSum: { home: 'home' }, leadTalk: { home: 'home' }, meetX: { home: 'home' }, askSave: { home: 'home' }, meetFreq: { home: 'home' }, selfName: {}, coolName: {}, avatarSet: {}, avatarDelete: {}, feedbackUpload: {}, feedbackAttach: {},
     orderCancel: { list: 'orderList' }, orderParAnswer: { home: 'home' }, orderParSet: { home: 'home' }, creatorHoursSave: { home: 'home' }, orderStaffMeal: { home: 'home' }, leaveCost: {}, salesEntry: {}, salesSave: {},
-    tellDo: { home: 'home' }, teamNote: { home: 'home' }, teamNoteDone: { home: 'home' }, teamLostBack: { home: 'home' },
+    tellDo: { home: 'home' }, teamNote: { home: 'home' }, teamNoteDone: { home: 'home' }, teamLostBack: { home: 'home' }, noteFix: { home: 'home' }, sentOff: { home: 'home' },
     peopleAct: { home: 'home' },
     fbAskAnswer: { home: 'home' }, staffMeal: { home: 'home' },
     reviewSeen: {}, reviewFix: { home: 'home' },
@@ -9831,6 +9840,33 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     (d.series || []).forEach(function (s) { got = tryOne(s.figs, id) || got; });
     return got;
   }
+  function tryFixRow(data, boss) {
+    var comes = !!(data.time || Object.keys(data.times || {}).length);
+    var l = kfFind(data.id, boss) || {};
+    var early = data.kind === 'leave' && !comes && l.status === 'approved' && !(l.dates || []).some(function (x) { return (data.days || []).indexOf(x.d) >= 0 && x.in; });
+    var words = { leave: 'ไม่ลาแล้ว มาทำงาน ' + (data.days || []).map(function (d) { return thShort(d); }).join(', '), instead: 'มาทำงานวันหยุด ' + thShort(data.workOn || '') + ' แทนวันลา ' + thShort(data.day || ''), swap: 'ไม่สลับวันหยุดแล้ว', tell: (KF_TELLS[data.topic] || 'แจ้งเรื่อง') + ' ' + thShort(data.date || ''), leaveEdit: 'แก้ใบลา ' + (data.type || ''), clock: 'แก้เวลา ' + thShort(data.date || '') + ' · เข้า ' + (typeof data.time === 'string' ? data.time : '') + ' น.', clockOff: 'ไม่ได้ทำงาน ' + thShort(data.date || ''), back: 'กลับไปเป็นเหมือนเดิม', drop: 'ถอนคำขอ' };
+    var wait = !boss && (comes || /^(clock|clockOff|back|instead|tell)$/.test(data.kind) || (data.kind === 'leaveEdit' && l.status === 'approved'));
+    return { id: 'TRY' + Date.now(), at: tryNow().toISOString(), empId: data.empId || (S.peek && S.peek.empId) || '', name: l.name || '', kind: data.kind, ref: data.id || '', date: (data.days || [])[0] || data.day || data.date || l.from || '', detail: words[data.kind] || 'แก้ข้อมูล', reason: data.reason || '', by: (S.peek && S.peek.name) || 'น้อง', status: early ? 'come' : wait ? 'wait' : 'done' };
+  }
+  function tryFixPut(leaves, fixes, f, data) {
+    if (data.kind === 'drop' || data.kind === 'back') {
+      var old = tryOne(fixes, data.id);
+      if (old && data.kind === 'drop') { fixes.splice(fixes.indexOf(old), 1); return; }
+      if (old && f.status === 'done') { old.status = 'back'; old.back = false; }
+    }
+    if (data.kind !== 'drop') fixes.unshift(Object.assign({}, f));
+    var l = tryOne(leaves, data.id);
+    if (!l || f.status !== 'done') return;
+    if (data.kind === 'swap') l.status = 'cancelled';
+    if (data.kind === 'leave' || data.kind === 'instead') {
+      var gone = data.kind === 'leave' ? data.days || [] : [data.day];
+      l.dates = (l.dates || []).filter(function (x) { return gone.indexOf(x.d) < 0; });
+      l.days = l.dates.length;
+      if (!l.days) l.status = 'cancelled';
+      else { l.from = l.dates[0].d; l.to = l.dates[l.dates.length - 1].d; }
+    }
+    if (data.kind === 'leaveEdit') { l.type = data.type || l.type; l.from = data.from || l.from; l.to = data.to || l.to; l.reason = data.why || l.reason; }
+  }
   function tryHome(out, fn) { trySet('home', out.home, fn); }
   function tryGive(d, id, n) {
     var me = tryMe(d);
@@ -9868,6 +9904,28 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       trySet('home', null, put);
       out.status = out.status.status;
       out.result = { time: at, tone: 'ok', title: 'ลงเวลาแล้ว ' + at.slice(0, 5) + ' น.', lines: [st.leaveToday ? 'วันนี้มี' + st.leaveToday.type + 'อยู่ · มาทำงานก็ลงเวลาได้' : st.closedToday ? 'วันนี้ร้านปิด · มาทำงานก็ลงเวลาได้' : st.dayOffToday ? 'วันนี้วันหยุดของคุณ · มาทำงานก็ลงเวลาได้' : '', day.shiftName + (day.startUsed ? ' เริ่ม ' + day.startUsed + ' น.' : ''), TRY_NOTE].filter(Boolean), look: out.level && out.level.look, onTime: !late };
+    },
+    selfFix: function (out, data) {
+      var f = tryFixRow(data, false);
+      tryHome(out, function (h) { if (h.leave) tryFixPut(h.leave.requests || [], (h.leave.fixes = h.leave.fixes || []), f, data); });
+      out.fix = { id: f.id, status: f.status };
+      Object.assign(out, out.home, { notice: TRY_NOTE });
+    },
+    fixFor: function (out, data) {
+      var L = tryTeamState().leaves;
+      var fx = L.fixes || (L.fixes = { wait: [], done: [] });
+      tryFixPut((L.pending || []).concat(L.recent || []), fx.done, tryFixRow(data, true), data);
+      Object.assign(out, tryCopy(L));
+    },
+    fixDecide: function (out, data) {
+      var L = tryTeamState().leaves;
+      var fx = L.fixes || (L.fixes = { wait: [], done: [] });
+      var f = tryOne(fx.wait, data.id);
+      if (f) {
+        fx.wait = fx.wait.filter(function (x) { return x !== f; });
+        fx.done.unshift(Object.assign(f, { status: data.approve ? 'done' : 'no', decidedBy: (S.peek && S.peek.name) || 'ผู้อนุมัติ' }));
+      }
+      Object.assign(out, tryCopy(L));
     },
     clockSelfFix: function (out, data) {
       tryHome(out, function (h) { if (h.selfClock) h.selfClock.in = data.time; if (h.status && h.status.today) h.status.today.in = String(data.time) + ':00'; });
@@ -10254,6 +10312,28 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     teamNote: function (out) { out.team = (out.home && out.home.teamWork) || (S.home && S.home.teamWork) || null; },
     tellDo: function (out) { out.team = (out.home && out.home.teamWork) || null; out.daily = (out.home && out.home.daily) || null; },
     teamNoteDone: function (out) { out.team = (out.home && out.home.teamWork) || (S.home && S.home.teamWork) || null; },
+    noteFix: function (out, data) {
+      tryHome(out, function (h) {
+        var t = h.teamWork, x = t && tryOne(t.recent, data.id);
+        if (!x) return;
+        if (data.op === 'off') t.recent = t.recent.filter(function (y) { return y !== x; });
+        else if (data.op === 'edit') x.text = data.text;
+        else delete x.done;
+      });
+      out.team = (out.home && out.home.teamWork) || null;
+    },
+    sentOff: function (out, data) {
+      var left = function (list) { return (list || []).filter(function (x) { return x.id !== data.id; }); };
+      tryHome(out, function (h) {
+        var k = h.level && h.level.thanks;
+        if (data.what === 'thanks' && k) k.sent = left(k.sent);
+        if (data.what === 'fb' && h.feedback) h.feedback.mine = left(h.feedback.mine);
+      });
+      out.level = (out.home && out.home.level) || null;
+      if (data.what === 'fb') out.mine = left(S.fbMine);
+      out.home = (out.home && out.home.feedback) || null;
+      out.notice = TRY_NOTE;
+    },
     teamLostBack: function (out) { out.team = (out.home && out.home.teamWork) || (S.home && S.home.teamWork) || null; },
     peopleAct: function (out, data) {
       var d = data || {}, p = Object.assign({}, (out.home && out.home.people) || (S.home && S.home.people) || {});
@@ -15914,7 +15994,10 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var t = thxOf();
     thxSeen();
     softRender();
-    openSheet({ title: 'คำขอบคุณจากเพื่อน', body: html`<p class="small muted mt0">เห็นแค่คุณ · เพื่อนขอบคุณเรื่องงานที่คุณช่วย ไม่มีการนับแข่งกัน · กดขอบคุณเพื่อนได้ +1 แต้ม (วันละครั้งต่อเพื่อนหนึ่งคน)</p>${(t.got || []).length ? html`<section class="card flush"><div class="list">${t.got.map(thxRow)}</div></section>` : html`<div class="empty">คำขอบคุณจากเพื่อนจะขึ้นที่นี่ ลองขอบคุณเพื่อนก่อนก็ได้นะ</div>`}`,
+    openSheet({ title: 'คำขอบคุณจากเพื่อน', body: html`<p class="small muted mt0">เห็นแค่คุณ · เพื่อนขอบคุณเรื่องงานที่คุณช่วย ไม่มีการนับแข่งกัน · กดขอบคุณเพื่อนได้ +1 แต้ม (วันละครั้งต่อเพื่อนหนึ่งคน)</p>${(t.got || []).length ? html`<section class="card flush"><div class="list">${t.got.map(thxRow)}</div></section>` : html`<div class="empty">คำขอบคุณจากเพื่อนจะขึ้นที่นี่ ลองขอบคุณเพื่อนก่อนก็ได้นะ</div>`}${(t.sent || []).length ? html`<h3 class="h3">ที่ฉันส่ง 7 วันนี้</h3><section class="card flush"><div class="list">${t.sent.map(function (x) {
+        var k = (t.kinds || {})[x.kind] || ['', ''];
+        return html`<div class="item"><span class="thx-k">${k[1]}</span><div class="grow"><div class="t">${x.name} · ${k[0]}</div>${x.text ? html`<div class="s">"${x.text}"</div>` : ''}<div class="s">${dlDay(x.date)}</div></div><button class="btn sm" data-act="sent-off" data-what="thanks" data-id="${x.id}">ถอน</button></div>`;
+      })}</div></section>` : ''}`,
       foot: html`<button class="btn" data-act="sheet-close">ปิด</button><button class="btn primary" data-act="thx-open">${icon('heart')} ขอบคุณเพื่อน</button>` });
   }
 
@@ -21448,12 +21531,13 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
         <div class="center"><b>${m.period.month}</b><span class="sub">${m.period.label}${m.period.status === 'paid' ? ' · จ่ายแล้ว' : m.period.status === 'approved' ? ' · อนุมัติแล้ว' : ''}</span></div>
         <button class="icon-btn" data-act="month-nav" data-delta="1" aria-label="เดือนถัดไป" ${key >= cur ? 'disabled' : ''}>${icon('right')}</button></div>
       ${m.counts ? monthCardCompact(m) : ''}
+      ${S.view === 'owner' ? '' : html`${kfMine('clock', 'wait')}<button class="btn sm" data-act="kf-clock" style="justify-self:start;align-self:flex-start">${icon('clock')} ลืมลงเวลา</button>`}
       <section class="card flush">${days.length ? days.map(function (d) {
         return html`<div class="day"><div class="d ${d.weekend ? 'we' : ''}"><b>${+d.date.slice(8, 10)}</b><span>${TH_DAYS[dowOf(d.date)]}</span></div>
           <div class="m"><b>${d.in ? String(d.in).slice(0, 5) : '-'}</b> <span class="s">น. · กะ${d.shiftType || d.shiftName} เริ่ม ${d.startUsed}</span>
           <div class="tags">${lateTag(d)}${d.rain ? html`<span class="pill rain">${icon('rain')} ${d.rainForecast ? 'อาจมีฝน' : 'ฝนตก'}${d.rainOnTime && rainPts() ? ' · +' + rainPts() + ' แต้ม' : ''}</span>` : ''}${S.view === 'owner' && d.ot ? html`<span class="pill gold">OT ${hrs(d.ot)} ชม.</span>` : ''}</div>
-          ${d.startReason ? html`<div class="s">${d.startReason}</div>` : ''}${d.otNote ? html`<div class="s">${d.otNote}</div>` : ''}${S.view === 'owner' && d.paidNote ? html`<div class="s">${d.paidNote}</div>` : ''}</div></div>`;
-      }) : html`<div class="empty">ยังไม่มีวันทำงานในเดือนนี้</div>`}</section>
+          ${d.startReason ? html`<div class="s">${d.startReason}</div>` : ''}${d.otNote ? html`<div class="s">${d.otNote}</div>` : ''}${S.view === 'owner' && d.paidNote ? html`<div class="s">${d.paidNote}</div>` : ''}</div>${S.view === 'owner' || d.date < addDays(workDate(), -62) ? '' : html`<button class="btn sm ghost kf-day-btn" data-act="kf-clock" data-date="${d.date}" aria-label="แก้เวลา ${kfDay(d.date)}">แก้</button>`}</div>`;
+      }) : html`<div class="empty">ยังไม่มีวันทำงานในเดือนนี้</div>`}</section>${S.view === 'owner' ? '' : kfMine('clock', 'done')}
       ${(m.entries || []).length ? html`<h3 class="h3">รายการในรอบนี้</h3><section class="card flush"><div class="list">${m.entries.map(function (x) {
         return html`<div class="item"><div class="grow"><div class="t">${x.type}${x.kind === 'permit' ? ' ' + x.time + ' น.' : ''}</div><div class="s">${thDate(x.date)}${why(x) ? ' · ' + why(x) : ''}${x.noOt ? ' · ไม่ได้ OT' : ''}</div></div>${x.kind !== 'permit' && x.kind !== 'sickHome' && x.unit !== 'บาท' ? html`<div class="r amt">${x.kind === 'ot' && x.qty > 0 ? '+' : ''}${x.unit === 'บาท' ? money(x.qty) : hrs(x.qty)} ${x.unit}</div>` : ''}</div>`;
       })}</div></section>${m.entries.some(function (x) { return x.unit === 'บาท'; }) ? html`<p class="muted small" style="margin:6px 4px 0">ยอดเงินดูได้ในสลิปเงินเดือน</p>` : ''}` : ''}
@@ -21568,14 +21652,17 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     var mine = html`<h3 class="h3">คำขอของฉัน</h3>
       <section class="card flush">${reqs.length ? html`<div class="list">${reqs.map(function (l) {
         var st = LEAVE_STATUS[l.status] || [l.status, ''];
-        return html`<div class="item"><div class="grow"><div class="t">${l.type} · ${leaveWhen(l)}</div><div class="s">${l.swap ? (S.view === 'owner' ? 'มาทำได้ค่าแรงเพิ่ม 1 วัน · วันหยุดแทนไม่รับค่าจ้าง' : 'มาทำวันหยุดประจำ แล้วหยุดวันอื่นแทน') : l.days + ' วัน'}${l.reason ? ' · ' + l.reason : ''}${l.decisionNote ? ' · ' + l.decisionNote : ''}</div>${l.warn ? html`<div class="s" style="color:var(--warn)">${l.warn}</div>` : ''}${leaveFreeTag(l)}${leaveAskLine(l)}</div>
-          <div class="r"><span class="pill ${st[1]}">${st[0]}</span>${l.status === 'pending' ? html`<div><button class="btn sm lv-cancel" data-act="cancel-leave" data-id="${l.id}">ยกเลิก</button></div>` : leaveCanBack(l) ? html`<div><button class="btn sm lv-cancel" data-act="cancel-leave" data-id="${l.id}">${l.swap ? 'ไม่สลับแล้ว' : 'ไม่ลาแล้ว'}</button></div>` : ''}</div></div>`;
-      })}</div>` : html`<div class="empty">ยังไม่มีคำขอลา</div>`}</section>`;
+        if (l.dates && l.dates.length === 1 && l.dates[0].come) st = ['แจ้งว่าจะมา', 'gold'];
+        return html`<div class="item kf-host"><div class="grow"><div class="t">${l.type} · ${leaveWhen(l)}</div><div class="s">${l.swap ? (S.view === 'owner' ? 'มาทำได้ค่าแรงเพิ่ม 1 วัน · วันหยุดแทนไม่รับค่าจ้าง' : 'มาทำวันหยุดประจำ แล้วหยุดวันอื่นแทน') : l.days + ' วัน'}${l.reason ? ' · ' + l.reason : ''}${l.decisionNote ? ' · ' + l.decisionNote : ''}</div>${l.warn ? html`<div class="s" style="color:var(--warn)">${l.warn}</div>` : ''}${leaveFreeTag(l)}${leaveAskLine(l)}</div>
+          <div class="r"><span class="pill ${st[1]}">${st[0]}</span>${l.status === 'pending' && !(l.dates || []).length ? html`<div><button class="btn sm lv-cancel" data-act="cancel-leave" data-id="${l.id}">ยกเลิก</button></div>` : ''}</div>${kfButtons(l, false)}</div>`;
+      })}</div>` : html`<div class="empty">ยังไม่มีคำขอลา</div>`}</section>${kfMine('leave', 'done')}`;
     var asked = reqs.length;
     return html`<div class="stack">
       ${S.sub === 'leave' ? html`<button class="btn ghost sm" data-act="close-sub">${icon('left')} กลับ</button>` : ''}
       <div class="row between"><div class="hello" style="font-size:24px;margin:0">วันลา ${+workDate().slice(0, 4) + 543}</div><button class="btn primary" data-act="open-leave">${icon('plus')} ขอลา</button></div>
       ${noApproverCard(S.home.welcome)}
+      ${kfMine('leave', 'wait')}
+      ${S.view === 'owner' ? '' : html`<button class="btn sm ghost" data-act="kf-tell" style="justify-self:start">ลาครึ่งวัน สลับกะกับเพื่อน แจ้งตรงนี้</button>`}
       ${asked ? mine : ''}
       ${S.view === 'owner' ? html`<div class="stats" style="grid-template-columns:repeat(2,1fr)">${(L.balance || []).filter(function (b) { return b.paid || b.used; }).map(function (b) {
         var body = b.paid
@@ -23067,6 +23154,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
         <div class="dot-nav-mid"><b>${p.month || ''}</b><span>${p.label || ''}</span></div>
         <button type="button" class="icon-btn" data-act="daily-ot-nav" data-p="${d.next || ''}" aria-label="รอบถัดไป" ${d.next ? '' : 'disabled'}>${icon('right')}</button>
       </div>
+      ${tab === 'people' && p.key === d.currentPeriod ? '' : html`<button type="button" class="btn sm dot-today" data-act="daily-ot-today">${icon('cal')} วันนี้</button>`}
       <div class="dot-kpis">
         <div class="dot-kpi"><b>${tot.workDays || 0}</b><span>วันงานทุกคน</span></div>
         <div class="dot-kpi"><b>${hrs(tot.otShift || 0)}</b><span>OT ในกะ (ชม.)</span></div>
@@ -23097,11 +23185,224 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     if (b && DOT.at) b.scrollTop = DOT.at;
     if (typeof payWatch === 'function') payWatch(true); // k759
   }
+  var KF_TELLS = { half: 'ลาครึ่งวัน', shift: 'สลับกะกับเพื่อน', other: 'เรื่องอื่นของวันนั้น' }; // ตรงกับ FIX_TELLS_ (Fix.gs)
+  var KF = null; // {act: leave swap edit clock tell, team, empId, l ใบลา, mode, days, v ค่าในช่อง, rid}
+  function kfDay(d) { return TH_DAYS[dowOf(d)] + ' ' + thShort(d); }
+  function kfFind(id, team) {
+    var L = team ? S.leaves || {} : { recent: ((S.home || {}).leave || {}).requests };
+    return (L.pending || []).concat(L.recent || []).filter(function (x) { return String(x.id) === String(id); })[0] || null;
+  }
+  function kfButtons(l, team) {
+    if ((l.status !== 'pending' && l.status !== 'approved') || !(l.dates || []).length) return '';
+    var t = team ? '1' : '';
+    var last = l.swap && l.workOn > l.to ? l.workOn : l.to;
+    var old = last < addDays(workDate(), -14);
+    return html`<div class="row wrapx kf-acts"><button class="btn sm" data-act="kf-open" data-id="${l.id}" data-team="${t}">${old ? 'แก้' : l.swap ? 'ไม่สลับแล้ว' : 'ไม่ลาแล้ว มาทำงาน'}</button>${l.swap || old ? '' : html`<button class="btn sm ghost" data-act="kf-edit" data-id="${l.id}" data-team="${t}">แก้ใบลา</button>`}</div>`;
+  }
+  function kfStart(o) {
+    KF = Object.assign({ mode: 'come', days: [], v: {}, now: false, need: false, rid: '', sent: '' }, o);
+    var l = KF.l;
+    if (KF.act === 'leave') {
+      var today = workDate();
+      KF.days = l.dates.length === 1 ? [l.dates[0].d] : l.dates.filter(function (x) { return x.d === today; }).map(function (x) { return x.d; });
+    }
+    var title = KF.act === 'leave' ? 'ไม่ลาแล้ว มาทำงาน' : KF.act === 'swap' ? 'ไม่สลับวันหยุดแล้ว' : KF.act === 'edit' ? 'แก้ใบลา' : KF.act === 'tell' ? 'แจ้งเรื่องวันทำงาน' : KF.date ? 'แก้เวลา ' + kfDay(KF.date) : 'ลืมลงเวลา';
+    openSheet({ use: 'แก้ข้อมูลเอง', title: title, onClose: function () { KF = null; }, body: kfBody(), foot: html`<button class="btn" data-act="sheet-close">ยังไม่แก้</button><button class="btn primary" data-act="kf-send">${icon('check')} ${KF.act === 'tell' ? 'ส่ง' : 'บันทึก'}</button>` });
+  }
+  function kfRead() {
+    if (!KF) return;
+    var all = document.querySelectorAll('#sheet-body [data-kf]');
+    for (var i = 0; i < all.length; i++) KF.v[all[i].dataset.kf] = all[i].type === 'checkbox' ? (all[i].checked ? '1' : '') : all[i].value;
+  }
+  function kfDraw() { if (KF) setSheetBody(kfBody()); }
+  function kfOff() {
+    if (!KF.team) return S.home && S.home.me ? S.home.me.dayOff : null;
+    var e = empById(KF.empId);
+    var t = ((S.team && S.team.dayOffs) || []).filter(function (x) { return x.id === KF.empId; })[0];
+    return t && t.dayOff !== '' && t.dayOff != null ? t.dayOff : e && e.dayOff != null && e.dayOff !== '' ? e.dayOff : null;
+  }
+  function kfTimeDays() {
+    var today = workDate();
+    if (KF.act === 'clock') return [KF.date || KF.v.date || today];
+    if (KF.act === 'swap') return KF.l.status === 'approved' && !KF.l.dates[0].in && KF.l.dates[0].d < today ? [KF.l.dates[0].d] : [];
+    if (KF.act !== 'leave') return [];
+    if (KF.mode === 'instead') return KF.need && KF.v.work ? [KF.v.work] : [];
+    return KF.l.dates.filter(function (x) { return KF.days.indexOf(x.d) >= 0 && !x.in && (x.d < today || (x.d === today && KF.now)); }).map(function (x) { return x.d; });
+  }
+  function kfEarly(key) {
+    var s = (B.shifts || []).filter(function (x) { return x.code === KF.v['s' + key]; })[0];
+    var min = function (t) { var m = +String(t).slice(0, 2) * 60 + +String(t).slice(3, 5); return m < 360 ? m + 1440 : m; };
+    return !!(s && s.end && KF.v['o' + key] && min(KF.v['o' + key]) < min(s.end));
+  }
+  function kfTimeBox(d) {
+    var key = KF.act === 'clock' ? '' : d;
+    var me = KF.team ? empById(KF.empId) : (S.home || {}).me;
+    var dept = me && me.dept;
+    var was = KF.v['s' + key] || '';
+    var shifts = (B.shifts || []).filter(function (s) { return (!dept || !s.dept || s.dept === dept) && (!s.days || !s.days.length || s.days.indexOf(dowOf(d)) >= 0 || s.code === was); });
+    return html`<div class="kf-time">${KF.act === 'clock' ? '' : html`<b>${kfDay(d)}</b>`}
+      <label class="field"><span>กะ</span><select class="input" data-kf="s${key}" data-change="kf"><option value="">เลือกกะ</option>${shifts.map(function (s) { return html`<option value="${s.code}" ${s.code === was ? 'selected' : ''}>${s.name || s.type} ${s.start}–${s.end}</option>`; })}</select></label>
+      <div class="two"><label class="field"><span>เข้างาน</span><input class="input" type="time" data-kf="i${key}" value="${KF.v['i' + key] || ''}"></label><label class="field"><span>เลิกงาน (ถ้าจำได้)</span><input class="input" type="time" data-kf="o${key}" data-change="kf" value="${KF.v['o' + key] || ''}"></label></div>${kfEarly(key) ? html`<label class="check"><input type="checkbox" data-kf="k${key}" ${KF.v['k' + key] ? 'checked' : ''}><span>ไม่สบาย กลับก่อน</span></label>` : ''}<p class="small muted" style="margin:0">อยู่เกินเวลากะ แอปขอ OT ให้ตามเวลาที่ใส่</p></div>`;
+  }
+  function kfHint() {
+    var l = KF.l;
+    var shut = l && l.dates && l.dates.some(function (x) { return x.shut && (KF.act !== 'leave' || KF.days.indexOf(x.d) >= 0); });
+    var boss = KF.team || (S.home && S.home.me && S.home.me.role === 'approver');
+    if (KF.act === 'tell') return 'ส่งให้ผู้อนุมัติรับทราบ แล้วแอปจะแจ้งกลับ';
+    if (shut && S.view !== 'owner') return 'วันนั้นสรุปรอบไปแล้ว ส่งให้เจ้าของร้านดูให้ แล้วแอปจะแจ้งกลับ';
+    if (KF.act === 'leave' && KF.mode !== 'instead' && l.status === 'approved' && !kfTimeDays().length && l.dates.some(function (x) { return KF.days.indexOf(x.d) >= 0 && !x.in; })) return 'แอปแจ้งทีมให้ว่าจะมา ลงเวลาเข้างานแล้วใบลาของวันนั้นออกให้เอง ถ้าไม่ได้มา ใบลาเดิมใช้ต่อ';
+    if (boss) return 'บันทึกแล้วมีผลทันที และเก็บไว้ในประวัติการแก้';
+    var asks = kfTimeDays().length || KF.act === 'clock' || (KF.act === 'edit' && l.status === 'approved') || KF.mode === 'instead';
+    return asks ? 'ส่งให้ผู้อนุมัติดูก่อน แล้วแอปจะแจ้งกลับ' : 'บันทึกแล้วมีผลทันที แอปแจ้งผู้อนุมัติให้';
+  }
+  function kfBody() {
+    var l = KF.l;
+    var v = KF.v;
+    var today = workDate();
+    var chip = function (on, act, val, text, sub) { return html`<button type="button" class="chip" aria-pressed="${on ? 'true' : 'false'}" data-act="${act}" data-v="${val}"><b>${text}</b>${sub ? html`<span>${sub}</span>` : ''}</button>`; };
+    var parts = [];
+    if (l) parts.push(html`<p class="small muted mt0">${KF.team ? l.name + ' · ' : ''}${l.type} · ${leaveWhen(l)}</p>`);
+    else if (KF.team) parts.push(html`<p class="small muted mt0">${KF.name}</p>`);
+    if (KF.act === 'leave') {
+      var off = kfOff();
+      var instead = KF.mode === 'instead';
+      if (instead && !v.work && off != null && KF.days[0]) v.work = addDays(KF.days[0], (off - dowOf(KF.days[0]) + 7) % 7 || 7);
+      if (off != null || KF.team) parts.push(html`<div class="field"><span>มาทำงานวันไหน</span><div class="chips fill">${chip(!instead, 'kf-mode', 'come', 'วันที่ลา')}${chip(instead, 'kf-mode', 'instead', 'วันหยุดประจำ', 'วันที่ลาเป็นวันหยุดแทน')}</div></div>`);
+      if (l.dates.length > 1) parts.push(html`<div class="field"><span>${instead ? 'วันลาที่เป็นวันหยุดแทน' : 'เลือกวันที่มาทำงาน'}</span><div class="chips">${l.dates.map(function (x) { return chip(KF.days.indexOf(x.d) >= 0, 'kf-day', x.d, kfDay(x.d), x.in && x.in !== '-' ? 'เข้า ' + x.in : ''); })}${instead ? '' : chip(KF.days.length === l.dates.length, 'kf-day', 'all', 'ทุกวัน')}</div></div>`);
+      if (instead) parts.push(html`<label class="field"><span>มาทำงานวันหยุดประจำวันที่</span><input class="input" type="date" data-kf="work" data-change="kf" value="${v.work || ''}"></label>`);
+      else {
+        l.dates.forEach(function (x) { if (KF.days.indexOf(x.d) >= 0 && x.in) parts.push(html`<p class="small ok-text">${icon('check')} ${kfDay(x.d)} ลงเวลาไว้แล้ว${x.in !== '-' ? ' ' + x.in + ' น.' : ''}</p>`); });
+        if (l.dates.some(function (x) { return x.d === today && !x.in && KF.days.indexOf(x.d) >= 0; }) && !KF.now) parts.push(html`<div class="hint">${icon('clock')}<span>ถึงร้านแล้วลงเวลาได้ตามปกติ</span></div><button type="button" class="btn sm ghost" data-act="kf-now">มาแล้ว ลืมลงเวลา</button>`);
+      }
+    }
+    if (KF.act === 'edit') {
+      parts.push(html`<label class="field"><span>ประเภทการลา</span><select class="input" data-kf="type">${(B.leaveTypes || []).map(function (t) { return html`<option value="${t.type}" ${t.type === (v.type || l.type) ? 'selected' : ''}>${t.type}</option>`; })}</select></label>
+        <div class="two"><label class="field"><span>ตั้งแต่</span><input class="input" type="date" data-kf="from" value="${v.from || l.from}"></label><label class="field"><span>ถึง</span><input class="input" type="date" data-kf="to" value="${v.to || l.to}"></label></div>`);
+    }
+    if (KF.act === 'tell') {
+      parts.push(html`<div class="field"><span>เรื่องอะไร</span><div class="chips">${Object.keys(KF_TELLS).map(function (k) { return chip(KF.topic === k, 'kf-topic', k, KF_TELLS[k], ''); })}</div></div>
+        <label class="field"><span>วันไหน</span><input class="input" type="date" data-kf="date" value="${v.date || today}"></label>`);
+    }
+    if (KF.act === 'clock' && !KF.date) parts.push(html`<label class="field"><span>วันที่มาทำงาน</span><input class="input" type="date" data-kf="date" data-change="kf" max="${today}" value="${v.date || today}"></label>`);
+    kfTimeDays().forEach(function (d) { parts.push(kfTimeBox(d)); });
+    parts.push(html`<label class="field"><span>${KF.act === 'tell' ? 'รายละเอียด' : 'เหตุผล'}${KF.act === 'clock' || KF.act === 'edit' || KF.act === 'tell' ? '' : ' (ถ้ามี)'}</span><input class="input" data-kf="why" maxlength="200" value="${v.why != null ? v.why : KF.act === 'edit' ? l.reason || '' : ''}" placeholder="${KF.act === 'tell' ? 'เช่น มาถึงบ่ายสอง ไปหาหมอตอนเช้า' : KF.act === 'clock' ? 'เช่น มือถือแบตหมด' : KF.act === 'edit' ? 'เช่น กลับบ้านต่างจังหวัด' : 'เช่น มาช่วยงานวันนี้'}"></label>`);
+    parts.push(html`<p class="small muted" data-kf-hint="1">${kfHint()}</p>`);
+    if (KF.act === 'clock' && KF.has) parts.push(html`<button type="button" class="btn sm ghost" data-act="kf-off">วันนั้นไม่ได้ทำงาน</button>`);
+    return html`<div class="kf">${parts}</div>`;
+  }
+  function kfCall(btn, data, team, empId, ok) {
+    var k = JSON.stringify([data, empId || '']);
+    if (!kfCall.rid || kfCall.key !== k) { kfCall.key = k; kfCall.rid = randomDraft(); }
+    var send = Object.assign({ rid: kfCall.rid }, data, team ? { empId: empId } : {});
+    return run(btn, sendAgainOnLoss(function () { return call(team ? 'fixFor' : 'selfFix', send, team ? actorAuth() : staffAuth()); })).then(function (d) {
+      kfCall.rid = '';
+      if (ok) ok();
+      kfGot(d, team);
+    }, function (e) {
+      if (e && e.code === 'TIME' && KF && !KF.need) { KF.need = true; kfDraw(); }
+      if (e && e.code === 'CHANGED') { closeSheet(); if (team) loadLeaves(); else loadHome(true, true).then(function () { render(); }, function () {}); }
+    });
+  }
+  function kfGot(d, team) {
+    monthBy = {};
+    if (team) { S.leaves = d; if (S.team) loadTeam(); if (S.view !== 'owner' && S.home) loadHome(true); leavesShown(); } else { homeChanged(d); if (S.month) loadMonth(S.month.period.key); render(); }
+    toast(d.notice, 'ok');
+  }
+  function kfSend(btn) {
+    if (!KF) return;
+    kfRead();
+    var v = KF.v;
+    var l = KF.l;
+    var times = {};
+    var bad = '';
+    kfTimeDays().forEach(function (d) {
+      var key = KF.act === 'clock' ? '' : d;
+      if (!v['s' + key]) bad = bad || 'เลือกกะก่อนนะ';
+      else if (!v['i' + key]) bad = bad || 'ใส่เวลาเข้างานก่อนนะ';
+      times[d] = { shift: v['s' + key], time: String(v['i' + key] || '').slice(0, 5), out: String(v['o' + key] || '').slice(0, 5), sick: !!v['k' + key] && kfEarly(key) };
+    });
+    var why = String(v.why || '').trim();
+    var data;
+    if (KF.act === 'leave' && KF.mode === 'instead') {
+      if (!KF.days.length) bad = 'เลือกวันลาก่อนนะ';
+      else if (!v.work) bad = 'เลือกวันหยุดประจำที่มาทำงานก่อนนะ';
+      data = { kind: 'instead', id: l.id, day: KF.days[0], workOn: v.work, time: times[v.work] || null, reason: why };
+    } else if (KF.act === 'leave') {
+      if (!KF.days.length) bad = 'เลือกวันที่มาทำงานก่อนนะ';
+      data = { kind: 'leave', id: l.id, days: KF.days.slice().sort(), times: times, reason: why };
+    } else if (KF.act === 'swap') data = { kind: 'swap', id: l.id, time: times[l.dates[0].d] || null, reason: why };
+    else if (KF.act === 'edit') {
+      if (!v.from || !v.to || v.to < v.from) bad = 'เลือกวันลาก่อนนะ';
+      data = { kind: 'leaveEdit', id: l.id, type: v.type, from: v.from, to: v.to, why: why };
+    } else if (KF.act === 'tell') {
+      if (!KF.topic) bad = 'เลือกเรื่องที่จะแจ้งก่อนนะ';
+      else if (why.length < 2) bad = 'พิมพ์บอกสั้น ๆ ก่อนนะ';
+      data = { kind: 'tell', topic: KF.topic, date: v.date, reason: why };
+    } else {
+      var d = KF.date || v.date;
+      if (!bad && !why) bad = 'ใส่เหตุผลสั้น ๆ ก่อนนะ';
+      data = Object.assign({ kind: 'clock', date: d, reason: why }, times[d]);
+    }
+    if (bad) { toast(bad, 'tip'); return; }
+    kfCall(btn, data, KF.team, KF.empId, closeSheet);
+  }
+  function kfRow(f, team) {
+    var st = { wait: ['รอผู้อนุมัติ', ''], owner: ['รอเจ้าของร้าน', ''], done: ['แก้แล้ว', 'ok'], no: ['คงข้อมูลเดิม', ''], back: ['ย้อนแล้ว', ''], come: ['แจ้งว่าจะมา', 'gold'], lapse: ['ใช้ใบลาเดิม', ''], gone: ['แก้แล้ว', 'ok'] }[f.status] || [f.status, ''];
+    var waiting = f.status === 'wait' || f.status === 'owner';
+    var tell = f.kind === 'tell';
+    if (tell && (f.status === 'done' || f.status === 'no')) st = f.status === 'done' ? ['รับทราบแล้ว', 'ok'] : ['ยังไม่ได้', ''];
+    var acts = '';
+    if (f.status === 'come' && !team) acts = html`<button class="btn sm" data-act="kf-drop" data-id="${f.id}">ไม่ได้มาแล้ว ใช้ใบลาเดิม</button>`;
+    else if (waiting && !team && tell) acts = html`<button class="btn sm" data-act="kf-drop" data-id="${f.id}">ถอน</button>`;
+    else if (waiting && tell && (f.status === 'wait' || S.view === 'owner')) acts = html`<button class="btn sm" data-act="kf-no" data-id="${f.id}">ยังไม่ได้</button><button class="btn sm primary" data-act="kf-yes" data-id="${f.id}">รับทราบ</button>`;
+    else if (waiting && !team) acts = html`<button class="btn sm" data-act="kf-drop" data-id="${f.id}">ถอนคำขอ</button>`;
+    else if (waiting && (f.status === 'wait' || S.view === 'owner')) acts = html`<button class="btn sm" data-act="kf-no" data-id="${f.id}">ไม่ยืนยัน</button>${f.called ? html`<button class="btn sm" data-act="kf-yes" data-id="${f.id}" data-late="0">ยืนยัน นับเวลาตามปกติ</button>` : f.comes ? html`<button class="btn sm" data-act="kf-yes" data-id="${f.id}" data-late="1">ยืนยัน ไม่นับสาย</button>` : ''}<button class="btn sm primary" data-act="kf-yes" data-id="${f.id}" data-late="${f.called ? '1' : '0'}">${f.called ? 'ยืนยัน ไม่นับสาย' : 'ยืนยัน'}</button>`; // เดิมลาหรือหยุดแล้วถูกเรียกมา: ปุ่มหลักไม่นับสาย
+    else if (f.back) acts = html`<button class="btn sm ghost" data-act="kf-back" data-id="${f.id}" data-emp="${f.empId}" data-team="${team ? '1' : ''}">กลับเป็นเหมือนเดิม</button>`;
+    return html`<div class="item stacked kf-row"><div class="grow"><div class="t">${team ? f.name + ' · ' : ''}${f.detail}</div><div class="s">${f.reason ? f.reason + ' · ' : ''}${f.by} ${whenAt(f.at)}${f.decidedBy ? ' · ' + f.decidedBy + (tell ? ' ตอบแล้ว' : f.status === 'no' ? ' คงข้อมูลเดิม' : ' ยืนยัน') : ''}${f.note ? ' · ' + f.note : ''}</div>${f.pay ? html`<div class="s">${f.pay}</div>` : ''}</div><span class="pill ${st[1]}">${st[0]}</span>${acts ? html`<div class="row wrapx lv-acts">${acts}</div>` : ''}</div>`;
+  }
+  function kfMine(part, only) {
+    var all = ((S.home || {}).leave || {}).fixes || [];
+    var time = {};
+    all.forEach(function (f) { if (/^clock/.test(f.kind)) time[f.id] = 1; });
+    var list = all.filter(function (f) { return !!(time[f.id] || time[f.ref]) === (part === 'clock'); });
+    var wait = list.filter(function (f) { return f.status === 'wait' || f.status === 'owner' || f.status === 'come'; });
+    var done = list.filter(function (f) { return wait.indexOf(f) < 0; });
+    return html`${wait.length && only !== 'done' ? html`<section class="card flush"><div class="card-h" style="padding:16px 16px 0"><span class="eyebrow">เรื่องที่ขอแก้</span></div><div class="list">${wait.map(function (f) { return kfRow(f, false); })}</div></section>` : ''}${done.length && only !== 'wait' ? html`<details class="card flush kf-past"><summary class="item" style="cursor:pointer"><span class="grow t">ประวัติการแก้ (${done.length})</span></summary><div class="list">${done.map(function (f) { return kfRow(f, false); })}</div></details>` : ''}`;
+  }
+  function kfTeam(part) {
+    var list = (((S.leaves || {}).fixes || {})[part]) || [];
+    if (!list.length) return '';
+    var rows = html`<div class="list">${list.map(function (f) { return kfRow(f, true); })}</div>`;
+    return part === 'wait' ? html`<section class="card flush kf-wait"><div class="card-h" style="padding:16px 16px 0"><span class="eyebrow">ขอแก้ข้อมูล ${list.length} เรื่อง</span></div>${rows}</section>` : html`<details class="card flush kf-past"><summary class="item" style="cursor:pointer"><span class="grow t">ประวัติการแก้ของทีม (${list.length})</span></summary>${rows}</details>`;
+  }
+  function kfOwnerCard(list) {
+    if (!list || !list.length) return '';
+    return html`<section class="card flush kf-own"><div class="card-h" style="padding:16px 16px 0"><span class="eyebrow">ขอแก้ข้อมูล รอคุณกด</span></div><div class="list">${list.map(function (f) {
+      return html`<button class="item" data-act="kf-own" data-id="${f.id}"><div class="grow"><div class="t">${f.name} · ${f.detail}</div><div class="s">${f.reason ? f.reason + ' · ' : ''}${isoDate(f.at)}</div></div>${icon('right')}</button>`;
+    })}</div></section>`;
+  }
+  function kfOwnerOpen(id) {
+    var f = ((S.ownerHome || {}).fixes || []).filter(function (x) { return x.id === id; })[0];
+    if (!f) return;
+    openSheet({ use: 'แก้ข้อมูลหลังปิดรอบ', title: f.name + (f.kind === 'lateOk' ? ' มาช่วยงานกะทันหัน' : f.kind === 'tell' ? ' แจ้งเรื่องวันทำงาน' : ' ขอแก้ข้อมูล'), body: html`<p class="mt0">${f.detail}</p>${f.reason ? html`<p class="small muted">${f.reason}</p>` : ''}<p class="small muted">ส่งโดย ${f.by} ${isoDate(f.at)}</p><p class="small muted">${f.effects || ''}</p>${f.called ? html`<p class="small muted">วันนั้นเดิมไม่ต้องมาทำงาน กดแล้วไม่นับสาย</p>` : ''}`,
+      foot: html`<button class="btn" data-act="kf-own-no" data-id="${f.id}">${f.kind === 'tell' ? 'ยังไม่ได้' : 'คงข้อมูลเดิม'}</button><button class="btn primary" data-act="kf-own-yes" data-id="${f.id}">${icon('check')} ${f.kind === 'tell' ? 'รับทราบ' : 'แก้ให้'}</button>` });
+  }
+  function kfDecide(el, yes) {
+    var own = /^kf-own/.test(el.dataset.act || '');
+    var send = { id: el.dataset.id, approve: yes };
+    if (el.dataset.late) send.noLate = el.dataset.late === '1'; // (ไม่ได้เลือก: หลังบ้านใช้ค่าของเรื่องนั้น)
+    run(el, sendAgainOnLoss(function () { return call('fixDecide', send, own ? ownerAuth() : actorAuth()); })).then(function (d) {
+      if (d.ownerFixes && S.ownerHome) S.ownerHome.fixes = d.ownerFixes;
+      if (own) { closeSheet(); render(); toast(d.notice, 'ok'); } else kfGot(d, true);
+    }, function (e) { if (e && (e.code === 'CHANGED' || e.code === 'TIME')) { if (own) loadOwner(true, true); else loadLeaves(); } });
+  }
+
   function teamApproveView() {
-    var pend = S.leaves && S.leaves.pending && S.leaves.pending.length + (S.leaves.backs || []).length; // rel120 รวมคำขอคืนวันลา
-    var recent = S.leaves && S.leaves.recent && S.leaves.recent.length;
+    var pend = S.leaves && ((S.leaves.pending ? S.leaves.pending.length : 0) + (S.leaves.backs || []).length); // rel120 รวมคำขอคืนวันลา
+    var recent = S.leaves && ((S.leaves.recent && S.leaves.recent.length) || (S.leaves.fixes && S.leaves.fixes.done && S.leaves.fixes.done.length));
     var otFirst = !!(S.team && S.team.otReady && !(S.team.otConfirm && S.team.otConfirm.at));
     var wait = pend ? html`${leaveApprovals('wait')}<div class="divider"></div>` : '';
+    wait = html`${kfTeam('wait')}${wait}`; // k770 คำขอแก้ข้อมูลอยู่บนสุดคู่กับคำขอลา
     return html`<div class="stack">${otFirst ? '' : wait}${dailyOtCard()}${otFirst ? wait : ''}${leaveLeftCard()}${dayOffCard()}${pushTeamCard(S.home && S.home.approver && S.home.approver.push)}${teamView('board')}${peopleRow(S.home && S.home.people)}${salesEntryRow()}<div class="divider"></div>${pend ? (recent ? html`${leaveApprovals('recent')}<div class="divider"></div>` : '') : html`${leaveApprovals()}<div class="divider"></div>`}${teamEntries()}</div>`;
   }
 
@@ -23125,11 +23426,15 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   function leaveApprovals(part) {
     var L = S.leaves;
     if (!L) return part === 'recent' ? '' : waiting('leaves');
-    var recent = L.recent.length ? html`<details class="card flush"><summary class="item" style="cursor:pointer"><span class="grow t">การลาล่าสุด (${L.recent.length})</span></summary><div class="list">${L.recent.map(function (l) {
+    var cut = addDays(workDate(), -7);
+    var near = L.recent.filter(function (l) { return l.status === 'approved' && (l.to >= cut || (l.workOn || '') >= cut); }).sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+    var past = L.recent.filter(function (l) { return near.indexOf(l) < 0; });
+    var row = function (l) {
         var st = LEAVE_STATUS[l.status] || [l.status, ''];
         var mine = S.view !== 'owner' && S.home && S.home.me && l.empId === S.home.me.id;
-        return html`<div class="item"><div class="grow"><div class="t">${l.name} · ${l.type}</div><div class="s">${l.swap ? leaveWhen(l) : thRange(l.from, l.to) + ' · ' + l.days + ' วัน'}${l.decidedBy ? ' · ' + l.decidedBy : ''}</div>${leaveFreeTag(l)}</div><span class="pill ${st[1]}">${st[0]}</span>${l.status === 'approved' && !mine && !l.swap ? html`<button class="icon-btn" data-act="open-leave-free" data-id="${l.id}" aria-label="${(l.type === sickType() ? 'ใบรับรองแพทย์ นอนโรงพยาบาล หรือ' : '') + (S.view === 'owner' ? 'ไม่หัก Incentive' : 'เหตุสุดวิสัย')}">${icon('note')}</button>` : ''}${l.status === 'approved' ? html`<button class="icon-btn" data-act="revoke-leave" data-id="${l.id}" aria-label="ยกเลิกการลา">${icon('x')}</button>` : ''}</div>`;
-      })}</div></details>` : '';
+        return html`<div class="item kf-host"><div class="grow"><div class="t">${l.name} · ${l.type}</div><div class="s">${l.swap ? leaveWhen(l) : thRange(l.from, l.to) + ' · ' + l.days + ' วัน'}${l.decidedBy ? ' · ' + l.decidedBy : ''}</div>${leaveFreeTag(l)}</div><span class="pill ${st[1]}">${st[0]}</span>${l.status === 'approved' && !mine && !l.swap ? html`<button class="icon-btn" data-act="open-leave-free" data-id="${l.id}" aria-label="${(l.type === sickType() ? 'ใบรับรองแพทย์ นอนโรงพยาบาล หรือ' : '') + (S.view === 'owner' ? 'ไม่หัก Incentive' : 'เหตุสุดวิสัย')}">${icon('note')}</button>` : ''}${kfButtons(l, true)}</div>`;
+    };
+    var recent = html`${near.length ? html`<section class="card flush kf-near"><div class="card-h" style="padding:16px 16px 0"><span class="eyebrow">การลาช่วงนี้</span></div><div class="list">${near.map(row)}</div></section>` : ''}${past.length ? html`<details class="card flush"><summary class="item" style="cursor:pointer"><span class="grow t">การลาล่าสุด (${past.length})</span></summary><div class="list">${past.map(row)}</div></details>` : ''}${kfTeam('done')}`;
     if (part === 'recent') return recent;
     return html`<div class="row between"><div class="hello" style="font-size:24px;margin:0">คำขอลา</div><button class="btn sm" data-act="open-leave-add">${icon('plus')} บันทึกการลา</button></div>
       <section class="card flush">${L.pending.length || (L.backs || []).length ? html`<div class="list">${(L.backs || []).map(leaveBackAskRow)}${L.pending.map(function (l) {
@@ -23213,14 +23518,14 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
   }
   function payLive(el) {
     if (S.payBusy) return Promise.resolve(null); // k759 กดซ้ำระหว่างรอยอดหรือกำลังอนุมัติ
-    var key = S.payKey;
+    var key = S.payKey, turn = S.payTurn;
     S.payBusy = 'load';
     return run(el, call('payroll', { period: key }, actorAuth(), { fresh: true })).then(function (d) {
       S.payBusy = '';
       if (S.payKey !== key) { softRender(); return null; } // (k762) เปลี่ยนเดือนระหว่างรอ: ปุ่มของเดือนที่ดูอยู่ต้องกลับมากดได้
       payChanged(d);
       render();
-      return d;
+      return S.payTurn === turn && partShown('pay') ? d : null;
     }, function (e) { S.payBusy = ''; if (S.payKey === key && S.pay) payBad(e); softRender(); return null; });
   }
   function payAgain(e) { if (e && (e.code === 'APPROVED' || e.code === 'PAY_CHANGED')) { if (sheetState) closeSheet(); loadPay(S.payKey); } else payWake(true); } // (k764) คำตอบหาย อาจบันทึกไปแล้ว: ถามทันที ระหว่างนั้นปุ่มปิดและขึ้นป้าย
@@ -23628,8 +23933,9 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       ${seesPay ? html`<section class="card hero pad-lg pay-hero">${head('รวมจ่ายสุทธิ · ' + t.headcount + ' คน')}<div class="big" style="margin-top:6px">${money(t.net)}<small>บาท</small></div>${again}
         <div class="row wrapx small" style="margin-top:12px;gap:14px;opacity:.85"><span>ค่าจ้าง ${money(t.base)}</span><span>OT ${money(t.otPay)} (${hrs(t.otHours)} ชม.)</span><span>Incentive ${money(t.incentive)}</span>${t.sso ? html`<span>ประกันสังคม −${money(t.sso)}</span>` : ''}${t.wht ? html`<span>ภาษี −${money(t.wht)}</span>` : ''}${t.advance ? html`<span>เบิก −${money(t.advance)}</span>` : ''}</div></section>` : html`<section class="card hero pad-lg"><span class="eyebrow">ลงเวลา · ${t.headcount} คน</span><div class="big" style="margin-top:6px">${t.workDays}<small>วันทำงาน</small></div>
         <div class="row wrapx small" style="margin-top:12px;gap:14px;opacity:.85"><span>OT ${hrs(t.otHours)} ชม.</span><span>สาย ${t.lateMinor + t.lateMajor} ครั้ง</span><span>ลา ${t.leaveDays} วัน</span>${t.absentDays ? html`<span>ขาด ${t.absentDays} วัน</span>` : ''}</div></section>`}
-      ${owner ? leaversCard(d) : ''}${owner ? yearEndCard(d) : ''}
       ${actions}
+      ${owner && !p.status && (d.leavers || []).length ? html`<p class="small muted center" style="margin:0">มีคนออกในรอบนี้ ดูการ์ดด้านล่างก่อนอนุมัติ</p>` : ''}
+      ${owner ? leaversCard(d) : ''}${owner ? yearEndCard(d) : ''}
       <div>${owner && p.status === 'approved' && d.paidOne ? res.employees.map(function (e) { return empPay(e, d.paidOne[e.id], wait); }) : res.employees.map(empCard)}</div>
       ${seesPay ? html`<button class="btn block" data-act="excel">${icon('download')} ดาวน์โหลด Excel</button>` : ''}
     </div>`;
@@ -24461,6 +24767,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
           </div>
         </section>
         ${peekLine(o)}
+        ${kfOwnerCard(o.fixes)}
         ${(today.length || wait.length)
           ? html`<section class="card flush own-glass own-alert-bar own-stagger" style="--st:130ms" data-look="today"><div class="own-alert-head"><span class="eyebrow">ต้องดูวันนี้</span><span class="own-cap">${today.length + wait.length + (lineRow && lineNews().n ? 1 : 0)} เรื่อง</span></div>
             ${lineRow ? html`<div class="list">${lineRow}</div>` : ''}
@@ -24644,6 +24951,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       ${dailyOwnerCard(o.daily)}
       ${leadRepCard(o.leadReps)}
       ${waitBox(o, todo)}
+      ${kfOwnerCard(o.fixes)}
       ${teamUseCard(o.team)}
       ${peekCard()}
       ${kclOwnerRow(o.kcl)}${o.fcl ? kclFcl(function () { return kclOwnerRow(o.fcl); }) : ''}
@@ -35294,7 +35602,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
         return html`<div class="item dl-mine-item">${icon(DL_ICON[x.topic] || 'chat')}<div class="grow"><div class="t"><span class="mine-tag shop">เรื่องร้าน</span>${x.again ? 'เจออีก · ' : ''}${own ? thGlue(x.detail) : dlTopic(x.topic)[1] + (x.menu ? ' · ' + x.menu : '')}${g.count > 1 ? html` <span class="pill">×${g.count} ครั้ง</span>` : ''}${x.pic || (g.all || []).some(function (y) { return y.pic; }) ? html` <span class="pill">แนบรูปแล้ว</span>` : ''}</div><div class="s">${x.detail && !own ? thGlue(x.detail) + ' · ' : ''}<span class="nobr">${dlDay(x.date)}${x.at ? ' ' + isoTime(x.at) + ' น.' : ''}</span></div>${dailyMineAll(g)}${dlTrack(x)}${dlTakenLine(x)}${x.ownerNote ? html`<div class="s" style="color:var(--ok)">เจ้าของร้าน: ${x.ownerNote}</div>` : ''}${x.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${x.reply}</div>` : ''}${x.tell ? html`<div class="s dl-nopts">ยังไม่ได้แต้มเรื่องนี้ · ${x.tell}</div>` : ''}${x.edit ? html`<button class="btn sm" style="margin-top:6px" data-act="dl-edit" data-id="${x.id}">${icon('edit')} แก้</button>` : ''}</div><div class="r">${x.date === d.today && x.status === 'fresh' ? html`<button class="icon-btn" data-act="dl-del" data-id="${x.id}" aria-label="ลบเรื่องนี้">${icon('trash')}</button>` : ''}</div></div>`;
       }
       var f = e.f, tone = f.status === 'done' ? 'done' : f.status === 'declined' ? 'wait' : '';
-      return html`<div class="item fb-item">${fbThumb(f)}<div class="grow"><div class="t"><span class="mine-tag app">เรื่องแอป</span><span class="fb-text fa-text" data-full="${thGlue(f.text || fbFilesText(f.files))}">${f.text ? thGlue(f.text) : fbFilesText(f.files)}</span></div><div class="s"><span class="nobr">${f.kind === 'bug' ? 'เจอปัญหา' : f.kind === 'ask' ? 'ไม่แน่ใจ ขอถาม' : f.kind === 'praise' ? 'คำชม' : 'ไอเดีย'}</span> · <span class="nobr">${whenAt(f.at)}</span></div>${fbTrack(f)}<div class="fb-state ${tone}">${f.status === 'done' ? icon('check') : ''}${fbStateText(f)}${f.pts > 0 ? html`<span class="pill">+${f.pts} แต้ม</span>` : ''}</div>${f.note ? html`<div class="s fb-note">เจ้าของร้าน: ${f.note}</div>` : ''}${f.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${f.reply}</div>` : ''}</div></div>`;
+      return html`<div class="item fb-item">${fbThumb(f)}<div class="grow"><div class="t"><span class="mine-tag app">เรื่องแอป</span><span class="fb-text fa-text" data-full="${thGlue(f.text || fbFilesText(f.files))}">${f.text ? thGlue(f.text) : fbFilesText(f.files)}</span></div><div class="s"><span class="nobr">${f.kind === 'bug' ? 'เจอปัญหา' : f.kind === 'ask' ? 'ไม่แน่ใจ ขอถาม' : f.kind === 'praise' ? 'คำชม' : 'ไอเดีย'}</span> · <span class="nobr">${whenAt(f.at)}</span></div>${fbTrack(f)}<div class="fb-state ${tone}">${f.status === 'done' ? icon('check') : ''}${fbStateText(f)}${f.pts > 0 ? html`<span class="pill">+${f.pts} แต้ม</span>` : ''}</div>${f.note ? html`<div class="s fb-note">เจ้าของร้าน: ${f.note}</div>` : ''}${f.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${f.reply}</div>` : ''}${f.off ? html`<button class="btn sm" style="margin-top:6px" data-act="sent-off" data-what="fb" data-id="${f.id}">ถอนเรื่องนี้</button>` : ''}</div></div>`;
     })}</div></section>`;
   }
   function openDailyMine() {
@@ -37563,7 +37871,15 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       <textarea class="input" id="tm-comm" maxlength="300" rows="2" placeholder="อยากให้ทีมคุยหรือบอกกันแบบไหน"></textarea>
       <p class="small muted" style="margin:4px 2px 0">ไม่มีชื่อคุณติดไป ไม่ขึ้นในยอดเรื่องร้านของใคร เจ้าของร้านเห็นเป็นรหัส</p>
       <div class="row" style="margin-top:8px"><button class="btn grow" data-act="tm-send" data-kind="comm">ส่งแบบไม่ระบุชื่อ</button></div>
-      <div class="row" style="margin-top:14px"><button class="btn grow" data-act="tm-menu">ค้นส่วนผสมเมนูและคำตอบลูกค้า</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn grow" data-act="tm-menu">ค้นส่วนผสมเมนูและคำตอบลูกค้า</button></div>
+      ${noteFixList(t.recent)}`;
+  }
+  function noteFixList(list) {
+    if (!(list || []).length) return '';
+    return html`<details class="card flush kf-past" style="margin-top:14px"><summary class="item" style="cursor:pointer"><span class="grow t">แก้ที่จดไว้ (${list.length})</span></summary><div class="list">${list.map(function (x) {
+      return html`<div class="item stacked kf-row"><div class="grow"><div class="t">${x.text}</div><div class="s">${x.label} · ${thShort(x.date)}${x.done != null ? ' · เสร็จแล้ว' + (x.done ? ' โดย' + x.done : '') : ''}</div></div>
+        <div class="row wrapx lv-acts">${x.done != null ? html`<button class="btn sm" data-act="nf-open" data-id="${x.id}">ยังไม่เสร็จ</button>` : ''}${x.edit ? html`<button class="btn sm" data-act="nf-edit" data-id="${x.id}">แก้ข้อความ</button>` : ''}${x.mine ? html`<button class="btn sm" data-act="nf-off" data-id="${x.id}">เอาออก</button>` : ''}</div></div>`;
+    })}</div></details>`;
   }
   function openTeam() {
     var t = S.home && S.home.teamWork;
@@ -37665,7 +37981,8 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       ${ktSec(v, 'oil', 'น้ำมันทอดและควันเตาไก่', v.oil.changedOn ? 'เปลี่ยนล่าสุด ' + thShort(v.oil.changedOn) : '', oil)}
       ${ktSec(v, 'pest', 'หนูและแมลงสาบ', v.pest.length ? 'เจอซ้ำ ' + v.pest.length + ' จุด' : 'ไม่มีจุดที่เจอซ้ำ', pest)}
       ${ktSec(v, 'ice', 'รับน้ำแข็ง', '', ice)}
-      ${ktSec(v, 'meal', 'เมนูอาหารพนักงานสัปดาห์หน้า', v.meal.ideas.length ? 'เสนอแล้ว ' + v.meal.ideas.length + ' เมนู' : 'เสนอและโหวตได้ทุกคน', meal)}`;
+      ${ktSec(v, 'meal', 'เมนูอาหารพนักงานสัปดาห์หน้า', v.meal.ideas.length ? 'เสนอแล้ว ' + v.meal.ideas.length + ' เมนู' : 'เสนอและโหวตได้ทุกคน', meal)}
+      ${noteFixList((((S.home || {}).teamWork || {}).recent || []).filter(function (x) { return x.kit; }))}`;
   }
   function openKit(k) {
     var v = kitNow();
@@ -40889,7 +41206,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     return html`${asked.length ? html`<p class="fb-sum">คุณช่วยเสนอแล้ว ${asked.length} เรื่อง${done ? ' · ใช้ได้แล้ว ' + done + ' เรื่อง' : ''}</p>` : ''}<div class="list">${list.map(function (f) {
       var tone = f.status === 'done' ? 'done' : f.status === 'declined' ? 'wait' : '';
       return html`<div class="item fb-item">${fbThumb(f)}<div class="grow">${f.text ? html`<div class="t fb-text fa-text" data-full="${thGlue(f.text)}">${thGlue(f.text)}</div>` : html`<div class="t fb-text">${fbFilesText(f.files)}</div>`}<div class="s"><span class="nobr">${f.kind === 'bug' ? 'เจอปัญหา' : f.kind === 'ask' ? 'ไม่แน่ใจ ขอถาม' : f.kind === 'praise' ? 'คำชม' : 'ไอเดีย'}</span> · <span class="nobr">${whenAt(f.at)}</span></div>
-        ${fbTrack(f)}<div class="fb-state ${tone}">${f.status === 'done' ? icon('check') : ''}${fbStateText(f)}${f.pts > 0 ? html`<span class="pill">+${f.pts} แต้ม</span>` : ''}</div>${f.note ? html`<div class="s fb-note">เจ้าของร้าน: ${f.note}</div>` : ''}${f.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${f.reply}</div>` : ''}</div></div>`;
+        ${fbTrack(f)}<div class="fb-state ${tone}">${f.status === 'done' ? icon('check') : ''}${fbStateText(f)}${f.pts > 0 ? html`<span class="pill">+${f.pts} แต้ม</span>` : ''}</div>${f.note ? html`<div class="s fb-note">เจ้าของร้าน: ${f.note}</div>` : ''}${f.reply ? html`<div class="s rp-line"><b>ร้านตอบ</b>${f.reply}</div>` : ''}${f.off ? html`<button class="btn sm" style="margin-top:6px" data-act="sent-off" data-what="fb" data-id="${f.id}">ถอนเรื่องนี้</button>` : ''}</div></div>`;
     })}</div>`;
   }
   var FB_MINE_TITLE = 'เรื่องที่ฉันส่ง';
@@ -42985,6 +43302,31 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     'tm-done': function (el) { var d = { id: el.dataset.id }; if (el.dataset.why) d.why = el.dataset.why; teamSend(el, d, 'teamNoteDone'); },
     'tm-back': function (el) { teamSend(el, { id: el.dataset.id }, 'teamLostBack'); },
     'tm-menu': function (el) { openMenuInfo(el); },
+    'sent-off': function (el) {
+      var id = el.dataset.id, what = el.dataset.what, who = staffId(), fbk = what === 'fb';
+      confirmThen({ title: fbk ? 'ถอนเรื่องนี้ไหม' : 'ถอนคำขอบคุณนี้ไหม', text: fbk ? 'เรื่องนี้และแต้มของเรื่องนี้จะออกไปด้วยกัน ส่งใหม่ได้ทุกเมื่อ' : 'คำขอบคุณนี้จะไม่ขึ้นที่เพื่อนแล้ว แต้มของครั้งนี้ออกไปด้วย ส่งใหม่ได้', yes: 'ถอน', back: html`<button class="btn" data-act="${fbk ? 'fb-mine' : 'thx-mine'}">เก็บไว้</button>`,
+        work: function () { return call('sentOff', { what: what, id: id }, staffAuth()); },
+        done: function (d) {
+          if (!S.home || who !== staffId()) return; // ออกจากระบบก่อนคำตอบมา
+          if (d.level) S.home.level = d.level;
+          if (fbk) { S.fbMine = d.mine; if (d.home) S.home.feedback = d.home; }
+          remember('home', S.home, homeTag(S.staff.empId, S.home));
+          render();
+          if (fbk) openDailyMine(); else openThanksMine();
+          toast(d.notice, 'ok');
+        } });
+    },
+    'nf-open': function (el) { teamSend(el, { id: el.dataset.id, op: 'open' }, 'noteFix'); },
+    'nf-off': function (el) {
+      var id = el.dataset.id;
+      confirmSheet({ title: 'เอารายการนี้ออก', text: 'รายการที่จดไว้นี้จะไม่ขึ้นในงานทีมแล้ว', yes: 'เอาออก' }).then(function (ok) { if (ok) teamSend(el, { id: id, op: 'off' }, 'noteFix'); });
+    },
+    'nf-edit': function (el) {
+      var x = ((S.home.teamWork || {}).recent || []).filter(function (y) { return y.id === el.dataset.id; })[0];
+      if (!x) return;
+      openSheet({ title: 'แก้ข้อความ', body: html`<label class="field"><span>${x.label}</span><textarea class="input" id="nf-text" maxlength="300" rows="3">${x.text}</textarea></label>`, foot: html`<button class="btn" data-act="tm-open">กลับ</button><button class="btn primary" data-act="nf-save" data-id="${x.id}">${icon('check')} บันทึก</button>` });
+    },
+    'nf-save': function (el) { teamSend(el, { id: el.dataset.id, op: 'edit', text: ($('#nf-text') || {}).value || '' }, 'noteFix'); },
     'kcl-open': function (el) { kclOpen(el && el.dataset && el.dataset.t); },
     'fcl-open': function (el) { kclOpen((el && el.dataset && el.dataset.t) || 'fcl', true); },
     'rat-zero': function (el) { ratCloseSend(el, true); },
@@ -43204,6 +43546,43 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     'leave-back-undo': function (el) {
       run(el, call('leaveCancel', { id: el.dataset.id, undo: true }, staffAuth())).then(function (d) { homeChanged(d); render(); toast(d.notice, 'ok'); }, function () {});
     },
+    'kf-open': function (el) { var l = kfFind(el.dataset.id, el.dataset.team); if (l) kfStart({ act: l.swap ? 'swap' : 'leave', l: l, team: !!el.dataset.team, empId: l.empId }); },
+    'kf-edit': function (el) { var l = kfFind(el.dataset.id, el.dataset.team); if (l) kfStart({ act: 'edit', l: l, team: !!el.dataset.team, empId: l.empId }); },
+    'kf-clock': function (el) {
+      var date = el.dataset.date || '';
+      var d = date && S.month ? (S.month.days || []).filter(function (x) { return x.date === date; })[0] : null;
+      var s = d && (B.shifts || []).filter(function (x) { return x.name === d.shiftName && x.type === d.shiftType; })[0];
+      kfStart({ act: 'clock', date: date, has: !!d, v: { s: s ? s.code : '', i: d ? String(d.in || '').slice(0, 5) : '' } });
+    },
+    'kf-mode': function (el) { kfRead(); KF.mode = el.dataset.v; KF.need = false; if (KF.mode === 'instead') KF.days = KF.days.slice(0, 1); kfDraw(); },
+    'kf-day': function (el) {
+      kfRead();
+      var d = el.dataset.v, all = KF.l.dates.map(function (x) { return x.d; });
+      if (d === 'all') KF.days = KF.days.length === all.length ? [] : all;
+      else if (KF.mode === 'instead') KF.days = [d];
+      else KF.days = KF.days.indexOf(d) >= 0 ? KF.days.filter(function (x) { return x !== d; }) : KF.days.concat(d);
+      kfDraw();
+    },
+    'kf-tell': function () { kfStart({ act: 'tell', topic: '' }); },
+    'kf-topic': function (el) { kfRead(); KF.topic = el.dataset.v; kfDraw(); },
+    'kf-now': function () { kfRead(); KF.now = true; kfDraw(); },
+    'kf-send': function (el) { kfSend(el); },
+    'kf-off': function (el) {
+      kfRead();
+      var why = String(KF.v.why || '').trim();
+      if (!why) { toast('ใส่เหตุผลสั้น ๆ ก่อนนะ', 'tip'); return; }
+      kfCall(el, { kind: 'clockOff', date: KF.date, reason: why }, false, '', closeSheet);
+    },
+    'kf-drop': function (el) { kfCall(el, { kind: 'drop', id: el.dataset.id }, false, ''); },
+    'kf-back': function (el) {
+      var team = !!el.dataset.team, id = el.dataset.id, emp = el.dataset.emp;
+      confirmSheet({ title: 'กลับเป็นเหมือนเดิม', text: 'ข้อมูลจะกลับไปเป็นเหมือนก่อนแก้ครั้งนี้', yes: 'กลับเป็นเหมือนเดิม' }).then(function (ok) { if (ok) kfCall(el, { kind: 'back', id: id }, team, emp); });
+    },
+    'kf-yes': function (el) { kfDecide(el, true); },
+    'kf-no': function (el) { kfDecide(el, false); },
+    'kf-own': function (el) { kfOwnerOpen(el.dataset.id); },
+    'kf-own-yes': function (el) { kfDecide(el, true); },
+    'kf-own-no': function (el) { kfDecide(el, false); },
     'open-slip': function (el) { openSlip(el.dataset.key, el); },
 
     'reload-team': function () { loadTeam(); },
@@ -43212,6 +43591,20 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     'open-otday': function () { S.dailyOtReturn = ''; openOtDay(''); },
     'open-otday-date': function (el) { dotLeave(); S.dailyOtReturn = el.dataset.p || ''; openOtDay(el.dataset.date || ''); },
     'daily-ot-open': function (el) { openDailyOtSheet(el.dataset.p || ''); },
+    'daily-ot-today': function (el) {
+      if (!DOT || !DOT.data) return;
+      var go = function () {
+        var t = workDate();
+        DOT.tab = 'all';
+        DOT.open = DOT.open || {};
+        DOT.open[t] = true;
+        setSheetBody(dailyOtSheetBody());
+        var row = document.querySelector('#sheet-body [data-dot-day="' + t + '"]');
+        if (row) row.scrollIntoView({ block: 'center' });
+      };
+      if (DOT.data.period.key === DOT.data.currentPeriod) go();
+      else openDailyOtSheet(DOT.data.currentPeriod, false).then(function () { if (DOT && DOT.data && DOT.data.period.key === DOT.data.currentPeriod) go(); });
+    },
     'daily-ot-nav': function (el) { if (el.dataset.p) openDailyOtSheet(el.dataset.p, true); },
     'daily-ot-tab': function (el) { if (!DOT) return; DOT.tab = el.dataset.tab || 'all'; setSheetBody(dailyOtSheetBody()); },
     'daily-ot-day': function (el) { if (!DOT) return; DOT.open = DOT.open || {}; DOT.open[el.dataset.d] = !DOT.open[el.dataset.d]; setSheetBody(dailyOtSheetBody()); },
@@ -43362,7 +43755,17 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       [].forEach.call(el.parentNode.children, function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
       leaveFormSync();
     },
-    'open-leave-free': function (el) { openLeaveFree(el.dataset.id, !!el.dataset.decide); },
+    'open-leave-free': function (el) {
+      var id = el.dataset.id, decide = !!el.dataset.decide, mine = sheetState, tab = S.tab, view = S.view;
+      run(el, call('leaves', {}, actorAuth(), { fresh: true })).then(function (d) {
+        S.leaves = d; partAt.leaves = Date.now(); keepPart('leaves', d);
+        if (S.view !== view || S.tab !== tab || sheetState !== mine) return;
+        leavesShown();
+        var has = function (l) { return l.id === id; };
+        if (decide ? !d.pending.some(has) : !d.pending.concat(d.recent).some(has)) { toast('ใบนี้เพิ่งเปลี่ยน ขึ้นรายการล่าสุดให้แล้ว'); return; }
+        openLeaveFree(id, decide);
+      }, function () {});
+    },
     'leave-free': function (el) {
       var cert = $('#lf-cert'), hospital = $('#lf-hospital'), why = $('#lf-waive').value.trim();
       var data = { id: el.dataset.id, waive: why, waiveWas: $('#lf-waive').defaultValue }; // (k777) ข้อความที่จอเติมให้ตอนเปิด หลังบ้านรู้ว่าที่ส่งมาคือที่พิมพ์ใหม่
@@ -43481,7 +43884,7 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
       run(el, call('exceptionDelete', { row: el.dataset.row, empId: el.dataset.emp, key: el.dataset.key }, actorAuth())).then(function (d) { S.exceptions = d.exceptions; setSheetBody(exceptionsBody(d.exceptions)); toast('ลบแล้ว', 'ok'); }, function () {});
     },
 
-    'pay-nav': function (el) { loadPay(shiftMonth(S.payKey, +el.dataset.delta), 'open'); },
+    'pay-nav': function (el) { S.payTurn = (S.payTurn || 0) + 1; loadPay(shiftMonth(S.payKey, +el.dataset.delta), 'open'); },
     'emp-detail': function (el) { empDetail(el.dataset.id); },
     'copy-slip': function (el) { var e = S.pay.payroll.employees.filter(function (x) { return x.id === el.dataset.id; })[0]; if (e) copyText(e.slip); },
     'excel': function (el) { downloadExcel(el); },
@@ -44293,6 +44696,8 @@ textarea.input.lb-in { min-height: 68px; font-size: 16px; }
     if (el.classList && el.classList.contains('rc-pic')) { rcPhoto(el); return; }
     if (el.dataset.change === 'lv-type' || el.dataset.change === 'lv-cost') { if (el.id === 'lv-from') { var lvTo = document.getElementById('lv-to'); if (lvTo && el.value && (!lvTo.value || lvTo.value < el.value)) lvTo.value = el.value; } leaveFormSync(); }
     if (el.dataset.change === 'emp-end') empEndSync(el);
+    if (el.dataset.change === 'kf' && KF) { kfRead(); KF.need = false; kfDraw(); }
+    if (el.dataset.change === 'odu') oduReady();
     if (el.dataset.change === 'lf-cert' && $('#lf-days')) $('#lf-days').hidden = !el.checked;
     if (el.dataset.change === 'restore-when' && $('#rs-say')) $('#rs-say').textContent = restoreSay(restoreAt()).text;
     if (el.dataset.change === 'odo-keep') {
